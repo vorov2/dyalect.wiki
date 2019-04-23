@@ -1,3 +1,3 @@
 Welcome to the Dyalect wiki!
 
-This wiki contains Dy programming language reference and disccusses its various aspects.
+This wiki contains Dy programming language reference. Use the TOC on the right for navigation.
