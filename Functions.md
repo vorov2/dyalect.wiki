@@ -4,6 +4,7 @@
 * [Lambdas](#lambdas)
 * [Closures](#closures)
 * [Variadic](#variadic_functions)
+* [Iterators](#iterators)
 
 <a name="basic_syntax"></a>
 ## Basic syntax
@@ -171,3 +172,18 @@ The last argument in variadic functions is in fact a tuple, and a function can a
 var x = if #args > 0 { args[0] }
 var y = if #args > 1 { args[1] }
 ```
+
+<a name="iterators"></a>
+## Iterators
+
+Iterators in Dy is a separate data type that is based on functions and can be used to represent any contains (collections, etc.) in a common way:
+
+```swift
+func numbers(x, y, z) {
+    yield x
+    yield y
+    yield z
+}
+```
+
+Iterators are somewhat close to `IEnumerable` interface in C#, but are functions, not interfaces. For more detail please refer to the [Iterators](#iterators) article.
