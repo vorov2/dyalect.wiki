@@ -98,7 +98,7 @@ typeof(12) //return a descriptor of type Integer
 <a name="operator_overloading"></a>
 ## Operator overloading
 
-Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation and unary plus and an inversion operator `!`. Overloading is done using [traits](traits):
+Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation and unary plus and an inversion operator `!`. It is possible to overload operators for primitive types. Overloading is implements through [traits](traits):
 
 ```swift
 func Integer +(x, y) {
