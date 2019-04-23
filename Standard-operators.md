@@ -1,8 +1,26 @@
+* [Arithmetic operators](#arithmetic_operators) 
 * [Comparison and equality](#comparison_and_equality)
 * [Logical](#logical)
 * [Assignment](#assignment)
 * [Compound assignment](#compound_assignment)
+* [Other operators](#other_operators)
 * [Operator overloading](#operator_overloading)
+
+<a name="arithmetic_operators"></a>
+## Arithmetic operators
+
+Dy support the following arithmetic operators (operator priority is the same as in C style languages):
+
+* Add two values `+`
+* Subtract one value from another `-`
+* Divide one value by another `\`
+* Multiply one valye by another `*`
+* Calculate a reminder `%`
+
+Additionally Dy support two unary operators:
+
+* Unary negation `-` (for primitives `-x` has the same effect as `0 - x`)
+* Unary plus `+` (for primitives it does nothing)
 
 <a name="comparison_and_equality"></a>
 ## Comparison and equality
@@ -58,5 +76,34 @@ A compound assignment operator executes an operation (with the variable on the l
 * Add and assign (+=)
 * Subtract and assign (-=)
 
+
+<a name="other_operators"></a>
+## Other operators
+
+### nameof
+`nameof` a compiler defined function that is executed in compile time and returns a "name" of an expression. For example, if an expression if a varaible it would return a name of that variable; if an expression is a member access it would return a name of this member, etc.
+
+```swift
+nameof(foo)          //returns "foo"
+nameof(foo.toString) //returns "toString"
+```
+
+### typeof
+`typeof` evaluates an expression and returns a type of this expression.
+
+```swift
+typeof(12) //return a descriptor of type Integer
+```
+
 <a name="operator_overloading"></a>
 ## Operator overloading
+
+Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation and unary plus and an inversion operator `!`. Overloading is done using [traits](traits):
+
+```swift
+func Integer +(x, y) {
+    //do something weird
+}
+```
+
+For more information please refer to the article [Traits](traits).
