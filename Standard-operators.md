@@ -4,7 +4,7 @@
 * [Assignment](#assignment)
 * [Compound assignment](#compound_assignment)
 * [Operator nameof](#nameof)
-* [Operator typeof[(#typeof)
+* [Operator typeof](#typeof)
 * [Operator overloading](#operator_overloading)
 
 <a name="arithmetic_operators"></a>
