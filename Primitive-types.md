@@ -16,7 +16,7 @@ Dyalect comes with batteries included. And with a set of primitive types. These 
  * `String` (unicode strings)
  * `Bool` (booleans, true or false)
 
-All primitive types support special `toString` method, so you can always format them to string for display (actually Dya, Dyalect interactive console does this for you automatically):
+All types in Dy support special `toString` method, so you can always format them to string for display (actually Dya, Dyalect interactive console does this for you automatically):
 
 ```
 dy>(12, 24).toString()
