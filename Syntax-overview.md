@@ -18,6 +18,12 @@ However this one does:
 yield 1; yield 2
 ```
 
+Like C Dy uses parens for grouping, e.g.:
+
+```swift
+var x = 12 + 6 / 3 //x equals 14
+var y = (12 + 6) / 3 //x equals 6
+```
 Dy is not an identation sensitive language (like Python, for example) and use instead C style curly brackets for blocks of code:
 
 ```swift
