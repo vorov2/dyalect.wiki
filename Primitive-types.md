@@ -53,6 +53,7 @@ Also when a function doesn't explicitely return something, it in fact returns `n
 ```
 dy>42
 42 :: Integer
+
 dy>0x20
 32 :: Integer
 ```
@@ -67,6 +68,7 @@ The maximum value for integers is `9,223,372,036,854,775,807`. The minimum value
 ```
 dy>12.2
 12.2 :: Float
+
 dy>1.2e-16
 1.2E-16 :: Float
 ```
@@ -104,6 +106,7 @@ Strings support built-in `length` operator:
 
 ```
 dy>var str = "Hello"
+
 dy>#str
 5 :: Integer
 ```
