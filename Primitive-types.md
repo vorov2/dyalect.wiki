@@ -1,5 +1,3 @@
-# Primitive types
-
 * [Overview](#overview)
 * [Nil](#nil)
 * [Integer](#integer)
