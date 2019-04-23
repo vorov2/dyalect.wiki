@@ -3,7 +3,8 @@
 * [Logical](#logical)
 * [Assignment](#assignment)
 * [Compound assignment](#compound_assignment)
-* [Other operators](#other_operators)
+* [Operator nameof](#nameof)
+* [Operator typeof[(#typeof)
 * [Operator overloading](#operator_overloading)
 
 <a name="arithmetic_operators"></a>
@@ -77,10 +78,8 @@ A compound assignment operator executes an operation (with the variable on the l
 * Subtract and assign (-=)
 
 
-<a name="other_operators"></a>
-## Other operators
-
-### nameof
+<a name="nameof"></a>
+## Operator nameof
 `nameof` a compiler defined function that is executed in compile time and returns a "name" of an expression. For example, if an expression if a varaible it would return a name of that variable; if an expression is a member access it would return a name of this member, etc.
 
 ```swift
@@ -88,7 +87,8 @@ nameof(foo)          //returns "foo"
 nameof(foo.toString) //returns "toString"
 ```
 
-### typeof
+<a name="typeof"></a>
+## Operator typeof
 `typeof` evaluates an expression and returns a type of this expression.
 
 ```swift
