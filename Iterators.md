@@ -1,1 +1,34 @@
---
+Iterators in Dy is a separate `Iterator` data type which is anyways based on function. One can probably call iterators special functions with one interesting distinction. While regular functions can execute, return some value and reset their local state for the second call, iterators preserve the state and even the position where your previous execution have completed. In other words iterator is a stateful function that can be called multiple times and execute its logic step by step.
+
+In order to create an iterator you should return values from a function using a `yield` keyword instead of `return` (`return` is also allowed but it would break the iterator execution). Let's take an example:
+
+```swift
+func myIterator(x, y, z) {
+    print("Preparing ", nameof(x))
+    yield x
+    print("Now let's take a look at ", nameof(y))
+    yield y
+    print("Last but not least - ", z)
+    yield z
+}
+```
+
+We create an iterator by calling `myIterator` function. Iterator (as it was mentioned above) is also a function but it never accepts arguments. Let's examine its behavior in interactive console:
+
+```
+dy>var it = myIterator(7, 13, 42)
+
+dy>it()
+Preparing x
+7 :: Integer
+
+dy>it()
+Now let's take a look at y
+7 :: Integer
+
+dy>it()
+Now let's take a look at y
+13 :: Integer
+```
+
+We called this function three times, it memorized where it left and resumed execution.
