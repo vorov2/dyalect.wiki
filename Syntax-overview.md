@@ -24,7 +24,7 @@ Like C Dy uses parens for grouping, e.g.:
 var x = 12 + 6 / 3 //x equals 14
 var y = (12 + 6) / 3 //x equals 6
 ```
-Dy is not an identation sensitive language (like Python, for example) and use instead C style curly brackets for blocks of code:
+Dy is not an identation sensitive language (like Python, for example). Instead Dy uses C style curly brackets for blocks of code:
 
 ```swift
 if x > 0 {
@@ -32,11 +32,11 @@ if x > 0 {
 }
 ```
 
-Actually, all the control structures in Dy *require* curly brackets while parens are completely optional. For example, this C# code is invalid in Dy and won't compile:
+Actually, all the control structures in Dy *require* curly brackets while parens are completely optional. For example, this C# code is invalid in Dy and won't even compile:
 
 ```swift
 if (x > 0)
-    return x
+    return x;
 ```
 
 The same stays true for loops.
@@ -53,10 +53,10 @@ C#:
 
 ```c#
 while (true)
-    doSomething()
+    doSomething();
 ```
 
-Dy is a freeform language, which means that in most cases it would ignore line breaks as well. However sometimes you might need to throw an extra semicolon and such. Generally rules are very intuitive, simple (and similar to Swift).
+Dy is a freeform language, which means that in most cases it would ignore line breaks as well. Sometimes however it might take them into account. Rules here are very intuitive, simple (and similar to Swift).
 
 For example, the following code:
 
@@ -84,7 +84,7 @@ x = foo
 [1]
 ```
 
-Get an element from an array with index `1`:
+Get an element from an array with an index `1`:
 
 ```swift
 x = foo[1]
@@ -119,7 +119,7 @@ var x =
     }
 ```
 
-Actually even the block inside curly brackets is an expression!
+Actually even the block inside curly brackets can be used as an expression by itself!
 
 ```swift
 var z = {
@@ -129,7 +129,7 @@ var z = {
 }
 ```
 
-Loops are expressions as well (and can even yield values)!
+Loops are expressions as well (and can even yield values):
 
 ```swift
 var xs = [1, 2, 3, 5, 8]
