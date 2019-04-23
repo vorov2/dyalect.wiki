@@ -10,11 +10,11 @@
 
 Dyalect comes with batteries included. And with a set of primitive types. These are:
 
- * Nil (a type that represents "nothing")
- * Integer (64-bit integer numbers)
- * Float (64-bit floating point numbers)
- * String (unicode strings)
- * Bool (booleans, true or false)
+ * `Nil` (a type that represents "nothing")
+ * `Integer` (64-bit integer numbers)
+ * `Float` (64-bit floating point numbers)
+ * `String` (unicode strings)
+ * `Bool` (booleans, true or false)
 
 All primitive types support special `toString` method, so you can always format them to string for display (actually Dya, Dyalect interactive console does this for you automatically):
 
