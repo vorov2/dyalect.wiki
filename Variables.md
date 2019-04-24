@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-90%25-green.svg)
+
 * [Variables and constants](#variables_and_constants)
 * [Lexical scoping](#lexical_scoping)
 
@@ -19,15 +21,18 @@ You can test it in Dya (Dyalect interactive console):
 ```
 dy>y = 12
 12 :: Integer
+
 dy>pi = 4.6
-<memory>(1,1): Error Dy205: Unable to change a value of constant "pi"
+<stdio>(1,1): Error Dy205: Unable to change a value of constant "pi"
 ```
 
 In other words `const` declares a name that cannot be associated with another value. However the value itself can be changes (if this value supports mutation). For example:
 
 ```
 dy>const arr = [1,2,3]
+
 dy>arr[0] = 111
+
 dy>arr
 [111, 2, 3] :: Array
 ```
