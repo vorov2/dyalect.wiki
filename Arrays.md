@@ -24,6 +24,7 @@ var bool = arr[3]
 
 Arrays support the following standard methods:
 
+* `toString()`: formats an instance of an array to a string.
 * `len()`: calculate the length of an array
 * `add(e)`: adds an element `e` to an array
 * `insert(i, e)`: inserts an element `e` at index `i`, throws an "index out of range" exception if index is out of range
