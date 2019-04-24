@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-20%25-red.svg)
+
 * [print](#print)
 
 <a name="print"></a>
