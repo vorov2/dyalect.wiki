@@ -11,10 +11,9 @@ var str = arr[2]
 var bool = arr[3]
 ```
 
-You can also calculate the number of elements in array using `#` operator.
+Arrays support the following standard methods:
 
-Additionally arrays support the following methods:
-
+* `len()`: calculate the length of an array
 * `add(e)`: adds an element `e` to an array
 * `insert(i, e)`: inserts an element `e` at index `i`, throws an "index out of range" exception if index is out of range
 * `addRange(seq)`: add a range of elements, this method accepts either an `Iterator` or an object that can be transformed into iterator (we will talk about iterators laters, for now you can remember that tuples, strings and arrays are welcome here)
