@@ -1,4 +1,10 @@
-![](https://img.shields.io/badge/completed-70%25-yellowgreen.svg)
+![](https://img.shields.io/badge/completed-80%25-yellowgreen.svg)
+
+* [Overview](#overview)
+* [Array methods](#array_methods)
+
+<a name="overview"></a>
+## Overview
 
 Arrays in Dyalect are dynamic indexed arrays. It means that you can remove and add elements to it. Arrays can be created using a special literal form:
 
@@ -13,6 +19,9 @@ var str = arr[2]
 var bool = arr[3]
 ```
 
+<a name="array_methods"></a>
+## Array methods
+
 Arrays support the following standard methods:
 
 * `len()`: calculate the length of an array
@@ -24,3 +33,12 @@ Arrays support the following standard methods:
 * `clear()`: removes all elements from an array
 * `indexOf(e)`: returns an index of the first occurence of an element `e` or `-1` if an elements wasn't found
 * `lastIndexOf(e)`: returns an index of the last occurence of an element `e` or `-1` if an elements wasn't found
+* `indices()`: returns an iterator with all indices in the array, e.g. the code:
+
+   ```swift
+   var xs = [1,2,3,4,5]
+   for x in xs.indices() {
+       print(x)
+   }
+   ```
+   outputs `0 1 2 3 4`.
