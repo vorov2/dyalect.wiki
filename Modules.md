@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-0%25-red.svg)
+
 * [Modules overview](#modules_overview)
 * [Importing modules](#importing_modules)
 * [Modules as first class values](#modules_as_first_class_values)
