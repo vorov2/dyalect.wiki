@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-70%25-yellowgreen.svg)
+
 Arrays in Dyalect are dynamic indexed arrays. It means that you can remove and add elements to it. Arrays can be created using a special literal form:
 
 ```swift
