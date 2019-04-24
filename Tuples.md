@@ -27,3 +27,7 @@ if #person >= 3 {
     //something else
 }
 ```
+
+Tuples support the following standard methods:
+
+* `len()`: calculate the length of a tuple
