@@ -1,5 +1,6 @@
 * [Conditions](#conditions)
 * [Loops](#loops)
+* [Control flow in loops](#control_flow_in_loops)
 
 <a name="conditions"></a>
 ## Conditions
@@ -70,3 +71,35 @@ for x in xs {
 That is the only form of `for` cycle that is supported in Dy. C style cycles are not supported.
 
 `for` creates two lexical scope - one for a variable that is used to loop through elements and another for the block inside statement.
+
+<a name="control_flow_in_loops"></a>
+## Control flow in loops
+
+Dy support the following statements to control loop execution: `continue`, `break` and `return` (if you are inside a function and want to escape from all the nested loops).
+
+`continue` has a simple behavior - it doesn't accept any arguments and simply skips to the next iteration of a cycle, e.g.:
+
+```swift
+var inc = 0;
+while true {
+    if inc % 2 == 0 {
+         continue
+    }
+    inc += 1
+}
+```
+
+`break` has a more interesting behavior. If used without arguments it would escape from the current cycle. However it is possible to use `break` with an argument - an in this case it would fetch a value out of a loop. For example:
+
+```swift
+var firstEven =
+     for x in xs {
+         //Break the cycle and fetch the first even
+         //number out of it
+         if x % 2 == 0 {
+             break x
+         }
+     }
+```
+
+The code sample above would assign `firstEven` with the first even number from a sequence `xs` (or with a `nil` if no even numbers where found).
