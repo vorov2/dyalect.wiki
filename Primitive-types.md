@@ -107,7 +107,7 @@ Strings support built-in `length` operator:
 ```
 dy>var str = "Hello"
 
-dy>#str
+dy>str.len()
 5 :: Integer
 ```
 
