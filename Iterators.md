@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-30%25-orange.svg)
+
 * [Overview](#overview)
 * [Iterators and for](#iterators_and_for)
 
