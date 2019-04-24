@@ -26,10 +26,11 @@ func action() {
 
 }
 ```
-<a name="returning_from_functions"></a>
-## Returning from functions
 
 Empty body is also allowed (but is pretty pointless).
+
+<a name="returning_from_functions"></a>
+## Returning from functions
 
 A `return` keyword is supported but not required:
 
@@ -52,36 +53,7 @@ func div(x, y) {
 }
 ```
 
-In this example we use `return` to escape from a function without executing the rest of the code. If we run this function from Dya, it would produce the following:
-
-```
-dy>div(12, 0)
-Division by zero! Big mistake!
-0 :: Integer
-```
-
-The following would still compile - but with a different effect:
-
-```swift
-func div(x, y) {
-    if y == 0 {
-        print("Division by zero? Big mistake!")
-        0
-    }
-    x / y
-}
-```
-
-And if we try to run it...
-
-```
-dy>div(12, 0)
-Division by zero! Big mistake!
-Runtime exception Dy607: Division by zero.
-...
-```
-
-In the latter function we have triggered a dangerous situation but haven't exited our function. We simply pushed a value `0` which was completely ignored and continued the execution.
+In this example we use `return` to escape from a function without executing the rest of the code. 
 
 <a name="functions_as_first_class_values"></a>
 ## Functions as first class values
