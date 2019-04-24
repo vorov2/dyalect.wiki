@@ -1,9 +1,10 @@
-* [Basic syntax](#basic_syntax)
+* [Basic principles](#basic_principles)
+* [Line breaks](#line_breaks)
 * [Everything is an expression](#everything_is_an_expression)
 
 
-<a name="basic_syntax"></a>
-## Basic syntax
+<a name="basic_principles"></a>
+## Basic principles
 
 Dy has a C style syntax, heavily inspired by such languages as Swift, Go and C#. Semicolons in Dy are optional, however you might need them if you want to place several statements on one line. For example, the following code doesn't need semicolons:
 
@@ -56,6 +57,9 @@ while (true)
     doSomething();
 ```
 
+<a name="line_breaks"></a>
+## Line breaks
+
 Dy is a freeform language, which means that in most cases it would ignore line breaks as well. Sometimes however it might take them into account. Rules here are very intuitive, simple (and similar to Swift).
 
 For example, the following code:
@@ -93,7 +97,7 @@ x = foo[1]
 Ok, let's move forward.
 
 <a name="everything_is_an_expression"></a>
-## Everything is expression
+## Everything is an expression
 
 Dy is an expression centric language, which means that almost everything in Dy is an expression. (By the way expression is something that always yields a value).
 
