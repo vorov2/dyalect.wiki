@@ -34,6 +34,7 @@ Arrays support the following standard methods:
 * `clear()`: removes all elements from an array
 * `indexOf(e)`: returns an index of the first occurence of an element `e` or `-1` if an elements wasn't found
 * `lastIndexOf(e)`: returns an index of the last occurence of an element `e` or `-1` if an elements wasn't found
+* `iter()`: returns an instance of an `Iterator`, that can be used to loop through the elements of an array
 * `indices()`: returns an iterator with all indices in the array, e.g. the code:
 
    ```swift
