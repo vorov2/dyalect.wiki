@@ -102,14 +102,8 @@ The second literal doesn't support escape codes. You can put a single quote char
 var second = 'A string with some ''quotes'' inside'
 ```
 
-Strings support built-in `length` operator:
-
-```
-dy>var str = "Hello"
-
-dy>str.len()
-5 :: Integer
-```
+Strings support the following standard methods:
+* `len()`: returns a length of a string
 
 <a name="bool"></a>
 ### Bool
