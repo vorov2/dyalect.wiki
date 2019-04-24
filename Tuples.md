@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-50%25-yellow.svg)
+
 Tuples are indexed arrays with a fixed size so that you can't remove an element from tuple or add an element to it. Tuples are useful if you want, for example, to quickly tie up several values together, to return several values from a function and so on.
 
 ```swift
