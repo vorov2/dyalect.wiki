@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-40%25-orange.svg)
+
  * [Overview](#overview)
  * [Overriding operators](#overriding_operators)
 
