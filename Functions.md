@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-90%25-green.svg)
+
 * [Basic syntax](#basic_syntax)
 * [Returning from functions](#returning_from_functions)
 * [Functions as first class values](#functions_as_first_class_values)
