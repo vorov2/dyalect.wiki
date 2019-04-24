@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-60%25-yellow.svg)
+
 * [Overview](#overview)
 * [Nil](#nil)
 * [Integer](#integer)
