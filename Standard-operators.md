@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-60%25-yellow.svg)
+
 * [Arithmetic operators](#arithmetic_operators) 
 * [Comparison and equality](#comparison_and_equality)
 * [Logical](#logical)
