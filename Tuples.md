@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/completed-50%25-yellow.svg)
+![](https://img.shields.io/badge/completed-70%25-yellowgreen.svg)
 
 * [Overview](#overview)
 * [Tuple methods](#tuple_methods)
