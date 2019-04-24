@@ -42,7 +42,15 @@ func sum(x, y) {
 }
 ```
 
-This is a complete equivalent of the previous example. However, you might need to use `return` in some cases, e.g.:
+This is a complete equivalent to the following code:
+
+```swift
+func sum(x, y) {
+    x + y
+}
+```
+
+However, you might need to use `return` in some cases, e.g.:
 
 ```swift
 func div(x, y) {
