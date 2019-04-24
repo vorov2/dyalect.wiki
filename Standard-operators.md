@@ -46,7 +46,7 @@ Dy support an inversion operator `!`, a logical and operator `&&` and a logical 
 ```swift
 var x = 12
 if x < 10 || x % 2 == 0 {
-//do something with x
+    //do something with x
 }
 ```
 
