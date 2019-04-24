@@ -1,3 +1,5 @@
+![](https://img.shields.io/badge/completed-80%25-yellowgreen.svg)
+
 * [Conditions](#conditions)
 * [Loops](#loops)
 * [Control flow in loops](#control_flow_in_loops)
