@@ -1,10 +1,11 @@
-![](https://img.shields.io/badge/completed-90%25-green.svg)
+![](https://img.shields.io/badge/completed-80%25-green.svg)
 
 * [Basic syntax](#basic_syntax)
 * [Returning from functions](#returning_from_functions)
 * [Functions as first class values](#functions_as_first_class_values)
 * [Lambdas](#lambdas)
 * [Closures](#closures)
+* [Nested functions](#nested_functions)
 * [Variadic](#variadic_functions)
 * [Iterators](#iterators)
 
@@ -130,6 +131,53 @@ All functions in Dy are closures - it means that they capture variables declared
         x + y //Variable x is captured
     }
 }
+```
+
+<a name="nested_functions"></a>
+## Nested functions
+
+Functions in Dy can be nested - it mean that you can declare a function inside another function:
+
+```swift
+func grandParent() {
+    func parent() {
+        func child() {
+            "Hey, I'm from child!"
+        }
+        child()
+    }
+    parent()
+}
+```
+
+Local functions share the same properties with regular functions - you can pass them as arguments, etc. Of course these functions are encapsulted - you are not able to access them outside of parent functions.
+
+Each function has its own lexical scope:
+
+```swift
+func parent(x) {
+    func child() {
+        var x = "another x"
+        x    
+    }
+    x + " and " + child()
+}
+var res = parent("x") 
+print(res) //prints "x and another x"
+```
+
+Sometimes you might need to access a variable from a base function (or from a global scope). You can use a `base` keyword for that:
+
+```swift
+func parent(x) {
+    func child() {
+        var x = "another x"
+        base.x    
+    }
+    x + " and " + child()
+}
+var res = parent("x") 
+print(res) //prints "x and x"
 ```
 
 <a name="variadic_functions"></a>
