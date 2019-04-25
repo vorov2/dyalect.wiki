@@ -34,4 +34,12 @@ func moduleName.TypeName.someAction(someArg) {
 
 Most of standard Dyalect operators are in fact traits. It means that you can support these operators for your own custom types and even override standard operators for primitives - for example, provide your own version of integer addition.
 
-Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, unary plus and an inversion operator `!`.
+Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, unary plus and an inversion operator `!`. Bear in mind that subtraction and negation (as well as addition and unary plus) has the same symbolic name, and Dy distinguishes between them based on the number of parameters of a function:
+
+```swift
+func Integer - (other) { //subtraction
+}
+
+func Integer - () { //negation
+}
+```
