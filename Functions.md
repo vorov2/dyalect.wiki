@@ -8,6 +8,7 @@
 * [Nested functions](#nested_functions)
 * [Variadic](#variadic_functions)
 * [Iterators](#iterators)
+* [Traits](#traits)
 
 <a name="basic_syntax"></a>
 ## Basic syntax
@@ -217,3 +218,20 @@ func numbers(x, y, z) {
 ```
 
 Iterators are somewhat close to `IEnumerable` interface in C#, but are functions, not interfaces. For more detail please refer to the [Iterators](#iterators) article.
+
+<a name="traits"></a>
+## Traits
+
+Traits are functions that extend the behavior of types. In fact traits in Dy are very similar to methods in such languages as C#. The only difference that unlike methods traits can be declared "outside" of their type - even in a different module. As a result you can write traits even for primitive types:
+
+```swift
+func Integer.double() {
+    this + this
+}
+
+12.double() //would output 24
+```
+
+Have you noticed `this` keyword? It is also pretty similar to the C# style languages. `this` returns a reference to the instance of a type which is being extended by our function.
+
+You can find more information about traits in the [Traits](traits) article.
