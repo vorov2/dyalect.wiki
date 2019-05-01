@@ -6,7 +6,7 @@
 <a name="overview"></a>
 ## Overview
 
-Arrays in Dyalect are dynamic indexed arrays. It means that you can remove and add elements to it. Arrays can be created using a special literal form:
+Arrays in Dyalect are dynamic indexed arrays. It means that you can remove and add elements to them. Arrays can be created using a special literal form:
 
 ```swift
 var arr = [1, 2, "string", true, 42.23]
