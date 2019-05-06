@@ -138,7 +138,7 @@ var z = {
 Loops are expressions as well (and can even yield values):
 
 ```swift
-var xs = [1, 2, 3, 5, 8]
+var xs = [1, 3, 5, 8]
 var y = 
     for x in xs {
         if x % 2 == 0 {
