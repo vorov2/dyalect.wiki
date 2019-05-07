@@ -1,5 +1,3 @@
-![](https://img.shields.io/badge/completed-60%25-yellow.svg)
-
 * [Arithmetic operators](#arithmetic_operators) 
 * [Comparison and equality](#comparison_and_equality)
 * [Logical](#logical)
@@ -7,6 +5,7 @@
 * [Compound assignment](#compound_assignment)
 * [Operator nameof](#nameof)
 * [Operator typeof](#typeof)
+* [Operator ? (member of)](#memberof)
 * [Operator overloading](#operator_overloading)
 
 <a name="arithmetic_operators"></a>
@@ -96,6 +95,23 @@ nameof(foo.toString) //returns "toString"
 ```swift
 typeof(12) //return a descriptor of type Integer
 ```
+
+<a name="memberof"></a>
+## Operator ? (member of)
+
+An operator `?` can be used to test whether an object has a given method. For example, this code:
+
+```swift
+"string".len?
+```
+
+evaluates to `true`, because string has a `len` method. However this code:
+
+```swift
+12.fooBar?
+```
+
+evaluates to `false`, because integer do not have a `fooBar` method (unless you kindly implement it for them).
 
 <a name="operator_overloading"></a>
 ## Operator overloading
