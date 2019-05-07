@@ -1,0 +1,45 @@
+* [Overview](#overview)
+* [Operators](#operators)
+* [Methods](#methods)
+
+<a name="overview"></a>
+## Overview
+
+64-bit signed integer number. Hexadecimal notation is also supported:
+
+```
+dy>42
+42 :: Integer
+
+dy>0x20
+32 :: Integer
+```
+
+The maximum value for integers is `9,223,372,036,854,775,807`. The minimum value - `-9,223,372,036,854,775,808`.
+
+<a name="operators"></a>
+## Operators
+
+Integer supports the following standard operators:
+
+* `+` (add)
+* `+` (unary plus)
+* `-` (subtract)
+* `-` (unary negation)
+* `*` (multiply)
+* `/` (divide)
+* `%` (remainder)
+* `==` (equals)
+* `!=` (not equals)
+* `!` (not): always returns `true` except for the value `0`
+* `>` (greater)
+* `<` (lesser)
+* `>=` (greater or equals)
+* `<=` (lesser or equals)
+
+<a name="methods"></a>
+## Methods
+
+Integer supports the following standard methods:
+
+* `toString()`: returns a string representation of a number
