@@ -6,14 +6,13 @@
 <a name="overview"></a>
 ## Overview
 
-String is a sequence of unicode characters. Dy has two literals for strings:
+String is a sequence of unicode characters. Dy has a standard literal for strings:
 
 ```swift
-var first = "First literal"
-var second = 'Second literal'
+var str = "First literal"
 ```
 
-The first one supports the following escape codes:
+Strings support the following escape codes:
 
 * `\s` (white space character)
 * `\t` (tab character)
@@ -24,15 +23,6 @@ The first one supports the following escape codes:
 * `\0` (a zero byte)
 * `\\` (slash)
 * `\uХХХХ` (unicode character with code ХХХХ)
-
-The second literal doesn't support escape codes. You can put a single quote character inside such a string by doubling it (which would in fact make it a double quote character):
-
-```swift
-var second = 'A string with some ''quotes'' inside'
-```
-
-Strings support the following standard methods:
-
 
 <a name="operators"></a>
 ## Operators
