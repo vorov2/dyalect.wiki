@@ -34,7 +34,7 @@ String supports the following standard operators:
 * `!=` (not equals)
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): always returns `true` except for the value `0`
+* `!` (not): always returns `true`
 * `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)
