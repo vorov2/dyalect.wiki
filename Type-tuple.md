@@ -1,4 +1,5 @@
 * [Overview](#overview)
+* [Operators](#operators)
 * [Methods](#methods)
 
 <a name="overview"></a>
@@ -25,7 +26,7 @@ var name = person["name"]
 var age = person[1]
 ```
 
-However be careful - if your index is out of range a runtime exception would be thrown. You can calculate the number of elements in tuple using `len()`method:
+However be careful - if your index is out of range a runtime exception would be thrown. You can calculate the number of elements in tuple using `len()` method:
 
 ```swift
 if person.len() >= 3 {
@@ -33,6 +34,16 @@ if person.len() >= 3 {
     //something else
 }
 ```
+
+
+<a name="operators"></a>
+## Operators
+
+Tuples support the following standard operators:
+* `==` (equals)
+* `!=` (not equals)
+* `!` (not): always returns `true`
+
 <a name="methods"></a>
 ## Methods
 

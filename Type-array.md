@@ -29,7 +29,9 @@ var bool = arr[3]
 ## Operators
 
 Arrays support the following standard operators:
-...
+* `==` (equals): Arrays are compared by reference and can only be equal to arrays.
+* `!=` (not equals)
+* `!` (not): always returns `true`
 
 <a name="array_methods"></a>
 ## Array methods

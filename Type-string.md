@@ -32,18 +32,16 @@ String supports the following standard operators:
 * `+` (add): concatenates two strings (or a string and another value)
 * `==` (equals)
 * `!=` (not equals)
-* `==` (equals)
-* `!=` (not equals)
 * `!` (not): always returns `true`
 * `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)
-* `<=` (lesser or equals)`
+* `<=` (lesser or equals)
 
 <a name="methods"></a>
 ## Methods
 
-String supports the following standard methods:
+Strings support the following standard methods:
 
 * `toString()`: returns a literal form of a string
 * `len()`: returns a length of a string
