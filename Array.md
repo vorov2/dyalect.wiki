@@ -34,7 +34,7 @@ Arrays support the following standard operators:
 * `!` (not): always returns `true`
 
 <a name="methods"></a>
-## Mmethods
+## Methods
 
 Arrays support the following standard methods:
 
