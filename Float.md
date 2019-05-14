@@ -31,7 +31,7 @@ Float supports the following standard operators:
 * `%` (remainder)
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): always returns `true` except for the value `0`
+* `!` (not): always returns `false` except for the value `0`.
 * `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)

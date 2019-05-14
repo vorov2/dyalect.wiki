@@ -42,7 +42,7 @@ if person.len() >= 3 {
 Tuples support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): always returns `true`
+* `!` (not): always return `false`
 
 <a name="methods"></a>
 ## Methods

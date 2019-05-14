@@ -33,7 +33,7 @@ Char supports the following standard operators:
 * `+` (add): concatenates two chars (or a char and a string). The result of this operation is always a string.
 * `==` (equals): chars are equal only to chars
 * `!=` (not equals)
-* `!` (not)
+* `!` (not): always returns `false`.
 * `>` (greater): comparison operators only compare one char to another char
 * `<` (lesser)
 * `>=` (greater or equals)

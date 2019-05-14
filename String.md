@@ -32,7 +32,7 @@ String supports the following standard operators:
 * `+` (add): concatenates two strings (or a string and another value)
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): always returns `true`
+* `!` (not): always returns `false`
 * `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)
