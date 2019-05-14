@@ -1,7 +1,5 @@
-![](https://img.shields.io/badge/completed-70%25-yellowgreen.svg)
-
 * [Overview](#overview)
-* [Tuple methods](#tuple_methods)
+* [Methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -27,16 +25,16 @@ var name = person["name"]
 var age = person[1]
 ```
 
-However be careful - if your index is out of range a runtime exception would be thrown. You can calculate the number of elements in tuple using `#` operator:
+However be careful - if your index is out of range a runtime exception would be thrown. You can calculate the number of elements in tuple using `len()`method:
 
 ```swift
-if #person >= 3 {
+if person.len() >= 3 {
     var thirdElement = person[2]
     //something else
 }
 ```
-<a name="tuple_methods"></a>
-## Tuple methods
+<a name="methods"></a>
+## Methods
 
 Tuples support the following standard methods:
 
@@ -47,10 +45,10 @@ Tuples support the following standard methods:
    ```swift
    var point = (x: 1, 2, z: 3)
    for x in point.keys() {
-       print(x)
+       print(x, terminator: " ")
    }
    ```
-   outputs `"x" "z"`.
+   outputs: `x z`.
 * `iter()`: returns an instance of an `Iterator`, that can be used to loop through the elements of a tuple
 * `indices()`: returns indices of all the elements in a tuple, e.g.:
 
@@ -61,3 +59,5 @@ Tuples support the following standard methods:
    }
    ```
    outputs `0 1`.
+* `fst()`: returns a first element of a tuple.
+* `snd()`: returns a second element of a tuple.

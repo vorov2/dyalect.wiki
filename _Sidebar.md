@@ -1,16 +1,16 @@
 ### Language reference
 * [Syntax overview](Syntax-overview)
-* **Types**
+* **Primitive types**
     * [Nil](Type-nil)
     * [Boolean](Type-bool)
     * [Integer](Type-integer)
     * [Float](Type-float)
     * [String](Type-string)
     * [Char](Type-char)
-    * [Tuples](Tuples)
-    * [Arrays](Arrays)
-    * [Functions](Functions)
-    * [Iterators](Iterators)
+* [Tuples](Type-tuple)
+* [Arrays](Type-array)
+* [Functions](Functions)
+* [Iterators](Iterators)
 * [Variables](Variables)
 * [Standard functions](Standard-functions)
 * [Standard operators](Standard-operators)
