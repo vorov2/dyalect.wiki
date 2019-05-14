@@ -33,8 +33,8 @@ Arrays support the following standard operators:
 * `!=` (not equals)
 * `!` (not): always returns `true`
 
-<a name="array_methods"></a>
-## Array methods
+<a name="methods"></a>
+## Mmethods
 
 Arrays support the following standard methods:
 
