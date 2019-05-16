@@ -12,11 +12,11 @@ In order to create an iterator you should return values from a function using a 
 
 ```swift
 func myIterator(x, y, z) {
-    print("Preparing ", nameof(x))
+    print("Preparing \(nameof(x))")
     yield x
-    print("Now let's take a look at ", nameof(y))
+    print("Now let's take a look at \(nameof(y))")
     yield y
-    print("Last but not least - ", z)
+    print("Last but not least - \(nameof(z))")
     yield z
 }
 ```
