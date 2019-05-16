@@ -1,4 +1,5 @@
 * [Overview](#overview)
+* [String interpolation](#interpolation)
 * [Operators](#operators)
 * [Methods](#methods)
 * [Static methods](#static_methods)
@@ -23,6 +24,28 @@ Strings support the following escape codes:
 * `\0` (a zero byte)
 * `\\` (slash)
 * `\uХХХХ` (unicode character with code ХХХХ)
+* `\(...)` (string interpolation)
+
+An empty string (a string of a zero length or a string that includes only white space characters (`'\u0020'`), tabs (`'\t'`), carriage return (`'\r'`) or new lines (`'\n'`)) will be treated in an appropriate context as `false`. All other strings are treated as `true`:
+
+```swift
+"" == false //evaluates to true
+"\t" == false //evaluates to true
+"Hello" == true //evaluates to true
+```
+
+<a name="interpolation"></a>
+## String interpolation
+
+String interpolation allows to construct a string by directly injecting expressions into a string literal. It is done in the following manner:
+
+```swift
+var x = 2
+var y = 22
+var str = "x = \(x), y = \(y) and (x + y) = \(x + y)"
+```
+
+The value of `str` would be `"x = 2, y = 22, and (x + y) = 24"`. String interpolation is performed by a compiler and doesn't introduce any additional performance cost.
 
 <a name="operators"></a>
 ## Operators
@@ -32,7 +55,7 @@ String supports the following standard operators:
 * `+` (add): concatenates two strings (or a string and another value)
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): always returns `false`
+* `!` (not): return `true` if `isEmpty()` method returns `true`, otherwise - `false`.
 * `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)
@@ -71,6 +94,7 @@ Strings support the following standard methods:
     "abcdef".sub(2, 4) //returns "cdef"
     "qwerty".sub(4) //returns "ty"
     ```
+* `isEmpty()`: returns `true` if a string is empty or includes only white space characters (`'\u0020'`), tabs (`'\t'`), carriage return (`'\r'`) or new lines (`'\n'`).
 
 <a name="static_methods"></a>
 ## Static methods
