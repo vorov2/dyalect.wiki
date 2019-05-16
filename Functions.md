@@ -185,7 +185,7 @@ print(res) //prints "x and x"
 <a name="variadic_functions"></a>
 ## Variadic functions
 
-Last but not least - functions in Dy can accepts unlimited number of arguments. Such functions are called _variadic_. In order to declare a variadic function you should append three dots to the name of the last argument:
+Last but not least - functions in Dy can accepts unlimited number of arguments. Such functions are called _variadic_. In order to declare a variadic function you should append three dots to the name of one of its parameters:
 
 ```swift
 func format(str, args...) {
@@ -198,7 +198,7 @@ format("X = {0}", 12)
 format("X = {0} and Y = {1}", 12, 14)
 ```
 
-The last argument in variadic functions is in fact a tuple, and a function can access its parameters using regular operators available for tuple, e.g. indexing, etc.:
+A parameter with tree dots becomes a tuple:
 
 ```swift
 var x = if args.len() > 0 { args[0] }
@@ -220,10 +220,45 @@ triple(1,2,3) //evaluates to (x: 1, y: 2, z: 3)
 Dy also supports passing arguments by their names (in this case an order of arguments is not important):
 
 ```swift
-func triple(x, y, z) {
-    (x, y, z)
-}
 triple(z: 3, y: 2, x: 1) //evaluates to (x: 1, y: 2, z: 3)
+```
+
+It is possible to mix named and positional arguments:
+
+```swift
+triple(y: 2, x: 1, 3) //evaluates to (x: 1, y: 2, z: 3)
+```
+
+<a name="optional_parameters"></a>
+## Optional parameters
+
+Dy also support optional parameters with default value - if a value is not passed than a default value is used:
+
+```swift
+func makeArray(size, element = 0) {
+  var arr = []
+  for x in 1..size {
+      arr.add(element)
+  }
+  return arr
+}
+```
+
+A function above creates an empty array filled with some values. By default it creates an array filled with zeros, e.g. a
+`makeArray(3)` would result in an array `[0, 0, 0]`, but `makeArray(3, 42)` would return `[42, 42, 42]`.
+
+It is also possible to use parameters with default values in variadic functions like so:
+
+```swift
+func print(values..., separator = ",", terminator = "\n") {
+}
+```
+
+In this case (when optional parameters are placed after a three dot parameter) they would only accept values if these values are passed by name:
+
+```swift
+print(1, 2, 3) //separator and terminator have their default values
+print(1, 2, 3, terminator: ".") //terminator is now different, separator has default value
 ```
 
 <a name="iterators"></a>
