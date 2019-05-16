@@ -15,7 +15,7 @@ dy>0x20
 32 :: Integer
 ```
 
-The maximum value for integers is `9,223,372,036,854,775,807`. The minimum value - `-9,223,372,036,854,775,808`.
+The maximum value for integers is `9,223,372,036,854,775,807`. The minimum value is `-9,223,372,036,854,775,808`.
 
 <a name="operators"></a>
 ## Operators

@@ -26,15 +26,15 @@ The code above would output `"x is true!"`.
 <a name="operators"></a>
 ## Operators
 
-Boolean supports the following standard operators:
+Booleans support the following standard operators:
 
-* `==` (equals): booleans are equal only to booleans
+* `==` (equals)
 * `!=` (not equals)
 * `!` (not)
 
 <a name="methods"></a>
 ## Methods
 
-Boolean supports the following standard methods:
+Booleans support the following standard methods:
 
 * `toString()`: returns a string `"true"` or a string `"false"`

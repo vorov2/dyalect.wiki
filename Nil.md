@@ -5,15 +5,15 @@
 <a name="overview"></a>
 ## Overview
 
-Nil is a very special data type. It is a singleton type - it
-does have just a single immutable instance which you reference
-using a special `nil` literal. For example:
+Nil is is a singleton type - it
+has a single immutable instance which is referenced
+using a `nil` literal. For example:
 
 ```swift
 var nothing = nil
 ```
 
-Why do we need it? Nil is useful in cases when no other meaningful value can be used. For example, all variables are by default initialized with `nil`:
+Nil is useful in cases when no other meaningful value can be provided. For example, all variables are by default initialized with `nil`:
 
 ```swift
 //This code is equivalent to the one above
@@ -22,7 +22,7 @@ var nothing
 
 Also when a function doesn't explicitely return something, it in fact returns `nil`.
 
-The data type for `nil` is called `Nil` (with a capital letter), while the only available value of this type is `nil` (with a small letter). Hope it doesn't create a lot of confusion:
+The data type for `nil` is called `Nil` (with a capital letter), while the only available value of this type is `nil` (with a small letter).
 
 ```swift
 var x = true
