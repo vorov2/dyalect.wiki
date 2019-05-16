@@ -7,6 +7,7 @@
 * [Closures](#closures)
 * [Nested functions](#nested_functions)
 * [Variadic](#variadic_functions)
+* [Named arguments](#named_arguments)
 * [Iterators](#iterators)
 * [Traits](#traits)
 
@@ -200,8 +201,29 @@ format("X = {0} and Y = {1}", 12, 14)
 The last argument in variadic functions is in fact a tuple, and a function can access its parameters using regular operators available for tuple, e.g. indexing, etc.:
 
 ```swift
-var x = if #args > 0 { args[0] }
-var y = if #args > 1 { args[1] }
+var x = if args.len() > 0 { args[0] }
+var y = if args.len() > 1 { args[1] }
+```
+
+<a name="named_arguments"></a>
+## Named arguments
+
+A typical way to pass arguments to a function is to place them in a right position, e.g.:
+
+```swift
+func triple(x, y, z) {
+    (x, y, z)
+}
+triple(1,2,3) //evaluates to (x: 1, y: 2, z: 3)
+```
+
+Dy also supports passing arguments by their names (in this case an order of arguments is not important):
+
+```swift
+func triple(x, y, z) {
+    (x, y, z)
+}
+triple(z: 3, y: 2, x: 1) //evaluates to (x: 1, y: 2, z: 3)
 ```
 
 <a name="iterators"></a>
