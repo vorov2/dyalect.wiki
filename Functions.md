@@ -233,7 +233,7 @@ triple(y: 2, x: 1, 3) //evaluates to (x: 1, y: 2, z: 3)
 <a name="optional_parameters"></a>
 ## Optional parameters
 
-Dy also support optional parameters with default value - if a value is not passed than a default value is used:
+Dy also support optional parameters with default values - if a value is not passed than a default value is used:
 
 ```swift
 func makeArray(size, element = 0) {
@@ -248,18 +248,18 @@ func makeArray(size, element = 0) {
 A function above creates an empty array filled with some values. By default it creates an array filled with zeros, e.g. a
 `makeArray(3)` would result in an array `[0, 0, 0]`, but `makeArray(3, 42)` would return `[42, 42, 42]`.
 
-It is also possible to use parameters with default values in variadic functions like so:
+It is also possible to use parameters with default values in variadic functions. Even functions like this are supported:
 
 ```swift
 func print(values..., separator = ",", terminator = "\n") {
 }
 ```
 
-In this case (when optional parameters are placed after a three dot parameter) they would only accept values if these values are passed by name:
+In this case, when optional parameters are placed after three dots, they would only accept values if these values are passed by name:
 
 ```swift
 print(1, 2, 3) //separator and terminator have their default values
-print(1, 2, 3, terminator: ".") //terminator is now different, separator has default value
+print(1, 2, 3, terminator: ".") //terminator is now different, separator has a default value
 ```
 
 <a name="iterators"></a>
