@@ -259,7 +259,7 @@ In this case, when optional parameters are placed after three dots, they would o
 
 ```swift
 print(1, 2, 3) //separator and terminator have their default values
-print(1, 2, 3, terminator: ".") //terminator is now different, separator has a default value
+print(1, 2, 3, terminator: ".") //terminator is ".", separator - default
 ```
 
 <a name="iterators"></a>
