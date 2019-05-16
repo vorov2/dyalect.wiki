@@ -8,6 +8,7 @@
 * [Nested functions](#nested_functions)
 * [Variadic](#variadic_functions)
 * [Named arguments](#named_arguments)
+* [Optional parameters](#optional_parameters)
 * [Iterators](#iterators)
 * [Traits](#traits)
 
