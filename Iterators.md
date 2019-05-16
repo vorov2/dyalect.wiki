@@ -32,11 +32,11 @@ Preparing x
 
 dy>it()
 Now let's take a look at y
-7 :: Integer
+13 :: Integer
 
 dy>it()
-Now let's take a look at y
-13 :: Integer
+Lust but not least - z
+42 :: Integer
 ```
 
 We called this function three times, it memorized where it left and resumed execution. Function state (all changes to local variables) is also preserved:
