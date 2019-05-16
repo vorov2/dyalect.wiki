@@ -1,5 +1,6 @@
 * [print](#print)
 * [assert](#assert)
+* [parse](#parse)
 
 <a name="print"></a>
 ## print
@@ -26,3 +27,17 @@ assert(expected, got)
 ```
 
 `assert` function accepts two arguments, compares them and generates an exception if these arguments are not equal.
+
+<a name="parse"></a>
+## parse
+
+```swift
+parse(expression)
+```
+
+`parse` function accepts a string with an expression that contains one or more literals and converts them into runtime objects:
+
+```swift
+var xs = parse("[1, 2, 3, ('c', true, 23.4), nil]")
+xs //xs is an array: [1, 2, 3, ('c', true, 23. 4), nil]
+```
