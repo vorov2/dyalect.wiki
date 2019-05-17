@@ -246,6 +246,8 @@ func makeArray(size, element = 0) {
 A function above creates an empty array filled with some values. By default it creates an array filled with zeros, e.g. a
 `makeArray(3)` would result in an array `[0, 0, 0]`, but `makeArray(3, 42)` would return `[42, 42, 42]`.
 
+Default parameter values must of a primitive type - only values of types `Integer`, `Float`, `Char`, `String`, `Bool` and `Nil` are supported.
+
 It is also possible to use parameters with default values in variadic functions. Even functions like this are supported:
 
 ```swift
