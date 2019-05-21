@@ -54,7 +54,7 @@ Arrays support the following standard methods:
    ```swift
    var xs = [1,2,3,4,5]
    for x in xs.indices() {
-       print(x)
+       print(x, terminator: "\s")
    }
    ```
    outputs `0 1 2 3 4`.
@@ -63,7 +63,7 @@ Arrays support the following standard methods:
     var arr = [4,6,1,3,2,5]
     arr.sortBy((x,y) => x - y) //arr is [1,2,3,4,5,6]
     ```
-    If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
+    If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`.
 * `slice(start, len = nil)`: returns a "slice" of an array starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`.
 * `compact()`: removes all `nil`-s from an array. An array is modified in place.
 
