@@ -54,7 +54,7 @@ Arrays support the following standard methods:
    ```swift
    var xs = [1,2,3,4,5]
    for x in xs.indices() {
-       print(x, terminator: "\u0020")
+       print(x, terminator: " ")
    }
    ```
    outputs `0 1 2 3 4`.
