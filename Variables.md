@@ -1,19 +1,17 @@
-![](https://img.shields.io/badge/completed-90%25-green.svg)
-
 * [Variables and constants](#variables_and_constants)
 * [Lexical scoping](#lexical_scoping)
 
 <a name="variables_and_constants"></a>
 ## Variables and constants
 
-Variables in Dy are declared using `var` keyword. And constants - with `const` keyword.
+Variables in Dy are declared using `var` keyword. Constants - with `const` keyword.
 
 Simple and straight:
 
 ```swift
 var x = 2 //You might change that
 var y //You can initialize this one later
-const pi = 3.14 //An this one cannot be changed
+const pi = 3.14 //This one cannot be changed
 ```
 
 You can test it in Dya (Dyalect interactive console):
@@ -26,7 +24,7 @@ dy>pi = 4.6
 <stdio>(1,1): Error Dy205: Unable to change a value of constant "pi"
 ```
 
-In other words `const` declares a name that cannot be associated with another value. However the value itself can be changes (if this value supports mutation). For example:
+In other words `const` declares a name that cannot be associated with any other value. However the value itself can be changed (if this value supports mutation). For example:
 
 ```
 dy>const arr = [1,2,3]
@@ -59,3 +57,14 @@ print(y) //Prints: 24
     print(y) //Prints: 240
 }
 ``` 
+
+If a variable is declared in a parent function (or in a global scope) use can access it using `base` keyword:
+
+```swift
+var x = 42 //global variable
+
+func foo() {
+    var x = 0.2 //local variable
+    base.x //evaluates to 42
+}
+```
