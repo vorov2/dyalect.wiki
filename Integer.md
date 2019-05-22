@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Supported operators](#operators)
 * [Supported methods](#methods)
+* [Supported static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -48,4 +49,12 @@ Integer supports the following standard methods:
   var xs = 2.to(5) //returns an iterator with values 2, 3, 4, 5
   ```
   This method is used to implement ranges, e.g. `[2..5]` is completely equivalent to `2.to(5)`.
+
+<a name="static_methods"></a>
+## Supported static methods
+
+Integer supports the following static methods:
+
+* `min()`: Returns the smallest possible value of an integer.
+* `max()`: Returns the largest possible value of an integer.
   
