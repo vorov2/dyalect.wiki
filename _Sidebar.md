@@ -1,6 +1,9 @@
 ### Language reference
 * [Syntax overview](Syntax-overview)
 * [Variables](Variables)
+* [Standard operators](Standard-operators)
+* [Standard functions](Standard-functions)
+* [Control flow](Control-flow)
 * **Primitive types**
     * [Nil](Nil)
     * [Boolean](Bool)
@@ -12,7 +15,4 @@
 * [Arrays](Array)
 * [Functions](Functions)
 * [Iterators](Iterators)
-* [Standard functions](Standard-functions)
-* [Standard operators](Standard-operators)
-* [Control flow](Control-flow)
 * [Modules](Modules)
