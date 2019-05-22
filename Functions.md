@@ -7,8 +7,7 @@
 * [Variadic](#variadic_functions)
 * [Named arguments](#named_arguments)
 * [Optional parameters](#optional_parameters)
-* [Iterators](#iterators)
-* [Traits](#traits)
+* [Methods](#methods)
 
 <a name="basic_syntax"></a>
 ## Basic syntax
@@ -295,25 +294,10 @@ print(1, 2, 3) //separator and terminator have their default values
 print(1, 2, 3, terminator: ".") //terminator is ".", separator - default
 ```
 
-<a name="iterators"></a>
-## Iterators
+<a name="methods"></a>
+## Methods
 
-Iterators in Dy is a separate data type that is based on functions and can be used to represent any container (collections, etc.) in a common way:
-
-```swift
-func numbers(x, y, z) {
-    yield x
-    yield y
-    yield z
-}
-```
-
-Iterators are somewhat close to `IEnumerable` interface in C#, but are functions, not interfaces. For more detail please refer to the [Iterators](#iterators) article.
-
-<a name="traits"></a>
-## Traits
-
-Traits are functions that extend the behavior of types. In fact traits in Dy are very similar to methods in such languages as C#. The only difference that unlike methods traits can be declared "outside" of their type - even in a different module. As a result you can write traits even for primitive types:
+Methods are functions that extend the behavior of types. It is pretty similar to methods in such languages as C#. The only real difference that unlike C# methods in Dy can be declared "outside" of their type - even in a different module. As a result you can define new method even for primitive types:
 
 ```swift
 func Integer.double() {
@@ -325,4 +309,28 @@ func Integer.double() {
 
 Have you noticed `this` keyword? It is also pretty similar to the C# style languages. `this` returns a reference to the instance of a type which is being extended by our function.
 
-You can find more information about traits in the [Traits](traits) article.
+In order to define a method you should use regular function declaration syntax with an additional type specification, e.g.:
+
+```swift
+func String.reverse() { }
+
+//or if a method name is an operator:
+
+func Integer +(other) { }
+```
+
+You can also fully qualify the name of a type (put a name of a module ahead):
+
+```
+func moduleName.TypeName.someAction(someArg) { }
+```
+
+Most of standard Dyalect operators are implemented like methods. It means that you can support these operators for your own custom types and even override standard operators - for example, provide your own version of integer addition.
+
+Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, unary plus and an inversion operator `!`. Bear in mind that subtraction and negation (as well as addition and unary plus) has the same symbolic name, and Dy distinguishes between them based on the number of parameters:
+
+```swift
+func Integer - (other) { //subtraction }
+
+func Integer - () { //negation }
+```
