@@ -1,5 +1,4 @@
 * [Overview](#overview)
-* [Iterators and for](#iterators_and_for)
 * [Operators](#operators)
 * [Methods](#methods)
 * [Static methods](#static_methods)
@@ -7,9 +6,49 @@
 <a name="overview"></a>
 ## Overview
 
-Iterators in Dy are represented by an `Iterator` data type which is anyways based on function. One can probably call iterators special functions with one interesting distinction. While regular functions can execute, return some value and reset their local state for the second call, iterators preserve the state and even the position where your previous execution have completed. In other words iterator is a stateful function that can be called multiple times and execute its logic step by step.
+Iterators in Dy (represented by an `Iterator` data type) are used to represent collections or sequential calculations. An interesting property of iterators is that they are executed in a non-strict manner. One can also call it lazy evaluation - an expression in iterator is evaluated only when its value is actually needed.
 
-In order to create an iterator you should return values from a function using a `yield` keyword instead of `return` (`return` is also allowed but it would break the iterator execution). Let's take an example:
+Iterators are created using the following literal form:
+
+```swift
+var seq = { 1, 2, 3, 4, 5 }
+```
+
+You can also create an iterator with just a single element by placing a traling comma:
+
+```swift
+var seq = { "foo", }
+```
+
+In fact `seq` in the code samples above is not really an iterator, but a function that returns an iterator. Iterator itself is a stateful entity - it can be described as a function that can be called several times and continue its execution from the previous spot. For example, on the first call it yields `1`, on the second call it yields `2`, etc.
+
+This is how you can use an iterator:
+
+```swift
+var it = seq()
+
+var x = it()
+var y = it()
+var z = it()
+```
+
+In the example above `x` is going to be equals to `1`, `y` to `2` and `z` to `3`. In fact a literal form of an iterator is no more than a syntax sugar for the following definition:
+
+```swift
+func seq() {
+    yield 1
+    yield 2
+    yield 3
+    yield 4
+    yield 5
+}
+```
+
+(Sometimes you might find that it is more convinient to use shorthand form, sometimes you might prefer the latter version).
+
+The definition above looks like a regular function which returns values several times by using a `yield` keyword instead of `return` (by they way `return` is also allowed but it would break the iterator execution). 
+
+Let's take an example:
 
 ```swift
 func myIterator(x, y, z) {
@@ -20,27 +59,15 @@ func myIterator(x, y, z) {
     print("Last but not least - \(nameof(z))")
     yield z
 }
+
+var it = myIterator(7, 13, 42)
+
+var x = it() //Outputs "Preparing x" and returns 7
+var y = it() //Outputs "Now let's take a look at y" and returns 13
+var z = it() //Outputs "Last but not least - z" and returns 42
 ```
 
-We create an iterator by calling `myIterator` function. Iterator (as it was mentioned above) is also a function but it never accepts arguments. Let's examine its behavior in interactive console:
-
-```
-dy>var it = myIterator(7, 13, 42)
-
-dy>it()
-Preparing x
-7 :: Integer
-
-dy>it()
-Now let's take a look at y
-13 :: Integer
-
-dy>it()
-Lust but not least - z
-42 :: Integer
-```
-
-We called this function three times, it memorized where it left and resumed execution. Function state (all changes to local variables) is also preserved:
+We called iterator three times, it memorized where it left and resumed execution. Function state (all changes to local variables) is also preserved:
 
 ```swift
 func myIterator(x, y, z) {
@@ -51,24 +78,14 @@ func myIterator(x, y, z) {
     z *= x
     yield (x, y, z)
 }
+
+var it = myIterator(7, 13, 42)
+var x = it() //Returns (x: 20, y: 13, z: 42)
+var y = it() //Returns (x: 20, y: -29, z: 42)
+var z = it() //Returns (x: 20, y: -29, z: 840)
 ```
 
-Now let's execute it in console:
-
-```
-dy>var it = myIterator(7, 13, 42)
-dy>it()
-(x: 20, y: 13, z: 42) :: Tuple
-dy>it()
-(x: 20, y: -29, z: 42) :: Tuple
-dy>it()
-(x: 20, y: -29, z: 840) :: Tuple
-```
-
-<a name="iterators_and_for"></a>
-## Iterators and for
-
-`for` cycle accepts iterators (in fact its the only way how it work). We can even use `myIterator` function created previously inside a `for`:
+Of course it is not always convinient to invoke iterators like regular functions. However it most cases you can use `for` loop for that:
 
 ```swift
 for x in myIterator(7, 13, 42) {
@@ -76,7 +93,7 @@ for x in myIterator(7, 13, 42) {
 }
 ```
 
-This would output:
+The code above would output:
 
 ```
 (x: 20, y: 13, z: 42)
