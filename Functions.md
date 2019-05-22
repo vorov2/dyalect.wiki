@@ -334,3 +334,17 @@ func Integer - (other) { //subtraction }
 
 func Integer - () { //negation }
 ```
+
+Methods can also be static - such methods are declared using `static` keyword:
+
+```swift
+static func Array.empty(size, default = nil) { }
+```
+
+Static methods are called against a type and not an instance. As a result static methods do not have `this` available.
+
+Static methods are useful for construction of object instances. For example, this is how you can create an empty array using a static method:
+
+```swift
+var xs = Array.empty(3, default: 0) //Evaluates to [0, 0, 0]
+```
