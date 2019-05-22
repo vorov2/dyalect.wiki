@@ -2,7 +2,7 @@
 * [Syntax overview](Syntax-overview)
 * **Primitive types**
     * [Nil](Nil)
-    * [Boolean](Boolean)
+    * [Boolean](Bool)
     * [Integer](Integer)
     * [Float](Float)
     * [String](String)
