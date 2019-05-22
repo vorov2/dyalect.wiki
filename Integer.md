@@ -43,3 +43,9 @@ Integer supports the following standard operators:
 Integer supports the following standard methods:
 
 * `toString()`: returns a string representation of an integer
+* `to(value)`: returns an iterator to the specified value:
+  ```swift
+  var xs = 2.to(5) //returns an iterator with values 2, 3, 4, 5
+  ```
+  This method is used to implement ranges, e.g. `[2..5]` is completely equivalent to `2.to(5)`.
+  
