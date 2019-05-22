@@ -1,6 +1,6 @@
 * [Overview](#overview)
-* [Operators](#operators)
-* [Methods](#methods)
+* [Supported operators](#operators)
+* [Supported methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -18,7 +18,7 @@ dy>0x20
 The maximum value for integer is `9,223,372,036,854,775,807`. The minimum value is `-9,223,372,036,854,775,808`.
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 Integer supports the following standard operators:
 
@@ -38,7 +38,7 @@ Integer supports the following standard operators:
 * `<=` (lesser or equals)
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Integer supports the following standard methods:
 
