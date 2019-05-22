@@ -5,7 +5,7 @@
 <a name="overview"></a>
 ## Overview
 
-Boolean is a simple data type with only two values - `true` and `false`. 
+Boolean is a simple data type with only two values - `true` and `false`. The name of the data type is `Bool`.
 
 ```swift
 var t = true
@@ -30,7 +30,7 @@ Booleans support the following standard operators:
 
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not)
+* `!` (not): translates `true` to `false` and vice versa.
 
 <a name="methods"></a>
 ## Methods
