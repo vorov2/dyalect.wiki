@@ -1,16 +1,22 @@
-* [Basic syntax](#basic_syntax)
-* [Returning from functions](#returning_from_functions)
-* [Functions as first class values](#functions_as_first_class_values)
-* [Lambdas](#lambdas)
-* [Closures](#closures)
-* [Nested functions](#nested_functions)
-* [Variadic](#variadic_functions)
-* [Named arguments](#named_arguments)
-* [Optional parameters](#optional_parameters)
-* [Methods](#methods)
+* [Overview](#overview)
+  * [Basic syntax](#basic_syntax)
+  * [Returning from functions](#returning_from_functions)
+  * [Functions as first class values](#functions_as_first_class_values)
+  * [Lambdas](#lambdas)
+  * [Closures](#closures)
+  * [Nested functions](#nested_functions)
+  * [Variadic](#variadic_functions)
+  * [Named arguments](#named_arguments)
+  * [Optional parameters](#optional_parameters)
+  * [Methods](#methods)
+* [Supported operators](#operators)
+* [Supported methods](#methods)
+
+<a name="overview"></a>
+## Overview
 
 <a name="basic_syntax"></a>
-## Basic syntax
+### Basic syntax
 
 You can declare a function using the following syntax (very similar to Swift):
 
@@ -31,7 +37,7 @@ func action() { }
 Empty body is also allowed (but is pretty pointless).
 
 <a name="returning_from_functions"></a>
-## Returning from functions
+### Returning from functions
 
 A `return` keyword is supported but not required:
 
@@ -65,7 +71,7 @@ func div(x, y) {
 In this example we use `return` to escape from a function without executing the rest of the code. 
 
 <a name="functions_as_first_class_values"></a>
-## Functions as first class values
+### Functions as first class values
 
 Functions in Dy are first class values which means that you can assign them to variables, pass to other functions and so on:
 
@@ -117,7 +123,7 @@ The example above sums all elements in array.
 If a lambda doesn't accept any arguments just leave the empty parens (like with regular function).
 
 <a name="closures"></a>
-## Closures
+### Closures
 
 All functions in Dy are closures - it means that they capture variables declared in the parent scope:
 
@@ -165,7 +171,7 @@ sum2(4) //Evaluates to 6
 ```
 
 <a name="nested_functions"></a>
-## Nested functions
+### Nested functions
 
 Functions in Dy can be nested - it mean that you can declare a function inside another function:
 
@@ -212,7 +218,7 @@ print(res) //prints "x and x"
 ```
 
 <a name="variadic_functions"></a>
-## Variadic functions
+### Variadic functions
 
 Functions in Dy can accepts unlimited number of arguments. Such functions are called _variadic_. In order to declare a variadic function you should append three dots to the name of one of its parameters:
 
@@ -237,7 +243,7 @@ var y = if args.len() > 1 { args[1] }
 Remember - only one parameter with three dots is allowed.
 
 <a name="named_arguments"></a>
-## Named arguments
+### Named arguments
 
 A typical way to pass arguments to a function is to place them in order, e.g.:
 
@@ -261,7 +267,7 @@ triple(y: 2, x: 1, 3) //evaluates to (x: 1, y: 2, z: 3)
 ```
 
 <a name="optional_parameters"></a>
-## Optional parameters
+### Optional parameters
 
 Dy also supports optional parameters with default values - if a value is not passed than a default value is used:
 
@@ -295,7 +301,7 @@ print(1, 2, 3, terminator: ".") //terminator is ".", separator - default
 ```
 
 <a name="methods"></a>
-## Methods
+### Methods
 
 Methods are functions that extend the behavior of types. It is pretty similar to methods in such languages as C#. The only real difference that unlike C# methods in Dy can be declared "outside" of their type - even in a different module. As a result you can define new method even for primitive types:
 
@@ -348,3 +354,18 @@ Static methods are useful for construction of object instances. For example, thi
 ```swift
 var xs = Array.empty(3, default: 0) //Evaluates to [0, 0, 0]
 ```
+
+<a name="operators"></a>
+## Supported operators
+
+Functions support the following standard operators:
+* `==` (equals)
+* `!=` (not equals)
+* `!` (not): always returns `false`
+
+<a name="methods"></a>
+## Supported methods
+
+Functions support the following standard methods:
+
+* `toString()`: formats an instance of a function to a string. For example, a function `func foo(x, y)` would be translated into a string `"foo(x, y)"`.
