@@ -5,7 +5,7 @@
 <a name="overview"></a>
 ## Overview
 
-64-bit signed integer number. Hexadecimal notation is also supported:
+64-bit signed integer number. Data type name is `Integer`. Hexadecimal notation is also supported:
 
 ```
 dy>42
