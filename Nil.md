@@ -1,6 +1,6 @@
 * [Overview](#overview)
-* [Operators](#operators)
-* [Methods](#methods)
+* [Supported operators](#operators)
+* [Supported methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -30,7 +30,7 @@ typeof(x) == Nil //evaluates to true
 ```
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 Nil supports the following standard operators:
 
@@ -39,7 +39,7 @@ Nil supports the following standard operators:
 * `!` (not): always returns `true`
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Nil supports the following standard methods:
 
