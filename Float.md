@@ -5,7 +5,7 @@
 <a name="overview"></a>
 ## Overview
 
-64-but singled floating point number. Supports scientific notation:
+64-but singled floating point number. Data type name is `Float`. Supports scientific notation:
 
 ```
 dy>12.2
