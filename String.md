@@ -1,8 +1,8 @@
 * [Overview](#overview)
 * [String interpolation](#interpolation)
-* [Operators](#operators)
-* [Methods](#methods)
-* [Static methods](#static_methods)
+* [Supported operators](#operators)
+* [Supported methods](#methods)
+* [Supported static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -48,7 +48,7 @@ var str = "x = \(x), y = \(y) and (x + y) = \(x + y)"
 The value of `str` would be `"x = 2, y = 22, and (x + y) = 24"`. String interpolation is performed by a compiler and doesn't introduce any additional performance cost.
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 String supports the following standard operators:
 
@@ -62,7 +62,7 @@ String supports the following standard operators:
 * `<=` (lesser or equals)
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Strings support the following standard methods:
 
@@ -97,7 +97,7 @@ Strings support the following standard methods:
 * `isEmpty()`: returns `true` if a string is empty or includes only white space characters (`'\u0020'`), tabs (`'\t'`), carriage return (`'\r'`) or new lines (`'\n'`).
 
 <a name="static_methods"></a>
-## Static methods
+## Supported static methods
 
 String supports the following static methods:
 
