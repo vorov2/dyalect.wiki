@@ -22,7 +22,7 @@ var nothing
 
 Also when a function doesn't explicitely return something, it in fact returns `nil`.
 
-The data type for `nil` is called `Nil` (with a capital letter), while the only available value of this type is `nil` (with a small letter).
+The data type for `nil` is called `Nil` (with a capital letter), while the only available value of this type is referenced by a `nil` keyword (with a small letter).
 
 ```swift
 var x = true
