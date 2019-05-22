@@ -1,6 +1,6 @@
 * [Overview](#overview)
-* [Operators](#operators)
-* [Methods](#methods)
+* [Supported operators](#operators)
+* [Supported methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -26,7 +26,7 @@ Chars support the following escape codes:
 * `\uХХХХ` (unicode character with code ХХХХ)
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 Chars support the following standard operators:
 
@@ -42,7 +42,7 @@ Chars support the following standard operators:
 Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates to `true`. An expression `"cc" > 'c'" is valid as well and also evaluates to `true`.
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Char supports the following standard methods:
 
