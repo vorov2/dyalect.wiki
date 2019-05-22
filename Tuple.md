@@ -1,6 +1,6 @@
 * [Overview](#overview)
-* [Operators](#operators)
-* [Methods](#methods)
+* [Supported operators](#operators)
+* [Supported methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -45,7 +45,7 @@ var age = person.age
 ```
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 Tuples support the following standard operators:
 * `==` (equals)
@@ -61,7 +61,7 @@ t1 == t2 //evaluates to true
 ```
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Tuples support the following standard methods:
 
