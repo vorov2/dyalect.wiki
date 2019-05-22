@@ -21,14 +21,12 @@ func sum(x, y) {
 }
 ```
 
-Functions always start with a `func` keyword, followed by a function name and a list of arguments. A function body is enclosed in curly brackets. 
+Functions start with a `func` keyword, followed by a function name and a list of arguments. A function body is enclosed in curly brackets. 
 
 if a function doesn't accept arguments - just leave empty parens:
 
 ```swift
-func action() {
-
-}
+func action() { }
 ```
 
 Empty body is also allowed (but is pretty pointless).
@@ -44,7 +42,7 @@ func sum(x, y) {
 }
 ```
 
-This is a complete equivalent to the following code:
+The code above is a complete equivalent to the following:
 
 ```swift
 func sum(x, y) {
@@ -70,7 +68,7 @@ In this example we use `return` to escape from a function without executing the 
 <a name="functions_as_first_class_values"></a>
 ## Functions as first class values
 
-Functions in Dy are first class which means that you can treat them like any other values, e.g. assign to variables, pass to other functions and so on:
+Functions in Dy are first class values which means that you can assign them to variables, pass to other functions and so on:
 
 ```swift
 func findBy(xs, predicate) {
@@ -92,7 +90,7 @@ var result = findBy([1,2,3,4,5,6], isEven)
 <a name="lambdas"></a>
 ## Lambdas
 
-Dyalect also supports anonymous functions (so called lambdas or functions as expressions) with syntax similar to the one used in C# language. We can update the code sample above using the lambda syntax:
+Dyalect also supports anonymous functions (so called lambdas) with syntax similar to the one used in C# language. We can rewrite the code sample above using the lambda syntax:
 
 ```swift
 func findBy(xs, predicate) {
@@ -117,7 +115,7 @@ fold([1,2,3,4,5,6], (acc,x) => acc + x)
 
 The example above sums all elements in array.
 
-If a lambda doesn't accept any arguments just leave the empty parens (like with regular functions).
+If a lambda doesn't accept any arguments just leave the empty parens (like with regular function).
 
 <a name="closures"></a>
 ## Closures
@@ -132,6 +130,39 @@ All functions in Dy are closures - it means that they capture variables declared
         x + y //Variable x is captured
     }
 }
+```
+
+Closures unlocks powerful programming techniques and tricks. For example, you can partially apply functions using closures. Partial application allows us to create new functions from existing functions by fixing some of the arguments. Let's say that we have a `sum` function defined like so:
+
+```swift
+func sum(x, y) {
+    x + y
+}
+```
+
+But what if we want to create a new function that accepts just a single argument and adds a constant number to it? One solution is to write it like so:
+
+```swift
+//This function adds a number 2 to its argument
+func sum2(y) {
+    sum(2, y) 
+}
+```
+
+Another way is to create a `sum2` function on the fly using the following technique:
+
+```swift
+func apply(fun, x) {
+    y => fun(x, y)
+}
+
+var sum2 = apply(sum, 2)
+```
+
+A function `apply` defined in the code sample above takes a function with its first argument and returns a new function in response. Thanks to the fact that Dyalect functions are closures, the returned function captures `x` from its parent. Now you can call it like so:
+
+```swift
+sum2(4) //Evaluates to 6
 ```
 
 <a name="nested_functions"></a>
@@ -151,7 +182,7 @@ func grandParent() {
 }
 ```
 
-Local functions share the same properties with regular functions - you can pass them as arguments, etc. Of course these functions are encapsulted - you are not able to access them outside of parent functions.
+Local functions have all the same rights as regular functions - you can pass them as arguments, etc. Of course these functions are encapsulated - you are not able to access them outside of parent functions.
 
 Each function has its own lexical scope:
 
@@ -184,7 +215,7 @@ print(res) //prints "x and x"
 <a name="variadic_functions"></a>
 ## Variadic functions
 
-Last but not least - functions in Dy can accepts unlimited number of arguments. Such functions are called _variadic_. In order to declare a variadic function you should append three dots to the name of one of its parameters:
+Functions in Dy can accepts unlimited number of arguments. Such functions are called _variadic_. In order to declare a variadic function you should append three dots to the name of one of its parameters:
 
 ```swift
 func format(str, args...) {
@@ -197,17 +228,19 @@ format("X = {0}", 12)
 format("X = {0} and Y = {1}", 12, 14)
 ```
 
-A parameter with tree dots becomes a tuple:
+You can access arguments of variadic functions in the following manner:
 
 ```swift
 var x = if args.len() > 0 { args[0] }
 var y = if args.len() > 1 { args[1] }
 ```
 
+Remember - only one parameter with three dots is allowed.
+
 <a name="named_arguments"></a>
 ## Named arguments
 
-A typical way to pass arguments to a function is to place them in a right position, e.g.:
+A typical way to pass arguments to a function is to place them in order, e.g.:
 
 ```swift
 func triple(x, y, z) {
@@ -216,7 +249,7 @@ func triple(x, y, z) {
 triple(1,2,3) //evaluates to (x: 1, y: 2, z: 3)
 ```
 
-Dy also supports passing arguments by their names (in this case an order of arguments is not important):
+Such a way of passing arguments is called _positional_. Dy also supports passing arguments by their names (in this case an order of arguments is not important):
 
 ```swift
 triple(z: 3, y: 2, x: 1) //evaluates to (x: 1, y: 2, z: 3)
@@ -231,7 +264,7 @@ triple(y: 2, x: 1, 3) //evaluates to (x: 1, y: 2, z: 3)
 <a name="optional_parameters"></a>
 ## Optional parameters
 
-Dy also support optional parameters with default values - if a value is not passed than a default value is used:
+Dy also supports optional parameters with default values - if a value is not passed than a default value is used:
 
 ```swift
 func makeArray(size, element = 0) {
@@ -265,7 +298,7 @@ print(1, 2, 3, terminator: ".") //terminator is ".", separator - default
 <a name="iterators"></a>
 ## Iterators
 
-Iterators in Dy is a separate data type that is based on functions and can be used to represent any contains (collections, etc.) in a common way:
+Iterators in Dy is a separate data type that is based on functions and can be used to represent any container (collections, etc.) in a common way:
 
 ```swift
 func numbers(x, y, z) {
