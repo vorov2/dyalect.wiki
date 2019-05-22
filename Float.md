@@ -1,6 +1,6 @@
 * [Overview](#overview)
-* [Operators](#operators)
-* [Methods](#methods)
+* [Supported operators](#operators)
+* [Supported methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -18,7 +18,7 @@ dy>1.2e-16
 The maximum value is `1,7976931348623157E+308`. The minimum is `-1,7976931348623157E+308`.
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 Float supports the following standard operators:
 
@@ -38,7 +38,7 @@ Float supports the following standard operators:
 * `<=` (lesser or equals)
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Float supports the following standard methods:
 
