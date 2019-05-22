@@ -55,7 +55,7 @@ String supports the following standard operators:
 * `+` (add): concatenates two strings (or a string and another value)
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): return `true` if `isEmpty()` method returns `true`, otherwise - `false`.
+* `!` (not): returns `true` if `isEmpty()` method returns `true`, otherwise - `false`.
 * `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)
@@ -68,18 +68,18 @@ Strings support the following standard methods:
 
 * `toString()`: returns a literal form of a string
 * `len()`: returns a length of a string
-* `contains(value)`: returns `true` if `value` (which can be either a string or a char) is inside a string, otherwise - `false`.
-* `indexOf(value)`: returns a first index of a value `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string.
-* `lastIndexOf(value)`: returns a last index of a value `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string.
+* `contains(value)`: returns `true` if a `value` (which can be either a string or a char) is inside of a string, otherwise - `false`.
+* `indexOf(value)`: returns a first index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string.
+* `lastIndexOf(value)`: returns a last index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string.
 * `split(separators...)`: splits a string using provided separator(s). Separators can be either of type `String` or of type `Char`:
     ```swift    
     var str = "Name=John;Surname=Doe"
     var arr = str.split("=", ";")
     arr //arr is ["Name", "John", "Surname", "Doe"]
     ```
-* `upper()`: converts all letters in string to upper case.
-* `lower()`: converts all letters in string to lower case.
-* `capitalize()`: converts first letter in string to upper case.
+* `upper()`: converts all letters in a string to upper case.
+* `lower()`: converts all letters in a string to lower case.
+* `capitalize()`: converts first letter in a string to upper case.
 * `startsWith(value)`: returns `true` if a string starts with `value`, otherwise - `false`.
 * `endsWith(value)`: returns `true` if a string ends with `value`, otherwise - `false`.
 * `trim(chars...)`: removes trailing characters from a string (these characters can be provided as arguments, otherwise white space is assumed by default):
@@ -89,7 +89,7 @@ Strings support the following standard methods:
     ```
 * `trimStart(chars...)`: works like `trim` but only removes trailing characters from the start of a string.
 * `trimEnd(chars...)`: works like `trim` but only removes trailing characters from the end of a string.
-* `sub(start, len = nil)`: returns a substring starting from index `start` with a provided length `len`. The `len` argument can be omitted (in such a case the length is calculated using formula `string.len() - start`):
+* `sub(start, len = nil)`: returns a substring starting from index `start` with a provided length. The `len` argument can be omitted (in such a case the length is calculated as `string.len() - start`):
     ```swift
     "abcdef".sub(2, 4) //returns "cdef"
     "qwerty".sub(4) //returns "ty"
