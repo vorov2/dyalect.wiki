@@ -98,6 +98,7 @@ Iterators support the following standard operators:
 Iterators support the following standard methods:
 
 * `toString()`: formats an instance of an iterator to a string. This method evaluates iterator.
+* `len()`: calculates a number of elements in an iterator. This method evaluates iterator.
 * `toArray()`: converts an iterator to an array.
 
 <a name="static_methods"></a>
