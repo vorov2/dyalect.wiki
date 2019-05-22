@@ -7,7 +7,7 @@
 <a name="overview"></a>
 ## Overview
 
-String is a sequence of unicode characters. Dy has a standard literal for strings:
+String is a sequence of unicode characters. The name of a data type is `String`. Dy has a standard literal for strings:
 
 ```swift
 var str = "First literal"
