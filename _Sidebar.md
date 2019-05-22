@@ -6,7 +6,7 @@
 * [Control flow](Control-flow)
 * **Primitive types**
     * [Nil](Nil)
-    * [Boolean](Bool)
+    * [Bool](Bool)
     * [Integer](Integer)
     * [Float](Float)
     * [String](String)
