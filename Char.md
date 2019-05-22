@@ -5,7 +5,7 @@
 <a name="overview"></a>
 ## Overview
 
-Represents a single unicode character:
+Represents a single unicode character. Data type name is `Char`.
 
 ```swift
 var c = 'A'
