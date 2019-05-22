@@ -7,6 +7,8 @@
 
 Tuples are indexed arrays with a fixed size. You can't remove or add elements. Tuples are useful if you want to quickly tie up several values together, e.g. to return several values from a function and so on.
 
+The data type name is `Tuple`.
+
 ```swift
 var numbers = (1, 2, 3.4)
 var misc = ("Hello", 42, true, 'Yes', 'No', 3.14)
