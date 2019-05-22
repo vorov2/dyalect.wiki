@@ -11,9 +11,9 @@ Represents a single unicode character:
 var c = 'A'
 ```
 
-Dy unline other languages (e.g. C#) doesn't treat chars as numbers, so there is no "char arithmetic".
+Unlike many other languages (e.g. C#) Dy doesn't treat chars as numbers, so there is no "char arithmetic".
 
-Chars in do support the following escape codes:
+Chars support the following escape codes:
 
 * `\s` (white space character)
 * `\t` (tab character)
@@ -28,16 +28,18 @@ Chars in do support the following escape codes:
 <a name="operators"></a>
 ## Operators
 
-Char supports the following standard operators:
+Chars support the following standard operators:
 
 * `+` (add): concatenates two chars (or a char and a string). The result of this operation is always a string.
-* `==` (equals): chars are equal only to chars
+* `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`.
-* `>` (greater): comparison operators only compare one char to another char
+* `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)
 * `<=` (lesser or equals)
+
+Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates to `true`. An expression `"cc" > 'c'" is valid as well and also evaluates to `true`.
 
 <a name="methods"></a>
 ## Methods
@@ -45,3 +47,8 @@ Char supports the following standard operators:
 Char supports the following standard methods:
 
 * `toString()`: returns a string representation of a char (similar to char literal form). This method *doesn't* convert a char to a string, but instead formats a char, e.g. `'f'.toString()` would result in a string `"'f'"`. If you want to convert a char to a string, you can add an empty string to it.
+* `to(value)`: returns an iterator to the specified value:
+  ```swift
+  var xs = 'a'.to('d') //returns an iterator with values 'a', 'b', 'c', 'd'
+  ```
+  This method is used to implement ranges, e.g. `['a'..'d']` is completely equivalent to `'a'.to('d')`.
