@@ -1,12 +1,13 @@
-![](https://img.shields.io/badge/completed-30%25-orange.svg)
-
 * [Overview](#overview)
 * [Iterators and for](#iterators_and_for)
+* [Operators](#operators)
+* [Methods](#methods)
+* [Static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
 
-Iterators in Dy is a separate `Iterator` data type which is anyways based on function. One can probably call iterators special functions with one interesting distinction. While regular functions can execute, return some value and reset their local state for the second call, iterators preserve the state and even the position where your previous execution have completed. In other words iterator is a stateful function that can be called multiple times and execute its logic step by step.
+Iterators in Dy are represented by an `Iterator` data type which is anyways based on function. One can probably call iterators special functions with one interesting distinction. While regular functions can execute, return some value and reset their local state for the second call, iterators preserve the state and even the position where your previous execution have completed. In other words iterator is a stateful function that can be called multiple times and execute its logic step by step.
 
 In order to create an iterator you should return values from a function using a `yield` keyword instead of `return` (`return` is also allowed but it would break the iterator execution). Let's take an example:
 
@@ -82,3 +83,26 @@ This would output:
 (x: 20, y: -29, z: 42)
 (x: 20, y: -29, z: 840)
 ```
+
+<a name="operators"></a>
+## Operators
+
+Iterators support the following standard operators:
+* `==` (equals)
+* `!=` (not equals)
+* `!` (not): always return `false`
+
+<a name="methods"></a>
+## Methods
+
+Iterators support the following standard methods:
+
+* `toString()`: formats an instance of an iterator to a string. This method evaluates iterator.
+* `toArray()`: converts an iterator to an array.
+
+<a name="static_methods"></a>
+## Static methods
+
+Iterators support the following static methods:
+
+* `concat(values...)`: combines several iterators (or instances of any objects that can be converted into an iterator) to a single iterator.
