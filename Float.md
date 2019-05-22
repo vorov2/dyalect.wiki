@@ -15,7 +15,7 @@ dy>1.2e-16
 1.2E-16 :: Float
 ```
 
-The maximum value is `1,7976931348623157E+308` (quite a lot of zeros, right?). The minimum is `-1,7976931348623157E+308`.
+The maximum value is `1,7976931348623157E+308`. The minimum is `-1,7976931348623157E+308`.
 
 <a name="operators"></a>
 ## Operators
@@ -42,4 +42,9 @@ Float supports the following standard operators:
 
 Float supports the following standard methods:
 
-* `toString()`: returns a string representation of a number
+* `toString()`: returns a string representation of a float
+* `to(value)`: returns an iterator to the specified value:
+  ```swift
+  var xs = 2.1.to(5.1) //returns an iterator with values 2.1, 3.1, 4.1, 5.1
+  ```
+  This method is used to implement ranges, e.g. `[2.1..5.1]` is completely equivalent to `2.1.to(5.1)`.
