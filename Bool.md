@@ -1,6 +1,6 @@
 * [Overview](#overview)
-* [Operators](#operators)
-* [Methods](#methods)
+* [Supported operators](#operators)
+* [Supported methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -24,7 +24,7 @@ if x  {
 The code above would output `"x is true!"`.
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 Booleans support the following standard operators:
 
@@ -33,7 +33,7 @@ Booleans support the following standard operators:
 * `!` (not): translates `true` to `false` and vice versa.
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Booleans support the following standard methods:
 
