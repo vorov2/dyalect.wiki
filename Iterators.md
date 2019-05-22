@@ -1,7 +1,7 @@
 * [Overview](#overview)
-* [Operators](#operators)
-* [Methods](#methods)
-* [Static methods](#static_methods)
+* [Supported perators](#operators)
+* [Supported methods](#methods)
+* [Supported static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -102,7 +102,7 @@ The code above would output:
 ```
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 Iterators support the following standard operators:
 * `==` (equals)
@@ -110,7 +110,7 @@ Iterators support the following standard operators:
 * `!` (not): always return `false`
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Iterators support the following standard methods:
 
@@ -119,7 +119,7 @@ Iterators support the following standard methods:
 * `toArray()`: converts an iterator to an array.
 
 <a name="static_methods"></a>
-## Static methods
+## Supported static methods
 
 Iterators support the following static methods:
 
