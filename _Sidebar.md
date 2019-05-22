@@ -16,4 +16,3 @@
 * [Standard operators](Standard-operators)
 * [Control flow](Control-flow)
 * [Modules](Modules)
-* [Traits](Traits)
