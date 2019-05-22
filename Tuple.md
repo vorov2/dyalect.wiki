@@ -5,7 +5,7 @@
 <a name="overview"></a>
 ## Overview
 
-Tuples are indexed arrays with a fixed size so that you can't remove an element from tuple or add an element to it. Tuples are useful if you want, for example, to quickly tie up several values together, to return several values from a function and so on.
+Tuples are indexed arrays with a fixed size. You can't remove or add elements. Tuples are useful if you want to quickly tie up several values together, e.g. to return several values from a function and so on.
 
 ```swift
 var numbers = (1, 2, 3.4)
@@ -19,7 +19,7 @@ var point = (x: 14, y: 34)
 var person = (name: "John", age: 18, gender: "Male")
 ```
 
-An element of a tuple can be access through an indexer - either by index or by name:
+An element of a tuple can be accessed through an indexer - either by index or by name:
 
 ```swift
 var name = person["name"]
@@ -35,6 +35,12 @@ if person.len() >= 3 {
 }
 ```
 
+It is also possible to access named elements of a tuple using a "member access" syntax, e.g.:
+
+```swift
+var name = person.name
+var age = person.age
+```
 
 <a name="operators"></a>
 ## Operators
@@ -44,13 +50,21 @@ Tuples support the following standard operators:
 * `!=` (not equals)
 * `!` (not): always return `false`
 
+Unlike arrays tuples support structural equality. It means that instances of tuples are compared element by element:
+
+```swift
+var t1 = (1, 2, 3)
+var t2 = (1, 2, 3)
+t1 == t2 //evaluates to true
+```
+
 <a name="methods"></a>
 ## Methods
 
 Tuples support the following standard methods:
 
 * `toString()`: formats an instance of a tuple to a string
-* `len()`: calculate the length of a tuple
+* `len()`: calculates the length of a tuple
 * `keys()`: returns all the keys (or labels) in a tuple if any, e.g.:
 
    ```swift
