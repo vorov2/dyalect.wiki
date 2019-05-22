@@ -1,7 +1,7 @@
 * [Overview](#overview)
-* [Operators](#operators)
-* [Methods](#methods)
-* [Static methods](#static_methods) 
+* [Supported operators](#operators)
+* [Supported methods](#methods)
+* [Supported static methods](#static_methods) 
 
 <a name="overview"></a>
 ## Overview
@@ -41,7 +41,7 @@ var bool = arr[3]
 ```
 
 <a name="operators"></a>
-## Operators
+## Supported operators
 
 Arrays support the following standard operators:
 * `==` (equals)
@@ -57,7 +57,7 @@ xs == ys //evaluates to false
 ```
 
 <a name="methods"></a>
-## Methods
+## Supported methods
 
 Arrays support the following standard methods:
 
@@ -91,7 +91,7 @@ Arrays support the following standard methods:
 * `compact()`: removes all `nil`-s from an array. An array is modified in-place.
 
 <a name="static_methods"></a>
-## Static methods
+## Supported  static methods
 
 Array supports the following static methods:
 
