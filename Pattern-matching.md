@@ -15,7 +15,7 @@ match expression {
 }
 ```
 
-`match` creates a lexical scope for each `pattern => expression` entry - and you can use variables of the same name in multiple entries.
+`match` creates a lexical scope for each `pattern => expression` entry - and you can use variables of the same name in multiple entries. Entries are evaluated in order.
 
 Let's take a look at a real code sample:
 
