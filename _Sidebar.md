@@ -15,4 +15,5 @@
 * [Arrays](Array)
 * [Functions](Functions)
 * [Iterators](Iterators)
+* [Pattern matching](Pattern-matching)
 * [Modules](Modules)
