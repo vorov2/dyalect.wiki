@@ -61,6 +61,7 @@ xs == ys //evaluates to false
 
 Arrays support the following standard methods:
 
+* `clone()`: returns a shallow copy of an array.
 * `toString()`: formats an instance of an array to a string.
 * `len()`: calculates the length of an array
 * `add(item)`: adds an element to an array

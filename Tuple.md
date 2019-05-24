@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Supported operators](#operators)
 * [Supported methods](#methods)
+* [Supported static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -88,3 +89,9 @@ Tuples support the following standard methods:
    outputs `0 1`.
 * `fst()`: returns a first element of a tuple.
 * `snd()`: returns a second element of a tuple.
+
+<a name="static_methods"></a>
+## Supported static methods
+
+* `pair(first, second)`: Creates a tuple with two elements.
+* `triple(first, second, third)`: Creates a tuple with three elements.

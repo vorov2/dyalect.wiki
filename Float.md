@@ -43,6 +43,7 @@ Float supports the following standard operators:
 
 Float supports the following standard methods:
 
+* `clone()`: returns self.
 * `toString()`: returns a string representation of a float
 * `to(value)`: returns an iterator to the specified value:
   ```swift

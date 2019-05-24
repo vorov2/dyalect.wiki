@@ -46,6 +46,7 @@ Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates
 
 Char supports the following standard methods:
 
+* `clone()`: returns self.
 * `toString()`: returns a string representation of a char (similar to char literal form). This method *doesn't* convert a char to a string, but instead formats a char, e.g. `'f'.toString()` would result in a string `"'f'"`. If you want to convert a char to a string, you can add an empty string to it.
 * `to(value)`: returns an iterator to the specified value:
   ```swift

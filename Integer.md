@@ -43,6 +43,7 @@ Integer supports the following standard operators:
 
 Integer supports the following standard methods:
 
+* `clone()`: returns self.
 * `toString()`: returns a string representation of an integer
 * `to(value)`: returns an iterator to the specified value:
   ```swift

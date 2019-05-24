@@ -66,6 +66,7 @@ String supports the following standard operators:
 
 Strings support the following standard methods:
 
+* `clone()`: returns self.
 * `toString()`: returns a literal form of a string
 * `len()`: returns a length of a string
 * `contains(value)`: returns `true` if a `value` (which can be either a string or a char) is inside of a string, otherwise - `false`.

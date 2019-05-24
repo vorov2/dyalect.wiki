@@ -123,4 +123,5 @@ Iterators support the following standard methods:
 
 Iterators support the following static methods:
 
+* `clone()`: returns a shallow copy of an iterator.
 * `concat(values...)`: combines several iterators (or instances of any objects that can be converted into an iterator) to a single iterator.

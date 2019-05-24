@@ -37,4 +37,5 @@ Booleans support the following standard operators:
 
 Booleans support the following standard methods:
 
+* `clone()`: returns self.
 * `toString()`: returns a string `"true"` or a string `"false"`

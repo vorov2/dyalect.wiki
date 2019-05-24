@@ -43,4 +43,5 @@ Nil supports the following standard operators:
 
 Nil supports the following standard methods:
 
+* `clone()`: returns self.
 * `toString()`: returns a string `"nil"`

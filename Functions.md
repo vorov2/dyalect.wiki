@@ -368,4 +368,33 @@ Functions support the following standard operators:
 
 Functions support the following standard methods:
 
+* `clone()`: returns a shallow copy of a function.
 * `toString()`: formats an instance of a function to a string. For example, a function `func foo(x, y)` would be translated into a string `"foo(x, y)"`.
+* `compose(with)`: takes a function and returns a function composition:
+  ```swift
+  func sum(x, y) {
+      x + y
+  }
+  func fmt(res) {
+      "result: \(res)"
+  }
+  const fun = sum.compose(with: fmt)
+  fun(13, 14) //Evaluates to "result: 27"
+  ```
+
+<a name="static_methods"></a>
+## Supported static methods
+
+Functions support the following static methods:
+
+* `compose(first, second)`: accepts two functions and returns a new function which is a composition of the first two functions:
+  ```swift
+  func sum(x, y) {
+      x + y
+  }
+  func fmt(res) {
+      "result: \(res)"
+  }
+  const fun = Function.compose(sum, fmt)
+  fun(13, 14) //Evaluates to "result: 27"
+  ```
