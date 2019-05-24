@@ -54,6 +54,15 @@ Char supports the following standard methods:
   var xs = 'a'.to('d') //returns an iterator: 'a', 'b', 'c', 'd'
   ```
   This method is used to implement ranges, e.g. `['a'..'d']` is completely equivalent to `'a'.to('d')`.
+* `isControl()`: checks if a character is a control character.
+* `isDigit()`: checks if a character is a digit.
+* `isLetter()`: checks if a character is a letter.
+* `isLetterOrDigit()`: checks if a character is a letter or digit.
+* `isWhiteSpace()`: checks if a character is a white space character.
+* `isUpper()`: checks if a character is an upper case character.
+* `isLower()`: checks if a character is a lower case character.
+* `lower()`: converts a character to a lower case.
+* `upper()`: converts a character to an upper case.
 
 <a name="static_methods"></a>
 ## Supported static methods
