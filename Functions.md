@@ -5,12 +5,13 @@
   * [Lambdas](#lambdas)
   * [Closures](#closures)
   * [Nested functions](#nested_functions)
-  * [Variadic](#variadic_functions)
+  * [Variadic functions](#variadic_functions)
   * [Named arguments](#named_arguments)
   * [Optional parameters](#optional_parameters)
   * [Methods](#methods)
 * [Supported operators](#operators)
 * [Supported methods](#methods)
+* [Supported static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview

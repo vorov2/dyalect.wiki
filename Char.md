@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Supported operators](#operators)
 * [Supported methods](#methods)
+* [Supported static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -50,6 +51,14 @@ Char supports the following standard methods:
 * `toString()`: returns a string representation of a char (similar to char literal form). This method *doesn't* convert a char to a string, but instead formats a char, e.g. `'f'.toString()` would result in a string `"'f'"`. If you want to convert a char to a string, you can add an empty string to it.
 * `to(value)`: returns an iterator to the specified value:
   ```swift
-  var xs = 'a'.to('d') //returns an iterator with values 'a', 'b', 'c', 'd'
+  var xs = 'a'.to('d') //returns an iterator: 'a', 'b', 'c', 'd'
   ```
   This method is used to implement ranges, e.g. `['a'..'d']` is completely equivalent to `'a'.to('d')`.
+
+<a name="static_methods"></a>
+## Supported static methods
+
+Char supports the following static methods:
+
+* `min()`: Returns the smallest possible value of a char.
+* `max()`: Returns the largest possible value of a char.
