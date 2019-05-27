@@ -107,5 +107,9 @@ String supports the following static methods:
     String.concat("x", '\s', "is", '\s', 42)
     ```
     The code above evaluates to a string `"x is 42"`.
+* `join(values..., separator = ",")`: concatenates all the elements to a string, using a specified separator between each element. A `","` is used as a default separator:
+    ```swift
+    String.join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"
+    ```
 
 
