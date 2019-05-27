@@ -16,4 +16,5 @@
 * [Functions](Functions)
 * [Iterators](Iterators)
 * [Pattern matching](Pattern-matching)
+* [Exception handling](Exception-handling)
 * [Modules](Modules)
