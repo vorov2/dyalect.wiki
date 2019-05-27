@@ -113,3 +113,9 @@ Array supports the following static methods:
   ```swift
   Array.concat([1,2,3], "abc") //evaluates to [1, 2, 3, 'a', 'b', 'c']
   ```
+* `copy(from, fromIndex = 0, to = nil, toIndex = 0, count)`: Copies elements from the source array (`from`) to the destination array (`to`). `fromIndex` (by default `0`) determines from which index in the source array the copying starts. `toIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. It is possible to omit a destination array `to`, in such a case a destination array is generated automatically. Thus the shortest form for this method is:
+  ```swift
+  var xs = [1, 2, 3, 4, 5]
+  var ys = Array.copy(xs, count: 3) //Evaluates to [1, 2, 3]
+  ```
+  This method modifies a destination array in-place and also yields it as a return value.

@@ -70,8 +70,8 @@ Strings support the following standard methods:
 * `toString()`: returns a literal form of a string
 * `len()`: returns a length of a string
 * `contains(value)`: returns `true` if a `value` (which can be either a string or a char) is inside of a string, otherwise - `false`.
-* `indexOf(value)`: returns a first index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string.
-* `lastIndexOf(value)`: returns a last index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string.
+* `indexOf(value, fromIndex = 0, count = nil)`: returns a first index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string. `fromIndex` determines an index from which to start searching (`0` by default) and `count` determines a number of characters to examine (examines all the characters after the `fromIndex` by default).
+* `lastIndexOf(value, fromIndex = nil, count = nil)`: returns a last index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string. `fromIndex` determines an index from which to start searching (length of the string minus one by default) and `count` determines a number of characters to examine (examines all the characters from the end of the string to `fromIndex`).
 * `split(separators...)`: splits a string using provided separator(s). Separators can be either of type `String` or of type `Char`:
     ```swift    
     var str = "Name=John;Surname=Doe"
