@@ -6,6 +6,7 @@
 * [Operator nameof](#nameof)
 * [Operator typeof](#typeof)
 * [Operator ? (member of)](#memberof)
+* [Coalesce operator](#coalesce)
 * [Operator overloading](#operator_overloading)
 
 <a name="arithmetic_operators"></a>
@@ -112,6 +113,15 @@ evaluates to `true`, because string has a `len` method. However this code:
 ```
 
 evaluates to `false`, because integer do not have a `fooBar` method (unless you kindly implement it for them).
+
+<a name="coalesce"></a>
+## Coalesce operator
+
+An operator `??` returns its first operand if it doesn't evaluate (or gets implicitely converted) to `false`, otherwise returns its second operand:
+
+```swift
+nil ?? 42 //evaluates to 42
+```
 
 <a name="operator_overloading"></a>
 ## Operator overloading
