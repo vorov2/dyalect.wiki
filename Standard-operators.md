@@ -112,7 +112,7 @@ evaluates to `true`, because string has a `len` method. However this code:
 12.fooBar?
 ```
 
-evaluates to `false`, because integer do not have a `fooBar` method (unless you kindly implement it for them).
+evaluates to `false`, because integers do not have a `fooBar` method (unless you kindly implement it for them).
 
 <a name="coalesce"></a>
 ## Coalesce operator
