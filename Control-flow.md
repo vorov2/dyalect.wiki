@@ -1,12 +1,18 @@
-![](https://img.shields.io/badge/completed-80%25-yellowgreen.svg)
-
 * [Conditions](#conditions)
+    * [if](#if)
+    * [??](#coalesce)
 * [Loops](#loops)
+    * [while](#while)
+    * [for](#for)
 * [Control flow in loops](#control_flow_in_loops)
+    * [continue](#continue)
+    * [break](#break)
+    * [return](#return)
 
 <a name="conditions"></a>
 ## Conditions
 
+<a name="if"></a>
 ### if
 
 In Dy `if` can be used as both expression and statement. Statement usage:
@@ -34,7 +40,7 @@ var y =
     }
 ```
 
-An `if` block can contain multiple `else if` blocks. Each block creates its own lexical scope. The `else` block is not required for both usages:
+`if` can include multiple `else if` blocks. Each block creates its own lexical scope. The `else` block is not required for both usages:
 
 ```swift
 var x = if foo { 
@@ -44,9 +50,29 @@ var x = if foo {
 
 Now, if condition `foo` is not met `x` would initialized with a default value (a `nil`).
 
+<a name="coalesce"></a>
+## ??
+
+An operator `??` returns its first operand if it equals `true`. Jtherwise a operand is returned:
+
+```swift
+nil ?? 42 //evaluates to 42
+```
+
+The code above is equivalent to:
+
+```swift
+if nil == true {
+    nil
+} else {
+    42
+}
+```
+
 <a name="loops"></a>
 ## Loops
 
+<a name="while"></a>
 ### while
 
 A `while` is a basic loop that executes a block of code as long as a given condition evaluates to `true`. Therefore you can easily write an endless loop like so:
@@ -59,6 +85,7 @@ while true {
 
 `while` also creates its own lexical scope.
 
+<a name="for"></a>
 ### for
 
 `for` expects an [iterator](iterators) (or an instance of a type that can be converted to an iterator) and loops through all the elements:
@@ -66,18 +93,65 @@ while true {
 ```swift
 var xs = [1,2,3,4,5]
 for x in xs {
-    print(x)
+    print(x, terminator: " ")
 }
 ```
 
-That is the only form of `for` cycle that is supported in Dy. C style cycles are not supported.
+The code above would output `"1 2 3 4 5"`.
 
-`for` creates two lexical scope - one for a variable that is used to loop through elements and another for the block inside statement.
+You can an iterator directly inside `for`:
+
+```swift
+func it() {
+    yield 1
+    yield 2
+}
+for x in it() {
+    print(x, terminator: " ")
+}
+```
+
+The code above would output `"1 2"`.
+
+`for` creates two lexical scope - one for a variable that is used to loop through the elements and another for the block inside curly brackets.
+
+#### Guards
+
+`for` loop supports so called guards:
+
+```swift
+for x in [1..10] when x % 2 == 0 {
+    //Do something with x
+}
+```
+
+The code snippet above is equivalent to:
+
+```swift
+for x in [1..10] {
+    if x % 2 == 0 {
+        //Do something with x
+    }
+}
+```
+
+#### Pattern matching
+
+`for` loop supports [pattern matching](Pattern-matching). All patterns are supported, it is also possible to use nested patterns. `for` however behaves other than `match` expression. If match fails `for` doesn't generate an exception but skips to the next iteration, e.g.:
+
+```swift
+for (x, 1) in [(1, 1), (1, 2), (2, 1)] {
+    print(x, terminator: " ")
+}
+```
+
+The code above would output `"1 2"`.
 
 <a name="control_flow_in_loops"></a>
 ## Control flow in loops
 
-Dy support the following statements to control loop execution: `continue`, `break` and `return` (if you are inside a function and want to escape from all the nested loops).
+<a name="continue"></a>
+### continue
 
 `continue` has a simple behavior - it doesn't accept any arguments and simply skips to the next iteration of a cycle, e.g.:
 
@@ -90,6 +164,9 @@ while true {
     inc += 1
 }
 ```
+
+<a name="break"></a>
+### break
 
 `break` has a more interesting behavior. If used without arguments it would escape from the current cycle. However it is possible to use `break` with an argument - an in this case it would fetch a value out of a loop. For example:
 
@@ -105,3 +182,20 @@ var firstEven =
 ```
 
 The code sample above would assign `firstEven` with the first even number from a sequence `xs` (or with a `nil` if no even numbers where found).
+
+<a name="return"></a>
+### return
+
+`return` can only be used inside a function to break execution and to return to a caller. In certain cases `return` can be used to escape from a nested loop:
+
+```swift
+func nestedLoop() {
+    for x in xs {
+        for y in ys {
+            if cond() {
+                return
+            }
+        }
+    }
+}
+```

@@ -117,10 +117,20 @@ evaluates to `false`, because integers do not have a `fooBar` method (unless you
 <a name="coalesce"></a>
 ## Coalesce operator
 
-An operator `??` returns its first operand if it doesn't evaluate (or gets implicitely converted) to `false`, otherwise returns its second operand:
+An operator `??` returns its first operand if it equals `true`. Jtherwise a operand is returned:
 
 ```swift
 nil ?? 42 //evaluates to 42
+```
+
+The code above is equivalent to:
+
+```swift
+if nil == true {
+    nil
+} else {
+    42
+}
 ```
 
 <a name="operator_overloading"></a>
