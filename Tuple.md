@@ -1,7 +1,8 @@
 * [Overview](#overview)
-* [Supported operators](#operators)
-* [Supported methods](#methods)
-* [Supported static methods](#static_methods)
+* [Type members](#members)
+    * [Operators](#operators)
+    * [Methods](#methods)
+    * [Static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -45,8 +46,11 @@ var name = person.name
 var age = person.age
 ```
 
+<a name="members"></a>
+## Type members
+
 <a name="operators"></a>
-## Supported operators
+### Operators
 
 Tuples support the following standard operators:
 * `==` (equals)
@@ -62,36 +66,92 @@ t1 == t2 //evaluates to true
 ```
 
 <a name="methods"></a>
-## Supported methods
+### Methods
 
-Tuples support the following standard methods:
+<a name="toString"></a>
+#### toString
 
-* `toString()`: formats an instance of a tuple to a string
-* `len()`: calculates the length of a tuple
-* `keys()`: returns all the keys (or labels) in a tuple if any, e.g.:
+```swift
+toString()
+```
+Formats an instance of a tuple to a string.
+<a name="len"></a>
+#### len
 
-   ```swift
-   var point = (x: 1, 2, z: 3)
-   for x in point.keys() {
-       print(x, terminator: " ")
-   }
-   ```
-   outputs: `x z`.
-* `iter()`: returns an instance of an `Iterator`, that can be used to loop through the elements of a tuple
-* `indices()`: returns indices of all the elements in a tuple, e.g.:
+```swift
+len()
+```
+Calculates the length of a tuple.
 
-   ```swift
-   var pair = (1,2)
-   for x in pair.indices() {
-       print(x)
-   }
-   ```
-   outputs `0 1`.
-* `fst()`: returns a first element of a tuple.
-* `snd()`: returns a second element of a tuple.
+<a name="keys"></a>
+#### keys
+
+```swift
+keys()
+```
+Returns all the keys (or labels) in a tuple if any, e.g.:
+```swift
+var point = (x: 1, 2, z: 3)
+for x in point.keys() {
+    print(x, terminator: " ")
+}
+```
+outputs: `x z`.
+
+<a name="iter"></a>
+#### iter
+
+```swift
+iter()
+```
+Returns an instance of an `Iterator`, that can be used to loop through the elements of a tuple.
+
+<a name="indices"></a>
+#### indices
+
+```swift
+indices()
+```
+Returns indices of all the elements in a tuple, e.g.:
+```swift
+var pair = (1,2)
+for x in pair.indices() {
+    print(x)
+}
+```
+outputs `0 1`.
+
+<a name="fst"></a>
+#### fst
+
+```swift
+fst()
+```
+Returns a first element of a tuple.
+
+<a name="snd"></a>
+#### snd
+
+```swift
+snd()
+```
+Returns a second element of a tuple.
 
 <a name="static_methods"></a>
-## Supported static methods
+### Static methods
 
-* `pair(first, second)`: Creates a tuple with two elements.
-* `triple(first, second, third)`: Creates a tuple with three elements.
+<a name="pair"></a>
+#### pair
+
+```swift
+pair(first, second)
+```
+Creates a tuple with two elements.
+
+<a name="triple"></a>
+#### triple
+
+```swift
+triple(first, second, third)
+```
+Creates a tuple with three elements.
