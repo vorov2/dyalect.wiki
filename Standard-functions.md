@@ -1,6 +1,7 @@
 * [print](#print)
 * [assert](#assert)
 * [parse](#parse)
+* [rnd](#rnd)
 
 <a name="print"></a>
 ## print
@@ -40,4 +41,18 @@ parse(expression)
 ```swift
 var xs = parse("[1, 2, 3, ('c', true, 23.4), nil]")
 xs //xs is an array: [1, 2, 3, ('c', true, 23. 4), nil]
+```
+
+<a name="rnd"></a>
+## rnd
+
+```swift
+end(max = 2147483647, min = 0, seed = nil)
+```
+
+`rnd` function generate a pseudo-random integer numbers. It is possible to provide an optional lower and an upper bound for this number and to specify a `seed` used by the pseudo-random number generator algorythm. If `seed` is not specified it gets calculated automatically based on the current time stamp.
+
+```swift
+rnd() //generates random number with default settings
+rnd(min: -30, max: 30) //generates random number with explicit bounds
 ```
