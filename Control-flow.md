@@ -53,7 +53,7 @@ Now, if condition `foo` is not met `x` would initialized with a default value (a
 <a name="coalesce"></a>
 ## ??
 
-An operator `??` returns its first operand if it equals `true`. Jtherwise a operand is returned:
+An operator `??` returns its first operand if it equals `true`. Otherwise a second operand is returned:
 
 ```swift
 nil ?? 42 //evaluates to 42

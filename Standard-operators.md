@@ -117,7 +117,7 @@ evaluates to `false`, because integers do not have a `fooBar` method (unless you
 <a name="coalesce"></a>
 ## Coalesce operator
 
-An operator `??` returns its first operand if it equals `true`. Jtherwise a operand is returned:
+An operator `??` returns its first operand if it equals `true`. Otherwise a second operand is returned:
 
 ```swift
 nil ?? 42 //evaluates to 42
