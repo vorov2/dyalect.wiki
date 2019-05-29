@@ -1,7 +1,8 @@
 * [Overview](#overview)
-* [Supported operators](#operators)
-* [Supported methods](#methods)
-* [Supported static methods](#static_methods)
+* [Type members](#members)
+    * [Operators](#operators)
+    * [Methods](#methods)
+    * [Static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -18,8 +19,11 @@ dy>0x20
 
 The maximum value for integer is `9,223,372,036,854,775,807`. The minimum value is `-9,223,372,036,854,775,808`.
 
+<a name="members"></a>
+## Type members
+
 <a name="operators"></a>
-## Supported operators
+### Operators
 
 Integer supports the following standard operators:
 
@@ -39,23 +43,52 @@ Integer supports the following standard operators:
 * `<=` (lesser or equals)
 
 <a name="methods"></a>
-## Supported methods
+## Methods
 
-Integer supports the following standard methods:
+<a name="clone"></a>
+#### clone
 
-* `clone()`: returns self.
-* `toString()`: returns a string representation of an integer
-* `to(value)`: returns an iterator to the specified value:
-  ```swift
-  var xs = 2.to(5) //returns an iterator with values 2, 3, 4, 5
-  ```
-  This method is used to implement ranges, e.g. `[2..5]` is completely equivalent to `2.to(5)`.
+```swift
+clone()
+```
+Returns an instace of the same integer.
+
+<a name="toString"></a>
+#### toString
+
+```swift
+toString()
+```
+Returns a string representation of an integer
+<a name="to"></a>
+#### to
+
+```swift
+to(value)`
+```
+Returns an iterator to the specified value:
+```swift
+var xs = 2.to(5) //returns an iterator with values 2, 3, 4, 5
+```
+This method is used to implement ranges, e.g. `[2..5]` is completely equivalent to `2.to(5)`.
 
 <a name="static_methods"></a>
-## Supported static methods
+### Static methods
 
 Integer supports the following static methods:
 
-* `min()`: Returns the smallest possible value of an integer.
-* `max()`: Returns the largest possible value of an integer.
+<a name="min"></a>
+#### Integer.min
+
+```swift
+Integer.min()
+```
+Returns the smallest possible value of an integer.
+<a name="max"></a>
+#### Integer.max
+
+```swift
+Integer.max()
+```
+Returns the largest possible value of an integer.
   

@@ -1,6 +1,7 @@
 * [Overview](#overview)
-* [Supported operators](#operators)
-* [Supported methods](#methods)
+* [Type members](#members)
+    * [Operators](#operators)
+    * [Methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -29,19 +30,31 @@ var x = true
 typeof(x) == Nil //evaluates to true
 ```
 
-<a name="operators"></a>
-## Supported operators
+<a name="members"></a>
+## Type members
 
-Nil supports the following standard operators:
+<a name="operators"></a>
+### Operators
 
 * `==` (equals): returns `false` for all arguments except `nil`
 * `!=` (not equals): returns `true` for all arguments except `nil`
 * `!` (not): always returns `true`
 
 <a name="methods"></a>
-## Supported methods
+### Methods
 
-Nil supports the following standard methods:
+<a name="clone"></a>
+#### clone
 
-* `clone()`: returns self.
-* `toString()`: returns a string `"nil"`
+```swift
+clone()
+```
+`nil` is a singleton value, therefore this method always returns the same single instance of `nil`.
+
+<a name="toString"></a>
+#### toString
+
+```swift
+toString()
+```
+Returns a string `"nil"`.

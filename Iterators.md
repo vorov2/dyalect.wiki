@@ -1,7 +1,8 @@
 * [Overview](#overview)
-* [Supported perators](#operators)
-* [Supported methods](#methods)
-* [Supported static methods](#static_methods)
+* [Type members](#members)
+    * [Operators](#operators)
+    * [Methods](#methods)
+    * [Static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -101,8 +102,11 @@ The code above would output:
 (x: 20, y: -29, z: 840)
 ```
 
+<a name="members"></a>
+## Type members
+
 <a name="operators"></a>
-## Supported operators
+### Operators
 
 Iterators support the following standard operators:
 * `==` (equals)
@@ -110,18 +114,56 @@ Iterators support the following standard operators:
 * `!` (not): always return `false`
 
 <a name="methods"></a>
-## Supported methods
+### Methods
 
-Iterators support the following standard methods:
+<a name="toString"></a>
+#### toString
 
-* `toString()`: formats an instance of an iterator to a string. This method evaluates iterator.
-* `len()`: calculates a number of elements in an iterator. This method evaluates iterator.
-* `toArray()`: converts an iterator to an array.
+```swift
+toString()
+```
+Formats an instance of an iterator to a string. This method evaluates iterator:
+```swift
+func it() {
+    yield 1
+    yield 2
+    yield 3
+}
+it().toString() //Evaluates to "{1, 2, 3}"
+```
+
+<a name="clone"></a>
+#### clone
+
+```swift
+clone()
+```
+Returns a shallow copy of an iterator.
+<a name="len"></a>
+#### len
+
+```swift
+len()
+```
+Calculates a number of elements in an iterator. This method evaluates iterator.
+
+<a name="toArray"></a>
+#### toArray
+
+```swift
+toArray()
+```
+Converts an iterator to an array.
 
 <a name="static_methods"></a>
-## Supported static methods
+### Static methods
 
 Iterators support the following static methods:
 
-* `clone()`: returns a shallow copy of an iterator.
-* `concat(values...)`: combines several iterators (or instances of any objects that can be converted into an iterator) to a single iterator.
+<a name="concat"></a>
+#### concat
+
+```swift
+concat(values...)
+```
+Combines several iterators (or instances of any objects that can be converted into an iterator) to a single iterator.
