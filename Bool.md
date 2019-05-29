@@ -1,6 +1,7 @@
 * [Overview](#overview)
-* [Supported operators](#operators)
-* [Supported methods](#methods)
+* [Type members](#members)
+    * [Operators](#operators)
+    * [Methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -23,8 +24,11 @@ if x  {
 
 The code above would output `"x is true!"`.
 
+<a name="members"></a>
+## Type members
+
 <a name="operators"></a>
-## Supported operators
+### Operators
 
 Booleans support the following standard operators:
 
@@ -33,9 +37,21 @@ Booleans support the following standard operators:
 * `!` (not): translates `true` to `false` and vice versa.
 
 <a name="methods"></a>
-## Supported methods
+### Methods
 
-Booleans support the following standard methods:
+<a name="clone"></a>
+#### clone
 
-* `clone()`: returns self.
-* `toString()`: returns a string `"true"` or a string `"false"`
+```swift
+clone()
+```
+As long as boolean in Dyalect is an immutable object, there is no reason to create a copy. This method  returns the same instance of a boolean.
+
+<a name="toString"></a>
+#### toString
+
+```swift
+toString()
+```
+
+Returns a string `"true"` or a string `"false"`.

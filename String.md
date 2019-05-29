@@ -74,7 +74,7 @@ String supports the following standard operators:
 ```swift
 clone()
 ```
-As long as string in Dyalect is an immutable object, there is not reason to create copies and this method  returns the same instance of a string.
+As long as a string in Dyalect is an immutable object, there is no reason to create a copy. This method  returns the same instance of a string.
 
 <a name="toString"></a>
 #### toString
