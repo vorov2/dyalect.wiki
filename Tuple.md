@@ -68,6 +68,14 @@ t1 == t2 //evaluates to true
 <a name="methods"></a>
 ### Methods
 
+<a name="clone"></a>
+#### clone
+
+```swift
+clone()
+````
+Returns a shallow copy of a tuple.
+
 <a name="toString"></a>
 #### toString
 
