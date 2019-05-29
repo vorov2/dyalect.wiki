@@ -221,10 +221,10 @@ Returns `true` if a string is empty or includes only white space characters (`'\
 ### Static methods
 
 <a name="concat"></a>
-#### concat
+#### String.concat
 
 ```swift
-concat(values...)
+String.concat(values...)
 ```
 Concatenates given arguments to a string:
 ```swift
@@ -233,10 +233,10 @@ String.concat("x", '\s', "is", '\s', 42)
 The code above evaluates to a string `"x is 42"`.
 
 <a name="join"></a>
-#### join
+#### String.join
 
 ```swift
-join(values..., separator = ",")
+String.join(values..., separator = ",")
 ```
 Concatenates all the elements to a string, using a specified separator between each element. A `","` is used as a default separator:
 ```swift
