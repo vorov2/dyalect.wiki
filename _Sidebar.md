@@ -1,9 +1,9 @@
 ### Language reference
 * [Syntax overview](Syntax-overview)
 * [Variables](Variables)
+* [Control flow](Control-flow)
 * [Standard operators](Standard-operators)
 * [Standard functions](Standard-functions)
-* [Control flow](Control-flow)
 * **Primitive types**
     * [Nil](Nil)
     * [Bool](Bool)
