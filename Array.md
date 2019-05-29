@@ -17,7 +17,7 @@
     * [sort](#sort)
     * [slice](#slice)
     * [compact](#compact)
-* [Supported static methods](#static_methods) 
+* [Static methods](#static_methods) 
     * [new](#new)
     * [concat](#concat)
     * [copy](#copy)
