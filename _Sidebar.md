@@ -4,6 +4,7 @@
 * [Control flow](Control-flow)
 * [Standard operators](Standard-operators)
 * [Standard functions](Standard-functions)
+* [Standard methods](Standard-methods)
 * **Primitive types**
     * [Nil](Nil)
     * [Bool](Bool)
