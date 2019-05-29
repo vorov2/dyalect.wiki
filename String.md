@@ -113,7 +113,8 @@ Returns a first index of a `value` (which can be either a string or a char) or `
 #### lastIndexOf
 
 ```swift
-lastIndexOf(value, fromIndex = nil, count = nil)```
+lastIndexOf(value, fromIndex = nil, count = nil)
+```
 Returns a last index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string. `fromIndex` determines an index from which to start searching (length of the string minus one by default) and `count` determines a number of characters to examine (examines all the characters from the end of the string to `fromIndex`).
 
 <a name="split"></a>
