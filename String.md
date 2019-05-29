@@ -1,8 +1,9 @@
 * [Overview](#overview)
 * [String interpolation](#interpolation)
-* [Supported operators](#operators)
-* [Supported methods](#methods)
-* [Supported static methods](#static_methods)
+* **Type members**
+    * [Operators](#operators)
+    * [Methods](#methods)
+    * [Static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
