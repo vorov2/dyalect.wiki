@@ -1,8 +1,10 @@
-[Overview](#overview)
+* [Overview](#overview)
+* [Generating exceptions](#throw)
+* [Pattern matching](#pattern_matching)
 
 <a name="overview"></a>
 ## Overview
-Dy supports structured exception handling which is adopted by multiple programming languages including such languages as C#. Dy even uses a similar construct:
+Dy supports structured exception handling which is adopted by multiple programming languages including such languages as C#. Dy even uses a similar syntax:
 
 ```swift
 try {
@@ -12,4 +14,86 @@ try {
 }
 ```
 
-If an exception is thrown by the code inside `try` block a code inside `catch` block gets executed; otherwise code inside `catch` is simply ignored.
+If an exception is thrown by the code inside `try` block a code inside `catch` gets executed; otherwise `catch` is skipped. Unlike C# and other C-style language Dyalect only allows a single catch block, e.g. the following wouldn't even compile:
+
+```swift
+try {
+   foo(); //A method that might throw an exception
+} catch x {
+   //Exception handling logic
+} catch y {
+   //Some other exception handling logic
+}
+```
+
+But don't be upset! Dy offers a much more powerful capability - [pattern matching](#pattern_matching) inside `catch`.
+
+Another intersting peculiarity of `try/catch` - it can be used in an expression context, e.g.:
+
+```swift
+var z = try {
+   div(x, y)
+} catch _ {
+   0
+}
+```
+
+Not a `_` symbol instead of a variable name after the `catch` keyword? You can use it if you don't really need the value of an exception.
+
+`try/catch` constructs can be nested. Also it is possible to generate exceptions from a `catch` block.
+
+<a name="throw"></a>
+## Generating exceptions
+
+In order to generate exceptions you should use a `throw` statement, e.g.:
+
+```swift
+func div(x, y) {
+   if y == 0 {
+      throw "Divide by zero."
+   }
+   x / y
+}
+```
+
+It is possible to use any data type as an exception object, e.g. you can throw compound values such as tuples, array, etc.:
+
+```swift
+throw ("DivideByZero" /*Exception name*/, 0x20 /*Exception code*/)
+```
+
+<a name="pattern_matching"></a>
+## Pattern matching
+
+As it was mentioned above Dy supports pattern matching inside `catch` block. The syntax is similar to the [match expression](Pattern-matching):
+
+```swift
+try {
+   foo(); //A method that might throw an exception
+} catch {
+   (name, 0x20) => "\(name): Divizion by zero.",
+   (name, 0x40) => "\(name): Index out of range."
+}
+```
+
+Not the absence of variable name after the `catch` keyword. Basically Dy supports two variants of `catch`. A simple matches any exception:
+
+```swift
+try {
+   foo(); //A method that might throw an exception
+} catch { 
+   //Catch would work any exception
+}
+```
+
+The one with pattern matching would automatically rethrow an exception if none of the patterns were successful. You can of course override this behavior by adding a clause that would match any exception:
+
+```swift
+try {
+   foo(); //A method that might throw an exception
+} catch {
+   (name, 0x20) => "\(name): Divizion by zero.",
+   (name, 0x40) => "\(name): Index out of range.",
+   ex => "Unknown exception: \(ex)"
+}
+```
