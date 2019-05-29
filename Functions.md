@@ -1,17 +1,18 @@
 * [Overview](#overview)
-  * [Basic syntax](#basic_syntax)
-  * [Returning from functions](#returning_from_functions)
-  * [Functions as first class values](#functions_as_first_class_values)
-  * [Lambdas](#lambdas)
-  * [Closures](#closures)
-  * [Nested functions](#nested_functions)
-  * [Variadic functions](#variadic_functions)
-  * [Named arguments](#named_arguments)
-  * [Optional parameters](#optional_parameters)
-  * [Methods](#methods)
-* [Supported operators](#operators)
-* [Supported methods](#methods)
-* [Supported static methods](#static_methods)
+    * [Basic syntax](#basic_syntax)
+    * [Returning from functions](#returning_from_functions)
+    * [Functions as first class values](#functions_as_first_class_values)
+    * [Lambdas](#lambdas)
+    * [Closures](#closures)
+    * [Nested functions](#nested_functions)
+    * [Variadic functions](#variadic_functions)
+    * [Named arguments](#named_arguments)
+    * [Optional parameters](#optional_parameters)
+    * [Methods](#methods)
+* [Type members](#members)
+    * [Operators](#operators)
+    * [Methods](#mmethods)
+    * [Static methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -356,46 +357,73 @@ Static methods are useful for construction of object instances. For example, thi
 var xs = Array.empty(3, default: 0) //Evaluates to [0, 0, 0]
 ```
 
+<a name="members"></a>
+## Type members
+
 <a name="operators"></a>
-## Supported operators
+### Supported operators
 
 Functions support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
 
-<a name="methods"></a>
-## Supported methods
+<a name="mmethods"></a>
+### Methods
 
 Functions support the following standard methods:
 
-* `clone()`: returns a shallow copy of a function.
-* `toString()`: formats an instance of a function to a string. For example, a function `func foo(x, y)` would be translated into a string `"foo(x, y)"`.
-* `compose(with)`: takes a function and returns a function composition:
-  ```swift
-  func sum(x, y) {
-      x + y
-  }
-  func fmt(res) {
-      "result: \(res)"
-  }
-  const fun = sum.compose(with: fmt)
-  fun(13, 14) //Evaluates to "result: 27"
-  ```
+<a name="clone"></a>
+#### clone
+
+```swift
+clone()
+```
+Returns a shallow copy of a function.
+
+<a name="toString"></a>
+#### toString
+
+```swift
+toString()
+```
+Formats an instance of a function to a string. For example, a function `func foo(x, y)` would be translated into a string `"foo(x, y)"`.
+
+<a name="compose"></a>
+#### compose
+
+```swift
+compose(with)
+```
+Takes a function and returns a function composition:
+```swift
+func sum(x, y) {
+    x + y
+}
+func fmt(res) {
+    "result: \(res)"
+}
+const fun = sum.compose(with: fmt)
+fun(13, 14) //Evaluates to "result: 27"
+```
 
 <a name="static_methods"></a>
-## Supported static methods
+## Static methods
 
-Functions support the following static methods:
+<a name="scompose"></a>
+#### compose
 
-* `compose(first, second)`: accepts two functions and returns a new function which is a composition of the first two functions:
-  ```swift
-  func sum(x, y) {
-      x + y
-  }
-  func fmt(res) {
-      "result: \(res)"
-  }
-  const fun = Function.compose(sum, fmt)
-  fun(13, 14) //Evaluates to "result: 27"
-  ```
+```swift
+compose(first, second)
+```
+Accepts two functions and returns a new function which is a composition of the first two functions:
+```swift
+func sum(x, y) {
+    x + y
+}
+func fmt(res) {
+    "result: \(res)"
+}
+const fun = Function.compose(sum, fmt)
+fun(13, 14) //Evaluates to "result: 27"
+```
