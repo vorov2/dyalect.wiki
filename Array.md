@@ -1,7 +1,26 @@
 * [Overview](#overview)
-* [Supported operators](#operators)
-* [Supported methods](#methods)
+* [Operators](#operators)
+* [Methods](#methods)
+    * [clone](#clone)
+    * [toString](#toString)
+    * [len](#len)
+    * [add](#add)
+    * [insert](#insert)
+    * [addRange](#addRange)
+    * [remove](#remove)
+    * [removeAt](#removeAt)
+    * [clear](#clear)
+    * [indexOf](#indexOf)
+    * [lastIndexOf](#lastIndexOf)
+    * [iter](#iter)
+    * [indices](#indices)
+    * [sort](#sort)
+    * [slice](#slice)
+    * [compact](#compact)
 * [Supported static methods](#static_methods) 
+    * [new](#new)
+    * [concat](#concat)
+    * [copy](#copy)
 
 <a name="overview"></a>
 ## Overview
@@ -41,7 +60,7 @@ var bool = arr[3]
 ```
 
 <a name="operators"></a>
-## Supported operators
+## Operators
 
 Arrays support the following standard operators:
 * `==` (equals)
@@ -57,65 +76,192 @@ xs == ys //evaluates to false
 ```
 
 <a name="methods"></a>
-## Supported methods
+## Methods
 
-Arrays support the following standard methods:
+<a name="clone"></a>
+### clone
 
-* `clone()`: returns a shallow copy of an array.
-* `toString()`: formats an instance of an array to a string.
-* `len()`: calculates the length of an array
-* `add(item)`: adds an element to an array
-* `insert(index, item)`: inserts an element at a given index, throws an "index out of range" exception if an index is out of range
-* `addRange(seq)`: adds a range of elements, this method accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings and arrays are welcome here)
-* `remove(item)`: removes an element from an array, returns `true` if an element was found, otherwise - `false`
-* `removeAt(index)`: removes an element at a given index, throws an "index out of range" exception if an index is out of range
-* `clear()`: removes all elements from an array
-* `indexOf(item)`: returns an index of the first occurence of a given item or `-1` if an item wasn't found
-* `lastIndexOf(item)`: returns an index of the last occurence of a given item or `-1` if an item wasn't found
-* `iter()`: returns an instance of an `Iterator` that can be used to loop through the elements of an array
-* `indices()`: returns an iterator with all indices in the array, e.g. the code:
+```swift
+clone()
+````
+Returns a shallow copy of an array.
 
-   ```swift
-   var xs = [1,2,3,4,5]
-   for x in xs.indices() {
-       print(x, terminator: " ")
-   }
-   ```
-   outputs `0 1 2 3 4`.
-* `sort(comparator = nil)`: sorts an array in place. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
-    ```swift
-    var arr = [4,6,1,3,2,5]
-    arr.sortBy((x,y) => x - y) //arr is [1,2,3,4,5,6]
-    ```
-    If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`.
-* `slice(start, len = nil)`: returns a "slice" of an array starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`.
-* `compact()`: removes all `nil`-s from an array. An array is modified in-place.
+<a name="toString"></a>
+### toString
+
+```swift
+toString()
+```
+Formats an instance of an array to a string, e.g. an array `[1, 2, 3]` would be transformed to a string `"[1, 2, 3]"`.
+
+<a name="len"></a>
+### len
+
+```swift
+len()
+```
+Calculates the length of an array.
+
+<a name="add"></a>
+### add
+
+```swift
+add(item)
+```
+Adds an element to an array.
+
+<a name="insert"></a>
+### insert
+
+```swift
+insert(index, item)
+```
+Inserts an element at a given index, throws an "index out of range" exception if an index is out of range.
+
+<a name="addRange"></a>
+### addRange
+```swift
+addRange(seq)
+```
+
+Adds a range of elements, this method accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings and arrays are welcome here).
+
+<a name="remove"></a>
+### remove
+
+```swift
+remove(item)
+```
+
+Removes an element from an array, returns `true` if an element was found, otherwise - `false`.
+
+<a name="removeAt"></a>
+### removeAt
+```swift
+removeAt(index)
+```
+Removes an element at a given index, throws an "index out of range" exception if an index is out of range.
+
+<a name="clear"></a>
+### clear
+```swift
+clear()
+```
+Removes all elements from an array.
+
+<a name="indexOf"></a>
+### indexOf
+```swift
+indexOf(item)
+```
+Returns an index of the first occurence of a given item or `-1` if an item wasn't found.
+
+<a name="lastIndexOf"></a>
+### lastIndexOf
+```swift
+lastIndexOf(item)
+```
+Returns an index of the last occurence of a given item or `-1` if an item wasn't found.
+
+<a name="iter"></a>
+### iter
+
+```swift
+iter()
+```
+Returns an instance of an `Iterator` that can be used to loop through the elements of an array.
+
+<a name="indices"></a>
+### indices
+
+```swift
+indices()
+```
+Returns an iterator with all indices in the array, e.g. the code:
+```swift
+var xs = [1,2,3,4,5]
+for x in xs.indices() {
+    print(x, terminator: " ")
+}
+```
+outputs `0 1 2 3 4`.
+
+<a name="sort"></a>
+### sort
+```swift
+sort(comparator = nil)
+```
+Sorts an array in place. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
+```swift
+var arr = [4,6,1,3,2,5]
+arr.sortBy((x,y) => x - y) //arr is [1,2,3,4,5,6]
+```
+If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`.
+
+<a name="slice"></a>
+### slice
+
+```swift
+slice(start, len = nil)
+```
+Returns a "slice" of an array starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`.
+
+<a name="compact"></a>
+### compact
+
+```swift
+compact()
+```
+Removes all `nil`-s from an array. An array is modified in-place.
 
 <a name="static_methods"></a>
-## Supported  static methods
+## Static methods
 
-Array supports the following static methods:
+<a name="new"></a>
+### new
 
-* `new(values...)`: creates a new array. The call to this method is generated by a compiler, e.g. `Array.new(1, 2, 3)` is an absolute equivalent to `[1, 2, 3]`.
-* `empty(size, default = nil)`: create an array of the specified `size` filled default values. If a `default` value is a function than this function gets executed for every element in an array, e.g.:
-  ```swift
-  func defaultValue() {
-      var i = 0
-      while true {
-          yield i
-          i += 1
-      }
-  }
-  Array.empty(10, defaultValue())
-  ```
-  evaluates to `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.
-* `concat(values...)`: concatenates several arrays (or sequences of other type) into a single array:
-  ```swift
-  Array.concat([1,2,3], "abc") //evaluates to [1, 2, 3, 'a', 'b', 'c']
-  ```
-* `copy(from, fromIndex = 0, to = nil, toIndex = 0, count)`: Copies elements from the source array (`from`) to the destination array (`to`). `fromIndex` (by default `0`) determines from which index in the source array the copying starts. `toIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. It is possible to omit a destination array `to`, in such a case a destination array is generated automatically. Thus the shortest form for this method is:
-  ```swift
-  var xs = [1, 2, 3, 4, 5]
-  var ys = Array.copy(xs, count: 3) //Evaluates to [1, 2, 3]
-  ```
-  This method modifies a destination array in-place and also yields it as a return value.
+```swift
+new(values...)
+```
+Creates a new array. The call to this method is generated by a compiler, e.g. `Array.new(1, 2, 3)` is an absolute equivalent to `[1, 2, 3]`.
+
+<a name="empty"></a>
+### empty
+
+```swift
+empty(size, default = nil)
+```
+Create an array of the specified `size` filled default values. If a `default` value is a function than this function gets executed for every element in an array, e.g.:
+```swift
+func defaultValue() {
+    var i = 0
+    while true {
+        yield i
+        i += 1
+    }
+}
+Array.empty(10, defaultValue())
+```
+evaluates to `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.
+
+<a name="concat"></a>
+### concat
+```swift
+concat(values...)
+```
+Concatenates several arrays (or sequences of other type) into a single array:
+```swift
+Array.concat([1,2,3], "abc") //evaluates to [1, 2, 3, 'a', 'b', 'c']
+```
+
+<a name="copy"></a>
+### copy
+```swift
+copy(from, fromIndex = 0, to = nil, toIndex = 0, count)
+```
+Copies elements from the source array (`from`) to the destination array (`to`). `fromIndex` (by default `0`) determines from which index in the source array the copying starts. `toIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. It is possible to omit a destination array `to`, in such a case a destination array is generated automatically. Thus the shortest form for this method is:
+```swift
+var xs = [1, 2, 3, 4, 5]
+var ys = Array.copy(xs, count: 3) //Evaluates to [1, 2, 3]
+```
+This method modifies a destination array in-place and also yields it as a return value.
