@@ -8,6 +8,7 @@
 * [Operator ? (member of)](#memberof)
 * [Coalesce operator](#coalesce)
 * [Operator overloading](#operator_overloading)
+* [Operators and methods](#opmethods)
 
 <a name="arithmetic_operators"></a>
 ## Arithmetic operators
@@ -114,6 +115,12 @@ evaluates to `true`, because string has a `len` method. However this code:
 
 evaluates to `false`, because integers do not have a `fooBar` method (unless you kindly implement it for them).
 
+In order to test whether an objects supports one of the standard operators you should names of the methods which are invoked by these operators. (See [Operators and methods](#opmethods) for more details):
+
+```swift
+12.op_plus?
+```
+
 <a name="coalesce"></a>
 ## Coalesce operator
 
@@ -145,3 +152,34 @@ func Integer +(x, y) {
 ```
 
 For more information please refer to the article [Traits](traits).
+
+<a name="opmethods"></a>
+## Operators and methods
+
+Dyalect has a notion of [methods](Functions#methods). Methods are functions that extend the behavior of types. Unlike regular functions that have an explicit list of all arguments methods have a special implicit `this` argument, a reference to an instance of a type.
+
+In fact most of Dyalect operators is a syntax sugar over methods calls. For example, `x + y` is the same as `x.op_add(y)`. Sometimes it is useful to know the underlying method name, e.g. if you want to check if an object implements a certain operation using `has` method:
+
+```swift
+var x = 42
+x.has("op_add")
+```
+
+This section contains a complete list of all Dyalect operators and their mappings to methods.
+
+| Operator     | Method                     |
+|--------------|----------------------------|
+| `+`          | `op_add(other)`            |
+| `-`          | `op_sub(other)`            |
+| `*`          | `op_mul(other)`            |
+| `/`          | `op_div(other)`            |
+| `%`          | `op_rem(other)`            |
+| `==`         | `op_eq(other)`             |
+| `!=`         | `op_neq(other)`            |
+| `>`          | `op_gt(other)`             |
+| `<`          | `op_lt(other)`             |
+| `>=`         | `op_gte(other)`            |
+| `<=`         | `op_lte(other)`            |
+| `+` (unary)  | `op_plus()`                |
+| `-` (unary)  | `op_neg()`                 |
+| `!` (unary)  | `op_not()`                 |
