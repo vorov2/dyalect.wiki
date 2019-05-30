@@ -63,6 +63,7 @@ for (1, x) in [(1, 2), (2, 'F'), (3, 'S'), (1, 3), (1, 4), (1.01, true)] {
 
 would print `2 3 4`.
 
+<a name="patterns"></a>
 ## Patterns
 
 All patterns can be divided in two groups - irrefutable patterns that always match (such as name pattern that always does the binding even if the value is nil) and refutable patterns that may not match. Patterns can be nested at any level.
@@ -79,12 +80,13 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Integer             |`42`                |Matches a given integer.                                                |
 |Float               |`42.42`             |Matches a given floating point number.                                  |
 |Bool                |`true`              |Matches a boolean value.                                                |
-|Tuple               |(1, 2, 3)           |Matches any collection of the specified length.                         |
-|Array               |[1, 2, 3]           |Matches any collection which length is >= number of elements in patern. |
-|Record              |(x: var1, y: var2)  |Matches a value with the specified fields.                              |
-|Range               |1..10               |Matches if a value falls into the specified range.                      |
-|And                 |x && y              |Combines patterns using logical "and" operator.                         |
-|Or                  |x \|\| y            |Combines patterns using logical "or" operator.                          |
+|Tuple               |`(1, 2, 3)`         |Matches any collection of the specified length.                         |
+|Array               |`[1, 2, 3]`         |Matches any collection which length is >= number of elements in patern. |
+|Record              |`(x: var1, y: var2)`|Matches a value with the specified fields.                              |
+|Range               |`1..10`             |Matches if a value falls into the specified range.                      |
+|Method check        |`.iter?`            |Matches if a value has a specified method.
+|And                 |`x && y`            |Combines patterns using logical "and" operator.                         |
+|Or                  |`x \|\| y`          |Combines patterns using logical "or" operator.                          |
 
 It is important to understand that all patterns in Dy are polymorphic. A _tuple_ pattern would match any collection if the size of this collection equals to the number of elements in pattern:
 
@@ -107,3 +109,11 @@ match [1, 2, 3] {
 The code above would successfully match and evaluate to `3`.
 
 A _record_ pattern would match any entity with specified fields and so on.
+
+A _method check_ pattern can be used to verify if a value supports not only standard and custom methods but also built-in Dyalect operators. (See [Standard operators](Standard-operators#opmethods) for more details):
+
+```swift
+match someObj {
+    .op_add? => true //Check if an object supports + operator
+}
+```
