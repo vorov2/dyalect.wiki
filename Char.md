@@ -49,6 +49,14 @@ Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates
 <a name="methods"></a>
 ### Methods
 
+<a name="has"></a>
+#### has
+
+```swift
+has(member)
+````
+Returns `true` if a value has a given member.
+
 <a name="clone"></a>
 #### clone
 

@@ -45,6 +45,14 @@ Integer supports the following standard operators:
 <a name="methods"></a>
 ## Methods
 
+<a name="has"></a>
+#### has
+
+```swift
+has(member)
+````
+Returns `true` if a value has a given member.
+
 <a name="clone"></a>
 #### clone
 

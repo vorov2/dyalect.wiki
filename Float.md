@@ -45,7 +45,13 @@ Float supports the following standard operators:
 <a name="methods"></a>
 ### Methods
 
-Float supports the following standard methods:
+<a name="has"></a>
+#### has
+
+```swift
+has(member)
+````
+Returns `true` if a value has a given member.
 
 <a name="clone"></a>
 #### clone
