@@ -28,13 +28,13 @@ var xs = Array.empty(5, 0) //evaluates to [0, 0, 0, 0, 0]
 var nils = Array.empty(3) //evaluates to [nil, nil, nil]
 ```
 
-It is also possible to create a new array using range syntax:
+Arrays as well as tuples support indexing, however only indices of type `Integer` are allowed:
+
+It is also possible to obtain a "slice" of an array (see [slice](#slice) method) using range syntax:
 
 ```swift
 var arr = ['a'..'d'] //evaluates to ['a', 'b', 'c', 'd']
 ```
-
-Arrays as well as tuples support indexing, however only indices of type `Integer` are allowed:
 
 ```swift
 var str = arr[2]
@@ -197,7 +197,7 @@ If `comparator` is not provided, a default sorting algorithm is used (it assumes
 ```swift
 slice(start, len = nil)
 ```
-Returns a "slice" of an array starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`.
+Returns an iterator with a "slice" of an array starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`.
 
 <a name="compact"></a>
 #### compact
