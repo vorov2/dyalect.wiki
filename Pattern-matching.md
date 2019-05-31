@@ -3,6 +3,7 @@
     * [match](#match)
     * [set](#set)
     * [for](#for)
+    * [var and const](#var)
 * [Patterns](#patterns)
 
 <a name="overview"></a>
@@ -76,6 +77,17 @@ print(x, y) //Outputs "2, 1"
 ```
 
 Be careful though - if a pattern match fails, a _Match failed_ exception is thrown.
+
+<a name="var"></a>
+### var and const
+
+Similarly to `set`, `var` and `const` statements allow you to declare new variables using patterns:
+
+```swift
+var [x, y] = [1..10]
+print(x, y) //Outputs "1, 2"
+```
+`var` and `const` behave similar to `set`: if a pattern match fails, a _Match failed_ exception is thrown.
 
 <a name="for"></a>
 ### for
