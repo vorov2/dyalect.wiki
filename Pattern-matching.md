@@ -1,10 +1,20 @@
 * [Overview](#overview)
+* [Pattern matching constructs](#constructs)
+    * [match](#match)
+    * [set](#set)
+    * [for](#for)
 * [Patterns](#patterns)
 
 <a name="overview"></a>
 ## Overview
 
 Pattern matching is a more concise and declarative way to write conditional statements. Patterns can test that a value has a certain shape and  extract information from the value. For example you can test if a value is a collection of a particular length and bind certain elements of this collection to variables.
+
+<a name="constructs"></a>
+## Pattern matching constructs
+
+<a name="match"></a>
+### match
 
 The main operator for pattern matching is `match`. `match` can be used in both expression and statement contexts and has the following syntax:
 
@@ -45,13 +55,30 @@ The latter would match any value. By the way a simple variable binding, e.g. `x 
 
 Patterns can be nested - you can place one pattern inside another pattern inside another pattern and so on. Also `match` expression supports guards in the following manner:
 
-```match
+```swift
 var res = match tup {
     (x, y, z) when x + y > z => x + y,
     (x, y) when y > x => y,
     x => x
 }
 ```
+
+<a name="set"></a>
+### set
+
+`set` statement allows to reassign already declared variables using pattern matching. A classical example is swapping two variables:
+
+```swift
+var x = 1
+var y = 2
+set (x, y) = (y, x)
+print(x, y) //Outputs "2, 1"
+```
+
+Be careful though - if a pattern match fails, a _Match failed_ exception is thrown.
+
+<a name="for"></a>
+### for
 
 It is also possible to do pattern matching inside `for` loop. If a match fails inside `for` we simply skip to the next iteration of a loop, e.g.:
 
