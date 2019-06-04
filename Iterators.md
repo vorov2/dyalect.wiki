@@ -26,23 +26,22 @@ In fact `seq` in the code samples above is not really an iterator, but a functio
 This is how you can use an iterator:
 
 ```swift
-var it = seq()
-
-var x = it()
-var y = it()
-var z = it()
+var x = seq()
+var y = seq()
+var z = seq()
 ```
 
 In the example above `x` is going to be equals to `1`, `y` to `2` and `z` to `3`. In fact a literal form of an iterator is no more than a syntax sugar for the following definition:
 
 ```swift
-func seq() {
+func createSeq() {
     yield 1
     yield 2
     yield 3
     yield 4
     yield 5
 }
+var seq = createSeq()
 ```
 
 (Sometimes you might find that it is more convinient to use shorthand form, sometimes you might prefer the latter version).
@@ -122,7 +121,7 @@ Iterators support the following standard operators:
 ```swift
 len()
 ```
-Calculates a number of elements in an iterator. This method evaluates iterator.
+Calculates a number of elements in an iterator. This method evaluates an iterator.
 
 <a name="toArray"></a>
 #### toArray
