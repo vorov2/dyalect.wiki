@@ -68,9 +68,6 @@ t1 == t2 //evaluates to true
 <a name="methods"></a>
 ### Methods
 
-<a name="has"></a>
-#### has
-
 <a name="len"></a>
 #### len
 
