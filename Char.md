@@ -49,30 +49,6 @@ Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates
 <a name="methods"></a>
 ### Methods
 
-<a name="has"></a>
-#### has
-
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-```
-This method returns the same instance of a char (characters in Dyalect are immutable types).
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-Returns a string representation of a char (similar to char literal form). This method *doesn't* convert a char to a string, but instead formats a char, e.g. `'f'.toString()` would result in a string `"'f'"`. If you want to convert a char to a string, you can add an empty string to it.
-
 <a name="to"></a>
 #### to
 

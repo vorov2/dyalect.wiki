@@ -63,30 +63,6 @@ xs == ys //evaluates to false
 <a name="methods"></a>
 ### Methods
 
-<a name="has"></a>
-#### has
-
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-````
-Returns a shallow copy of an array.
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-Formats an instance of an array to a string, e.g. an array `[1, 2, 3]` would be transformed to a string `"[1, 2, 3]"`.
-
 <a name="len"></a>
 #### len
 
@@ -114,10 +90,17 @@ Inserts an element at a given index, throws an "index out of range" exception if
 <a name="addRange"></a>
 #### addRange
 ```swift
-addRange(seq)
+addRange(items)
 ```
 
 Adds a range of elements, this method accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings and arrays are welcome here).
+
+#### insertRange
+```swift
+insertRange(index, items)
+```
+
+Inserts elements at the specified index. This methods accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings, arrays, etc.).
 
 <a name="remove"></a>
 #### remove

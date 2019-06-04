@@ -21,7 +21,9 @@ This article contains a short discussion of these methods.
 toString()
 ```
 
-This method doesn't accept any arguments and returns a string representation of an object. Normally a string representation is the same as an object literal, e.g. a string representation of an array `[1, 2, 3]` would be `"[1, 2, 3]"`.
+This method doesn't accept any arguments and returns a string representation of an object. Normally a string representation is the same as an object literal, e.g. a string representation of an array `[1, 2, 3]` would be `"[1, 2, 3]"`. 
+
+This method doesn't convert an object to a string, but returns a string representation instead. For example, a string representation of a char `A` would be `'A'` (quotes included). The same stays true for strings themselves.
 
 <a name="clone"></a>
 ### clone
@@ -30,7 +32,9 @@ This method doesn't accept any arguments and returns a string representation of 
 clone()
 ```
 
-`clone` is a method without arguments which returns a copy of an object. A default behavior (which may be overriden in particular types) is to return a shallow copy.
+`clone` is a method without arguments which returns a copy of an object. A default behavior (which may be overriden by a specific type) is to return a shallow copy.
+
+Immutable types (such as `Integer`, `Float`, `String` and `Char`) return themselves. Other built-in types (e.g. `Array`, `Tuple`, etc.) return a shallow copy.
 
 <a name="has"></a>
 ### has
@@ -39,9 +43,11 @@ clone()
 has(member)
 ```
 
-`has` checks if a given objects has a specified member. A `member` parameter expect a string, member name:
+`has` checks if a given object has a specified member. A `member` parameter expects a string, a member name:
 
 ```swift
 var x = 42
 x.has("toString") //Evaluates to true
 ```
+
+This method has a generic implementation for all data types and cannot be overriden.

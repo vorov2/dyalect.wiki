@@ -1,7 +1,6 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
-    * [Methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -35,31 +34,3 @@ Booleans support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): translates `true` to `false` and vice versa.
-
-<a name="methods"></a>
-### Methods
-
-<a name="has"></a>
-#### has
-
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-```
-As long as boolean in Dyalect is an immutable object, there is no reason to create a copy. This method  returns the same instance of a boolean.
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-
-Returns a string `"true"` or a string `"false"`.

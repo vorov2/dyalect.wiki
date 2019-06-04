@@ -116,37 +116,6 @@ Iterators support the following standard operators:
 <a name="methods"></a>
 ### Methods
 
-<a name="has"></a>
-#### has
-
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-Formats an instance of an iterator to a string. This method evaluates iterator:
-```swift
-func it() {
-    yield 1
-    yield 2
-    yield 3
-}
-it().toString() //Evaluates to "{1, 2, 3}"
-```
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-```
-Returns a shallow copy of an iterator.
 <a name="len"></a>
 #### len
 

@@ -71,26 +71,6 @@ t1 == t2 //evaluates to true
 <a name="has"></a>
 #### has
 
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-````
-Returns a shallow copy of a tuple.
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-Formats an instance of a tuple to a string.
 <a name="len"></a>
 #### len
 

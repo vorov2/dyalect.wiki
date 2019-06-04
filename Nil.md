@@ -1,7 +1,6 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
-    * [Methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -25,11 +24,6 @@ Also when a function doesn't explicitely return something, it in fact returns `n
 
 The data type for `nil` is called `Nil` (with a capital letter), while the only available value of this type is referenced by a `nil` keyword (with a small letter).
 
-```swift
-var x = true
-typeof(x) == Nil //evaluates to true
-```
-
 <a name="members"></a>
 ## Type members
 
@@ -39,30 +33,3 @@ typeof(x) == Nil //evaluates to true
 * `==` (equals): returns `false` for all arguments except `nil`
 * `!=` (not equals): returns `true` for all arguments except `nil`
 * `!` (not): always returns `true`
-
-<a name="methods"></a>
-### Methods
-
-<a name="has"></a>
-#### has
-
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-```
-`nil` is a singleton value, therefore this method always returns the same single instance of `nil`.
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-Returns a string `"nil"`.

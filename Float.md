@@ -45,29 +45,6 @@ Float supports the following standard operators:
 <a name="methods"></a>
 ### Methods
 
-<a name="has"></a>
-#### has
-
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-```
-Returns an instance of the same float (floats in Dy are immutable).
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-Returns a string representation of a float
 <a name="to"></a>
 #### to
 

@@ -43,31 +43,8 @@ Integer supports the following standard operators:
 * `<=` (lesser or equals)
 
 <a name="methods"></a>
-## Methods
+### Methods
 
-<a name="has"></a>
-#### has
-
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-```
-Returns an instace of the same integer.
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-Returns a string representation of an integer
 <a name="to"></a>
 #### to
 

@@ -371,24 +371,6 @@ Functions support the following standard operators:
 <a name="mmethods"></a>
 ### Methods
 
-Functions support the following standard methods:
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-```
-Returns a shallow copy of a function.
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-Formats an instance of a function to a string. For example, a function `func foo(x, y)` would be translated into a string `"foo(x, y)"`.
-
 <a name="compose"></a>
 #### compose
 
@@ -408,7 +390,7 @@ fun(13, 14) //Evaluates to "result: 27"
 ```
 
 <a name="static_methods"></a>
-## Static methods
+### Static methods
 
 <a name="scompose"></a>
 #### compose

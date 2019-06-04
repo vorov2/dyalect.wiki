@@ -68,31 +68,6 @@ String supports the following standard operators:
 <a name="methods"></a>
 ### Methods
 
-<a name="has"></a>
-#### has
-
-```swift
-has(member)
-````
-Returns `true` if a value has a given member.
-
-<a name="clone"></a>
-#### clone
-
-```swift
-clone()
-```
-As long as a string in Dyalect is an immutable object, there is no reason to create a copy. This method  returns the same instance of a string.
-
-<a name="toString"></a>
-#### toString
-
-```swift
-toString()
-```
-
-Returns a literal form of a string.
-
 <a name="len"></a>
 #### len
 
