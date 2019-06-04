@@ -244,6 +244,18 @@ var y = if args.len() > 1 { args[1] }
 
 Remember - only one parameter with three dots is allowed.
 
+It is also possible to pass a single tuple (or array) instead of a comma separated list of arguments, however in order to do that you should reference a parameter by its name, e.g.:
+
+```swift
+func takeArgs(args...) { 
+    return args.len()
+}
+
+takeArgs(1, 2, 3) //A typical call, returns 3
+takeArgs(args: [1,2,3]) //Also works, returns 3 as well
+takeArgs([1,2,3]) //Returns 1
+```
+
 <a name="named_arguments"></a>
 ### Named arguments
 
