@@ -48,6 +48,7 @@ var bool = arr[3]
 ### Operators
 
 Arrays support the following standard operators:
+* `+` (add): concatenates two arrays
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
