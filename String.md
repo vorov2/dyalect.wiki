@@ -204,21 +204,21 @@ Returns `true` if a string is empty or includes only white space characters (`'\
 #### padLeft
 
 ```swift
-padLeft(len, with = '\s')
+padLeft(to, with = '\s')
 ```
 
 Returns a new string that right-aligns the characters by padding them on the left with a given symbol:
 
 ```swift
 var str = "12"
-str.padLeft(len: 5, with: '0') //Evaluates to "00012"
+str.padLeft(to: 5, with: '0') //Evaluates to "00012"
 ```
 
 <a name="padRight"></a>
 #### padRight
 
 ```swift
-padRight(len, with = '\s')
+padRight(to, with = '\s')
 ```
 
 Returns a new string that left-aligns the characters by padding them on the right with a given symbol.
