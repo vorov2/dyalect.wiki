@@ -142,8 +142,6 @@ Returns a codepoint of the character.
 <a name="static_methods"></a>
 ### Static methods
 
-Char supports the following static methods:
-
 <a name="min"></a>
 #### Char.min
 
