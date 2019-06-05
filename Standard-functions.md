@@ -10,7 +10,7 @@
 print(args..., separator = ",", terminator = "\n")
 ```
 
-`print` is a variadic function that accepts any number of arguments (of any type), converts them to strings, concatenates and prints to console (with a new line character at the end). It can be handy file testing or debugging:
+`print` is a variadic function that accepts any number of arguments (of any type), converts them to strings, concatenates and prints to console (with a new line character at the end). It can be handy when testing or debugging:
 
 ```swift
 func runJob(id, mode, data) {
