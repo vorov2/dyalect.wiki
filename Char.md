@@ -44,7 +44,7 @@ Chars support the following standard operators:
 * `>=` (greater or equals)
 * `<=` (lesser or equals)
 
-Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates to `true`. An expression `"cc" > 'c'" is valid as well and also evaluates to `true`.
+Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates to `true`. An expression `"cc" > 'c'` is valid as well and also evaluates to `true`.
 
 <a name="methods"></a>
 ### Methods
@@ -59,7 +59,7 @@ Returns an iterator to the specified value:
 ```swift
 var xs = 'a'.to('d') //returns an iterator: 'a', 'b', 'c', 'd'
 ```
-This method is used to implement ranges, e.g. `['a'..'d']` is completely equivalent to `'a'.to('d')`.
+This method is used to implement ranges, e.g. `'a'..'d'` is completely equivalent to `'a'.to('d')`.
 
 <a name="isControl"></a>
 #### isControl
@@ -130,6 +130,15 @@ upper()
 ```
 Converts a character to an upper case.
 
+<a name="order"></a>
+#### order
+
+```swift
+order()
+```
+
+Returns a codepoint of the character.
+
 <a name="static_methods"></a>
 ### Static methods
 
@@ -149,3 +158,10 @@ Returns the smallest possible value of a char.
 Char.max()
 ```
 Returns the largest possible value of a char.
+<a name="new"></a>
+#### Char.new
+
+```swift
+Char.new(value)
+```
+Creates a new instance of a character. A `value` parameter can be an `Integer` or a `String` (a first character is taken).
