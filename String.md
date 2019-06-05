@@ -157,7 +157,7 @@ Returns `true` if a string ends with `value`, otherwise - `false`.
 #### trim
 
 ```swift
-`trim(chars...)
+trim(chars...)
 ```
 Removes trailing characters from a string (these characters can be provided as arguments, otherwise white space is assumed by default):
 ```swift
