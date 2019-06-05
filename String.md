@@ -200,6 +200,29 @@ isEmpty()
 ```
 Returns `true` if a string is empty or includes only white space characters (`'\u0020'`), tabs (`'\t'`), carriage return (`'\r'`) or new lines (`'\n'`).
 
+<a name="padLeft"></a>
+#### padLeft
+
+```swift
+padLeft(len, with = '\s')
+```
+
+Returns a new string that right-aligns the characters by padding them on the left with a given symbol:
+
+```swift
+var str = "12"
+str.padLeft(len: 5, with: '0') //Evaluates to "00012"
+```
+
+<a name="padRight"></a>
+#### padRight
+
+```swift
+padRight(len, with = '\s')
+```
+
+Returns a new string that left-aligns the characters by padding them on the right with a given symbol.
+
 <a name="static_methods"></a>
 ### Static methods
 
