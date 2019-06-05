@@ -18,7 +18,7 @@ func runJob(id, mode, data) {
     //run some job
 }
 ```
-A `separator` is an optional argument that is printed between the provided values; it can be omitted and is `";"` by default. A `terminator` is an optional argument that is printed after the values, by default it is equal to a new line character `"\n"`.
+A `separator` is an optional argument that is printed between the provided values; it can be omitted and is `","` by default. A `terminator` is an optional argument that is printed after the values, by default it is equal to a new line character `"\n"`.
 
 <a name="assert"></a>
 ## assert
