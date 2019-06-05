@@ -30,15 +30,16 @@ var nils = Array.empty(3) //evaluates to [nil, nil, nil]
 
 Arrays as well as tuples support indexing, however only indices of type `Integer` are allowed:
 
+```swift
+var arr = ['a'..'d'] //evaluates to ['a', 'b', 'c', 'd']
+
+var x = arr[0]
+var y = arr[1]
+```
 It is also possible to obtain a "slice" of an array (see [slice](#slice) method) using range syntax:
 
 ```swift
-var arr = ['a'..'d'] //evaluates to ['a', 'b', 'c', 'd']
-```
-
-```swift
-var str = arr[2]
-var bool = arr[3]
+var slice = arr[1..3]
 ```
 
 <a name="members"></a>
