@@ -55,7 +55,7 @@ Returns an iterator to the specified value:
 ```swift
 var xs = 2.1.to(5.1) //returns an iterator with values 2.1, 3.1, 4.1, 5.1
 ```
-This method is used to implement ranges, e.g. `[2.1..5.1]` is completely equivalent to `2.1.to(5.1)`.
+This method is used to implement ranges, e.g. `2.1..5.1` is completely equivalent to `2.1.to(5.1)`.
 <a name="isNaN"></a>
 #### isNaN
 
