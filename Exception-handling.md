@@ -14,7 +14,7 @@ try {
 }
 ```
 
-If an exception is thrown by the code inside `try` block a code inside `catch` gets executed; otherwise `catch` is skipped. Unlike C# and other C-style language Dyalect only allows a single catch block, e.g. the following wouldn't even compile:
+If an exception is thrown by the code inside `try` block, a code inside `catch` gets executed; otherwise `catch` is skipped. Unlike C# and other C-style language Dyalect only allows a single catch block, e.g. the following wouldn't even compile:
 
 ```swift
 try {
@@ -28,7 +28,7 @@ try {
 
 But don't be upset! Dy offers a much more powerful capability - [pattern matching](#pattern_matching) inside `catch`.
 
-Another intersting peculiarity of `try/catch` - it can be used in an expression context, e.g.:
+Another interesting peculiarity of `try/catch` - it can be used in an expression context, e.g.:
 
 ```swift
 var z = try {
@@ -38,7 +38,7 @@ var z = try {
 }
 ```
 
-Not a `_` symbol instead of a variable name after the `catch` keyword? You can use it if you don't really need the value of an exception.
+See a `_` symbol instead of a variable name after the `catch` keyword? You can use it if you don't really need the value of an exception.
 
 `try/catch` constructs can be nested. Also it is possible to generate exceptions from a `catch` block.
 
@@ -76,13 +76,13 @@ try {
 }
 ```
 
-Not the absence of variable name after the `catch` keyword. Basically Dy supports two variants of `catch`. A simple matches any exception:
+Note the absence of variable name after the `catch` keyword. Basically Dy supports two variants of `catch`. A simple matches any exception:
 
 ```swift
 try {
    foo(); //A method that might throw an exception
-} catch { 
-   //Catch would work any exception
+} catch x { 
+   //Catch would work for any exception
 }
 ```
 
