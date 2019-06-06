@@ -4,7 +4,6 @@
 * [Assignment](#assignment)
 * [Compound assignment](#compound_assignment)
 * [Operator nameof](#nameof)
-* [Operator typeof](#typeof)
 * [Operator ? (member of)](#memberof)
 * [Coalesce operator](#coalesce)
 * [Operator overloading](#operator_overloading)
@@ -88,14 +87,6 @@ A compound assignment operator executes an operation (with the variable on the l
 ```swift
 nameof(foo)          //returns "foo"
 nameof(foo.toString) //returns "toString"
-```
-
-<a name="typeof"></a>
-## Operator typeof
-`typeof` evaluates an expression and returns a type of this expression.
-
-```swift
-typeof(12) //return a descriptor of type Integer
 ```
 
 <a name="memberof"></a>
