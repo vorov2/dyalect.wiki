@@ -48,7 +48,7 @@ var x = if foo {
 }
 ```
 
-Now, if condition `foo` is not met `x` would initialized with a default value (a `nil`).
+Now, if condition `foo` is not met, `x` would be initialized with a default value (a `nil`).
 
 <a name="coalesce"></a>
 ## ??
@@ -67,6 +67,13 @@ if nil == true {
 } else {
     42
 }
+```
+
+All data types in Dy support implcicit conversion to booleans. To put it simple - all values except `false`, empty string, zero and `nil` are converted to `false`, everything else - to `true`. You can use this trick to check if a value is present:
+
+```swift
+var x //initialized with nil by default
+x ?? 42 //evaluates to 42
 ```
 
 <a name="loops"></a>
@@ -99,13 +106,14 @@ for x in xs {
 
 The code above would output `"1 2 3 4 5"`.
 
-You can an iterator directly inside `for`:
+You can use an iterator directly inside `for`:
 
 ```swift
 func it() {
     yield 1
     yield 2
 }
+
 for x in it() {
     print(x, terminator: " ")
 }
@@ -113,7 +121,7 @@ for x in it() {
 
 The code above would output `"1 2"`.
 
-`for` creates two lexical scope - one for a variable that is used to loop through the elements and another for the block inside curly brackets.
+`for` creates two lexical scopes - one for a variable that is used to loop through the elements and another for the block inside curly brackets.
 
 #### Guards
 
@@ -137,7 +145,7 @@ for x in [1..10] {
 
 #### Pattern matching
 
-`for` loop supports [pattern matching](Pattern-matching). All patterns are supported, it is also possible to use nested patterns. `for` however behaves other than `match` expression. If match fails `for` doesn't generate an exception but skips to the next iteration, e.g.:
+`for` loop supports [pattern matching](Pattern-matching). All patterns are supported, it is also possible to use nested patterns. `for` however behaves other than `match` expression. If match fails, `for` doesn't generate an exception but skips to the next iteration, e.g.:
 
 ```swift
 for (x, 1) in [(1, 1), (1, 2), (2, 1)] {
