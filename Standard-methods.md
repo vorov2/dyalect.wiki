@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Methods](#methods)
     * [op_eq (==)](#op_eq)
-    * [opn_eq (!=)](#op_neq)
+    * [op_neq (!=)](#op_neq)
     * [op_not (!)](#op_not)
     * [toString](#toString)
     * [clone](#clone)
