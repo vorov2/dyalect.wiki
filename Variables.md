@@ -58,7 +58,7 @@ print(y) //Prints: 24
 }
 ``` 
 
-If a variable is declared in a parent function (or in a global scope) use can access it using `base` keyword:
+If a variable is declared in a parent function (or in a global scope) you can access it using `base` keyword:
 
 ```swift
 var x = 42 //global variable
