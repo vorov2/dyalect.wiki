@@ -55,12 +55,10 @@ Returns an iterator to the specified value:
 ```swift
 var xs = 2.to(5) //returns an iterator with values 2, 3, 4, 5
 ```
-This method is used to implement ranges, e.g. `[2..5]` is completely equivalent to `2.to(5)`.
+This method is used to implement ranges, e.g. `2..5` is completely equivalent to `2.to(5)`.
 
 <a name="static_methods"></a>
 ### Static methods
-
-Integer supports the following static methods:
 
 <a name="min"></a>
 #### Integer.min

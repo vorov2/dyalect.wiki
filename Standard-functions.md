@@ -10,7 +10,7 @@
 print(args..., separator = ",", terminator = "\n")
 ```
 
-`print` is a variadic function that accepts any number of arguments (of any type), converts them to strings, concatenates and prints to console (with a new line character at the end). It can be handy file testing or debugging:
+`print` is a variadic function that accepts any number of arguments (of any type), converts them to strings, concatenates and prints to console (with a new line character at the end). It can be handy when testing or debugging:
 
 ```swift
 func runJob(id, mode, data) {
@@ -18,7 +18,7 @@ func runJob(id, mode, data) {
     //run some job
 }
 ```
-A `separator` is an optional argument that is printed between the provided values; it can be omitted and is `";"` by default. A `terminator` is an optional argument that is printed after the values, by default it is equal to a new line character `"\n"`.
+A `separator` is an optional argument that is printed between the provided values; it can be omitted and is `","` by default. A `terminator` is an optional argument that is printed after the values, by default it is equal to a new line character `"\n"`.
 
 <a name="assert"></a>
 ## assert
@@ -50,7 +50,7 @@ xs //xs is an array: [1, 2, 3, ('c', true, 23. 4), nil]
 rnd(max = 2147483647, min = 0, seed = nil)
 ```
 
-`rnd` function generate a pseudo-random integer numbers. It is possible to provide an optional lower and an upper bound for this number and to specify a `seed` used by the pseudo-random number generator algorythm. If `seed` is not specified it gets calculated automatically based on the current time stamp.
+`rnd` function generates pseudo-random integer numbers. It is possible to provide an optional lower and an upper bound for the number and to specify a `seed` used by the pseudo-random number generator algorythm. If a `seed` is not specified it gets calculated automatically based on the current time stamp.
 
 ```swift
 rnd() //generates random number with default settings
