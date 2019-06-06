@@ -25,7 +25,7 @@ This article contains a short discussion of these methods.
 op_eq(other)
 ```
 
-The method `op_eq` is used to test if a given value equals another value. It has a default implementation (reference comparison) for all object which might be override. For example, tuples support structured equality. The same stays true for all primitive immutable type. E.g. `42 == 42` evaluates to `true`, however `[42] == [42]` (array comparison) evaluates to `false`.
+The method `op_eq` is used to test if a given value equals another value. It has a default implementation (reference comparison) for all objects. However this implementation might be override. For example, tuples support structured equality. The same stays true for all primitive immutable type. E.g. `42 == 42` evaluates to `true`, however `[42] == [42]` (array comparison) evaluates to `false`.
 
 Normally `op_eq` method is not called directly but invoked using an infix operator, e.g. `x.op_eq(y)` is equivalent to `x == y`.
 
