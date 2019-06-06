@@ -1,6 +1,8 @@
 * [Overview](#overview)
 * [Methods](#methods)
     * [op_eq (==)](#op_eq)
+    * [opn_eq (!=)](#op_neq)
+    * [op_not (!)](#op_not)
     * [toString](#toString)
     * [clone](#clone)
     * [has](#has)
@@ -20,7 +22,7 @@ This article contains a short discussion of these methods.
 ### op_eq (==)
 
 ```swift
-op_eq(other
+op_eq(other)
 ```
 
 The method `op_eq` is used to test if a given value equals another value. It has a default implementation (reference comparison) for all object which might be override. For example, tuples support structured equality. The same stays true for all primitive immutable type. E.g. `42 == 42` evaluates to `true`, however `[42] == [42]` (array comparison) evaluates to `false`.
