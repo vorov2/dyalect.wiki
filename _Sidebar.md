@@ -12,6 +12,7 @@
     * [Float](Float)
     * [String](String)
     * [Char](Char)
+    * [TypeInfo](TypeInfo)
 * [Tuples](Tuple)
 * [Arrays](Array)
 * [Functions](Functions)
