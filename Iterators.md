@@ -140,6 +140,6 @@ Iterators support the following static methods:
 #### concat
 
 ```swift
-concat(values...)
+Iterator.concat(values...)
 ```
 Combines several iterators (or instances of any objects that can be converted into an iterator) to a single iterator.
