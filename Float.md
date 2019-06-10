@@ -68,21 +68,21 @@ Returns `true` if a value is not a number, otherwise - `false`.
 ### Static methods
 
 <a name="min"></a>
-#### Float.min
+#### min
 
 ```swift
 Float.min()
 ```
 Returns the smallest possible value of a float.
 <a name="max"></a>
-#### Float.max
+#### max
 
 ```swift
 Float.max()
 ```
 Returns the largest possible value of a float.
 <a name="inf"></a>
-#### Float.inf
+#### inf
 
 ```swift
 Float.inf()

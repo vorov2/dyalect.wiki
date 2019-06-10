@@ -227,7 +227,7 @@ Returns a new string that left-aligns the characters by padding them on the righ
 ### Static methods
 
 <a name="concat"></a>
-#### String.concat
+#### concat
 
 ```swift
 String.concat(values...)
@@ -239,7 +239,7 @@ String.concat("x", '\s', "is", '\s', 42)
 The code above evaluates to a string `"x is 42"`.
 
 <a name="join"></a>
-#### String.join
+#### join
 
 ```swift
 String.join(values..., separator = ",")

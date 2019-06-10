@@ -61,14 +61,14 @@ This method is used to implement ranges, e.g. `2..5` is completely equivalent to
 ### Static methods
 
 <a name="min"></a>
-#### Integer.min
+#### min
 
 ```swift
 Integer.min()
 ```
 Returns the smallest possible value of an integer.
 <a name="max"></a>
-#### Integer.max
+#### max
 
 ```swift
 Integer.max()

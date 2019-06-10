@@ -143,21 +143,21 @@ Returns a codepoint of the character.
 ### Static methods
 
 <a name="min"></a>
-#### Char.min
+#### min
 
 ```swift
 Char.min()
 ```
 Returns the smallest possible value of a char.
 <a name="max"></a>
-#### Char.max
+#### max
 
 ```swift
 Char.max()
 ```
 Returns the largest possible value of a char.
 <a name="new"></a>
-#### Char.new
+#### new
 
 ```swift
 Char.new(value)

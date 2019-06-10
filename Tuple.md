@@ -137,7 +137,7 @@ Returns a second element of a tuple.
 #### pair
 
 ```swift
-pair(first, second)
+Tuple.pair(first, second)
 ```
 Creates a tuple with two elements.
 
@@ -145,6 +145,18 @@ Creates a tuple with two elements.
 #### triple
 
 ```swift
-triple(first, second, third)
+Tuple.triple(first, second, third)
 ```
 Creates a tuple with three elements.
+
+<a name="new"></a>
+#### new
+
+```swift
+Tuple.new(values...)
+```
+Creates a tuple with any number of elements, e.g.:
+
+```swift
+Tuple.new(1, 2, 3, "foo", "bar", 4, 5, 6)
+```

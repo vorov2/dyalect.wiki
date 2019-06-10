@@ -408,7 +408,7 @@ fun(13, 14) //Evaluates to "result: 27"
 #### compose
 
 ```swift
-compose(first, second)
+Function.compose(first, second)
 ```
 Accepts two functions and returns a new function which is a composition of the first two functions:
 ```swift
