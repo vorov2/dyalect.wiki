@@ -137,7 +137,7 @@ Converts an iterator to an array.
 Iterators support the following static methods:
 
 <a name="concat"></a>
-#### concat
+#### concat 
 
 ```swift
 Iterator.concat(values...)
