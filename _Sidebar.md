@@ -19,4 +19,5 @@
 * [Iterators](Iterators)
 * [Pattern matching](Pattern-matching)
 * [Exception handling](Exception-handling)
+* [Custom types](Custom-types)
 * [Modules](Modules)
