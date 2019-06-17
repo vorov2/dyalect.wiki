@@ -9,6 +9,7 @@
     * [Named arguments](#named_arguments)
     * [Optional parameters](#optional_parameters)
     * [Methods](#methods)
+    * [Auto methods](#auto)
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#mmethods)
@@ -368,6 +369,26 @@ Static methods are useful for construction of object instances. For example, thi
 ```swift
 var xs = Array.empty(3, default: 0) //Evaluates to [0, 0, 0]
 ```
+
+<a name="auto"></a>
+### Auto methods
+
+Methods (both instance and static) can be declared using a special `auto` modifier:
+
+```swift
+auto func Integer.doubled() {
+    this + this
+}
+```
+
+An auto method is automatically invoked when you reference it by its name, e.g. in order to call a method above you should simple write:
+
+```swift
+var x = 12 //An integer
+12.doubled //Evaluates to 24
+```
+
+Auto methods can be used to implement accessors to the private data and to support behavior similar to properties in some programming languages.
 
 <a name="members"></a>
 ## Type members
