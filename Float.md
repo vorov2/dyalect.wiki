@@ -2,7 +2,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
-    * [Static methods](#static_methods)
+    * [Static fields and methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -65,26 +65,26 @@ isNaN()
 Returns `true` if a value is not a number, otherwise - `false`.
 
 <a name="static_methods"></a>
-### Static methods
+### Static fields and methods
 
 <a name="min"></a>
 #### min
 
 ```swift
-Float.min()
+Float.min
 ```
 Returns the smallest possible value of a float.
 <a name="max"></a>
 #### max
 
 ```swift
-Float.max()
+Float.max
 ```
 Returns the largest possible value of a float.
 <a name="inf"></a>
 #### inf
 
 ```swift
-Float.inf()
+Float.inf
 ```
 Returns positive infinity.

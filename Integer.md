@@ -2,7 +2,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
-    * [Static methods](#static_methods)
+    * [Static fields and methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -58,20 +58,20 @@ var xs = 2.to(5) //returns an iterator with values 2, 3, 4, 5
 This method is used to implement ranges, e.g. `2..5` is completely equivalent to `2.to(5)`.
 
 <a name="static_methods"></a>
-### Static methods
+### Static fields and methods
 
 <a name="min"></a>
 #### min
 
 ```swift
-Integer.min()
+Integer.min
 ```
 Returns the smallest possible value of an integer.
 <a name="max"></a>
 #### max
 
 ```swift
-Integer.max()
+Integer.max
 ```
 Returns the largest possible value of an integer.
   

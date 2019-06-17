@@ -2,7 +2,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
-    * [Static methods](#static_methods)
+    * [Static fields and methods](#static_methods)
 
 <a name="overview"></a>
 ## Overview
@@ -140,20 +140,20 @@ order()
 Returns a codepoint of the character.
 
 <a name="static_methods"></a>
-### Static methods
+### Static fields and methods
 
 <a name="min"></a>
 #### min
 
 ```swift
-Char.min()
+Char.min
 ```
 Returns the smallest possible value of a char.
 <a name="max"></a>
 #### max
 
 ```swift
-Char.max()
+Char.max
 ```
 Returns the largest possible value of a char.
 <a name="new"></a>
