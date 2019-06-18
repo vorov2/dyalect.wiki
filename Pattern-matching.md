@@ -41,7 +41,7 @@ var res = match tup {
 
 Here we test if a matched value is a collection of certain length and with specific items. The first pattern tests if an expression is a collection with two elements and if a first element is `1`. This is not our case as long as we have a triple. A second pattern tests if an expression is a collection with three elements where the last element is `4`. Again the match fails and we go down to the last pattern which is matches, the second item of a tuple is bound to a variable `x` and an expression `x * 3` gets evaluated.
 
-But what happens if none of the patterns result in a successful match? A "match failed" exception is raised. If this is not a desired behavior you can add a default entry like so:
+But what happens if none of the patterns result in a successful match? A _Match failed_ exception is raised. If this is not a desired behavior you can add a default entry like so:
 
 ```swift
 var res = match tup {
@@ -111,7 +111,7 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |--------------------|--------------------|------------------------------------------------------------------------|
 |Throw away          | `_`                |Irrefutable pattern, matches any value and throws it away.              |
 |Name                | `x`                |Irrefutable pattern, binds a value to a name.                           |
-|As                  |`(x, y) as xs`      |Irrefutable pattern, binds an expression to a name.                     |
+|As                  |`(x, y) xs`         |Irrefutable pattern, binds an expression to a name.                     |
 |Group               |`(x && y) \|\| z`   |Grouping pattern, can group other patterns.                             |
 |Nil                 |`nil`               |Matches a `nil` value.                                                  |
 |String              |`"foo"`             |Matches a given string.                                                 |
@@ -119,15 +119,15 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Integer             |`42`                |Matches a given integer.                                                |
 |Float               |`42.42`             |Matches a given floating point number.                                  |
 |Bool                |`true`              |Matches a boolean value.                                                |
-|Tuple               |`(1, 2, 3)`         |Matches any collection of the specified length.                         |
-|Array               |`[1, 2, 3]`         |Matches any collection which length is >= number of elements in patern. |
-|Record              |`(x: var1, y: var2)`|Matches a value with the specified fields.                              |
+|Fixed sequence      |`(1, 2, 3)`         |Matches any collection of the specified length.                         |
+|Variable sequence   |`[1, 2, 3]`         |Matches any collection which length is >= number of elements in pattern. |
+|Field               |`x: var1`           |Matches a value with the specified field and binds a field value to a vriable.|
 |Range               |`1..10`             |Matches if a value falls into the specified range.                      |
-|Method check        |`.iter?`            |Matches if a value has a specified method.
+|Method check        |`.iter?`            |Matches if a value has a specified method.                              |
 |And                 |`x && y`            |Combines patterns using logical "and" operator.                         |
 |Or                  |`x \|\| y`          |Combines patterns using logical "or" operator.                          |
 
-It is important to understand that all patterns in Dy are polymorphic. A _tuple_ pattern would match any collection if the size of this collection equals to the number of elements in pattern:
+It is important to understand that all patterns in Dy are polymorphic. A _fixed sequence pattern_ would match any collection if the size of this collection equals to the number of elements in pattern:
 
 ```swift
 match [1..3] {
@@ -137,7 +137,7 @@ match [1..3] {
 
 The code above would successfully match and evaluate to `6`. 
 
-An _array_ pattern would match any collection which size is equal or greater than the number of elements in pattern:
+A _variable sequence pattern_ would match any collection which size is equal or greater than the number of elements in pattern:
 
 ```swift
 match [1, 2, 3] {
@@ -147,12 +147,19 @@ match [1, 2, 3] {
 
 The code above would successfully match and evaluate to `3`.
 
-A _record_ pattern would match any entity with specified fields and so on.
+A _field pattern_ would match any entity with the specified field and do the binding to a specified variable. You can combine several field patterns in the following manner:
 
-A _method check_ pattern can be used to verify if a value supports not only standard and custom methods but also built-in Dyalect operators. (See [Standard operators](Standard-operators#opmethods) for more details):
+```swift
+match (x: 1, y: 2) {
+    (x: xVar, y: yVar) => xVar = yVar
+}
+```
+
+A _method check pattern_ can be used to verify if a value supports a method or an operator. In order to check for an operator an accompanying method name should be used:
 
 ```swift
 match someObj {
     .op_add? => true //Check if an object supports + operator
 }
 ```
+See [Standard operators](Standard-operators#opmethods) for a full list of methods that are backing operators.
