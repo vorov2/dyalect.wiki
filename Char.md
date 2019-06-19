@@ -3,6 +3,7 @@
     * [Operators](#operators)
     * [Methods](#methods)
     * [Static fields and methods](#static_methods)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -156,10 +157,15 @@ Returns the smallest possible value of a char.
 Char.max
 ```
 Returns the largest possible value of a char.
-<a name="new"></a>
-#### new
+
+
+<a name="cons"></a>
+### Constructors
+
+<a name="Char"></a>
+#### Char
 
 ```swift
-Char.new(value)
+Char(value) //or Char.Char(value)
 ```
-Creates a new instance of a character. A `value` parameter can be an `Integer` or a `String` (a first character is taken).
+A default constructor, creates a new instance of a character. A `value` parameter can be an `Integer`, a `Float` or a `String` (a first character is taken).

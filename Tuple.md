@@ -3,6 +3,7 @@
     * [Operators](#operators)
     * [Methods](#methods)
     * [Static methods](#static_methods)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -149,14 +150,17 @@ Tuple.triple(first, second, third)
 ```
 Creates a tuple with three elements.
 
-<a name="new"></a>
-#### new
+<a name="cons"></a>
+### Constructors
+
+<a name="Tuple"></a>
+#### Tuple
 
 ```swift
-Tuple.new(values...)
+Tuple(values...) //or Tuple.Tuple(values...)
 ```
-Creates a tuple with any number of elements, e.g.:
+A default constructor, creates a tuple with any number of elements, e.g.:
 
 ```swift
-Tuple.new(1, 2, 3, "foo", "bar", 4, 5, 6)
+Tuple(1, 2, 3, "foo", "bar", 4, 5, 6)
 ```

@@ -3,6 +3,7 @@
     * [Operators](#operators)
     * [Methods](#methods)
     * [Static fields and methods](#static_methods)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -49,7 +50,7 @@ Integer supports the following standard operators:
 #### to
 
 ```swift
-to(value)`
+to(value)
 ```
 Returns an iterator to the specified value:
 ```swift
@@ -74,4 +75,15 @@ Returns the smallest possible value of an integer.
 Integer.max
 ```
 Returns the largest possible value of an integer.
-  
+
+<a name="cons"></a>
+### Constructors
+
+<a name="Integer"></a>
+#### Integer
+
+```swift
+Integer(value) //or Integer.Integer(value)
+```
+A default constructor, creates a new instance of an integer. A `value` parameter can be a `Float` or a `Char`.
+

@@ -3,6 +3,7 @@
     * [Operators](#operators)
     * [Methods](#methods)
     * [Static fields and methods](#static_methods)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -88,3 +89,14 @@ Returns the largest possible value of a float.
 Float.inf
 ```
 Returns positive infinity.
+
+<a name="cons"></a>
+### Constructors
+
+<a name="Float"></a>
+#### Float
+
+```swift
+Float(value) //or Float.Float(value)
+```
+A default constructor, creates a new instance of a float. A `value` parameter can be an `Integer` or a `Char`.
