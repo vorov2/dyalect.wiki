@@ -156,6 +156,7 @@ var x = 42
 x.has("op_add")
 ```
 
+<a name="oplist"></a>
 This section contains a complete list of all Dyalect operators and their mappings to methods.
 
 | Operator     | Method                     |
@@ -174,3 +175,6 @@ This section contains a complete list of all Dyalect operators and their mapping
 | `+` (unary)  | `op_plus()`                |
 | `-` (unary)  | `op_neg()`                 |
 | `!` (unary)  | `op_not()`                 |
+| `[]` (indexer)| `get` and `set`           |
+
+And indexer (`[]`) can be overrided using two methods - `get` to support read operations and `set` to support write operations.
