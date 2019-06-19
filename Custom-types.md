@@ -18,6 +18,8 @@ cons Foo.Foo(x) {
 }
 ```
 
+(Unlike regular functions and methods, constructors names normally start with a capital letter).
+
 A code sample above creates a constructor `Foo` for a type `Foo`. This constructor accepts a single argument that is wrapped by an instantiated type:
 
 ```swift
