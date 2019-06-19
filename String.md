@@ -3,7 +3,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
-    * [Static methods](#static_methods)
+    * [Static fields and methods](#static_methods)
     * [Constructors](#cons)
 
 <a name="overview"></a>
@@ -225,7 +225,7 @@ padRight(to, with = '\s')
 Returns a new string that left-aligns the characters by padding them on the right with a given symbol.
 
 <a name="static_methods"></a>
-### Static methods
+### Static fields and methods
 
 <a name="concat"></a>
 #### concat
@@ -249,6 +249,14 @@ Concatenates all the elements to a string, using a specified separator between e
 ```swift
 String.join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"
 ```
+
+<a name="default"></a>
+#### default
+
+```swift
+String.default
+```
+Returns an empty string.
 
 <a name="cons"></a>
 ### Constructors

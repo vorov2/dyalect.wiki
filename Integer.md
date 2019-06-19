@@ -76,6 +76,14 @@ Integer.max
 ```
 Returns the largest possible value of an integer.
 
+<a name="default"></a>
+#### default
+
+```swift
+Integer.default
+```
+Returns `0`.
+
 <a name="cons"></a>
 ### Constructors
 

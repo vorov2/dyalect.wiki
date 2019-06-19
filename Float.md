@@ -90,6 +90,14 @@ Float.inf
 ```
 Returns positive infinity.
 
+<a name="default"></a>
+#### default
+
+```swift
+Float.default
+```
+Returns `0.0`.
+
 <a name="cons"></a>
 ### Constructors
 

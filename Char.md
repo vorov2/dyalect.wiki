@@ -158,6 +158,13 @@ Char.max
 ```
 Returns the largest possible value of a char.
 
+<a name="default"></a>
+#### default
+
+```swift
+Char.default
+```
+Returns `'\0'` (the same value as `Char.min`).
 
 <a name="cons"></a>
 ### Constructors

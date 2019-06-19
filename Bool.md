@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
+    * [Static fields](#fields)
     * [Constructors](#cons)
 
 <a name="overview"></a>
@@ -35,6 +36,17 @@ Booleans support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): translates `true` to `false` and vice versa.
+
+<a name="fields"></a>
+### Fields
+
+<a name="default"></a>
+#### default
+
+```swift
+Bool.default
+```
+Returns `false`.
 
 <a name="cons"></a>
 ### Constructors
