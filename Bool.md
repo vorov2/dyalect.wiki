@@ -18,7 +18,7 @@ Booleans are somewhat special because all other data types can be implicitely co
 
 ```swift
 var x = "string"
-if x  { 
+if x { 
     print("x is true!")
 }
 ```
