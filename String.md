@@ -4,6 +4,7 @@
     * [Operators](#operators)
     * [Methods](#methods)
     * [Static methods](#static_methods)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -248,5 +249,16 @@ Concatenates all the elements to a string, using a specified separator between e
 ```swift
 String.join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"
 ```
+
+<a name="cons"></a>
+### Constructors
+
+<a name="String"></a>
+#### String
+
+```swift
+String(value) //or String.String(value)
+```
+A default constructor, creates a new instance of a string. This constructor is equivalent to a static `concat` method.
 
 

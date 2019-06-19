@@ -3,6 +3,7 @@
     * [Operators](#operators)
     * [Methods](#methods)
     * [Static methods](#static_methods)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -148,3 +149,14 @@ Combines several iterators (or instances of any objects that can be converted in
 var it = Iterator.concat({1,2,3}, {4,5,6})
 it //Evaluates to {1,2,3,4,5,6}
 ```
+
+<a name="cons"></a>
+### Constructors
+
+<a name="Iterator"></a>
+#### Iterator
+
+```swift
+Iterator(value) //or Iterator.Iterator(value)
+```
+A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `concat` method.

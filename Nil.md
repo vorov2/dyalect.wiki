@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -33,3 +34,14 @@ The data type for `nil` is called `Nil` (with a capital letter), while the only 
 * `==` (equals): returns `false` for all arguments except `nil`
 * `!=` (not equals): returns `true` for all arguments except `nil`
 * `!` (not): always returns `true`
+
+<a name="cons"></a>
+### Constructors
+
+<a name="Nil"></a>
+#### Nil
+
+```swift
+Nil() //or Nil.Nil()
+```
+A default constructor, returns an instance of `nil`. Calling this constructor is the same as using a `nil` literal.

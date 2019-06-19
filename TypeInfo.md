@@ -2,6 +2,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Fields](#fields)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -49,3 +50,13 @@ Returns a type name (not neccessarily unique):
 var t = 42.getType()
 t.name //Evaluates to "Integer"
 ```
+<a name="cons"></a>
+### Constructors
+
+<a name="TypeInfo"></a>
+#### TypeInfo
+
+```swift
+TypeInfo(value) //or TypeInfo.TypeInfo(value)
+```
+A default constructor, returns type information for a given `value`.

@@ -16,6 +16,7 @@
     * [Operators](#operators)
     * [Methods](#mmethods)
     * [Static methods](#static_methods)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -462,4 +463,20 @@ func fmt(res) {
 }
 const fun = Function.compose(sum, fmt)
 fun(13, 14) //Evaluates to "result: 27"
+```
+
+<a name="cons"></a>
+### Constructors
+
+<a name="Function"></a>
+#### Function
+
+```swift
+Function(value) //or Function.Function(value)
+```
+Creates an identity function for a given `value`:
+
+```swift
+var fn = Function(42)
+fn() == 42 //Evaluates to true
 ```

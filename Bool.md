@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -34,3 +35,14 @@ Booleans support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): translates `true` to `false` and vice versa.
+
+<a name="cons"></a>
+### Constructors
+
+<a name="Bool"></a>
+#### Bool
+
+```swift
+Bool(value) //or Bool.Bool(value)
+```
+A default constructor, converts a given `value` to a boolean.
