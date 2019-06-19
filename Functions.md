@@ -9,6 +9,8 @@
     * [Named arguments](#named_arguments)
     * [Optional parameters](#optional_parameters)
     * [Methods](#methods)
+    * [Operators](#operators)
+    * [Static methods](#static_methods)
     * [Auto methods](#auto)
 * [Type members](#members)
     * [Operators](#operators)
@@ -334,19 +336,22 @@ In order to define a method you should use regular function declaration syntax w
 
 ```swift
 func String.reverse() { }
-
-//or if a method name is an operator:
-
-func Integer +(other) { }
 ```
 
 You can also fully qualify the name of a type (put a name of a module ahead):
 
-```
+```swift
 func moduleName.TypeName.someAction(someArg) { }
 ```
 
-Most of standard Dyalect operators are implemented like methods. It means that you can support these operators for your own custom types and even override standard operators - for example, provide your own version of integer addition.
+<a name="operators"></a>
+### Operators
+
+Most of standard Dyalect operators are implemented like methods. It means that you can support these operators for your own custom types and even override standard operators - for example, provide your own version of integer addition:
+
+```swift
+func Integer +(other) { }
+```
 
 Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, unary plus and an inversion operator `!`. Bear in mind that subtraction and negation (as well as addition and unary plus) has the same symbolic name, and Dy distinguishes between them based on the number of parameters:
 
@@ -355,6 +360,9 @@ func Integer - (other) { //subtraction }
 
 func Integer - () { //negation }
 ```
+
+<a name="static_methods"></a>
+### Static methods
 
 Methods can also be static - such methods are declared using `static` keyword:
 
@@ -370,13 +378,26 @@ Static methods are useful for construction of object instances. For example, thi
 var xs = Array.empty(3, default: 0) //Evaluates to [0, 0, 0]
 ```
 
+If a static method has the same name as the type it can be called using a shortcut syntax like so:
+
+```swift
+type Foo //Some type called "Foo"
+
+static func Foo.Foo(x) { } //A method with the same name
+
+var x = Foo.Foo(2) 
+var y = Foo(2) //The same as above
+```
+
+This trick works only for static methods and is usually used to implement type constructors (see [Custom types](Custom-types) for more details).
+
 <a name="auto"></a>
 ### Auto methods
 
 Methods (both instance and static) can be declared using a special `auto` modifier:
 
 ```swift
-auto func Integer.doubled() {
+auto func Integer.double() {
     this + this
 }
 ```
@@ -385,7 +406,7 @@ An auto method is automatically invoked when you reference it by its name, e.g. 
 
 ```swift
 var x = 12 //An integer
-12.doubled //Evaluates to 24
+12.double //Evaluates to 24
 ```
 
 Auto methods can be used to implement accessors to the private data and to support behavior similar to properties in some programming languages.
