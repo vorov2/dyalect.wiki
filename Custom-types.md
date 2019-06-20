@@ -10,7 +10,7 @@ Dyalect allows to define custom types. The syntax is as simple as it can be:
 type Foo
 ```
 
-The declaration above defines a type `Foo`. Hovewer it is not possible to create instances of this type - it doesn't have any constructor functions yet.
+The declaration above defines a type `Foo`. Hovewer it is not possible to create instances of this type - it doesn't have any constructor functions yet. Let's fix it:
 
 ```swift
 cons Foo.Foo(x) {
