@@ -113,7 +113,7 @@ Foo([1,2,3]).toString() //"Foo is [1,2,3]"
 
 Of course you can type check (or pattern match) in constructors to limit the accepted types.
 
-It is possible to extend custom type with any new functions, both instance and static:
+It is possible to extend custom type with new functions, both instance and static:
 
 ```swift
 type Foo(x)
