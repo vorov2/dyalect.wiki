@@ -26,7 +26,7 @@ A code sample above creates a constructor `Foo` for a type `Foo`. This construct
 var x = Foo.Foo(12)
 ```
 
-As long as constructor function has the same as the type itself you can you a simplified syntax to invoke it:
+As long as a constructor function has the same name as the type itself you can use a simplified syntax to invoke it:
 
 ```swift
 var x = Foo(12)
