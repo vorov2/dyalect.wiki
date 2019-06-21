@@ -224,6 +224,19 @@ padRight(to, with = '\s')
 
 Returns a new string that left-aligns the characters by padding them on the right with a given symbol.
 
+<a name="replace"></a>
+#### replace
+
+```swift
+replace(value, with, ignoreCase = false)
+```
+
+Replaces a given `value` with a new value. The first two arguments can be either strings or characters (otherwise a type error is generated). An `ignoreCase` arguments determines whether character casing should be ignored (not ignored by default):
+
+```swift
+"foobar".replace(value: "FOO", with: "ZOO", ignoreCase: true) //Evaluates to "ZOObar"
+```
+
 <a name="static_methods"></a>
 ### Static fields and methods
 
