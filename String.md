@@ -237,6 +237,19 @@ Replaces a given `value` with a new value. The first two arguments can be either
 "foobar".replace(value: "FOO", with: "ZOO", ignoreCase: true) //Evaluates to "ZOObar"
 ```
 
+<a name="remove"></a>
+#### remove
+
+```swift
+remove(from, count = nil)
+```
+
+Removes characters from a string starting from index `from`. If the second argument is not specified the characters are remove till the end of the string, otherwise a specified number of characters is removed.
+
+```swift
+"from to".remove(3, 4) //Evaluates to "fro"
+```
+
 <a name="static_methods"></a>
 ### Static fields and methods
 
