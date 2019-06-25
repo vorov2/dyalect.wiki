@@ -2,15 +2,154 @@
 * [Importing modules](#importing_modules)
 * [Modules as first class values](#modules_as_first_class_values)
 * [Type members](#members)
+    * [Operators](#operators)
+    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
 
+Any file with code (or an object file) is called a _module_. A name of this module is therefore the same as the name of a file (excluding an extension). A module is used to separate blocks of functionality. Every program can import a module and gain an access to its public members.
+
+Modules in Dyalect is a main vehicle for code reuse and component oriented programming. 
+
 <a name="importing_modules"></a>
 ## Importing modules
+
+You can import a module in your program using `import` directive like so:
+
+
+```swift
+import foo
+```
+
+A module import should always be a top level directive. Once you have imported a module you can reference its functions in the same way as local.
+
+For example, you can a `foo.dya` file with the following code:
+
+```swift
+func doubleMe(x) {
+    x + x
+}
+```
+
+Once you have imported this module using the `import` directive above you can call `doubleMe` function like so:
+
+```swift
+doubleMe(21) //Evaluates to 42
+```
+
+or you can fully qualify it like so:
+
+```swift
+foo.doubleMe(21) //The same result
+```
+
+The latter approach is useful if you have a local function with the same name.
+
+You can also give an alias to a module in the following manner:
+
+```swift
+import foo bar
+bar.doubleMe(21)
+```
+
+<a name="lookup"></a>
+## Module lookup
+
+Dyalect looks for referenced modules in the following directories:
+
+ * `ExecutingDirectory`
+ * `DyalectDirectory`
+ * `ExecutingDirectory`/lib
+ * `DyalectDirectory`/lib
+ * `%DYALECT_LIBS%`
+
+`ExecutingDirectory` is a directory whether an executing Dyalect file is located. `DyalectDirectory` is a directory where Dyalect itself is installed.
+
+Additionally Dyalect would read `DYALECT_LIBS` environment variable and parse out directories from it (assuming that they are separated by `;`).
+
+It is also possible to specify a local path to the module in the following manner:
+
+```swift
+import collections.queue
+```
+
+In the example above Dyalect would look for a module `queue` in a local folder `collections`. (A name of the module would still be `queue`). In a case if you have name conflicts you can use module aliases in the following manner:
+
+```swift
+import collections.queue
+import communations.queue comqueue
+```
+
+If a module name or a directory name contains dots (`.`), you can put the whole name into double quotes:
+
+```swift
+import "directory"."module.name.with.dots"
+```
 
 <a name="modules_as_first_class_values"></a>
 ## Modules as first class values
 
+Modules in Dyalect are first class values - it means that you can treat them like any other values in Dyalect, pass to functions and so on.
+
+Module can also pretend tuples - you can use an indexer to obtain a modules member, e.g.:
+
+```swift
+import foo
+foo["doubleMe"](21) //Still evaluates to 42
+```
+
+The following function would work for both tuples and modules:
+
+```swift
+import foo
+
+func run(obj, arg) {
+    obj.doubleMe(arg)
+}
+
+run(foo, 21) //Still 42
+var t = (doubleMe: x => x)
+foo(t, 21) //Evaluates to 21
+```
+
+It is also possible to calculate a number of public members of a module using a built-in `len` method. As a result you can pattern match module like a tuple:
+
+```swift
+import foo
+var x = 21
+
+match foo {
+    doubleMe: fn => fn(x) //And still 42
+}
+```
+
 <a name="members"></a>
 ## Type members
+
+<a name="operators"></a>
+### Operators
+
+* `==` (equals): returns `false` for all arguments except `nil`
+* `!=` (not equals): returns `true` for all arguments except `nil`
+* `!` (not): always returns `true`
+
+<a name="methods"></a>
+### Methods
+
+```swift
+len()
+```
+
+Returns a number of public members in a module.
+
+<a name="cons"></a>
+### Constructors
+
+<a name="Module"></a>
+#### Module
+
+```swift
+Module() //or Module.Module()
+```
+A default constructor, returns an instance of an executing module.
