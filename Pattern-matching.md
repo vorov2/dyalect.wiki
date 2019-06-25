@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Pattern matching constructs](#constructs)
     * [match](#match)
+    * [is](#is)
     * [set](#set)
     * [for](#for)
     * [var and const](#var)
@@ -61,6 +62,45 @@ var res = match tup {
     (x, y, z) when x + y > z => x + y,
     (x, y) when y > x => y,
     x => x
+}
+```
+
+<a name="is"></a>
+### is
+
+`is` operator is a short version of `match` when just a single entry is needed. The syntax is as follows:
+
+```swift
+var xs = (1, 2, 3, ['a', 'b'])
+
+if xs is (1, _, 3, ['a', x]) {
+    //Do something with x
+}
+```
+
+Unlike `match` this operator never generates an exception but yields either `true` or `false` depending on the fact whether a match was a success or not. It allows you to use `is` inside conditional operators.
+
+Patterns can be nested and you can also use `is` to declare new variables. In the example above a variable `x` would only be visible inside `if`, however in the following code:
+
+```swift
+var res = xs is (1, _, 3, ['a', x])
+```
+
+a variable `x` would become a global variable (it would accept a value of `nil` if match is not a success).
+
+One of the typical usages of for `is` to type test values, e.g.:
+
+```swift
+if xs is Tuple {
+    //Do something with xs
+}
+```
+
+or to deconstruct values:
+
+```swift
+if xs is (x, y, z) {
+    //Do something with x, y and z
 }
 ```
 
