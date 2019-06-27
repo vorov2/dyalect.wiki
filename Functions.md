@@ -1,28 +1,25 @@
-* [Overview](#overview)
-    * [Basic syntax](#basic_syntax)
-    * [Returning from functions](#returning_from_functions)
-    * [Functions as first class values](#functions_as_first_class_values)
-    * [Lambdas](#lambdas)
-    * [Closures](#closures)
-    * [Nested functions](#nested_functions)
-    * [Variadic functions](#variadic_functions)
-    * [Named arguments](#named_arguments)
-    * [Optional parameters](#optional_parameters)
-    * [Methods](#methods)
-    * [Operators](#operators)
-    * [Static methods](#static_methods)
-    * [Auto methods](#auto)
+* [Basic syntax](#basic_syntax)
+* [Returning from functions](#returning_from_functions)
+* [Private functions](#private_functions)
+* [Functions as first class values](#functions_as_first_class_values)
+* [Lambdas](#lambdas)
+* [Closures](#closures)
+* [Nested functions](#nested_functions)
+* [Variadic functions](#variadic_functions)
+* [Named arguments](#named_arguments)
+* [Optional parameters](#optional_parameters)
+* [Methods](#methods)
+* [Operators](#operators)
+* [Static methods](#static_methods)
+* [Auto methods](#auto)
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#mmethods)
     * [Static methods](#static_methods)
     * [Constructors](#cons)
 
-<a name="overview"></a>
-## Overview
-
 <a name="basic_syntax"></a>
-### Basic syntax
+## Basic syntax
 
 You can declare a function using the following syntax (very similar to Swift):
 
@@ -43,7 +40,7 @@ func action() { }
 Empty body is also allowed (but is pretty pointless).
 
 <a name="returning_from_functions"></a>
-### Returning from functions
+## Returning from functions
 
 A `return` keyword is supported but not required:
 
@@ -76,8 +73,32 @@ func div(x, y) {
 
 In this example we use `return` to escape from a function without executing the rest of the code. 
 
+<a name="private_functions"></a>
+## Private functions
+
+Global functions are by default included in the module export list - it means that you can reference and invoke such a function from a different module, e.g.:
+
+```swift
+//Module "foo"
+func id(x) {
+    x
+}
+
+//Module "bar"
+import foo
+foo.id(42) //Evaluates to 42
+```
+
+However it is not always a desired behavior. If you don't want to expose your global function to the other modules you can a `private` modifier like so:
+
+```swift
+private func id(x) {
+    x
+}
+```
+
 <a name="functions_as_first_class_values"></a>
-### Functions as first class values
+## Functions as first class values
 
 Functions in Dy are first class values which means that you can assign them to variables, pass to other functions and so on:
 
@@ -129,7 +150,7 @@ The example above sums all elements in array.
 If a lambda doesn't accept any arguments just leave the empty parens (like with regular function).
 
 <a name="closures"></a>
-### Closures
+## Closures
 
 All functions in Dy are closures - it means that they capture variables declared in the parent scope:
 
@@ -177,7 +198,7 @@ sum2(4) //Evaluates to 6
 ```
 
 <a name="nested_functions"></a>
-### Nested functions
+## Nested functions
 
 Functions in Dy can be nested - it mean that you can declare a function inside another function:
 
@@ -224,7 +245,7 @@ print(res) //prints "x and x"
 ```
 
 <a name="variadic_functions"></a>
-### Variadic functions
+## Variadic functions
 
 Functions in Dy can accepts unlimited number of arguments. Such functions are called _variadic_. In order to declare a variadic function you should append three dots to the name of one of its parameters:
 
@@ -261,7 +282,7 @@ takeArgs([1,2,3]) //Returns 1
 ```
 
 <a name="named_arguments"></a>
-### Named arguments
+## Named arguments
 
 A typical way to pass arguments to a function is to place them in order, e.g.:
 
@@ -285,7 +306,7 @@ triple(y: 2, x: 1, 3) //evaluates to (x: 1, y: 2, z: 3)
 ```
 
 <a name="optional_parameters"></a>
-### Optional parameters
+## Optional parameters
 
 Dy also supports optional parameters with default values - if a value is not passed than a default value is used:
 
@@ -319,7 +340,7 @@ print(1, 2, 3, terminator: ".") //terminator is ".", separator - default
 ```
 
 <a name="methods"></a>
-### Methods
+## Methods
 
 Methods are functions that extend the behavior of types. It is pretty similar to methods in such languages as C#. The only real difference that unlike C# methods in Dy can be declared "outside" of their type - even in a different module. As a result you can define new method even for primitive types:
 
@@ -346,7 +367,7 @@ func moduleName.TypeName.someAction(someArg) { }
 ```
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 Most of standard Dyalect operators are implemented like methods. It means that you can support these operators for your own custom types and even override standard operators - for example, provide your own version of integer addition:
 
@@ -363,7 +384,7 @@ func Integer - () { //negation }
 ```
 
 <a name="static_methods"></a>
-### Static methods
+## Static methods
 
 Methods can also be static - such methods are declared using `static` keyword:
 
@@ -393,7 +414,7 @@ var y = Foo(2) //The same as above
 This trick works only for static methods and is usually used to implement type constructors (see [Custom types](Custom-types) for more details).
 
 <a name="auto"></a>
-### Auto methods
+## Auto methods
 
 Methods (both instance and static) can be declared using a special `auto` modifier:
 

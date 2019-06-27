@@ -1,4 +1,5 @@
 * [Overview](#overview)
+* [Module export list](#export)
 * [Importing modules](#importing_modules)
 * [Modules as first class values](#modules_as_first_class_values)
 * [Type members](#members)
@@ -51,6 +52,27 @@ You can also give an alias to a module in the following manner:
 ```swift
 import foo bar
 bar.doubleMe(21)
+```
+
+<a name="export"></a>
+## Module export list
+
+Export list is a list of functions that are exported by a module and is therefore available for other modules to use. By default all global functions are included in export list, e.g.:
+
+```swift
+func id(x) { //Included in export list
+    x
+}
+
+var x = 42 //Variables are not included in export list
+```
+
+If you don't want to include a particular function to a module export list use a `private` modifier like so:
+
+```swift
+private func id(x) {
+    x
+}
 ```
 
 <a name="lookup"></a>
