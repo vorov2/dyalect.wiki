@@ -4,6 +4,7 @@
 * [Assignment](#assignment)
 * [Compound assignment](#compound_assignment)
 * [Operator nameof](#nameof)
+* [Operator new](#new)
 * [Operator ? (member of)](#memberof)
 * [Coalesce operator](#coalesce)
 * [Operator overloading](#operator_overloading)
@@ -88,6 +89,10 @@ A compound assignment operator executes an operation (with the variable on the l
 nameof(foo)          //returns "foo"
 nameof(foo.toString) //returns "toString"
 ```
+
+<a name="new"></a>
+## Operator new
+`new` is a compiler defined function that is used to construct instances of new types. For more information refer to [Custom types](#Custom-types#ctor).
 
 <a name="memberof"></a>
 ## Operator ? (member of)
