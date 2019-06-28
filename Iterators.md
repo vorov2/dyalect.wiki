@@ -157,6 +157,6 @@ it //Evaluates to {1,2,3,4,5,6}
 #### Iterator
 
 ```swift
-Iterator(value) //or Iterator.Iterator(value)
+Iterator(values...) //or Iterator.Iterator(value)
 ```
 A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `concat` method.
