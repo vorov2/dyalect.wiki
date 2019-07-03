@@ -87,14 +87,14 @@ By default a custom type supports a limited number of standard methods, includin
 type Foo(x)
 
 func Foo.toString() {
-    "Foo is \(this)!"
+    "Foo is \(valueof(this)!"
 }
 
 var f = Foo(42) //Using default constructor
 f.toString() //Evaluates to "Foo is 42"
 ```
 
-As usual, an instance of a type can be referenced using `this` keyword, however unlike standard types `this` keyword for custom types returns an unwrapped instance of the type!
+As usual, an instance of a type can be referenced using `this` keyword. However sometimes you might want to "unbox" a value which was "boxed" in your type using `new` operator. And it is perfectly possible - you can use `valueof` operator for that as show in a code sample above. Now `toString` function would print out the actual value, hidden inside `Foo`:
 
 ```swift
 Foo(true).toString() //"Foo is true"
@@ -104,7 +104,7 @@ Foo([1,2,3]).toString() //"Foo is [1,2,3]"
 
 Of course you can type check (or pattern match) in constructors to limit the accepted types.
 
-It is possible to extend custom type with new functions, both instance and static:
+It is possible to extend custom types with new functions, both instance and static:
 
 ```swift
 type Foo(x)
@@ -114,6 +114,6 @@ static func Foo.fromInteger(x) {
 }
 
 func Foo.toInteger() {
-    this
+    valueof(this)
 }
 ```
