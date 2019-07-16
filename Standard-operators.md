@@ -139,7 +139,7 @@ if nil == true {
 <a name="operator_overloading"></a>
 ## Operator overloading
 
-Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation and unary plus and an inversion operator `!`. It is possible to overload operators for primitive types. Overloading is implemented through [traits](traits):
+Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, indexing operators (so called getters and setters) and unary plus and an inversion operator `!`. It is possible to overload operators for primitive types. Overloading is implemented through [traits](traits):
 
 ```swift
 func Integer +(x, y) {
@@ -182,4 +182,12 @@ This section contains a complete list of all Dyalect operators and their mapping
 | `!` (unary)  | `op_not()`                 |
 | `[]` (indexer)| `get` and `set`           |
 
-And indexer (`[]`) can be overrided using two methods - `get` to support read operations and `set` to support write operations.
+And indexer (`[]`) can be overrided using two methods - `get` to support read operations and `set` to support write operations:
+
+```swift
+type Point
+
+static func Point.Point(x, y) { } //Constructor
+func Point.get(index) { } //Support read operations
+func Point.get(index, value) { } //Support write operations
+```
