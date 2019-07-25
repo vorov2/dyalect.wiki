@@ -276,6 +276,21 @@ Concatenates all the elements to a string, using a specified separator between e
 String.join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"
 ```
 
+<a name="repeat"></a>
+#### repeat
+
+```swift
+String.repeat(value, count)
+```
+
+Repeats a character (`value`) given number of times (`count`), e.g.:
+
+```swift
+String.repeat('*', 5) //Evaluates to "*****"
+```
+
+This method accepts only values of type `Char` as `value` and values of type `Integer` as `count`.
+
 <a name="default"></a>
 #### default
 
