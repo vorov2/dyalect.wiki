@@ -237,6 +237,14 @@ Replaces a given `value` with a new value. The first two arguments can be either
 "foobar".replace(value: "FOO", with: "ZOO", ignoreCase: true) //Evaluates to "ZOObar"
 ```
 
+<a name="reverse"></a>
+#### reverse
+
+```swift
+reverse()
+```
+Reverses a string and returns a new string.
+
 <a name="remove"></a>
 #### remove
 
