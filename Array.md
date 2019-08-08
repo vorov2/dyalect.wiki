@@ -193,6 +193,14 @@ compact()
 ```
 Removes all `nil`-s from an array. An array is modified in-place.
 
+<a name="reverse"></a>
+#### reverse
+
+```swift
+reverse()
+```
+Reverses the sequence of elements. An array is modified in-place.
+
 <a name="static_methods"></a>
 ### Static methods
 
