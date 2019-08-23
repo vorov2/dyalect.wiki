@@ -1,5 +1,6 @@
 * [Overview](#overview)
 * [String interpolation](#interpolation)
+* [Multiline strings](#multiline)
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
@@ -48,6 +49,25 @@ var str = "x = \(x), y = \(y) and (x + y) = \(x + y)"
 ```
 
 The value of `str` would be `"x = 2, y = 22, and (x + y) = 24"`. String interpolation is performed by a compiler and doesn't introduce any additional performance cost.
+
+<a name="multiline"></a>
+## Multiline strings
+
+Dy supports the following notation for multiline strings:
+
+```swift
+var str = <[first
+    second
+    third]>
+```
+
+Multiline strings do not support interpolation and escape codes. However it is possible to escape the closing symbols `]>` in the following manner:
+
+```swift
+var str = <[first and  <[second]>]>]>
+```
+
+The string above is equivalent to `"first and  <[second]>"`.
 
 <a name="members"></a>
 ## Type members
