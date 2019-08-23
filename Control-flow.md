@@ -1,6 +1,7 @@
 * [Conditions](#conditions)
     * [if](#if)
     * [??](#coalesce)
+    * [Guards](#guards)
 * [Loops](#loops)
     * [while](#while)
     * [for](#for)
@@ -51,7 +52,7 @@ var x = if foo {
 Now, if condition `foo` is not met, `x` would be initialized with a default value (a `nil`).
 
 <a name="coalesce"></a>
-## ??
+### ??
 
 An operator `??` returns its first operand if it equals `true`. Otherwise a second operand is returned:
 
@@ -75,6 +76,50 @@ All data types in Dy support implcicit conversion to booleans. To put it simple 
 var x //initialized with nil by default
 x ?? 42 //evaluates to 42
 ```
+
+<a name="Guards"></a>
+### Guards
+
+Dy provides a support for _statement guards_. Statement guards is a syntax sugar that allows you to write more concise and readable code. Compare the two:
+
+```swift
+//For illustration purposes only
+func safeDiv(x, y) {
+    if y == 0 {
+        return
+    }
+    return x / y
+}
+```
+
+and
+
+```swift
+func safeDiv(x, y) {
+    return when y == 0
+    return x / y
+}
+```
+
+Guards make the code more declarative and reduce the number of `{ }` blocks.
+
+Basically, a statement guard is a regular statement which is immediately followed by `when` keyword and a condition. E.g.:
+
+```swift
+var x = 0
+x += 1 when x < 1
+print(x)
+```
+
+The code above would output `1`. However the following code:
+
+```swift
+var x = 0
+x += 1 when x < 0
+print(x)
+```
+
+would output `0`.
 
 <a name="loops"></a>
 ## Loops

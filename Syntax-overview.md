@@ -1,5 +1,3 @@
-![](https://img.shields.io/badge/completed-80%25-yellowgreen.svg)
-
 * [Basic principles](#basic_principles)
 * [Line breaks](#line_breaks)
 * [Everything is an expression](#everything_is_an_expression)
