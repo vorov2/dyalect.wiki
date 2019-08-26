@@ -2,6 +2,7 @@
 * [assert](#assert)
 * [parse](#parse)
 * [rnd](#rnd)
+* [round](#round)
 
 <a name="print"></a>
 ## print
@@ -55,4 +56,20 @@ rnd(max = 2147483647, min = 0, seed = nil)
 ```swift
 rnd() //generates random number with default settings
 rnd(min: -30, max: 30) //generates random number with explicit bounds
+```
+
+<a name="round"></a>
+## round
+
+```round
+round(number, digits = 2)
+```
+
+Rounds a floating-point value to a specified number of fractional
+digits. A `digits` parameter is optional and take a value of `2` by default:
+
+```swift
+round(42.12345) //Evaluates to 42.12
+
+round(42.12345, 4) //Evaluates to 42.1234
 ```
