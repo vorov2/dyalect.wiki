@@ -4,6 +4,7 @@
     * [Guards](#guards)
 * [Loops](#loops)
     * [while](#while)
+    * [do / while](#dowhile)
     * [for](#for)
 * [Control flow in loops](#control_flow_in_loops)
     * [continue](#continue)
@@ -136,6 +137,23 @@ while true {
 ```
 
 `while` also creates its own lexical scope.
+
+<a name="dowhile"></a>
+### do / while
+
+The `do / while` statement is similar to `while` with the only exception - it executes hte provided code block at least once, e.g.:
+
+```swift
+while false {
+    //never executes
+}
+
+do {
+    //executes once
+} while false
+```
+
+`do / while` creates its own lexical scope in the same way as `while`.
 
 <a name="for"></a>
 ### for
