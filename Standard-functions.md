@@ -3,6 +3,8 @@
 * [parse](#parse)
 * [rnd](#rnd)
 * [round](#round)
+* [current](#current)
+* [caller](#caller)
 
 <a name="print"></a>
 ## print
@@ -73,3 +75,35 @@ round(42.12345) //Evaluates to 42.12
 
 round(42.12345, 4) //Evaluates to 42.1234
 ```
+
+<a name="current"></a>
+## current
+
+```swift
+current()
+```
+
+Returns a reference to a current function (if called inside a function) or nil.
+
+<a name="caller"></a>
+## caller
+
+```swift
+caller()
+```
+
+Returns a reference to a caller function if any or `nil`.
+
+```swift
+func foo() {
+    print("\(current().name) is called by \(caller().name)")
+}
+
+func bar() {
+    foo()
+}
+
+bar()
+```
+
+The code above outputs a string `"foo is called by bar"`.

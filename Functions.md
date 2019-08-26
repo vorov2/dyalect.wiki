@@ -445,7 +445,7 @@ Functions support the following standard operators:
 * `!` (not): always returns `false`
 
 <a name="mmethods"></a>
-### Methods
+### Methods and fields
 
 <a name="compose"></a>
 #### compose
@@ -454,6 +454,7 @@ Functions support the following standard operators:
 compose(with)
 ```
 Takes a function and returns a function composition:
+
 ```swift
 func sum(x, y) {
     x + y
@@ -464,6 +465,15 @@ func fmt(res) {
 const fun = sum.compose(with: fmt)
 fun(13, 14) //Evaluates to "result: 27"
 ```
+
+<a name="name"></a>
+#### name
+
+```swift
+obj.name
+```
+
+Returns a name of a function.
 
 <a name="static_methods"></a>
 ### Static methods
