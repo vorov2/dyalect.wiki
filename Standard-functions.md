@@ -6,6 +6,7 @@
 * [round](#round)
 * [current](#current)
 * [caller](#caller)
+* [eval](#eval)
 
 <a name="print"></a>
 ## print
@@ -117,3 +118,19 @@ bar()
 ```
 
 The code above outputs a string `"foo is called by bar"`.
+
+<a name="eval"></a>
+## eval
+
+```swift
+eval(source, args)
+```
+
+Evaluates a given expression using a tuple `args` with arguments.
+
+```swift
+var z = eval("x + y", (x: 2, y: 3) )
+print(z)
+```
+
+The code above outputs `5`.

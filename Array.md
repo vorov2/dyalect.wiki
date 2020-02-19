@@ -201,6 +201,20 @@ reverse()
 ```
 Reverses the sequence of elements. An array is modified in-place.
 
+<a name="swap"></a>
+#### swap
+```swift
+swap(fst, snd)
+```
+Swaps values of two elements in an array. Elements are identified by
+their indices (`fst` and `snd` respectively):
+
+```swift
+var xs = [1,2,3]
+xs.swap(1, 3)
+print(xs) //Outputs: [1,3,2]
+```
+
 <a name="static_methods"></a>
 ### Static methods
 
