@@ -15,6 +15,7 @@
     * [TypeInfo](TypeInfo)
 * [Tuples](Tuple)
 * [Arrays](Array)
+* [Maps](Map)
 * [Functions](Functions)
 * [Iterators](Iterators)
 * [Pattern matching](Pattern-matching)
