@@ -97,7 +97,7 @@ nameof(foo.toString) //returns "toString"
 
 <a name="valueof"></a>
 ## Operator valueof
-'valueof' is also a compiler defined function that can come up pretty handy when defining new types. For information refer to [Custom types](#Custom-types#extending-custom-types).
+`valueof` is also a compiler defined function that can come up pretty handy when defining new types. For information refer to [Custom types](#Custom-types#extending-custom-types).
 
 <a name="memberof"></a>
 ## Operator ? (member of)
