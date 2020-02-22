@@ -187,7 +187,7 @@ This section contains a complete list of all Dyalect operators and their mapping
 | `!` (unary)  | `op_not()`                 |
 | `[]` (indexer)| `get` and `set`           |
 
-And indexer (`[]`) can be overrided using two methods - `get` to support read operations and `set` to support write operations:
+An indexer (`[]`) can be overrided using two methods - `get` to support read operations and `set` to support write operations:
 
 ```swift
 type Point
