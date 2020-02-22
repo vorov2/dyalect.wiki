@@ -93,11 +93,11 @@ nameof(foo.toString) //returns "toString"
 
 <a name="new"></a>
 ## Operator new
-`new` is a compiler defined function that is used to construct instances of new types. For more information refer to [Custom types](#Custom-types#ctor).
+`new` is a compiler defined function that is used to construct instances of new types. For more information refer to [Custom types](Custom-types#ctor).
 
 <a name="valueof"></a>
 ## Operator valueof
-`valueof` is also a compiler defined function that can come up pretty handy when defining new types. For information refer to [Custom types](#Custom-types#extending-custom-types).
+`valueof` is also a compiler defined function that can come up pretty handy when defining new types. For information refer to [Custom types](Custom-types#extending-custom-types).
 
 <a name="memberof"></a>
 ## Operator ? (member of)
