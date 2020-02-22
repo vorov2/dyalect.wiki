@@ -84,7 +84,7 @@ A compound assignment operator executes an operation (with the variable on the l
 
 <a name="nameof"></a>
 ## Operator nameof
-`nameof` a compiler defined function that is executed in compile time and returns a "name" of an expression. For example, if an expression if a varaible it would return a name of that variable; if an expression is a member access it would return a name of this member, etc.
+`nameof` is a compiler defined function that is executed in compile time and returns a "name" of a given expression. For example, if its argument is a varaible it returns a name of this variable; if it is a member access expession it returns a name of accessed member, etc.
 
 ```swift
 nameof(foo)          //returns "foo"
@@ -116,7 +116,7 @@ evaluates to `true`, because string has a `len` method. However this code:
 
 evaluates to `false`, because integers do not have a `fooBar` method (unless you kindly implement it for them).
 
-In order to test whether an objects supports one of the standard operators you should names of the methods which are invoked by these operators. (See [Operators and methods](#opmethods) for more details):
+In order to test whether an object supports one of the standard operators you should use actual names of the methods invoked by these operators. (See [Operators and methods](#opmethods) for more details):
 
 ```swift
 12.op_plus?
