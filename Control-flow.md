@@ -71,7 +71,7 @@ if nil == true {
 }
 ```
 
-All data types in Dy support implcicit conversion to booleans. To put it simple - all values except `false`, empty string, zero and `nil` are converted to `false`, everything else - to `true`. You can use this trick to check if a value is present:
+All data types in Dy support implicit conversion to booleans. To put it simple: `false`, empty string, zero and `nil` are converted to `false`, everything else - to `true`. You can use this trick to check if a value is present:
 
 ```swift
 var x //initialized with nil by default
@@ -81,7 +81,7 @@ x ?? 42 //evaluates to 42
 <a name="Guards"></a>
 ### Guards
 
-Dy provides a support for _statement guards_. Statement guards is a syntax sugar that allows you to write more concise and readable code. Compare the two:
+Dy provides a support for _statement guards_. Statement guards are a syntax sugar that allows you to write more concise and readable code. Compare the two:
 
 ```swift
 //For illustration purposes only
@@ -98,7 +98,7 @@ and
 ```swift
 func safeDiv(x, y) {
     return when y == 0
-    return x / y
+    x / y
 }
 ```
 
