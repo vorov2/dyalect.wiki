@@ -121,6 +121,50 @@ removeAt(index)
 ```
 Removes an element at a given index, throws an "index out of range" exception if an index is out of range.
 
+<a name="removeRange"></a>
+#### removeRange
+```swift
+removeRange(items)
+```
+Removes a given range of `items` from an array. An `items` argument can be of any type that is convertible to an interator, e.g.:
+
+```swift
+var xs = [1..10]
+func filter() {
+    for x in xs when x % 2 == 0 {
+        yield x
+    }
+}
+xs.removeRange(filter())
+//Now xs == [1,3,5,7,9]
+```
+
+<a name="removeRangeAt"></a>
+#### removeRangeAt
+```swift
+removeRangeAt(start, len = nil)
+```
+Removes a range of elements from the given array starting from index `start`. A number of elements is controller by a `len` argument; if this argument is not provided than length is calculated automatically using formula: `arr.len - start`.
+
+```swift
+var xs = [1..10]
+xs.removeRangeAt(3)
+//Now xs == [1,2,3]
+```
+
+<a name="removeAll"></a>
+#### removeAll
+```swift
+removeAll(predicate)
+```
+Removes all the elements that match the conditions defined by the specified predicate.
+
+```swift
+var xs = [1..10]
+xs.removeAll(x => x % 2 == 0)
+//Now xs == [1,3,5,7,9]
+```
+
 <a name="clear"></a>
 #### clear
 ```swift
@@ -173,7 +217,7 @@ sort(comparator = nil)
 Sorts an array in place. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
 ```swift
 var arr = [4,6,1,3,2,5]
-arr.sortBy((x,y) => x - y) //arr is [1,2,3,4,5,6]
+arr.sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
 ```
 If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`.
 
