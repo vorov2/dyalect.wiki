@@ -47,6 +47,12 @@ var name = person.name
 var age = person.age
 ```
 
+Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax:
+
+```swift
+var slice = misc[1..3]
+```
+
 <a name="members"></a>
 ## Type members
 
@@ -76,6 +82,14 @@ t1 == t2 //evaluates to true
 len()
 ```
 Calculates the length of a tuple.
+
+<a name="slice"></a>
+#### slice
+
+```swift
+slice(start, len = nil)
+```
+Returns an iterator with a "slice" of a tuple starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `tuple.len() - start`.
 
 <a name="keys"></a>
 #### keys

@@ -132,6 +132,14 @@ toArray()
 ```
 Converts an iterator to an array.
 
+<a name="toTuple"></a>
+#### toTuple
+
+```swift
+toTuple()
+```
+Converts an iterator to a tuple.
+
 <a name="static_methods"></a>
 ### Static methods
 
