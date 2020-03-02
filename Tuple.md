@@ -106,6 +106,25 @@ for x in point.keys() {
 ```
 outputs: `x z`.
 
+<a name="sort"></a>
+#### sort
+```swift
+sort(comparator = nil)
+```
+Sorts all elements in a tuple and returns a new instance of a tuple. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
+```swift
+var xs = (4,6,1,3,2,5)
+var ys = xs.sort((x,y) => x - y) //ys is [1,2,3,4,5,6]
+```
+If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in a tuple implement operators `==`, `!=`, `>` and `<`.
+
+Tuples support sorting for both regular and tagged values, e.g.:
+
+```swift
+var xs = (y: 2, x: 1)
+var ys = xs.sort((x,y) => x - y) //ys is (x: 1, y: 2)
+```
+
 <a name="iter"></a>
 #### iter
 
@@ -163,6 +182,14 @@ Creates a tuple with two elements.
 Tuple.triple(first, second, third)
 ```
 Creates a tuple with three elements.
+
+<a name="ssort"></a>
+#### sort
+```swift
+Tuple.sort(tuple, comparator = nil)
+```
+
+A static equivalent of an instance [sort](#sort) method.
 
 <a name="cons"></a>
 ### Constructors

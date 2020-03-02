@@ -262,6 +262,14 @@ print(xs) //Outputs: [1,3,2]
 <a name="static_methods"></a>
 ### Static methods
 
+<a name="ssort"></a>
+#### sort
+```swift
+Array.sort(array, comparator = nil)
+```
+
+A static equivalent of an instance [sort](#sort) method.
+
 <a name="empty"></a>
 #### empty
 
