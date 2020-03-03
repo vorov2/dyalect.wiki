@@ -18,6 +18,16 @@ dy>1.2e-16
 1.2E-16 :: Float
 ```
 
+It is also possible to use `F` (or `f`) suffix to distinguish between floats and integers:
+
+```
+dy>1F
+1 :: Float
+
+dy>1
+1 :: Integer
+```
+
 The maximum value is `1,7976931348623157E+308`. The minimum is `-1,7976931348623157E+308`.
 
 <a name="members"></a>
