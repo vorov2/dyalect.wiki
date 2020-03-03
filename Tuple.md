@@ -17,6 +17,12 @@ var numbers = (1, 2, 3.4)
 var misc = ("Hello", 42, true, 'Yes', 'No', 3.14)
 ```
 
+You can also create a tuple with just a single element using a traling comma like so:
+
+```swift
+var xx = (42,)
+```
+
 Every element in tuple can have an optional label:
 
 ```swift
