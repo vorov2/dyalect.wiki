@@ -22,3 +22,4 @@
 * [Exception handling](Exception-handling)
 * [Custom types](Custom-types)
 * [Modules](Modules)
+* [Compiler directives](Compiler-directives)
