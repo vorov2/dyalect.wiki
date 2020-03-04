@@ -1,12 +1,13 @@
 ### Language reference
 * [Dyalect console](Dyalect-console)
+* [Compiler directives](Compiler-directives)
 * [Syntax overview](Syntax-overview)
 * [Variables](Variables)
 * [Control flow](Control-flow)
 * [Standard operators](Standard-operators)
 * [Standard functions](Standard-functions)
 * [Standard methods](Standard-methods)
-* **Primitive types**
+* **Primitive types** 
     * [Nil](Nil)
     * [Bool](Bool)
     * [Integer](Integer)
@@ -23,4 +24,3 @@
 * [Exception handling](Exception-handling)
 * [Custom types](Custom-types)
 * [Modules](Modules)
-* [Compiler directives](Compiler-directives)
