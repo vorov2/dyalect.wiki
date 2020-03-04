@@ -1,5 +1,5 @@
 ### Language reference
-* **Tools and embedding**
+* **Tools**
     * [Dyalect console](Dyalect-console)
     * [Embedding](Embedding)
 * **Basics**
