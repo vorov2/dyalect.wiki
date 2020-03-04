@@ -1,4 +1,5 @@
 ### Language reference
+* [Dyalect console](Dyalect-console)
 * [Syntax overview](Syntax-overview)
 * [Variables](Variables)
 * [Control flow](Control-flow)
