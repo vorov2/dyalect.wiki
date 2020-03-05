@@ -6,11 +6,11 @@
 <a name="overview"></a>
 ## Overview
 
-Compiler directive in Dy is a concept that is close to preprocessor
+Compiler directives in Dy is a concept that is close to preprocessor
 directives in other languages. The major difference is that compiler
-directive do not involve any dedicated source code preprocessing stage
+directives do not involve any dedicated source code preprocessing stage
 and are in fact special statements (that should be placed on a
-separate line). This statements can instruct compiler and/or affect
+separate line). These statements can instruct compiler and/or affect
 compiler settings dynamically.
 
 A small sample of compiler directive:
@@ -20,11 +20,11 @@ A small sample of compiler directive:
 ```
 
 Syntactically a compiler directive consists of a directive name,
-starting from a hash `#` sign following by one or more arguments, 
+starting from a hash `#` sign, following by one or more arguments, 
 which can be regular Dy identifiers, strings, numbers, etc.
 
 The statement is always terminated by a new line character (or by
-end of file).
+an end of file).
 
 <a name="directives"></a>
 ## Directives
@@ -49,7 +49,7 @@ generate a custom warning. Here is a list of all warnings with codes:
 ```
 
 Disables generation of warning starting from the current line and
-either to the end of file or untile an "enable" directive is met.
+either to the end of file or until an `enable` directive is met.
 
 Example:
 
