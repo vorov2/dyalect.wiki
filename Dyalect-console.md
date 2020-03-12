@@ -84,6 +84,7 @@ Command line mode support the following switches:
 |-nologo       | Do not show logo.
 |-time         | Measure execution time.
 |-test         | Run unit tests from a file (or files if a path to a directory is specified). Usage: `dya [path to a file or directory] -test`.
+|-onlyfailed   | Report only about failed tests.
 |-i            | Stay in an interactive mode after executing a file.
 
 All command line switches can be specified via `config.json` file that sits
