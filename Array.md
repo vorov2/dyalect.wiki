@@ -43,6 +43,14 @@ It is also possible to obtain a "slice" of an array (see [slice](#slice) method)
 var slice = arr[1..3]
 ```
 
+Arrays support negative indices, e.g.:
+
+```swift
+var xs = [1,2,3]
+xs[-1] //returns last element of an array
+xs[-3] //returns first element of an array
+```
+
 <a name="members"></a>
 ## Type members
 

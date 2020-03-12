@@ -59,6 +59,14 @@ Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#
 var slice = misc[1..3]
 ```
 
+Tuples support negative indices, e.g.:
+
+```swift
+var xs = (1,2,3)
+xs[-1] //returns last element
+xs[-3] //returns first element
+```
+
 <a name="members"></a>
 ## Type members
 

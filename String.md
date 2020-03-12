@@ -69,6 +69,14 @@ var str = <[first and  <[second]>]>]>
 
 The string above is equivalent to `"first and  <[second]>"`.
 
+Strings support negative indices, e.g.:
+
+```swift
+var xs = "foo"
+xs[-1] //returns last char
+xs[-3] //returns first char
+```
+
 <a name="members"></a>
 ## Type members
 
