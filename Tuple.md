@@ -97,6 +97,57 @@ len()
 ```
 Calculates the length of a tuple.
 
+<a name="add"></a>
+#### add
+
+```swift
+add(item)
+```
+
+Adds an element to the end of a given tuple and a returns a new tuple. 
+
+_This method doesn't change a tuple in-place but instead creates a new tuple:_
+
+```swift
+var xs = (1,2,3)
+xs = xs.add(4)
+xs //equals to (1,2,3,4)
+```
+
+<a name="remove"></a>
+#### remove
+
+```swift
+remove(item)
+```
+
+Removes a given element from a tuple.
+
+_This method doesn't change a tuple in-place but instead creates a new tuple:_
+
+```swift
+var xs = (1,2,3)
+xs = xs.remove(2)
+xs //equals to (1,3)
+```
+
+<a name="removeAt"></a>
+#### removeAt
+
+```swift
+remove(index)
+```
+
+Removes an element with a given index from a tuple.
+
+_This method doesn't change a tuple in-place but instead creates a new tuple:_
+
+```swift
+var xs = (1,2,3)
+xs = xs.removeAt(1)
+xs //equals to (1,3)
+```
+
 <a name="slice"></a>
 #### slice
 
