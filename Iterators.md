@@ -1,4 +1,5 @@
 * [Overview](#overview)
+* [Nested iterators](#nested)
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
@@ -100,6 +101,35 @@ The code above would output:
 (x: 20, y: 13, z: 42)
 (x: 20, y: -29, z: 42)
 (x: 20, y: -29, z: 840)
+```
+
+<a name="nested"></a>
+## Nested iterators
+Iterators in Dy can be nested, also nesting is automatically resolved by the runtime environment, e.g. the following code:
+
+```swift
+func foo() {
+    yield 1
+    yield bar()
+}
+
+func bar() {
+    yield 2
+    yield 3
+}
+
+foo().toArray() //[1,2,3]
+```
+
+would evaluate to an array `[1,2,3]` and not an array `[1,[2,3]]`. If you want the latter you can restructure your code like so:
+
+```swift
+func foo() {
+    yield 1
+    yield [2,3]
+}
+
+foo().toArray() //[1,[2,3]]
 ```
 
 <a name="members"></a>
