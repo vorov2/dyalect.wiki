@@ -121,6 +121,20 @@ import Math("Dyalect.Library")
 
 A name of a DLL is a string which is place inside parens. Dyalect will look for this DLL using exactly the same <a href="#lookup">lookup algorithm</a> as for regular modules.
 
+If you want to reference a module from a Dyalect standard library (`Dyalect.Library`) you can use a shortcut syntax:
+
+```swift
+import Math(std)
+```
+
+Bear in mind that is prohibited to use `std` as a custom module name, e.g. the following:
+
+```swift
+import MyCustomModule("std")
+```
+
+may result in an incorrect behavior.
+
 <a name="modules_as_first_class_values"></a>
 ## Modules as first class values
 
