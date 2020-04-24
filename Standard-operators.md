@@ -68,7 +68,15 @@ x = 2
 xs[index] = 4
 ```
 
-An assignment is in its turn an expression and therefore returns a result of an assignment.
+An assignment is not an expression. If it is used in a context where an expression is required a `nil` is fetched as a result of an assigment e.g.:
+
+```swift
+func foo(x) {
+  x = x + x
+}
+```
+
+The function `foo` above returns `nil`.
 
 <a name="compound_assignment"></a>
 ## Compound assignment
