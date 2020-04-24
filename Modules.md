@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Module export list](#export)
 * [Importing modules](#importing_modules)
+* [Foreign modules](#foreign_modules)
 * [Modules as first class values](#modules_as_first_class_values)
 * [Type members](#members)
     * [Operators](#operators)
@@ -108,6 +109,17 @@ If a module name or a directory name contains dots (`.`), you can put the whole 
 ```swift
 import "directory"."module.name.with.dots"
 ```
+
+<a name="foreign_modules"></a>
+## Foreign modules
+
+Dy can consume modules written in any .NET language and compiled into a DLL. In order to import such a module you have to specify a name of a DLL (without extension) where a module is located, e.g.:
+
+```swift
+import Math("Dyalect.Library")
+```
+
+A name of a DLL is a string which is place inside parens. Dyalect will look for this DLL using exactly the same <a href="#lookup">lookup algorithm</a> as for regular modules.
 
 <a name="modules_as_first_class_values"></a>
 ## Modules as first class values
