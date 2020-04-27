@@ -136,7 +136,7 @@ It is also possible to do pattern matching inside `for` loop. If a match fails i
 
 ```swift
 for (1, x) in [(1, 2), (2, 'F'), (3, 'S'), (1, 3), (1, 4), (1.01, true)] {
-    print(x, terminator: " ")
+    print(x, terminator = " ")
 }
 ```
 
@@ -161,7 +161,7 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Bool                |`true`              |Matches a boolean value.                                                |
 |Fixed sequence      |`(1, 2, 3)`         |Matches any collection of the specified length.                         |
 |Variable sequence   |`[1, 2, 3]`         |Matches any collection which length is >= number of elements in pattern. |
-|Field               |`x: var1`           |Matches a value with the specified field and binds a field value to a vriable.|
+|Field               |`(x = var1,)`       |Matches a value with the specified field or fields and binds a field value to a variable.|
 |Range               |`1..10`             |Matches if a value falls into the specified range.                      |
 |Method check        |`.iter?`            |Matches if a value has a specified method.                              |
 |Constructor check   |`Array(x, y, z)`    |Matches if a value has a given constructor (and, optionally, a set of provided values.)|

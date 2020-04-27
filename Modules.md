@@ -153,11 +153,11 @@ The following function would work for both tuples and modules:
 import foo
 
 func run(obj, arg) {
-    obj.doubleMe(arg)
+    obj:doubleMe(arg)
 }
 
 run(foo, 21) //Still 42
-var t = (doubleMe: x => x)
+var t = (doubleMe = x => x)
 foo(t, 21) //Evaluates to 21
 ```
 
@@ -168,7 +168,7 @@ import foo
 var x = 21
 
 match foo {
-    doubleMe: fn => fn(x) //And still 42
+    (doubleMe = fn,) => fn(x) //And still 42
 }
 ```
 

@@ -3,6 +3,7 @@
 * [Logical](#logical)
 * [Assignment](#assignment)
 * [Compound assignment](#compound_assignment)
+* [Method and field access](#access)
 * [Operator nameof](#nameof)
 * [Operator new](#new)
 * [Operator valueof](#valueof)
@@ -90,6 +91,23 @@ A compound assignment operator executes an operation (with the variable on the l
 * Subtract and assign (-=)
 * Null-coalescing assignment (??=)
 
+<a name="access"></a>
+## Method and field access
+
+Dyalect has two operators (which are in fact a part of the language syntax) - _method access_ and _field access_. Method access operator is represented by a to (`.`) symbol and is used to invoke methods associated with types, e.g.:
+
+```swift
+var x = 12
+var xStr = x.toString()
+```
+
+Field access operator is a shortcut for an indexer, which can be used in cases when an index is a solid string, e.g.:
+
+```swift
+var xs = (name = "John", surname = "Doe")
+xs:name //the same as xs["name"]
+```
+
 <a name="nameof"></a>
 ## Operator nameof
 `nameof` is a compiler defined function that is executed in compile time and returns a "name" of a given expression. For example, if its argument is a varaible it returns a name of this variable; if it is a member access expession it returns a name of accessed member, etc.
@@ -113,7 +131,7 @@ nameof(foo.toString) //returns "toString"
 An operator `?` can be used to test whether an object has a given method. For example, this code:
 
 ```swift
-"string".len?
+"string".clone?
 ```
 
 evaluates to `true`, because string has a `len` method. However this code:
@@ -204,3 +222,5 @@ static func Point.Point(x, y) { } //Constructor
 func Point.get(index) { } //Support read operations
 func Point.get(index, value) { } //Support write operations
 ```
+
+_Method access_ and _field access_ operators do not bound to methods (they are a part of Dyalect syntax) and cannot be overriden.

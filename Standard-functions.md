@@ -19,7 +19,7 @@ print(args..., separator = ",", terminator = "\n")
 
 ```swift
 func runJob(id, mode, data) {
-    print(id, mode, data, separator: ";");
+    print(id, mode, data, separator = ";");
     //run some job
 }
 ```
@@ -129,7 +129,7 @@ eval(source, args)
 Evaluates a given expression using a tuple `args` with arguments.
 
 ```swift
-var z = eval("x + y", (x: 2, y: 3) )
+var z = eval("x + y", (x = 2, y = 3) )
 print(z)
 ```
 

@@ -26,8 +26,8 @@ var xx = (42,)
 Every element in tuple can have an optional label:
 
 ```swift
-var point = (x: 14, y: 34)
-var person = (name: "John", age: 18, gender: "Male")
+var point = (x = 14, y = 34)
+var person = (name = "John", age = 18, gender = "Male")
 ```
 
 An element of a tuple can be accessed through an indexer - either by index or by name:
@@ -46,11 +46,11 @@ if person.len() >= 3 {
 }
 ```
 
-It is also possible to access named elements of a tuple using a "member access" syntax, e.g.:
+It is also possible to access named elements of a tuple using a _field access_ syntax, e.g.:
 
 ```swift
-var name = person.name
-var age = person.age
+var name = person:name
+var age = person:age
 ```
 
 Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax:
@@ -164,9 +164,9 @@ keys()
 ```
 Returns all the keys (or labels) in a tuple if any, e.g.:
 ```swift
-var point = (x: 1, 2, z: 3)
+var point = (x = 1, 2, z = 3)
 for x in point.keys() {
-    print(x, terminator: " ")
+    print(x, terminator = " ")
 }
 ```
 outputs: `x z`.
@@ -186,8 +186,8 @@ If `comparator` is not provided, a default sorting algorithm is used (it assumes
 Tuples support sorting for both regular and tagged values, e.g.:
 
 ```swift
-var xs = (y: 2, x: 1)
-var ys = xs.sort((x,y) => x - y) //ys is (x: 1, y: 2)
+var xs = (y = 2, x = 1)
+var ys = xs.sort((x,y) => x - y) //ys is (x = 1, y = 2)
 ```
 
 <a name="iter"></a>
