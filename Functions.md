@@ -8,7 +8,7 @@
 * [Variadic functions](#variadic_functions)
 * [Named arguments](#named_arguments)
 * [Optional parameters](#optional_parameters)
-* [Methods](#methods)
+* [Methods and fields](#methods)
 * [Operators](#operators)
 * [Static methods](#static_methods)
 * [Auto methods](#auto)
@@ -470,7 +470,7 @@ fun(13, 14) //Evaluates to "result: 27"
 #### name
 
 ```swift
-obj.name
+obj:name
 ```
 
 Returns a name of a function.
