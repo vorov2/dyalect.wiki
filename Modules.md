@@ -94,20 +94,20 @@ Additionally Dyalect would read `DYALECT_LIBS` environment variable and parse ou
 It is also possible to specify a local path to the module in the following manner:
 
 ```swift
-import collections.queue
+import collections/queue
 ```
 
 In the example above Dyalect would look for a module `queue` in a local folder `collections`. (A name of the module would still be `queue`). In a case if you have name conflicts you can use module aliases in the following manner:
 
 ```swift
-import collections.queue
-import communations.queue comqueue
+import collections/queue
+import communations/queue comqueue
 ```
 
-If a module name or a directory name contains dots (`.`), you can put the whole name into double quotes:
+If a module name or a directory name contains dots (`.`) or other non-identifier symbols, you can put the whole name into double quotes:
 
 ```swift
-import "directory"."module.name.with.dots"
+import "directory"/"module.name.with.dots"
 ```
 
 <a name="foreign_modules"></a>
