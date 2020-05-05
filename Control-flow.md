@@ -163,7 +163,7 @@ do {
 ```swift
 var xs = [1,2,3,4,5]
 for x in xs {
-    print(x, terminator: " ")
+    print(x, terminator = " ")
 }
 ```
 
@@ -178,7 +178,7 @@ func it() {
 }
 
 for x in it() {
-    print(x, terminator: " ")
+    print(x, terminator = " ")
 }
 ```
 
@@ -212,7 +212,7 @@ for x in [1..10] {
 
 ```swift
 for (x, 1) in [(1, 1), (1, 2), (2, 1)] {
-    print(x, terminator: " ")
+    print(x, terminator = " ")
 }
 ```
 
