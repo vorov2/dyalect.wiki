@@ -32,7 +32,7 @@ an end of file).
 <a name="warning"></a>
 ## #warning
 
-Allows to disable/enabled generation of specific warning, or to 
+Allows to disable/enable generation of specific warnings, or to 
 generate a custom warning. Here is a list of all warnings with codes:
 
 | Code | Description |
@@ -48,7 +48,7 @@ generate a custom warning. Here is a list of all warnings with codes:
 #warning disable <warning number>
 ```
 
-Disables generation of warning starting from the current line and
+Disables generation of a warning starting from the current line and
 either to the end of file or until an `enable` directive is met.
 
 Example:
@@ -63,8 +63,7 @@ Example:
 #warning enable <warning number>
 ```
 
-Enables a previously disabled warning (either by `#warning` directive or directly through command line). Bear in mind, that if all warnings
-are disabled through `-nowarn` switch than this directive has no
+Enables a previously disabled warning (either by `#warning disable` directive or directly through command line). Bear in mind, that if all warnings are disabled through a `-nowarn` switch than this directive has no
 effect.
 
 Example:
