@@ -58,10 +58,19 @@ xs[-3] //returns first element of an array
 ### Operators
 
 Arrays support the following standard operators:
-* `+` (add): concatenates two arrays
+* `+` (add): concatenates two arrays (or an array and any enumerable sequence)
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
+
+A `+` operator can be used to concatenate arrays as well as arrays with other enumerables, e.g.:
+
+```swift
+var xs = [1,2,3]
+xs + [4,5,6] //equals [1,2,3,4,5,6]
+xs + {1,2,3} //equals [1,2,3,1,2,3]
+xs + "abc"   //equals [1,2,3,'a','b','c']
+```
 
 Bear in mind that arrays are always compared by reference, e.g.:
 
