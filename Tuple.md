@@ -266,6 +266,16 @@ Tuple.sort(tuple, comparator = nil)
 
 A static equivalent of an instance [sort](#sort) method.
 
+<a name="concat"></a>
+#### concat
+```swift
+Tuple.concat(values...)
+```
+Concatenates several tuples (or enumerables of other type) into a single tuple:
+```swift
+Tuple.concat((1,2,3), "abc") //evaluates to (1, 2, 3, 'a', 'b', 'c')
+```
+
 <a name="cons"></a>
 ### Constructors
 
