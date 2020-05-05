@@ -11,7 +11,7 @@
 <a name="overview"></a>
 ## Overview
 
-There are several methods that are universally supported by all data types in Dyalect. It means that any Dyalect type, including user type, automatically provides a default implementation of such a method. 
+There are several methods that are universally supported by all data types in Dyalect. It means that any Dyalect type, including user types, automatically provides a default implementation of such a method. Most of these methods can be overriden by specific types, byt some of them (e.g. `has` and `getType`) has a universal generic implementation and can't be overriden.
 
 This article contains a short discussion of these methods.
 
@@ -25,7 +25,7 @@ This article contains a short discussion of these methods.
 op_eq(other)
 ```
 
-The method `op_eq` is used to test if a given value equals another value. It has a default implementation (reference comparison) for all objects. However this implementation might be override. For example, tuples support structured equality. The same stays true for all primitive immutable type. E.g. `42 == 42` evaluates to `true`, however `[42] == [42]` (array comparison) evaluates to `false`.
+The method `op_eq` is used to test if a given value equals another value. It has a default implementation (reference comparison) for all objects. However this implementation might be overriden. For example, tuples support structured equality. The same stays true for all primitive immutable type. E.g. `42 == 42` evaluates to `true`, however `[42] == [42]` (array comparison) evaluates to `false`.
 
 Normally `op_eq` method is not called directly but invoked using an infix operator, e.g. `x.op_eq(y)` is equivalent to `x == y`.
 
@@ -45,7 +45,7 @@ The method `op_neq` is used to test if a given value is not equal to another val
 op_not()
 ```
 
-The method `op_not` is used to inverse a value, e.g. if a value equals `true` than this method returns `false` and vice verse. For types other than booleans it does an implicit conversion to boolean. Basically any value except `false`, empty string, zero and `nil` is converted to `true`.
+The method `op_not` is used to inverse a value, e.g. if a value equals `true`, this method returns `false` and vice verse. For types other than booleans it does an implicit conversion to a boolean. Basically any value except `false`, empty string, zero and `nil` is converted to `true`.
 
 Normally `op_not` method is not called directly but invoked using a prefix operator, e.g. `x.op_not()` is equivalent to `!x`.
 
@@ -67,7 +67,7 @@ This method doesn't convert an object to a string, but returns a string represen
 clone()
 ```
 
-`clone` is a method without arguments which returns a copy of an object. A default behavior (which may be overriden by a specific type) is to return a shallow copy.
+`clone` is a method without arguments that returns a copy of an object. A default behavior (which may be overriden by a specific type) is to return a shallow copy.
 
 Immutable types (such as `Integer`, `Float`, `String` and `Char`) return themselves. Other built-in types (e.g. `Array`, `Tuple`, etc.) return a shallow copy.
 
