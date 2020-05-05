@@ -43,7 +43,7 @@ doubleMe(21) //Evaluates to 42
 or you can fully qualify it like so:
 
 ```swift
-foo.doubleMe(21) //The same result
+foo:doubleMe(21) //The same result
 ```
 
 The latter approach is useful if you have a local function with the same name.
@@ -52,7 +52,7 @@ You can also give an alias to a module in the following manner:
 
 ```swift
 import foo bar
-bar.doubleMe(21)
+bar:doubleMe(21)
 ```
 
 <a name="export"></a>
@@ -140,7 +140,7 @@ may result in an incorrect behavior.
 
 Modules in Dyalect are first class values - it means that you can treat them like any other values in Dyalect, pass to functions and so on.
 
-Module can also pretend tuples - you can use an indexer to obtain a modules member, e.g.:
+Modules can be treated as tuples - you can use an indexer to obtain a modules member, e.g.:
 
 ```swift
 import foo
@@ -181,6 +181,7 @@ match foo {
 * `==` (equals): returns `false` for all arguments except `nil`
 * `!=` (not equals): returns `true` for all arguments except `nil`
 * `!` (not): always returns `true`
+* `[]` (get and set): used to implement indexing and support for field access (`:`) operator
 
 <a name="methods"></a>
 ### Methods
