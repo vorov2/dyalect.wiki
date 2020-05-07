@@ -11,7 +11,7 @@
 * [Methods and fields](#methods)
 * [Operators](#operators)
 * [Static methods](#static_methods)
-* [Type members](#members)
+* [Function as a data type](#members)
     * [Operators](#operators)
     * [Methods](#mmethods)
     * [Static methods](#static_methods)
