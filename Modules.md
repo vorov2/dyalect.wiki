@@ -173,7 +173,7 @@ match foo {
 ```
 
 <a name="members"></a>
-## Type members
+## Module as a data type
 
 <a name="operators"></a>
 ### Operators
