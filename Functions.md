@@ -413,7 +413,7 @@ var y = Foo(2) //The same as above
 This trick works only for static methods and is usually used to implement type constructors (see [Custom types](Custom-types) for more details).
 
 <a name="members"></a>
-## Type members
+## Function as a data type
 
 <a name="operators"></a>
 ### Supported operators
