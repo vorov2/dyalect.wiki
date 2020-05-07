@@ -11,7 +11,6 @@
 * [Methods and fields](#methods)
 * [Operators](#operators)
 * [Static methods](#static_methods)
-* [Auto methods](#auto)
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#mmethods)
@@ -412,26 +411,6 @@ var y = Foo(2) //The same as above
 ```
 
 This trick works only for static methods and is usually used to implement type constructors (see [Custom types](Custom-types) for more details).
-
-<a name="auto"></a>
-## Auto methods
-
-Methods (both instance and static) can be declared using a special `auto` modifier:
-
-```swift
-auto func Integer.double() {
-    this + this
-}
-```
-
-An auto method is automatically invoked when you reference it by its name, e.g. in order to call a method above you should simple write:
-
-```swift
-var x = 12 //An integer
-12.double //Evaluates to 24
-```
-
-Auto methods can be used to implement accessors to the private data and to support behavior similar to properties in some programming languages.
 
 <a name="members"></a>
 ## Type members
