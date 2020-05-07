@@ -2,8 +2,8 @@
 * [Module export list](#export)
 * [Importing modules](#importing_modules)
 * [Foreign modules](#foreign_modules)
-* [Modules as first class values](#modules_as_first_class_values)
-* [Type members](#members)
+* [Module as a first class value](#modules_as_first_class_values)
+* [Module as a data type](#members)
     * [Operators](#operators)
     * [Constructors](#cons)
 
