@@ -58,23 +58,32 @@ bar:doubleMe(21)
 <a name="export"></a>
 ## Module export list
 
-Export list is a list of functions that are exported by a module and is therefore available for other modules to use. By default all global functions are included in export list, e.g.:
+Export list is a list of functions and constants that are exported by a module and are available for other modules to use. By default all global functions and all global constants are included in export list, e.g.:
 
 ```swift
+const pi = 3.14 //Included in export list
+
 func id(x) { //Included in export list
     x
 }
 
-var x = 42 //Variables are not included in export list
+var x = 42 //Regular variables are not included in export list
 ```
 
-If you don't want to include a particular function to a module export list use a `private` modifier like so:
+Variables are treated differently. Mutable variables (declared using `var` keyword) are never included in the module export list. Constants (declared using `const` keyword) are included by default.
+
+In order to keep constants and functions away from module export list you can use a special `private` block, e.g.:
 
 ```swift
-private func id(x) {
-    x
+private {
+    const pi = 3.14
+    func id(x) {
+        x
+    }
 }
 ```
+
+As you can see from the example above `private` block works for both functions and variables.
 
 <a name="lookup"></a>
 ## Module lookup
