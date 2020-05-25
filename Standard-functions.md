@@ -4,6 +4,9 @@
 * [parse](#parse)
 * [rnd](#rnd)
 * [round](#round)
+* [min](#min)
+* [max](#max)
+* [sign](#sign)
 * [current](#current)
 * [caller](#caller)
 * [eval](#eval)
@@ -68,7 +71,7 @@ rnd(max = 2147483647, min = 0, seed = nil)
 
 ```swift
 rnd() //generates random number with default settings
-rnd(min: -30, max: 30) //generates random number with explicit bounds
+rnd(min = -30, max = 30) //generates random number with explicit bounds
 ```
 
 <a name="round"></a>
@@ -86,6 +89,30 @@ round(42.12345) //Evaluates to 42.12
 
 round(42.12345, 4) //Evaluates to 42.1234
 ```
+
+<a name="min"></a>
+## min
+```swift
+min(x, y)
+```
+
+Returns the smaller of two numbers.
+
+<a name="max"></a>
+## max
+```swift
+max(x, y)
+```
+
+Returns the larger of two numbers.
+
+<a name="sign"></a>
+## sign
+```swift
+sign(x)
+```
+
+Returns an integer that indicates the sign of a number, e.g. `1` for a positive number, `-1` for a negative number and `0` for zero.
 
 <a name="current"></a>
 ## current
