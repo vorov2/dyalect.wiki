@@ -220,7 +220,7 @@ type Point
 
 static func Point.Point(x, y) { } //Constructor
 func Point.get(index) { } //Support read operations
-func Point.get(index, value) { } //Support write operations
+func Point.set(index, value) { } //Support write operations
 ```
 
 _Method access_ and _field access_ operators do not bound to methods (they are a part of Dyalect syntax) and cannot be overriden.
