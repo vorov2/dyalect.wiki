@@ -60,11 +60,12 @@ Float supports the following standard operators:
 #### to
 
 ```swift
-to(value)
+to(max, step)
 ```
 Returns an iterator to the specified value:
 ```swift
 var xs = 2.1.to(5.1) //returns an iterator with values 2.1, 3.1, 4.1, 5.1
+var ys = 0.2.to(0.4,0.05) //returns 0.2, 0.25, 0.3, 0.35, 0.39999999999999997
 ```
 This method is used to implement ranges, e.g. `2.1..5.1` is completely equivalent to `2.1.to(5.1)`.
 <a name="isNaN"></a>
