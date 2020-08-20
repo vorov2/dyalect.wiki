@@ -110,39 +110,39 @@ In the example above Dyalect would look for a module `queue` in a local folder `
 
 ```swift
 import collections/queue
-import communations/queue comqueue
+import comqueue = communations/queue
 ```
 
-If a module name or a directory name contains dots (`.`) or other non-identifier symbols, you can put the whole name into double quotes:
+If a module name or a directory name contains symbols other than alphanumerics, `_` (underscore) or `.` (dot) (`.`), you can put the whole name into double quotes:
 
 ```swift
-import "directory"/"module.name.with.dots"
+import "$directory"/"$module"
 ```
 
 <a name="foreign_modules"></a>
 ## Foreign modules
 
-Dy can consume modules written in any .NET language and compiled into a DLL. In order to import such a module you have to specify a name of a DLL (without extension) where a module is located, e.g.:
+Dy can consume modules written in any .NET language and compiled into a DLL. In order to import such a module you have to specify a name of a DLL (always with an extension) as a part of a module path, e.g.:
 
 ```swift
-import Math("Dyalect.Library")
+import libs/math.dll/math
 ```
 
-A name of a DLL is a string which is place inside parens. Dyalect will look for this DLL using exactly the same <a href="#lookup">lookup algorithm</a> as for regular modules.
+In the example above Dy will load a module `math` from a DLL `math.dll` located in a directory `libs`. Note that a `.dll` part is mandatory!
 
-If you want to reference a module from a Dyalect standard library (`Dyalect.Library`) you can use a shortcut syntax:
+Dyalect will look for the DLL using exactly the same <a href="#lookup">lookup algorithm</a> as for regular modules.
+
+If you want to reference a module from a Dyalect standard library you can write an import in the following manner:
 
 ```swift
-import Math(std)
+import Dyalect.Library.dll/math
 ```
 
-Bear in mind that is prohibited to use `std` as a custom module name, e.g. the following:
+However it is possible to omit the DLL part for the standard modules:
 
 ```swift
-import MyCustomModule("std")
+import math
 ```
-
-may result in an incorrect behavior.
 
 <a name="modules_as_first_class_values"></a>
 ## Modules as first class values
