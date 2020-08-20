@@ -51,7 +51,7 @@ The latter approach is useful if you have a local function with the same name.
 You can also give an alias to a module in the following manner:
 
 ```swift
-import foo bar
+import bar = foo
 bar:doubleMe(21)
 ```
 
