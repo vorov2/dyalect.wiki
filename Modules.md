@@ -20,7 +20,7 @@ Modules in Dyalect is a main vehicle for code reuse and component oriented progr
 You can import a module in your program using `import` directive like so:
 
 
-```swift
+```
 import foo
 ```
 
@@ -28,7 +28,7 @@ A module import should always be a top level directive. Once you have imported a
 
 For example, you can a `foo.dya` file with the following code:
 
-```swift
+```
 func doubleMe(x) {
     x + x
 }
@@ -36,13 +36,13 @@ func doubleMe(x) {
 
 Once you have imported this module using the `import` directive above you can call `doubleMe` function like so:
 
-```swift
+```
 doubleMe(21) //Evaluates to 42
 ```
 
 or you can fully qualify it like so:
 
-```swift
+```
 foo:doubleMe(21) //The same result
 ```
 
@@ -50,7 +50,7 @@ The latter approach is useful if you have a local function with the same name.
 
 You can also give an alias to a module in the following manner:
 
-```swift
+```
 import bar = foo
 bar:doubleMe(21)
 ```
@@ -60,7 +60,7 @@ bar:doubleMe(21)
 
 Export list is a list of functions and constants that are exported by a module and are available for other modules to use. By default all global functions and all global constants are included in export list, e.g.:
 
-```swift
+```
 const pi = 3.14 //Included in export list
 
 func id(x) { //Included in export list
@@ -74,7 +74,7 @@ Variables are treated differently. Mutable variables (declared using `var` keywo
 
 In order to keep constants and functions away from module export list you can use a special `private` block, e.g.:
 
-```swift
+```
 private {
     const pi = 3.14
     func id(x) {
@@ -102,20 +102,20 @@ Additionally Dyalect would read `DYALECT_LIBS` environment variable and parse ou
 
 It is also possible to specify a local path to the module in the following manner:
 
-```swift
+```
 import collections/queue
 ```
 
 In the example above Dyalect would look for a module `queue` in a local folder `collections`. (A name of the module would still be `queue`). In a case if you have name conflicts you can use module aliases in the following manner:
 
-```swift
+```
 import collections/queue
 import comqueue = communations/queue
 ```
 
 If a module name or a directory name contains symbols other than alphanumerics, `_` (underscore) or `.` (dot) (`.`), you can put the whole name into double quotes:
 
-```swift
+```
 import "$directory"/"$module"
 ```
 
@@ -124,7 +124,7 @@ import "$directory"/"$module"
 
 Dy can consume modules written in any .NET language and compiled into a DLL. In order to import such a module you have to specify a name of a DLL (always with an extension) as a part of a module path, e.g.:
 
-```swift
+```
 import libs/math.dll/math
 ```
 
@@ -134,13 +134,13 @@ Dyalect will look for the DLL using exactly the same <a href="#lookup">lookup al
 
 If you want to reference a module from a Dyalect standard library you can write an import in the following manner:
 
-```swift
+```
 import Dyalect.Library.dll/math
 ```
 
 However it is possible to omit the DLL part for the standard modules:
 
-```swift
+```
 import math
 ```
 
@@ -151,14 +151,14 @@ Modules in Dyalect are first class values - it means that you can treat them lik
 
 Modules can be treated as tuples - you can use an indexer to obtain a modules member, e.g.:
 
-```swift
+```
 import foo
 foo["doubleMe"](21) //Still evaluates to 42
 ```
 
 The following function would work for both tuples and modules:
 
-```swift
+```
 import foo
 
 func run(obj, arg) {
@@ -172,7 +172,7 @@ foo(t, 21) //Evaluates to 21
 
 It is also possible to calculate a number of public members of a module using a built-in `len` method. As a result you can pattern match module like a tuple:
 
-```swift
+```
 import foo
 var x = 21
 
@@ -195,7 +195,7 @@ match foo {
 <a name="methods"></a>
 ### Methods
 
-```swift
+```
 len()
 ```
 
@@ -207,7 +207,7 @@ Returns a number of public members in a module.
 <a name="Module"></a>
 #### Module
 
-```swift
+```
 Module() //or Module.Module()
 ```
 A default constructor, returns an instance of an executing module.
