@@ -54,11 +54,12 @@ Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates
 #### to
 
 ```swift
-to(value)
+to(max, step = 1)
 ```
 Returns an iterator to the specified value:
 ```swift
 var xs = 'a'.to('d') //returns an iterator: 'a', 'b', 'c', 'd'
+var ys = 'a'.to('f', 2) //returns an iterator: 'a', 'c', 'e'
 ```
 This method is used to implement ranges, e.g. `'a'..'d'` is completely equivalent to `'a'.to('d')`.
 
