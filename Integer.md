@@ -50,11 +50,12 @@ Integer supports the following standard operators:
 #### to
 
 ```swift
-to(value)
+to(max, step = 1)
 ```
 Returns an iterator to the specified value:
 ```swift
 var xs = 2.to(5) //returns an iterator with values 2, 3, 4, 5
+var xs = 2.to(10, 2) //returns an iterator with values 2, 4, 6, 8, 10
 ```
 This method is used to implement ranges, e.g. `2..5` is completely equivalent to `2.to(5)`.
 
