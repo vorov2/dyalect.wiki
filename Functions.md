@@ -88,13 +88,19 @@ import foo
 foo.id(42) //Evaluates to 42
 ```
 
-However it is not always a desired behavior. If you don't want to expose your global function to the other modules you can a `private` modifier like so:
+However it is not always a desired behavior. If you don't want to expose your global function to the other modules you can use a `private` block like so:
 
 ```swift
-private func id(x) {
+private {
+
+func id(x) {
     x
 }
+
+}
 ```
+
+`private` blocks can contain multiple functions and/or variables.
 
 <a name="functions_as_first_class_values"></a>
 ## Functions as first class values
