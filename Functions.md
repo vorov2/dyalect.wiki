@@ -92,11 +92,9 @@ However it is not always a desired behavior. If you don't want to expose your gl
 
 ```swift
 private {
-
-func id(x) {
-    x
-}
-
+    func id(x) {
+        x
+    }
 }
 ```
 
