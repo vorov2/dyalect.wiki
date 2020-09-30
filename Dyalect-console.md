@@ -8,12 +8,11 @@
 Dyalect console (or `dya`) is a cross-platform command line utility
 that can be used as an interactive environment and as an interface
 to Dyalect compiler/interpreter. Dya supports command line switches
-and commands which can be executed directly in interactive
+and commands which can be executed directly in an interactive
 environment.
 
-When lunch Dya without any arguments it starts in an interactive 
-mode in which you can execute chunks of code and write your
-program step by step:
+When you lunch Dya without arguments it starts in an interactive 
+mode and you can write your program step by step:
 
 ```
 dy>var x = 2
@@ -30,7 +29,7 @@ Dya can restore its state after compilation or runtime errors:
 dy>x / z
 <stdio>(1,5): Error Dy203: Variable "z" is not declared.
 
-dy>var z = 0
+dy>var z = 4
 
 dy>x / z
 Runtime exception Dy607: Division by zero.
@@ -38,7 +37,7 @@ Stack trace:
         at <global> in <stdio>, line 1, column 3
 
 dy>x * z
-0 :: Integer
+8 :: Integer
 ```
 
 <a name="imode"></a>
@@ -72,7 +71,7 @@ Command line mode support the following switches:
 
 |Switch        | Description |
 |--------------|--------------|
-|[default]     | A full path to the .dy file which should be executed, tested or compiled (or to the directory with files). Several files or directories can be specified. Specifies an output directory (e.g. for a compiled file).
+|[default]     | A full path to the .dy file which should be executed, tested or compiled (or to the directory with script files). Several files or directories can be specified.
 |-out          | Specifies an output directory (for a compiled file)
 |-c, -compile  | Compiles all provided files. By default an object file is placed in the same directory as compiled file (with a `.dyo` extension). In order to change an output directory, use `-out` switch.
 |-debug        | Compile in a debug mode.
