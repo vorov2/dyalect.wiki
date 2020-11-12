@@ -29,7 +29,7 @@ Dya can restore its state after compilation or runtime errors:
 dy>x / z
 <stdio>(1,5): Error Dy203: Variable "z" is not declared.
 
-dy>var z = 4
+dy>var z = 0
 
 dy>x / z
 Runtime exception Dy607: Division by zero.
@@ -37,7 +37,7 @@ Stack trace:
         at <global> in <stdio>, line 1, column 3
 
 dy>x * z
-8 :: Integer
+0 :: Integer
 ```
 
 <a name="imode"></a>
