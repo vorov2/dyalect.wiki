@@ -280,7 +280,7 @@ func takeArgs(args...) {
 }
 
 takeArgs(1, 2, 3) //A typical call, returns 3
-takeArgs(args: [1,2,3]) //Also works, returns 3 as well
+takeArgs(args = [1,2,3]) //Also works, returns 3 as well
 takeArgs([1,2,3]) //Returns 1
 ```
 
@@ -293,19 +293,19 @@ A typical way to pass arguments to a function is to place them in order, e.g.:
 func triple(x, y, z) {
     (x, y, z)
 }
-triple(1,2,3) //evaluates to (x: 1, y: 2, z: 3)
+triple(1,2,3) //evaluates to (x = 1, y = 2, z = 3)
 ```
 
 Such a way of passing arguments is called _positional_. Dy also supports passing arguments by their names (in this case an order of arguments is not important):
 
 ```swift
-triple(z: 3, y: 2, x: 1) //evaluates to (x: 1, y: 2, z: 3)
+triple(z = 3, y = 2, x = 1) //evaluates to (x = 1, y = 2, z = 3)
 ```
 
 It is possible to mix named and positional arguments:
 
 ```swift
-triple(y: 2, x: 1, 3) //evaluates to (x: 1, y: 2, z: 3)
+triple(y = 2, x = 1, 3) //evaluates to (x = 1, y = 2, z = 3)
 ```
 
 <a name="optional_parameters"></a>
@@ -339,7 +339,7 @@ In this case, when optional parameters are placed after three dots, they would o
 
 ```swift
 print(1, 2, 3) //separator and terminator have their default values
-print(1, 2, 3, terminator: ".") //terminator is ".", separator - default
+print(1, 2, 3, terminator = ".") //terminator is ".", separator - default
 ```
 
 <a name="methods"></a>
@@ -400,7 +400,7 @@ Static methods are called against a type and not an instance. As a result static
 Static methods are useful for construction of object instances. For example, this is how you can create an empty array using a static method:
 
 ```swift
-var xs = Array.empty(3, default: 0) //Evaluates to [0, 0, 0]
+var xs = Array.empty(3, default = 0) //Evaluates to [0, 0, 0]
 ```
 
 If a static method has the same name as the type it can be called using a shortcut syntax like so:
@@ -445,7 +445,7 @@ func sum(x, y) {
 func fmt(res) {
     "result: \(res)"
 }
-const fun = sum.compose(with: fmt)
+const fun = sum.compose(with = fmt)
 fun(13, 14) //Evaluates to "result: 27"
 ```
 
