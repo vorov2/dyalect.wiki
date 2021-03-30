@@ -191,8 +191,8 @@ The code above would successfully match and evaluate to `3`.
 A _field pattern_ would match any entity with the specified field and do the binding to a specified variable. You can combine several field patterns in the following manner:
 
 ```swift
-match (x: 1, y: 2) {
-    (x: xVar, y: yVar) => xVar = yVar
+match (x = 1, y = 2) {
+    (x = xVar, y = yVar) => xVar = yVar
 }
 ```
 
