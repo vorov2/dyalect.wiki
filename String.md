@@ -240,7 +240,7 @@ Returns a new string that right-aligns the characters by padding them on the lef
 
 ```swift
 var str = "12"
-str.padLeft(to: 5, with: '0') //Evaluates to "00012"
+str.padLeft(to = 5, with = '0') //Evaluates to "00012"
 ```
 
 <a name="padRight"></a>
@@ -262,7 +262,7 @@ replace(value, with, ignoreCase = false)
 Replaces a given `value` with a new value. The first two arguments can be either strings or characters (otherwise a type error is generated). An `ignoreCase` arguments determines whether character casing should be ignored (not ignored by default):
 
 ```swift
-"foobar".replace(value: "FOO", with: "ZOO", ignoreCase: true) //Evaluates to "ZOObar"
+"foobar".replace(value = "FOO", with = "ZOO", ignoreCase = true) //Evaluates to "ZOObar"
 ```
 
 <a name="reverse"></a>
@@ -309,7 +309,7 @@ String.join(values..., separator = ",")
 ```
 Concatenates all the elements to a string, using a specified separator between each element. A `","` is used as a default separator:
 ```swift
-String.join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"
+String.join(1, 2, 3, separator = ";") //Evaluates to "1;2;3"
 ```
 
 <a name="repeat"></a>
