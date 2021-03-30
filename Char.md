@@ -54,7 +54,7 @@ Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates
 #### to
 
 ```swift
-to(max, step = 1)
+to(end, step = 1)
 ```
 Returns an iterator to the specified value:
 ```swift
