@@ -14,7 +14,7 @@ Maps can be created using a constructor, e.g.
 
 ```swift
 var m1 = Map() //An empty map
-var m2 = Map.fromTuple( (x: 1, y: 2 ) ) //Map initialized from a tuple
+var m2 = Map.fromTuple( (x = 1, y = 2 ) ) //Map initialized from a tuple
 ```
 
 Keys in maps can be of any type including [custom types](Custom-types).
@@ -42,8 +42,8 @@ Arrays support the following standard operators:
 Bear in mind that maps are always compared by reference, e.g.:
 
 ```swift
-var xs = Map.fromTuple((x: 1, y: 2))
-var ys = Map.fromTuple((x: 1, y: 2))
+var xs = Map.fromTuple((x = 1, y = 2))
+var ys = Map.fromTuple((x = 1, y = 2))
 xs == ys //evaluates to false
 ```
 
@@ -119,7 +119,7 @@ iter()
 Returns an instance of an `Iterator` that can be used to loop through the elements of a map. Each element is represented by a tuple with two values labeled as `"key"` and `"value"`. For example, the following code:
 
 ```swift
-var map = Map.fromTuple( (x:1, y:2) )
+var map = Map.fromTuple( (x = 1, y = 2) )
 
 for x in map {
     print(x)
@@ -129,8 +129,8 @@ for x in map {
 outputs:
 
 ```
-(key: "x", value: 1)
-(key: "y", value: 2)
+(key = "x", value = 1)
+(key = "y", value = 2)
 ```
 
 <a name="static_methods"></a>
