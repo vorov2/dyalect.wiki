@@ -46,8 +46,8 @@ Integer supports the following standard operators:
 <a name="methods"></a>
 ### Methods
 
-<a name="to"></a>
-#### to
+<a name="range"></a>
+#### range
 
 ```swift
 range(to = nil, step = 1)
