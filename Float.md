@@ -60,7 +60,7 @@ Float supports the following standard operators:
 #### to
 
 ```swift
-to(max, step = 1.0)
+to(end, step = 1.0)
 ```
 Returns an iterator to the specified value:
 ```swift
