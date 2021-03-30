@@ -8,7 +8,7 @@ Dy supports structured exception handling which is adopted by multiple programmi
 
 ```swift
 try {
-   foo(); //A method that might throw an exception
+   foo() //A method that might throw an exception
 } catch x {
    //Exception handling logic
 }
@@ -18,7 +18,7 @@ If an exception is thrown by the code inside `try` block, a code inside `catch` 
 
 ```swift
 try {
-   foo(); //A method that might throw an exception
+   foo() //A method that might throw an exception
 } catch x {
    //Exception handling logic
 } catch y {
@@ -69,7 +69,7 @@ As it was mentioned above Dy supports pattern matching inside `catch` block. The
 
 ```swift
 try {
-   foo(); //A method that might throw an exception
+   foo() //A method that might throw an exception
 } catch {
    (name, 0x20) => "\(name): Divizion by zero.",
    (name, 0x40) => "\(name): Index out of range."
@@ -80,7 +80,7 @@ Note the absence of variable name after the `catch` keyword. Basically Dy suppor
 
 ```swift
 try {
-   foo(); //A method that might throw an exception
+   foo() //A method that might throw an exception
 } catch x { 
    //Catch would work for any exception
 }
@@ -90,7 +90,7 @@ The one with pattern matching would automatically rethrow an exception if none o
 
 ```swift
 try {
-   foo(); //A method that might throw an exception
+   foo() //A method that might throw an exception
 } catch {
    (name, 0x20) => "\(name): Divizion by zero.",
    (name, 0x40) => "\(name): Index out of range.",
