@@ -82,9 +82,9 @@ func myIterator(x, y, z) {
 }
 
 var it = myIterator(7, 13, 42)
-var x = it() //Returns (x: 20, y: 13, z: 42)
-var y = it() //Returns (x: 20, y: -29, z: 42)
-var z = it() //Returns (x: 20, y: -29, z: 840)
+var x = it() //Returns (x = 20, y = 13, z = 42)
+var y = it() //Returns (x = 20, y = -29, z = 42)
+var z = it() //Returns (x = 20, y = -29, z = 840)
 ```
 
 Of course it is not always convenient to invoke iterators like regular functions. In most cases you can use `for` loop for that:
@@ -98,9 +98,9 @@ for x in myIterator(7, 13, 42) {
 The code above would output:
 
 ```
-(x: 20, y: 13, z: 42)
-(x: 20, y: -29, z: 42)
-(x: 20, y: -29, z: 840)
+(x = 20, y = 13, z = 42)
+(x = 20, y = -29, z = 42)
+(x = 20, y = -29, z = 840)
 ```
 
 <a name="nested"></a>
