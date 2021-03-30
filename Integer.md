@@ -50,7 +50,7 @@ Integer supports the following standard operators:
 #### to
 
 ```swift
-to(max, step = 1)
+to(end, step = 1)
 ```
 Returns an iterator to the specified value:
 ```swift
