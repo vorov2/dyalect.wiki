@@ -8,7 +8,7 @@
 <a name="overview"></a>
 ## Overview
 
-Maps (also known as dictionaries) represent a colleciton of key/value pairs that are organized based on the hash code of the key.
+Maps (also known as dictionaries) represent a collection of key/value pairs that are organized based on the hash code of the key.
 
 Maps can be created using a constructor, e.g.
 
