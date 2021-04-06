@@ -62,6 +62,35 @@ It is possible to use any data type as an exception object, e.g. you can throw c
 throw ("DivideByZero" /*Exception name*/, 0x20 /*Exception code*/)
 ```
 
+You can use a `throw` statement without an expression inside a `catch` block if you want to re-throw an exception and preserve stack trace:
+
+```swift
+[01]    func failMe() {
+[02]        print("Something is going to happen...")
+[03]        throw "Exception!"
+[04]    }
+[05]    
+[06]    try {
+[07]        failMe()
+[08]    } catch e {
+[09]        print("We have caught an exception: \(e)")
+[10]        throw
+[11]    }
+```
+
+This code would have the following result:
+
+```
+Something is going to happen...
+We have caught an exception: Exception!
+Unhandled exception. Runtime exception Dy601: "Exception!"
+Stack trace:
+        at failMe() in <...>, line 3, column 5
+        at <global> in <...>, line 7, column 5
+```
+
+As you can see Dyalect have preserved the stack trace of an original exception.
+
 <a name="pattern_matching"></a>
 ## Pattern matching
 
