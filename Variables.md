@@ -80,30 +80,30 @@ func readFromFile(fileName) {
     const file = openFile(fileName)
     const txt = readAllText(file)
     //sometime later
-    file.close()
+    file.dispose()
     return txt
 }
 ```
 
-What if an exception occurs before you call `close` method? What if you simply forget to close it?
+What if an exception occurs before you call `dispose` method? What if you simply forget to close it?
 
 Dyalect offers a simple and convinient way to resolve these difficulties. A variable like the one above can be declared with the special `auto` keyword:
 
 ```swift
 func readFromFile(fileName) {
-    auto const file = openFile(fileName)
+    auto file = openFile(fileName)
     const txt = readAllText(file)
     //sometime later
     return txt
 } //a file is automatically closed right before the function returns
 ```
 
-Now run-time environment would automatically call `close` method for your object each time it encounters an end of the scope. You can even create your lexical scope with pair of curly brakets and and Dyalect would `close` the file at the closing braket:
+Now run-time environment would automatically call `dispose` method for your object each time it encounters an end of the scope. You can even create your lexical scope with pair of curly brakets and and Dyalect would `dispose` the file at the closing braket:
 
 ```swift
 func readFromFile(fileName) {
     {
-         auto const file = openFile(fileName)
+         auto file = openFile(fileName)
          const txt = readAllText(file)
     } //a file is automatically closed right here
     //sometime later
@@ -111,4 +111,6 @@ func readFromFile(fileName) {
 } 
 ```
 
-An `auto` directive is only supported for `const` declarations.
+This approach works with `return`, `yield`, `break` and `continue`. If an object is initialized through an `auto` statement its `dispose` method would be called no matter what - even if an exception is generated right after the declaration.
+
+All variables declared using `auto` are constants - you cannot modify their value at run-time.
