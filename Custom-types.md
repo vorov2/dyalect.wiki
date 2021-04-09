@@ -115,7 +115,7 @@ By default a custom type supports a limited number of standard methods, includin
 type Foo(x)
 
 func Foo.toString() {
-    "Foo is \(valueof(this)!"
+    "Foo is \(valueof(this))!"
 }
 
 var f = Foo(42) //Using default constructor
