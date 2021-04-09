@@ -134,7 +134,7 @@ Returns a reference to a caller function if any or `nil`.
 
 ```swift
 func foo() {
-    print("\(current().name) is called by \(caller().name)")
+    print("\(current():name) is called by \(caller():name)")
 }
 
 func bar() {
