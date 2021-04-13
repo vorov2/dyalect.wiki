@@ -8,7 +8,8 @@
 * [Variadic functions](#variadic_functions)
 * [Named arguments](#named_arguments)
 * [Optional parameters](#optional_parameters)
-* [Methods and fields](#methods)
+* [Methods](#methods)
+* [Callable objects](#callable)
 * [Operators](#operators)
 * [Static methods](#static_methods)
 * [Function as a data type](#members)
@@ -368,6 +369,23 @@ You can also fully qualify the name of a type (put a name of a module ahead):
 ```swift
 func moduleName.TypeName.someAction(someArg) { }
 ```
+
+<a name="callable"></a>
+## Callable objects
+
+Every object in Dy can be treated like a functor - in other words, you can invoke an objects (even one of the built-ins) exactly like a function. All you need to do is to implement special `call` method like so:
+
+```swift
+func Integer.call() {
+    this + this
+}
+
+print( 14() )
+```
+
+Now integers support invocation like functions. The code above would print to console the value `28`.
+
+A `call` method can accept any number of arguments. You can implement `call` for both standard and custom data types.
 
 <a name="operators"></a>
 ## Operators
