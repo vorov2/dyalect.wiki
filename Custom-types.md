@@ -151,3 +151,15 @@ func Foo.toInteger() {
     valueof(this)
 }
 ```
+
+Also you can add an ability to invoke your types like functions by adding a special `call` method:
+
+```swift
+func Foo.call(x, y) {
+    Foo(x + y)
+}
+
+//usage:
+var f = Foo(1)
+f = f(2, 3)
+```
