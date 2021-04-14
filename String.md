@@ -122,6 +122,14 @@ len()
 ```
 Returns a length of a string.
 
+<a name="slice"></a>
+#### slice
+
+```swift
+slice(start = 0, len = nil)
+```
+Returns a substring starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `string.len() - start`.
+
 <a name="contains"></a>
 #### contains
 
