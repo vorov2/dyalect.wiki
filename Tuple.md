@@ -166,7 +166,7 @@ xs //equals to (1,3)
 #### slice
 
 ```swift
-slice(start, len = nil)
+slice(start = 0, len = nil)
 ```
 Returns an iterator with a "slice" of a tuple starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `tuple.len() - start`.
 
