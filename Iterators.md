@@ -278,3 +278,12 @@ it //Evaluates to {1,2,3,4,5,6}
 Iterator(values...) //or Iterator.Iterator(value)
 ```
 A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `concat` method.
+
+
+<a name="range"></a>
+#### range
+```swift
+Iterator.range(from = 0, to = nil, by = 1)
+```
+
+Creates a range of values. If you don't specify `to` an infinite range is created. For more details please refer to the article about [ranges](Ranges).
