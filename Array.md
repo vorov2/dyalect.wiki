@@ -37,11 +37,6 @@ var arr = ['a'..'d'] //evaluates to ['a', 'b', 'c', 'd']
 var x = arr[0]
 var y = arr[1]
 ```
-It is also possible to obtain a "slice" of an array (see [slice](#slice) method) using range syntax:
-
-```swift
-var slice = arr[1..3]
-```
 
 Arrays support negative indices, e.g.:
 
@@ -49,6 +44,15 @@ Arrays support negative indices, e.g.:
 var xs = [1,2,3]
 xs[-1] //returns last element of an array
 xs[-3] //returns first element of an array
+```
+It is also possible to obtain a "slice" of an array (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to arrays using `toArray` method.
+
+```swift
+var xs = ['a', 'b', 'c', 'd', 'e', 'f']
+var slice1 = xs[1..3] //{'b', 'c'}
+var slice2 = xs[3..] //{'d', 'e', 'f'}
+var slice3 = xs[..2] //{'a', 'b'}
+var slice4 = xs[-2..] //{'e', 'f'}
 ```
 
 <a name="members"></a>
