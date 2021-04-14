@@ -246,7 +246,7 @@ If `comparator` is not provided, a default sorting algorithm is used (it assumes
 #### slice
 
 ```swift
-slice(start, len = nil)
+slice(start = 0, len = nil)
 ```
 Returns an iterator with a "slice" of an array starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`.
 
