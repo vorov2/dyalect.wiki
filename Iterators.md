@@ -1,4 +1,5 @@
 * [Overview](#overview)
+* [Early exit](#return)
 * [Nested iterators](#nested)
 * [Type members](#members)
     * [Operators](#operators)
@@ -102,6 +103,37 @@ The code above would output:
 (x = 20, y = -29, z = 42)
 (x = 20, y = -29, z = 840)
 ```
+
+<a name="return"></a>
+## Early exit
+It is an error to use a regular `return` statement inside iterators. If you want to break an execution of an iterator (so that it wouldn't be resumed later), you can use a special `yield break` statement:
+
+```swift
+func seq() {
+    var x = 100
+    while x > 0 {
+        yield x
+        x -= 1
+        if x == 87 {
+            yield break
+        }
+    }
+    print ("Never")
+}
+
+for x in seq() {
+    print(x)
+}
+```
+
+In the example above a user would never see a line `"Never"`. It is not possible to return a value using `yield break`, so you should use regular `yield` right before it:
+
+```swift
+yield last_value
+yield break
+```
+
+To put it simple: `yield` returns a value, and an iterator is ready to be resumes, while `yield break` doesn't return a value, and an iterator is completely terminated.
 
 <a name="nested"></a>
 ## Nested iterators
