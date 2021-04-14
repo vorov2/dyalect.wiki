@@ -193,6 +193,14 @@ len()
 ```
 Calculates a number of elements in an iterator. This method evaluates an iterator.
 
+<a name="slice"></a>
+#### slice
+
+```swift
+slice(start = 0, len = nil)
+```
+Returns an iterator with a "slice" of this iterator starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`. You can also do slicing with the range syntax, like with other types, e.g. `xs[1..3]`. However, you should bear in mind that slicing might cause the whole iterator to be evaluated. For example, a slice `xs[-1..]` which returns the last element would evaluate the whole iterator.
+
 <a name="toArray"></a>
 #### toArray
 
