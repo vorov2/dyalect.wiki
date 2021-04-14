@@ -217,6 +217,39 @@ toTuple()
 ```
 Converts an iterator to a tuple.
 
+<a name="take"></a>
+#### take
+```swift
+take(count)
+```
+
+Returns a specified number of elements from the start of a sequence.
+
+<a name="skip"></a>
+#### skip
+```swift
+skip(count)
+```
+
+Bypasses a specified number of elements and then returns a sequence with the remaining elements.
+
+<a name="first"></a>
+#### first
+```swift
+first()
+```
+
+Returns a first element from a sequence.
+
+<a name="last"></a>
+#### last
+```swift
+last()
+```
+
+Returns a last element from a sequence.
+
+
 <a name="static_methods"></a>
 ### Static methods
 
