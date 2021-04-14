@@ -53,10 +53,14 @@ var name = person:name
 var age = person:age
 ```
 
-Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax:
+Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead returns iterators with specified bounds. You can convert these iterators to tuples using `toTuple` method.
 
 ```swift
-var slice = misc[1..3]
+var xs = ('a', 'b', 'c', 'd', 'e', 'f')
+var slice1 = xs[1..3] //{'b', 'c'}
+var slice2 = xs[3..] //{'d', 'e', 'f'}
+var slice3 = xs[..2] //{'a', 'b'}
+var slice4 = xs[-2..] //{'e', 'f'}
 ```
 
 Tuples support negative indices, e.g.:
