@@ -137,7 +137,7 @@ To put it simple: `yield` returns a value, and an iterator is ready to be resume
 
 <a name="nested"></a>
 ## Nested iterators
-Iterators in Dy can be nested, also nesting is automatically resolved by the runtime environment, e.g. the following code:
+Iterators in Dy can be nested. Nesting is supported through the special `yield many` statement:
 
 ```swift
 func bar() {
@@ -150,19 +150,26 @@ func foo() {
     yield bar()
 }
 
+foo().toArray() //[1,[2,3]]
+```
+
+The code above would evaluate to an array `[1,[2,3]]`. However if you alter it like so:
+
+```swift
+func bar() {
+    yield 2
+    yield 3
+}
+
+func foo() {
+    yield 1
+    yield many bar()
+}
+
 foo().toArray() //[1,2,3]
 ```
 
-would evaluate to an array `[1,2,3]` and not an array `[1,[2,3]]`. If you want the latter you can restructure your code like so:
-
-```swift
-func foo() {
-    yield 1
-    yield [2,3]
-}
-
-foo().toArray() //[1,[2,3]]
-```
+it would generate a flat `[1,2,3]` array.
 
 <a name="members"></a>
 ## Type members
