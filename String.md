@@ -37,6 +37,23 @@ An empty string (a string of a zero length or a string that includes only white 
 "Hello" == true //evaluates to true
 ```
 
+Strings support negative indices, e.g.:
+
+```swift
+var xs = "abc"
+xs[-1] //returns last element of an array
+xs[-3] //returns first element of an array
+```
+It is also possible to obtain a "slice" of a string (see [slice](#slice) method) using range syntax. Slicing a string always create a new string:
+
+```swift
+var xs = "abcdef"
+var slice1 = xs[1..3] //"bc"
+var slice2 = xs[3..] //"def"
+var slice3 = xs[..2] //"ab"
+var slice4 = xs[-2..] //"ef"
+```
+
 <a name="interpolation"></a>
 ## String interpolation
 
