@@ -140,14 +140,14 @@ To put it simple: `yield` returns a value, and an iterator is ready to be resume
 Iterators in Dy can be nested, also nesting is automatically resolved by the runtime environment, e.g. the following code:
 
 ```swift
-func foo() {
-    yield 1
-    yield bar()
-}
-
 func bar() {
     yield 2
     yield 3
+}
+
+func foo() {
+    yield 1
+    yield bar()
 }
 
 foo().toArray() //[1,2,3]
