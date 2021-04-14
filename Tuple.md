@@ -53,6 +53,14 @@ var name = person:name
 var age = person:age
 ```
 
+Tuples support negative indices, e.g.:
+
+```swift
+var xs = (1,2,3)
+xs[-1] //returns last element
+xs[-3] //returns first element
+```
+
 Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to tuples using `toTuple` method.
 
 ```swift
@@ -61,14 +69,6 @@ var slice1 = xs[1..3] //{'b', 'c'}
 var slice2 = xs[3..] //{'d', 'e', 'f'}
 var slice3 = xs[..2] //{'a', 'b'}
 var slice4 = xs[-2..] //{'e', 'f'}
-```
-
-Tuples support negative indices, e.g.:
-
-```swift
-var xs = (1,2,3)
-xs[-1] //returns last element
-xs[-3] //returns first element
 ```
 
 <a name="members"></a>
