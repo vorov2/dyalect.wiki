@@ -53,7 +53,7 @@ var name = person:name
 var age = person:age
 ```
 
-Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead returns iterators with specified bounds. You can convert these iterators to tuples using `toTuple` method.
+Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to tuples using `toTuple` method.
 
 ```swift
 var xs = ('a', 'b', 'c', 'd', 'e', 'f')
