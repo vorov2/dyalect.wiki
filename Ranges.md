@@ -97,4 +97,17 @@ xs[..3] //Returns {1, 2, 3}
 xs[..] //Returns the whole sequence, basically converts a collection to an iterator
 ```
 
-It is possible to use negative indices in slices.
+It is possible to use negative indices in slices. For example:
+
+```swift
+var str = "hello,world!"
+print(str[-6..]) //prints "world!"
+```
+
+The slice in the code sample above means: "take the last 6 elements from a sequence" and prints a string `"world!"`.
+
+```swift
+print(xs[..-7]) //prints "hello"
+```
+
+Now we say: "*skip* the last 7 elements from a sequence", and a string `"hello"` is sent to console.
