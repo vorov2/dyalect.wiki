@@ -1,10 +1,67 @@
 * [Overview](#overview)
+* [Constructing other types](#cons)
 
 <a name="overview"></a>
 ## Overview
 
-Ranges allow you to create ranges of values. Ranges in Dy are [iterators](Iterators). They can be created using a static `Iterator.range` method:
+The concept of "ranges" in Dyalect renders an ability to create ranges of values. Ranges in Dy are [iterators](Iterators) and as a result are executed in a non-strict manner. At the very core ranges are close to `IEnumerable<>` in .NET.
+
+Typically ranges can be instantiated using a static `Iterator.range` method:
 
 ```swift
-Iterator.range(from = 0, to = nil, by = 1)
+Iterator.range(from = 0, to = nil, by = 1, exclusive = false)
 ```
+
+`by` specifies a step, `from` and `to` - bounds. If `to` is not specified this method would generate an infinite range. An `exclusive` parameter allows you to specify if you want to exclude the bound from the result, e.g. an exclusive range from `1` to `3` would include only two values `1, 2`, while an inclusive the whole three `1, 2, 3`.
+
+You can feed method `Iterator.range` with values of any type that support operations `+`, `-`, `>`, `<`, `>=`, `<=` and `==`. For example, integers, floats and chars would work here:
+
+```swift
+var xs = Iterator.range(from = 1, to = 3) //A range of integers: { 1, 2, 3 }
+var ys = Iterator.range(from = 'a', to = 'c') //A range of chars: { 'a', 'b', 'c' }
+```
+
+Dy also offers a special syntax, so you would rarely need to invoke this function directly:
+
+```swift
+var xs = 1..5 //inclusive range of integers
+xs = 1..<5 //exlcusive range of integers
+xs = 1.. //infinite range starting from `1`
+xs = ..5 /if a starting value is not specified a `0` is assumed by default
+```
+
+If you need to specify a step you can do it like so:
+
+```swift
+dy>(1..10).by(3)
+{1, 4, 7, 10} :: Iterator
+```
+
+If you don't specify a step a positive integer `1` is assumed by default:
+
+```swift
+dy>(-5..).take(5)
+{-5, -4, -3, -2, -1} :: Iterator
+```
+
+As I already mentioned ranges are [iterators](Iterators), so everything that holds true for iterators would work here as well.
+
+
+<a name="cons"></a>
+## Constructing other types
+
+Ranges can be used to construct other types. Of course, you can do it through regular iterator methods such as `toArray` and `toTuple`, however there is another, more elegant way.
+
+If you initialize an array whose only element is range than an array is generated based on this range:
+
+```swift
+var arr = [1..5] //Generates an array [1,2,3,4,5]
+```
+
+The same works for tuples:
+
+```swift
+var xs = (1..5,) //Generate a tuple (1,2,3,4,5)
+```
+
+In the case of tuples do not forget a trailing comma! Otherwise parens would be treated like a regular grouping expression.
