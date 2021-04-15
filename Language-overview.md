@@ -1,6 +1,6 @@
 * [Basic principles](#basic_principles)
-* [Line breaks](#line_breaks)
 * [Everything is an expression](#everything_is_an_expression)
+* [Functions](#functions)
 
 
 <a name="basic_principles"></a>
@@ -56,9 +56,6 @@ C#:
 while (true)
     doSomething();
 ```
-
-<a name="line_breaks"></a>
-## Line breaks
 
 Dy is a freeform language, which means that in most cases it would ignore line breaks as well. Sometimes however it might take them into account. Rules here are very intuitive, simple (and similar to Swift).
 
@@ -147,3 +144,44 @@ y
 ```
 
 The code above evaluates to `8`.
+
+<a name="functions"></a>
+## Functions
+
+Dy like many other languages supports a concept of *first-class functions*. These are functions that can be treated like regular values. You can store them in variables, pass as arguments to other functions and so on. For example:
+
+```swift
+func filter(seq, predicate) {
+    for x in seq when predicate(x) {
+        yield x
+    }
+}
+
+filter([1..10], x => x % 2 == 0)
+```
+
+An anonymous function can be created using a C# syntax:
+
+```swift
+(x, y) => x + y
+```
+
+However, while in C# such functions are fundamentally different from regular named functions, the only difference between them in Dy is the lack of a name for anonymous functions (and this name can be added by assigning a function to a variable):
+
+```swift
+var sum1 = (x, y) => x + y
+func sum2(x, y) {
+    x + y
+}
+```
+
+You can reference both functions from this example by their name and use exactly in the same manner. Anonymous functions can even include a body with multiple statements:
+
+```swift
+var div = (x, y) => {
+    if y < 0 {
+        return (false, 0)
+    }
+    return (true, x / y)
+}
+```
