@@ -83,14 +83,16 @@ As you see from the signature above `start` by default is assumed to be `0` and 
 
 ```swift
 var xs = [1..10]
-xs.slice(1, 3) //Returns {2, 3}
+xs.slice(1, 2) //Returns {2, 3}
 xs[1..3] //The same as above, returns {2, 3}
 ```
 
-You can omit either `start` or `len` or even both arguments:
+Bear in mind that unlike a slice method where you provide the `length` of a resulting sequence, you have to specify an index of the first and last elements as arguments. In fact you can omit either first or last or even both indices:
 
 ```swift
 xs[3..] //Returns {4, 5, 6, 7, 8, 9, 10}
 xs[..3] //Returns {1, 2, 3}
 xs[..] //Returns the whole sequence, basically converts a collection to an iterator
 ```
+
+It is possible to use negative indices in slices.
