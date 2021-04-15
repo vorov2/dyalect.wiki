@@ -28,7 +28,7 @@ Dy also offers a special syntax for ranges, so you would rarely need to invoke t
 var xs = 1..5 //inclusive range of integers
 xs = 1..<5 //exlcusive range of integers
 xs = 1.. //infinite range starting from `1`
-xs = ..5 /if a starting value is not specified a `0` is assumed by default
+xs = ..5 //if a starting value is not specified a `0` is assumed by default
 ```
 
 If you need to specify a step you can do it like so:
