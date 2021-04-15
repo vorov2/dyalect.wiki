@@ -5,7 +5,7 @@
 <a name="overview"></a>
 ## Overview
 
-The concept of "ranges" in Dyalect renders an ability to create ranges of values. Ranges in Dy are [iterators](Iterators) and as a result are executed in a non-strict manner. At the very core ranges are close to `IEnumerable<>` in .NET.
+Dy has a built-in for generating ranges of values. Ranges in Dy are [iterators](Iterators) and as a result are executed in a non-strict manner. At the very core ranges are close to `IEnumerable<>` in .NET.
 
 Typically ranges can be instantiated using a static `Iterator.range` method:
 
@@ -13,16 +13,16 @@ Typically ranges can be instantiated using a static `Iterator.range` method:
 Iterator.range(from = 0, to = nil, by = 1, exclusive = false)
 ```
 
-`by` specifies a step, `from` and `to` - bounds. If `to` is not specified this method would generate an infinite range. An `exclusive` parameter allows you to specify if you want to exclude the bound from the result, e.g. an exclusive range from `1` to `3` would include only two values `1, 2`, while an inclusive the whole three `1, 2, 3`.
+`by` specifies a step, `from` and `to` - bounds. If `to` is not specified this method would generate an infinite range. An `exclusive` parameter allows you to specify if you want to exclude the `to` bound from the result, e.g. an exclusive range from `1` to `3` would consist of only two values `1, 2`, while an inclusive would have the whole three `1, 2, 3`.
 
-You can feed method `Iterator.range` with values of any type that support operations `+`, `-`, `>`, `<`, `>=`, `<=` and `==`. For example, integers, floats and chars would work here:
+You can feed method `Iterator.range` with values of any type that support operations `+`, `-`, `>`, `<`, `>=` and `<=`. For example, integers, floats and chars would work here:
 
 ```swift
 var xs = Iterator.range(from = 1, to = 3) //A range of integers: { 1, 2, 3 }
 var ys = Iterator.range(from = 'a', to = 'c') //A range of chars: { 'a', 'b', 'c' }
 ```
 
-Dy also offers a special syntax, so you would rarely need to invoke this function directly:
+Dy also offers a special syntax for ranges, so you would rarely need to invoke this function directly:
 
 ```swift
 var xs = 1..5 //inclusive range of integers
@@ -74,20 +74,22 @@ In the case of tuples do not forget a trailing comma! Otherwise parens would be 
 Range syntax can be used for slicing - e.g. to obtain a part of a given sequence (such as an [array](Array)) with the specified bounds. Slicing in Dy is supported through the `slice` method:
 
 ```swift
-slice(start = 0, len = nil)
+slice(from = 0, to = nil)
 ```
 
-For collection types such as arrays this method normally returns an iterator (and doesn't create any copies of data in memory, allowing you to iterate an established set of elements with the given bounds). For strings however (which also be treated as collection types) `slice` returns a substring (which is more logical and useful behavior).
+Arguments `from` and `to` can be used to specify indices of elements within the target collection.
 
-As you see from the signature above `start` by default is assumed to be `0` and `len` is dynamically calculated. And of course you don't have to call this method directly (unless you really want to), because there is a nice indexing syntax for that:
+For collection types such as arrays this method normally returns an iterator (and doesn't create any copies of data in memory, allowing you to iterate through an established set of elements with the given bounds). For strings however (and strings in Dy can also be treated as collection types) `slice` returns a substring (which is a more logical and useful behavior).
+
+As you can see from the signature above `from` by default is assumed to be `0` and `to` is dynamically calculated. And of course you don't have to call this method directly (unless you really want to), because there is a nice indexing syntax for that:
 
 ```swift
 var xs = [1..10]
-xs.slice(1, 2) //Returns {2, 3}
-xs[1..3] //The same as above, returns {2, 3}
+xs.slice(1, 2) //Returns {2, 3, 4}
+xs[1..3] //The same as above, returns {2, 3, 4}
 ```
 
-Bear in mind that unlike a slice method where you provide the `length` of a resulting sequence, you have to specify an index of the first and last elements as arguments. In fact you can omit either first or last or even both indices:
+In fact you can omit either `from` argument, `to` argument or even both:
 
 ```swift
 xs[3..] //Returns {4, 5, 6, 7, 8, 9, 10}
