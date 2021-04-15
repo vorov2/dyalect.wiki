@@ -1,5 +1,6 @@
 * [Overview](#overview)
 * [Constructing other types](#cons)
+* [Slicing](#slicing)
 
 <a name="overview"></a>
 ## Overview
@@ -65,3 +66,31 @@ var xs = (1..5,) //Generate a tuple (1,2,3,4,5)
 ```
 
 In the case of tuples do not forget a trailing comma! Otherwise parens would be treated like a regular grouping expression.
+
+
+<a name="slicing"></a>
+## Slicing
+
+Range syntax can be used for slicing - e.g. to obtain a part of a given sequence (such as an [array](Array)) with the specified bounds. Slicing in Dy is supported through the `slice` method:
+
+```swift
+slice(start = 0, len = nil)
+```
+
+For collection types such as arrays this method normally returns an iterator (and doesn't create any copies of data in memory, allowing you to iterate an established set of elements with the given bounds). For strings however (which also be treated as collection types) `slice` returns a substring (which is more logical and useful behavior).
+
+As you see from the signature above `start` by default is assumed to be `0` and `len` is dynamically calculated. And of course you don't have to call this method directly (unless you really want to), because there is a nice indexing syntax for that:
+
+```swift
+var xs = [1..10]
+xs.slice(1, 3) //Returns {2, 3}
+xs[1..3] //The same as above, returns {2, 3}
+```
+
+You can omit either `start` or `len` or even both arguments:
+
+```swift
+xs[3..] //Returns {4, 5, 6, 7, 8, 9, 10}
+xs[..3] //Returns {1, 2, 3}
+xs[..] //Returns the whole sequence, basically converts a collection to an iterator
+```
