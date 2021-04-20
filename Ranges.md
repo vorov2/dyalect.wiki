@@ -34,8 +34,11 @@ xs = ..5 //if a starting value is not specified a `0` is assumed by default
 If you need to specify a step you can do it like so:
 
 ```swift
-dy>(1^3..10)
+dy>1^3..10
 {1, 4, 7, 10} :: Iterator
+
+dy>^3..10
+{0, 3, 6, 9} :: Iterator
 ```
 
 If you don't specify a step a positive integer `1` is assumed by default:
