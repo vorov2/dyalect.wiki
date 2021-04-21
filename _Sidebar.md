@@ -4,7 +4,7 @@
     * [Embedding](Embedding)
 * **Basics**
     * [Compiler directives](Compiler-directives)
-    * [Language overview](Syntax-overview)
+    * [Language overview](Language-overview)
     * [Variables](Variables)
     * [Control flow](Control-flow)
     * [Standard operators](Standard-operators)
