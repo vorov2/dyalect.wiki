@@ -163,6 +163,7 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Variable sequence   |`[1, 2, 3]`         |Matches any collection which length is >= number of elements in pattern. |
 |Field               |`(x: var1)`         |Matches a value with the specified field or fields and binds a field value to a variable.|
 |Range               |`1..10`             |Matches if a value falls into the specified range.                      |
+|Type check          |`Integer?`          |Matches if a given value is of a specified type                         |
 |Method check        |`.iter?`            |Matches if a value has a specified method.                              |
 |Constructor check   |`Array(x, y, z)`    |Matches if a value has a given constructor (and, optionally, a set of provided values.)|
 |And                 |`x && y`            |Combines patterns using logical "and" operator.                         |
@@ -204,6 +205,22 @@ match someObj {
 }
 ```
 See [Standard operators](Standard-operators#opmethods) for a full list of methods that are backing operators.
+
+A similar technique is used to check a type of a value:
+
+```swift
+match someObj {
+    Integer? => true //Check if an object is an integer
+}
+```
+
+Of course you can use both of this constructs inside `is` expression:
+
+```swift
+if someObj is Integer? {
+    //some code
+}
+```
 
 A _constructor check pattern_ can be used to check if an object was created using a specified constructor function. All built-in types has a default constructor of the same as the type itself, and this constructor is always used to instantiate them. As a result it is possible to use this constructor to type check standard types.
 
