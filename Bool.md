@@ -10,14 +10,14 @@
 Boolean is a simple data type with only two values - `true` and `false`. The name of the data type is `Bool`.
 
 ```swift
-var t = true
-var f = false
+let t = true
+let f = false
 ```
 
 Booleans are somewhat special because all other data types can be implicitely converted to booleans. In fact everything, except `0`, empty string and `nil` is treated like `true`:
 
 ```swift
-var x = "string"
+let x = "string"
 if x { 
     print("x is true!")
 }
