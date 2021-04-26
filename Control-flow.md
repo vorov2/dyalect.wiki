@@ -32,7 +32,7 @@ if x < 0 {
 Expression usage:
 
 ```swift
-var y = 
+let y = 
     if x < 0 {
         firstOption(x)
     } else if x == 0 {
@@ -45,7 +45,7 @@ var y =
 `if` can include multiple `else if` blocks. Each block creates its own lexical scope. The `else` block is not required for both usages:
 
 ```swift
-var x = if foo { 
+let x = if foo { 
     getValueForX()
 }
 ```
@@ -161,7 +161,7 @@ do {
 `for` expects an [iterator](iterators) (or an instance of a type that can be converted to an iterator) and loops through all the elements:
 
 ```swift
-var xs = [1,2,3,4,5]
+let xs = [1,2,3,4,5]
 for x in xs {
     print(x, terminator = " ")
 }
