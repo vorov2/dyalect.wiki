@@ -58,8 +58,8 @@ range(to = nil, step = 1)
 ```
 Returns an iterator to the specified value:
 ```swift
-var xs = 'a'.range(to = 'd') //returns an iterator: 'a', 'b', 'c', 'd'
-var ys = 'a'.range(to = 'f', step = 2) //returns an iterator: 'a', 'c', 'e'
+var xs = 'a'.range(to: 'd') //returns an iterator: 'a', 'b', 'c', 'd'
+var ys = 'a'.range(to: 'f', step: 2) //returns an iterator: 'a', 'c', 'e'
 ```
 This method is used to implement ranges, e.g. `'a'..'d'` is completely equivalent to `'a'.range('d')`. Also this method supports infinite ranges, if you don't specify a `to` parameter, than an infinite range is generated.
 
