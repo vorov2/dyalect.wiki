@@ -13,7 +13,7 @@
 String is a sequence of unicode characters. The name of a data type is `String`. Dy has a standard literal for strings:
 
 ```swift
-var str = "First literal"
+let str = "First literal"
 ```
 
 Strings support the following escape codes:
@@ -40,18 +40,18 @@ An empty string (a string of a zero length or a string that includes only white 
 Strings support negative indices, e.g.:
 
 ```swift
-var xs = "abc"
+let xs = "abc"
 xs[-1] //returns last element of an array
 xs[-3] //returns first element of an array
 ```
 It is also possible to obtain a "slice" of a string (see [slice](#slice) method) using range syntax. Slicing a string always create a new string:
 
 ```swift
-var xs = "abcdef"
-var slice1 = xs[1..3] //"bc"
-var slice2 = xs[3..] //"def"
-var slice3 = xs[..2] //"ab"
-var slice4 = xs[-2..] //"ef"
+let xs = "abcdef"
+let slice1 = xs[1..3] //"bc"
+let slice2 = xs[3..] //"def"
+let slice3 = xs[..2] //"ab"
+let slice4 = xs[-2..] //"ef"
 ```
 
 <a name="interpolation"></a>
@@ -60,9 +60,9 @@ var slice4 = xs[-2..] //"ef"
 String interpolation allows to construct a string by directly injecting expressions into a string literal. It is done in the following manner:
 
 ```swift
-var x = 2
-var y = 22
-var str = "x = \(x), y = \(y) and (x + y) = \(x + y)"
+let x = 2
+let y = 22
+let str = "x = \(x), y = \(y) and (x + y) = \(x + y)"
 ```
 
 The value of `str` would be `"x = 2, y = 22, and (x + y) = 24"`. String interpolation is performed by a compiler and doesn't introduce any additional performance cost.
@@ -73,7 +73,7 @@ The value of `str` would be `"x = 2, y = 22, and (x + y) = 24"`. String interpol
 Dy supports the following notation for multiline strings:
 
 ```swift
-var str = <[first
+let str = <[first
     second
     third]>
 ```
@@ -81,7 +81,7 @@ var str = <[first
 Multiline strings do not support interpolation and escape codes. However it is possible to escape the closing symbols `]>` in the following manner:
 
 ```swift
-var str = <[first and  <[second]>]>]>
+let str = <[first and  <[second]>]>]>
 ```
 
 The string above is equivalent to `"first and  <[second]>"`.
@@ -89,7 +89,7 @@ The string above is equivalent to `"first and  <[second]>"`.
 Strings support negative indices, e.g.:
 
 ```swift
-var xs = "foo"
+let xs = "foo"
 xs[-1] //returns last char
 xs[-3] //returns first char
 ```
@@ -265,7 +265,7 @@ Returns a new string that right-aligns the characters by padding them on the lef
 
 ```swift
 var str = "12"
-str.padLeft(to = 5, with = '0') //Evaluates to "00012"
+str.padLeft(to: 5, with: '0') //Evaluates to "00012"
 ```
 
 <a name="padRight"></a>
@@ -287,7 +287,7 @@ replace(value, with, ignoreCase = false)
 Replaces a given `value` with a new value. The first two arguments can be either strings or characters (otherwise a type error is generated). An `ignoreCase` arguments determines whether character casing should be ignored (not ignored by default):
 
 ```swift
-"foobar".replace(value = "FOO", with = "ZOO", ignoreCase = true) //Evaluates to "ZOObar"
+"foobar".replace(value: "FOO", with: "ZOO", ignoreCase: true) //Evaluates to "ZOObar"
 ```
 
 <a name="reverse"></a>
@@ -332,9 +332,10 @@ The code above evaluates to a string `"x is 42"`.
 ```swift
 String.join(values..., separator = ",")
 ```
-Concatenates all the elements to a string, using a specified separator between each element. A `","` is used as a default separator:
+Concatenates all the elements to a string, using a specified separator between each element. A `","` is used as a default separator.
+
 ```swift
-String.join(1, 2, 3, separator = ";") //Evaluates to "1;2;3"
+String.join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"
 ```
 
 <a name="repeat"></a>
