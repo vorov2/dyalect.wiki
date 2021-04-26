@@ -31,7 +31,7 @@ But don't be upset! Dy offers a much more powerful capability - [pattern matchin
 Another interesting peculiarity of `try/catch` - it can be used in an expression context, e.g.:
 
 ```swift
-var z = try {
+let z = try {
    div(x, y)
 } catch _ {
    0
@@ -59,10 +59,20 @@ func div(x, y) {
 It is possible to use any data type as an exception object, e.g. you can throw compound values such as tuples, array, etc.:
 
 ```swift
-throw ("DivideByZero" /*Exception name*/, 0x20 /*Exception code*/)
+throw ("InvalidOperand", operand: 12)
 ```
 
-You can use a `throw` statement without an expression inside a `catch` block if you want to re-throw an exception and preserve stack trace:
+Dy uses a special `Error` data type to represent all exceptions. This type has multiple constructors that are used to represent different types of errors. In the example above an error with a constructor `UnexpectedError` is generated.
+
+Constructors for type `Error` can be dynamically generated, and usually a much better approach is to raise instances of `Error` type directly:
+
+```swift
+throw InvalidOperand(12)
+```
+
+You can use any code of your exception instead of `InvalidOperand` here.
+
+You can use also a `throw` statement without an expression inside a `catch` block if you want to re-throw an exception and preserve stack trace:
 
 ```swift
 [01]    func failMe() {
@@ -100,12 +110,13 @@ As it was mentioned above Dy supports pattern matching inside `catch` block. The
 try {
    foo() //A method that might throw an exception
 } catch {
-   (name, 0x20) => "\(name): Divizion by zero.",
-   (name, 0x40) => "\(name): Index out of range."
+   DivisionByZero() => "Divizion by zero.",
+   IndexOutOfRange() => "Index out of range.",
+   InvalidOperand(x) => "Operand \(x) is invalid."
 }
 ```
 
-Note the absence of variable name after the `catch` keyword. Basically Dy supports two variants of `catch`. A simple matches any exception:
+You can see that there is not variable after the `catch` keyword. Basically Dy supports two variants of `catch`. A simple matches any exception:
 
 ```swift
 try {
@@ -115,14 +126,15 @@ try {
 }
 ```
 
-The one with pattern matching would automatically rethrow an exception if none of the patterns were successful. You can of course override this behavior by adding a clause that would match any exception:
+The one with pattern matching would automatically rethrow an exception if none of the patterns are successful. You can of course override this behavior by adding a clause that would match any exception:
 
 ```swift
 try {
    foo() //A method that might throw an exception
 } catch {
-   (name, 0x20) => "\(name): Divizion by zero.",
-   (name, 0x40) => "\(name): Index out of range.",
+   DivisionByZero() => "Divizion by zero.",
+   IndexOutOfRange() => "Index out of range.",
+   InvalidOperand(x) => "Operand \(x) is invalid.",
    ex => "Unknown exception: \(ex)"
 }
 ```
