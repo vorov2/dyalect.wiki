@@ -49,8 +49,8 @@ if person.len() >= 3 {
 It is also possible to access named elements of a tuple using a _field access_ syntax, e.g.:
 
 ```swift
-let name = person:name
-let age = person:age
+let name = person::name
+let age = person::age
 ```
 
 Tuples support negative indices, e.g.:
@@ -88,7 +88,7 @@ A `+` operator can be used to concatenate tuples as well as tuples with other en
 ```swift
 let xs = (1,2,3)
 xs + (4,5,6) //equals (1,2,3,4,5,6)
-xs + {1,2,3} //equals (1,2,3,1,2,3)
+xs + [1,2,3] //equals (1,2,3,1,2,3)
 xs + "abc"   //equals (1,2,3,'a','b','c')
 ```
 
