@@ -19,7 +19,7 @@ let arr = [1, 2, "string", true, 42.23]
 An empty array is created like so:
 
 ```swift
-var arr = []
+let arr = []
 ```
 
 An array initialized with some default value can be created like so:
@@ -168,7 +168,7 @@ removeRangeAt(start, len = nil)
 Removes a range of elements from the given array starting from index `start`. A number of elements is controller by a `len` argument; if this argument is not provided than length is calculated automatically using formula: `arr.len - start`.
 
 ```swift
-var xs = [1..10]
+let xs = [1..10]
 xs.removeRangeAt(3)
 //Now xs == [1,2,3]
 ```
@@ -181,7 +181,7 @@ removeAll(predicate)
 Removes all the elements that match the conditions defined by the specified predicate.
 
 ```swift
-var xs = [1..10]
+let xs = [1..10]
 xs.removeAll(x => x % 2 == 0)
 //Now xs == [1,3,5,7,9]
 ```
@@ -223,7 +223,7 @@ indices()
 ```
 Returns an iterator with all indices in the array, e.g. the code:
 ```swift
-var xs = [1,2,3,4,5]
+let xs = [1,2,3,4,5]
 for x in xs.indices() {
     print(x, terminator: " ")
 }
@@ -237,7 +237,7 @@ sort(comparator = nil)
 ```
 Sorts an array in place. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
 ```swift
-var arr = [4,6,1,3,2,5]
+let arr = [4,6,1,3,2,5]
 arr.sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
 ```
 If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`.
@@ -275,7 +275,7 @@ Swaps values of two elements in an array. Elements are identified by
 their indices (`fst` and `snd` respectively):
 
 ```swift
-var xs = [1,2,3]
+let xs = [1,2,3]
 xs.swap(1, 3)
 print(xs) //Outputs: [1,3,2]
 ```
@@ -327,8 +327,8 @@ Array.copy(from, fromIndex = 0, to = nil, toIndex = 0, count)
 ```
 Copies elements from the source array (`from`) to the destination array (`to`). `fromIndex` (by default `0`) determines from which index in the source array the copying starts. `toIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. It is possible to omit a destination array `to`, in such a case a destination array is generated automatically. Thus the shortest form for this method is:
 ```swift
-var xs = [1, 2, 3, 4, 5]
-var ys = Array.copy(xs, count: 3) //Evaluates to [1, 2, 3]
+let xs = [1, 2, 3, 4, 5]
+let ys = Array.copy(xs, count: 3) //Evaluates to [1, 2, 3]
 ```
 This method modifies a destination array in-place and also yields it as a return value.
 
