@@ -18,8 +18,8 @@ Iterator.range(from = 0, to = nil, by = 1, exclusive = false)
 You can feed method `Iterator.range` with values of any type that support operations `+`, `-`, `>`, `<`, `>=` and `<=`. For example, integers, floats and chars would work here:
 
 ```swift
-var xs = Iterator.range(from = 1, to = 3) //A range of integers: { 1, 2, 3 }
-var ys = Iterator.range(from = 'a', to = 'c') //A range of chars: { 'a', 'b', 'c' }
+let xs = Iterator.range(from = 1, to = 3) //A range of integers: { 1, 2, 3 }
+let ys = Iterator.range(from = 'a', to = 'c') //A range of chars: { 'a', 'b', 'c' }
 ```
 
 Dy also offers a special syntax for ranges, so you would rarely need to invoke this function directly:
@@ -59,13 +59,13 @@ Ranges can be used to construct other types. Of course, you can do it through re
 If you initialize an array whose only element is range than an array is generated based on this range:
 
 ```swift
-var arr = [1..5] //Generates an array [1,2,3,4,5]
+let arr = [1..5] //Generates an array [1,2,3,4,5]
 ```
 
 The same works for tuples:
 
 ```swift
-var xs = (1..5,) //Generate a tuple (1,2,3,4,5)
+let xs = (1..5,) //Generate a tuple (1,2,3,4,5)
 ```
 
 In the case of tuples do not forget a trailing comma! Otherwise parens would be treated like a regular grouping expression.
@@ -87,7 +87,7 @@ For collection types such as arrays this method normally returns an iterator (an
 As you can see from the signature above `from` by default is assumed to be `0` and `to` is dynamically calculated. And of course you don't have to call this method directly (unless you really want to), because there is a nice indexing syntax for that:
 
 ```swift
-var xs = [1..10]
+let xs = [1..10]
 xs.slice(1, 2) //Returns {2, 3, 4}
 xs[1..3] //The same as above, returns {2, 3, 4}
 ```
@@ -103,7 +103,7 @@ xs[..] //Returns the whole sequence, basically converts a collection to an itera
 It is possible to use negative indices in slices. For example:
 
 ```swift
-var str = "hello,world!"
+let str = "hello,world!"
 print(str[-6..]) //prints "world!"
 ```
 
