@@ -5,14 +5,14 @@
 <a name="variables_and_constants"></a>
 ## Variables and constants
 
-Variables in Dy are declared using `var` keyword. Constants - with `const` keyword.
+Variables in Dy are declared using `var` keyword. Constants - with `let` keyword.
 
 Simple and straight:
 
 ```swift
 var x = 2 //You might change that
 var y //You can initialize this one later
-const pi = 3.14 //This one cannot be changed
+let pi = 3.14 //This one cannot be changed
 ```
 
 You can test it in Dya (Dyalect interactive console):
@@ -25,10 +25,10 @@ dy>pi = 4.6
 <stdio>(1,1): Error Dy205: Unable to change a value of constant "pi"
 ```
 
-In other words `const` declares a name that cannot be associated with any other value. However the value itself can be changed (if this value supports mutation). For example:
+In other words `let` declares a name that cannot be associated with any other value. However the value itself can be changed (if this value supports mutation). For example:
 
 ```
-dy>const arr = [1,2,3]
+dy>let arr = [1,2,3]
 
 dy>arr[0] = 111
 
@@ -44,8 +44,8 @@ This behavior is similar to `readonly` fields in C#.
 Variables in Dyalect use lexical scoping. To put it simple - each block with curly brackets opens a new lexical scope, a new "set" of names. You can access variables declared in parent scopes but you can also shadow this variables:
 
 ```swift
-var x = 12
-var y = 24
+let x = 12
+let y = 24
 
 print(y) //Prints: 24
 
@@ -54,7 +54,7 @@ print(y) //Prints: 24
     print(x)
 
     //This is a new variable
-    var y = 240    
+    let y = 240    
     print(y) //Prints: 240
 }
 ``` 
@@ -62,10 +62,10 @@ print(y) //Prints: 24
 If a variable is declared in a parent function (or in a global scope) you can access it using `base` keyword:
 
 ```swift
-var x = 42 //global variable
+let x = 42 //global variable
 
 func foo() {
-    var x = 0.2 //local variable
+    let x = 0.2 //local variable
     base.x //evaluates to 42
 }
 ```
@@ -77,8 +77,8 @@ A variable can be initialized with an object that needs to be disposed sometime 
 
 ```swift
 func readFromFile(fileName) {
-    const file = openFile(fileName)
-    const txt = readAllText(file)
+    let file = openFile(fileName)
+    let txt = readAllText(file)
     //sometime later
     file.dispose()
     return txt
@@ -92,7 +92,7 @@ Dyalect offers a simple and convinient way to resolve these difficulties. A vari
 ```swift
 func readFromFile(fileName) {
     auto file = openFile(fileName)
-    const txt = readAllText(file)
+    let txt = readAllText(file)
     //sometime later
     return txt
 } //a file is automatically closed right before the function returns
@@ -104,7 +104,7 @@ Now run-time environment would automatically call `dispose` method for your obje
 func readFromFile(fileName) {
     {
          auto file = openFile(fileName)
-         const txt = readAllText(file)
+         let txt = readAllText(file)
     } //a file is automatically closed right here
     //sometime later
     return txt
