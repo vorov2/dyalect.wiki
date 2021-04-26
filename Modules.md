@@ -19,8 +19,7 @@ Modules in Dyalect is a main vehicle for code reuse and component oriented progr
 
 You can import a module in your program using `import` directive like so:
 
-
-```
+```swift
 import foo
 ```
 
@@ -28,7 +27,7 @@ A module import should always be a top level directive. Once you have imported a
 
 For example, you can a `foo.dya` file with the following code:
 
-```
+```swift
 func doubleMe(x) {
     x + x
 }
@@ -36,13 +35,13 @@ func doubleMe(x) {
 
 Once you have imported this module using the `import` directive above you can call `doubleMe` function like so:
 
-```
+```swift
 doubleMe(21) //Evaluates to 42
 ```
 
 or you can fully qualify it like so:
 
-```
+```swift
 foo::doubleMe(21) //The same result
 ```
 
@@ -50,7 +49,7 @@ The latter approach is useful if you have a local function with the same name.
 
 You can also give an alias to a module in the following manner:
 
-```
+```swift
 import bar = foo
 bar::doubleMe(21)
 ```
@@ -60,7 +59,7 @@ bar::doubleMe(21)
 
 Export list is a list of functions and constants that are exported by a module and are available for other modules to use. By default all global functions and all global constants are included in export list, e.g.:
 
-```
+```swift
 let pi = 3.14 //Constants are ncluded in export list
 
 func id(x) { //Functions are included in export list
@@ -74,7 +73,7 @@ Variables are treated differently. Mutable variables (declared using `var` keywo
 
 In order to keep constants and functions away from module export list you can use a special `private` block, e.g.:
 
-```
+```swift
 private {
     let pi = 3.14
     func id(x) {
@@ -102,7 +101,7 @@ Additionally Dyalect would read `DYALECT_LIBS` environment variable and parse ou
 
 It is also possible to specify a local path to the module in the following manner:
 
-```
+```swift
 import collections/queue
 ```
 
@@ -115,7 +114,7 @@ import comqueue = communations/queue
 
 If a module name or a directory name contains symbols other than alphanumerics, `_` (underscore) or `.` (dot) (`.`), you can put the whole name into double quotes:
 
-```
+```swift
 import "$directory"/"$module"
 ```
 
