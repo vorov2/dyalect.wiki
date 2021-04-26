@@ -39,7 +39,7 @@ Returns a unique type id:
 
 ```swift
 var t = 42.getType()
-t:id //Evaluates to 1
+t::id //Evaluates to 1
 Integer:id //Evaluates to 1
 ```
 
@@ -49,8 +49,8 @@ Returns a type name (not neccessarily unique):
 
 ```swift
 var t = 42.getType()
-t:name //Evaluates to "Integer"
-Integer:name //Evaluates to "Integer"
+t::name //Evaluates to "Integer"
+Integer::name //Evaluates to "Integer"
 ```
 <a name="cons"></a>
 ### Constructors
