@@ -43,7 +43,7 @@ doubleMe(21) //Evaluates to 42
 or you can fully qualify it like so:
 
 ```
-foo:doubleMe(21) //The same result
+foo::doubleMe(21) //The same result
 ```
 
 The latter approach is useful if you have a local function with the same name.
@@ -52,7 +52,7 @@ You can also give an alias to a module in the following manner:
 
 ```
 import bar = foo
-bar:doubleMe(21)
+bar::doubleMe(21)
 ```
 
 <a name="export"></a>
@@ -61,22 +61,22 @@ bar:doubleMe(21)
 Export list is a list of functions and constants that are exported by a module and are available for other modules to use. By default all global functions and all global constants are included in export list, e.g.:
 
 ```
-const pi = 3.14 //Included in export list
+let pi = 3.14 //Constants are ncluded in export list
 
-func id(x) { //Included in export list
+func id(x) { //Functions are included in export list
     x
 }
 
 var x = 42 //Regular variables are not included in export list
 ```
 
-Variables are treated differently. Mutable variables (declared using `var` keyword) are never included in the module export list. Constants (declared using `const` keyword) are included by default.
+Variables are treated differently. Mutable variables (declared using `var` keyword) are never included in the module export list. Constants (declared using `let` keyword) are included by default.
 
 In order to keep constants and functions away from module export list you can use a special `private` block, e.g.:
 
 ```
 private {
-    const pi = 3.14
+    let pi = 3.14
     func id(x) {
         x
     }
@@ -122,15 +122,15 @@ import "$directory"/"$module"
 <a name="foreign_modules"></a>
 ## Foreign modules
 
-Dy can consume modules written in any .NET language and compiled into a DLL. In order to import such a module you have to specify a name of a DLL (always with an extension) as a part of a module path, e.g.:
+Dy can consume modules written in any .NET language and compiled into a DLL. In order to import such a module you have to specify a name of a DLL (always with a ".dll" part) in a module path, e.g.:
 
 ```
 import libs/math.dll/math
 ```
 
-In the example above Dy will load a module `math` from a DLL `math.dll` located in a directory `libs`. Note that a `.dll` part is mandatory!
+In the example above Dy will load a module `math` from a DLL `math.dll` located in a directory `libs`. Remember that a `.dll` part is mandatory!
 
-Dyalect will look for the DLL using exactly the same <a href="#lookup">lookup algorithm</a> as for regular modules.
+Dyalect will look for the DLL using exactly the same (lookup algorithm)[#lookup] as for regular modules.
 
 If you want to reference a module from a Dyalect standard library you can write an import in the following manner:
 
@@ -138,18 +138,20 @@ If you want to reference a module from a Dyalect standard library you can write 
 import Dyalect.Library.dll/math
 ```
 
-However it is possible to omit the DLL part for the standard modules:
+However it is possible to use a shortcut like so:
 
 ```
-import math
+import std/math
 ```
+
+The `std` part is handled in a special manner and only works for modules from standard library. Also if you happen to have a physical `std` directory with a math module inside it, Dy will load it instead.
 
 <a name="modules_as_first_class_values"></a>
 ## Modules as first class values
 
-Modules in Dyalect are first class values - it means that you can treat them like any other values in Dyalect, pass to functions and so on.
+Modules in Dyalect are first class values - it means that you can treat them like any other values, pass to functions and so on.
 
-Modules can be treated as tuples - you can use an indexer to obtain a modules member, e.g.:
+Modules can be treated as tuples - you can use an indexer to obtain a module member, e.g.:
 
 ```
 import foo
@@ -162,11 +164,11 @@ The following function would work for both tuples and modules:
 import foo
 
 func run(obj, arg) {
-    obj:doubleMe(arg)
+    obj::doubleMe(arg)
 }
 
 run(foo, 21) //Still 42
-var t = (doubleMe = x => x)
+var t = (doubleMe: x => x)
 foo(t, 21) //Evaluates to 21
 ```
 
