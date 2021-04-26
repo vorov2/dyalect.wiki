@@ -13,7 +13,7 @@ Arrays in Dyalect are dynamic indexed arrays. You can remove and add elements. D
 Arrays can be created using a special literal form:
 
 ```swift
-var arr = [1, 2, "string", true, 42.23]
+let arr = [1, 2, "string", true, 42.23]
 ```
 
 An empty array is created like so:
@@ -25,34 +25,34 @@ var arr = []
 An array initialized with some default value can be created like so:
 
 ```swift
-var xs = Array.empty(5, 0) //evaluates to [0, 0, 0, 0, 0]
-var nils = Array.empty(3) //evaluates to [nil, nil, nil]
+let xs = Array.empty(5, 0) //evaluates to [0, 0, 0, 0, 0]
+let nils = Array.empty(3) //evaluates to [nil, nil, nil]
 ```
 
 Arrays as well as tuples support indexing, however only indices of type `Integer` are allowed:
 
 ```swift
-var arr = ['a'..'d'] //evaluates to ['a', 'b', 'c', 'd']
+let arr = ['a'..'d'] //evaluates to ['a', 'b', 'c', 'd']
 
-var x = arr[0]
-var y = arr[1]
+let x = arr[0]
+let y = arr[1]
 ```
 
 Arrays support negative indices, e.g.:
 
 ```swift
-var xs = [1,2,3]
-xs[-1] //returns last element of an array
-xs[-3] //returns first element of an array
+let xs = [1,2,3]
+let[-1] //returns last element of an array
+let[-3] //returns first element of an array
 ```
 It is also possible to obtain a "slice" of an array (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to arrays using `toArray` method.
 
 ```swift
-var xs = ['a', 'b', 'c', 'd', 'e', 'f']
-var slice1 = xs[1..3] //{'b', 'c'}
-var slice2 = xs[3..] //{'d', 'e', 'f'}
-var slice3 = xs[..2] //{'a', 'b'}
-var slice4 = xs[-2..] //{'e', 'f'}
+let xs = ['a', 'b', 'c', 'd', 'e', 'f']
+let slice1 = xs[1..3] //{'b', 'c'}
+let slice2 = xs[3..] //{'d', 'e', 'f'}
+let slice3 = xs[..2] //{'a', 'b'}
+let slice4 = xs[-2..] //{'e', 'f'}
 ```
 
 <a name="members"></a>
@@ -70,17 +70,17 @@ Arrays support the following standard operators:
 A `+` operator can be used to concatenate arrays as well as arrays with other enumerables, e.g.:
 
 ```swift
-var xs = [1,2,3]
+let xs = [1,2,3]
 xs + [4,5,6] //equals [1,2,3,4,5,6]
-xs + {1,2,3} //equals [1,2,3,1,2,3]
+xs + (1,2,3) //equals [1,2,3,1,2,3]
 xs + "abc"   //equals [1,2,3,'a','b','c']
 ```
 
 Bear in mind that arrays are always compared by reference, e.g.:
 
 ```swift
-var xs = [1,2,3]
-var ys = [1,2,3]
+let xs = [1,2,3]
+let ys = [1,2,3]
 xs == ys //evaluates to false
 ```
 
@@ -150,7 +150,7 @@ removeRange(items)
 Removes a given range of `items` from an array. An `items` argument can be of any type that is convertible to an interator, e.g.:
 
 ```swift
-var xs = [1..10]
+let xs = [1..10]
 func filter() {
     for x in xs when x % 2 == 0 {
         yield x
@@ -225,7 +225,7 @@ Returns an iterator with all indices in the array, e.g. the code:
 ```swift
 var xs = [1,2,3,4,5]
 for x in xs.indices() {
-    print(x, terminator = " ")
+    print(x, terminator: " ")
 }
 ```
 outputs `0 1 2 3 4`.
@@ -328,7 +328,7 @@ Array.copy(from, fromIndex = 0, to = nil, toIndex = 0, count)
 Copies elements from the source array (`from`) to the destination array (`to`). `fromIndex` (by default `0`) determines from which index in the source array the copying starts. `toIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. It is possible to omit a destination array `to`, in such a case a destination array is generated automatically. Thus the shortest form for this method is:
 ```swift
 var xs = [1, 2, 3, 4, 5]
-var ys = Array.copy(xs, count = 3) //Evaluates to [1, 2, 3]
+var ys = Array.copy(xs, count: 3) //Evaluates to [1, 2, 3]
 ```
 This method modifies a destination array in-place and also yields it as a return value.
 
