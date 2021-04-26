@@ -97,15 +97,15 @@ A compound assignment operator executes an operation (with the variable on the l
 Dyalect has two operators (which are in fact a part of the language syntax) - _method access_ and _field access_. Method access operator is represented by a to (`.`) symbol and is used to invoke methods associated with types, e.g.:
 
 ```swift
-var x = 12
-var xStr = x.toString()
+let x = 12
+let xStr = x.toString()
 ```
 
 Field access operator is a shortcut for an indexer, which can be used in cases when an index is a solid string, e.g.:
 
 ```swift
-var xs = (name = "John", surname = "Doe")
-xs:name //the same as xs["name"]
+let xs = (name: "John", surname: "Doe")
+xs.name //the same as xs["name"]
 ```
 
 <a name="nameof"></a>
@@ -188,7 +188,7 @@ Dyalect has a notion of [methods](Functions#methods). Methods are functions that
 In fact most of Dyalect operators is a syntax sugar over methods calls. For example, `x + y` is the same as `x.op_add(y)`. Sometimes it is useful to know the underlying method name, e.g. if you want to check if an object implements a certain operation using `has` method:
 
 ```swift
-var x = 42
+let x = 42
 x.has("op_add")
 ```
 
