@@ -56,7 +56,7 @@ parse(expression)
 `parse` function accepts a string with an expression that contains one or more literals and converts them into runtime objects:
 
 ```swift
-var xs = parse("[1, 2, 3, ('c', true, 23.4), nil]")
+let xs = parse("[1, 2, 3, ('c', true, 23.4), nil]")
 xs //xs is an array: [1, 2, 3, ('c', true, 23. 4), nil]
 ```
 
@@ -156,7 +156,7 @@ eval(source, args)
 Evaluates a given expression using a tuple `args` with arguments.
 
 ```swift
-var z = eval("x + y", (x = 2, y = 3) )
+let z = eval("x + y", (x = 2, y = 3) )
 print(z)
 ```
 
