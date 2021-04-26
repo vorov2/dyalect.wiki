@@ -1,4 +1,5 @@
 * [Basic principles](#basic_principles)
+* [Variables](#vars)
 * [Everything is an expression](#everything_is_an_expression)
 * [Functions](#functions)
 
@@ -93,6 +94,32 @@ x = foo[1]
 
 Ok, let's move forward.
 
+<a name="vars"></a>
+## Variables
+
+As you can see from the code above you cand declare a new variable using a `var` keyword like so:
+
+```swift
+var one = 1
+var two = 2
+```
+
+The code above creates two variables in the proper meaning of this word - you can change their values any time you like:
+
+```swift
+one = 2
+two = 1
+```
+
+However in a lot of cases such an operation doesn't really make sense. Why would you want your `one` variable return `2` when `two` returns `1`? Because of that Dy introduces a concept of read-only variables:
+
+```swift
+let one = 1
+let two = 2
+```
+
+Now if you try to change a value of any of these you will get a compilation error. It makes sense to use `let` in most of the cases when you don't need or plan to change a value of variables.
+
 <a name="everything_is_an_expression"></a>
 ## Everything is an expression
 
@@ -112,7 +139,7 @@ if y < 0 {
 This code is correct, however Dy allows you to write it in a different manner:
 
 ```swift
-var x = 
+let x = 
     if y < 0 {
         -y
     } else {
@@ -123,7 +150,7 @@ var x =
 Actually even the block inside curly brackets can be used as an expression by itself!
 
 ```swift
-var z = {
+let z = {
     var x = 2
     var y = 4
     x + y
@@ -133,8 +160,8 @@ var z = {
 Loops are expressions as well (and can even yield values):
 
 ```swift
-var xs = [1, 3, 5, 8]
-var y = 
+let xs = [1, 3, 5, 8]
+let y = 
     for x in xs {
         if x % 2 == 0 {
             break x
@@ -169,7 +196,7 @@ An anonymous function can be created using a C# syntax:
 However, while in C# such functions are fundamentally different from regular named functions, the only difference between them in Dy is the lack of a name for anonymous functions (and this name can be added by assigning a function to a variable):
 
 ```swift
-var sum1 = (x, y) => x + y
+let sum1 = (x, y) => x + y
 func sum2(x, y) {
     x + y
 }
@@ -178,7 +205,7 @@ func sum2(x, y) {
 You can reference both functions from this example by their name and use exactly in the same manner. Anonymous functions can even include a body with multiple statements:
 
 ```swift
-var div = (x, y) => {
+let div = (x, y) => {
     if y < 0 {
         return (false, 0)
     }
