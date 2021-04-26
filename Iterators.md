@@ -15,26 +15,26 @@ Iterators in Dy (represented by an `Iterator` data type) are used to represent c
 Iterators are created using the following literal form:
 
 ```swift
-var seq = { 1, 2, 3, 4, 5 }
+let seq = yields { 1, 2, 3, 4, 5 }
 ```
 
-You can also create an iterator with just a single element by placing a traling comma:
+You can also create an iterator with just a single element:
 
 ```swift
-var seq = { "foo", }
+let seq = yields { "foo" }
 ```
 
-In fact `seq` in the code samples above is not really an iterator, but a function that returns an iterator. Iterator itself is a stateful entity - it can be described as a function that can be called several times and continue its execution from the previous spot. For example, on the first call it yields `1`, on the second call it yields `2`, etc.
+In fact `seq` in the code samples above is not really an iterator, but a function that returns an iterator. Iterator itself is a stateful entity - it can be described as a function that can be called several times and continue its execution from the previous point. For example, on the first call it yields `1`, on the second call it yields `2`, etc.
 
 This is how you can use an iterator:
 
 ```swift
-var x = seq()
-var y = seq()
-var z = seq()
+let x = seq()
+let y = seq()
+let z = seq()
 ```
 
-In the example above `x` is going to be equals to `1`, `y` to `2` and `z` to `3`. In fact a literal form of an iterator is no more than a syntax sugar for the following definition:
+In the example above `x` will be equal to `1`, `y` to `2` and `z` to `3`. In fact a literal form of an iterator is no more than a syntax sugar for the following definition:
 
 ```swift
 func createSeq() {
@@ -44,14 +44,14 @@ func createSeq() {
     yield 4
     yield 5
 }
-var seq = createSeq()
+let seq = createSeq()
 ```
 
 (Sometimes you might find that it is more convinient to use shorthand form, sometimes you might prefer the latter version).
 
-The definition above looks like a regular function which returns values several times by using a `yield` keyword instead of `return` (by they way `return` is also allowed but it would break the iterator execution). 
+The definition above looks like a regular function which returns values several times by using a `yield` keyword instead of `return`. Actually `return` is forbidden in iterator, using it would result in a compilation error. 
 
-Let's take an example:
+Let's take a deeper look at the iterators:
 
 ```swift
 func myIterator(x, y, z) {
@@ -63,14 +63,14 @@ func myIterator(x, y, z) {
     yield z
 }
 
-var it = myIterator(7, 13, 42)
+let it = myIterator(7, 13, 42)
 
-var x = it() //Outputs "Preparing x" and returns 7
-var y = it() //Outputs "Now let's take a look at y" and returns 13
-var z = it() //Outputs "Last but not least - z" and returns 42
+let x = it() //Outputs "Preparing x" and returns 7
+let y = it() //Outputs "Now let's take a look at y" and returns 13
+let z = it() //Outputs "Last but not least - z" and returns 42
 ```
 
-We called iterator three times, it memorized where it left and resumed execution. Function state (all changes to local variables) is also preserved:
+We called iterator three times, it memorized where it left and resumed execution. Function state (changes to local variables) is also preserved:
 
 ```swift
 func myIterator(x, y, z) {
@@ -82,10 +82,10 @@ func myIterator(x, y, z) {
     yield (x, y, z)
 }
 
-var it = myIterator(7, 13, 42)
-var x = it() //Returns (x = 20, y = 13, z = 42)
-var y = it() //Returns (x = 20, y = -29, z = 42)
-var z = it() //Returns (x = 20, y = -29, z = 840)
+let it = myIterator(7, 13, 42)
+let x = it() //Returns (x: 20, y: 13, z: 42)
+let y = it() //Returns (x: 20, y: -29, z: 42)
+let z = it() //Returns (x: 20, y: -29, z: 840)
 ```
 
 Of course it is not always convenient to invoke iterators like regular functions. In most cases you can use `for` loop for that:
@@ -99,14 +99,14 @@ for x in myIterator(7, 13, 42) {
 The code above would output:
 
 ```
-(x = 20, y = 13, z = 42)
-(x = 20, y = -29, z = 42)
-(x = 20, y = -29, z = 840)
+(x: 20, y: 13, z: 42)
+(x: 20, y: -29, z: 42)
+(x: 20, y: -29, z: 840)
 ```
 
 <a name="return"></a>
 ## Early exit
-It is an error to use a regular `return` statement inside iterators. If you want to break an execution of an iterator (so that it wouldn't be resumed later), you can use a special `yield break` statement:
+As I already mentioned, it is an error to use a regular `return` statement inside iterators. If you want to break an execution of an iterator (so that it wouldn't be resumed later), you can use a special `yield break` statement:
 
 ```swift
 func seq() {
@@ -133,7 +133,7 @@ yield last_value
 yield break
 ```
 
-To put it simple: `yield` returns a value, and an iterator is ready to be resumes, while `yield break` doesn't return a value, and an iterator is completely terminated.
+To put it simple: `yield` returns a value, and an iterator is ready to be resumed, while `yield break` doesn't return a value, and an iterator is completely terminated.
 
 <a name="nested"></a>
 ## Nested iterators
