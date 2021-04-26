@@ -11,7 +11,7 @@ has a single immutable instance which is referenced
 using a `nil` literal. For example:
 
 ```swift
-var nothing = nil
+let nothing = nil
 ```
 
 Nil is useful in cases when no other meaningful value can be provided. For example, all variables are by default initialized with `nil`:
