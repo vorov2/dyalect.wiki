@@ -10,14 +10,14 @@
 `TypeInfo` is a special Dyalect type that is used to describe a type of a value. You can obtain `TypeInfo` using a method `getType` which is universally supported by all values:
 
 ```swift
-var x = 42
-var ti = x.getType()
+let x = 42
+let ti = x.getType()
 ```
 
 You can also reference a type by its name, e.g.:
 
 ```swift
-var ti = Integer
+let ti = Integer
 ti == 42.getType() //Evaluates to true
 ```
 <a name="members"></a>
@@ -38,7 +38,7 @@ ti == 42.getType() //Evaluates to true
 Returns a unique type ID:
 
 ```swift
-var t = 42.getType()
+let t = 42.getType()
 t::id //Evaluates to 1
 Integer:id //Evaluates to 1
 ```
@@ -48,7 +48,7 @@ Integer:id //Evaluates to 1
 Returns a type name (not neccessarily unique):
 
 ```swift
-var t = 42.getType()
+let t = 42.getType()
 t::name //Evaluates to "Integer"
 Integer::name //Evaluates to "Integer"
 ```
