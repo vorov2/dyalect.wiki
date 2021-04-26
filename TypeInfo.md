@@ -35,7 +35,7 @@ ti == 42.getType() //Evaluates to true
 
 #### id
 
-Returns a unique type id:
+Returns a unique type ID:
 
 ```swift
 var t = 42.getType()
