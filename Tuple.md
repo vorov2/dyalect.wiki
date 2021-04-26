@@ -13,28 +13,28 @@ Tuples are indexed arrays with a fixed size. You can't remove or add elements. T
 The data type name is `Tuple`.
 
 ```swift
-var numbers = (1, 2, 3.4)
-var misc = ("Hello", 42, true, 'Yes', 'No', 3.14)
+let numbers = (1, 2, 3.4)
+let misc = ("Hello", 42, true, 'Yes', 'No', 3.14)
 ```
 
 You can also create a tuple with just a single element using a traling comma like so:
 
 ```swift
-var xx = (42,)
+let xx = (42,)
 ```
 
 Every element in tuple can have an optional label:
 
 ```swift
-var point = (x = 14, y = 34)
-var person = (name = "John", age = 18, gender = "Male")
+let point = (x: 14, y: 34)
+let person = (name: "John", age: 18, gender: "Male")
 ```
 
 An element of a tuple can be accessed through an indexer - either by index or by name:
 
 ```swift
-var name = person["name"]
-var age = person[1]
+let name = person["name"]
+let age = person[1]
 ```
 
 However be careful - if your index is out of range a runtime exception would be thrown. You can calculate the number of elements in tuple using `len()` method:
@@ -49,14 +49,14 @@ if person.len() >= 3 {
 It is also possible to access named elements of a tuple using a _field access_ syntax, e.g.:
 
 ```swift
-var name = person:name
-var age = person:age
+let name = person:name
+let age = person:age
 ```
 
 Tuples support negative indices, e.g.:
 
 ```swift
-var xs = (1,2,3)
+let xs = (1,2,3)
 xs[-1] //returns last element
 xs[-3] //returns first element
 ```
@@ -64,11 +64,11 @@ xs[-3] //returns first element
 Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to tuples using `toTuple` method.
 
 ```swift
-var xs = ('a', 'b', 'c', 'd', 'e', 'f')
-var slice1 = xs[1..3] //{'b', 'c'}
-var slice2 = xs[3..] //{'d', 'e', 'f'}
-var slice3 = xs[..2] //{'a', 'b'}
-var slice4 = xs[-2..] //{'e', 'f'}
+let xs = ('a', 'b', 'c', 'd', 'e', 'f')
+let slice1 = xs[1..3] //{'b', 'c'}
+let slice2 = xs[3..] //{'d', 'e', 'f'}
+let slice3 = xs[..2] //{'a', 'b'}
+let slice4 = xs[-2..] //{'e', 'f'}
 ```
 
 <a name="members"></a>
@@ -86,7 +86,7 @@ Tuples support the following standard operators:
 A `+` operator can be used to concatenate tuples as well as tuples with other enumerables, e.g.:
 
 ```swift
-var xs = (1,2,3)
+let xs = (1,2,3)
 xs + (4,5,6) //equals (1,2,3,4,5,6)
 xs + {1,2,3} //equals (1,2,3,1,2,3)
 xs + "abc"   //equals (1,2,3,'a','b','c')
@@ -95,8 +95,8 @@ xs + "abc"   //equals (1,2,3,'a','b','c')
 Unlike arrays tuples support structural equality. It means that instances of tuples are compared element by element:
 
 ```swift
-var t1 = (1, 2, 3)
-var t2 = (1, 2, 3)
+let t1 = (1, 2, 3)
+let t2 = (1, 2, 3)
 t1 == t2 //evaluates to true
 ```
 
@@ -123,7 +123,7 @@ Adds an element to the end of a given tuple and a returns a new tuple.
 _This method doesn't change a tuple in-place but instead creates a new tuple:_
 
 ```swift
-var xs = (1,2,3)
+let xs = (1,2,3)
 xs = xs.add(4)
 xs //equals to (1,2,3,4)
 ```
@@ -140,7 +140,7 @@ Removes a given element from a tuple.
 _This method doesn't change a tuple in-place but instead creates a new tuple:_
 
 ```swift
-var xs = (1,2,3)
+let xs = (1,2,3)
 xs = xs.remove(2)
 xs //equals to (1,3)
 ```
@@ -157,7 +157,7 @@ Removes an element with a given index from a tuple.
 _This method doesn't change a tuple in-place but instead creates a new tuple:_
 
 ```swift
-var xs = (1,2,3)
+let xs = (1,2,3)
 xs = xs.removeAt(1)
 xs //equals to (1,3)
 ```
@@ -178,30 +178,35 @@ keys()
 ```
 Returns all the keys (or labels) in a tuple if any, e.g.:
 ```swift
-var point = (x = 1, 2, z = 3)
+var point = (x: 1, 2, z: 3)
 for x in point.keys() {
-    print(x, terminator = " ")
+    print(x, terminator: " ")
 }
 ```
 outputs: `x z`.
 
 <a name="sort"></a>
+
 #### sort
+
 ```swift
 sort(comparator = nil)
 ```
+
 Sorts all elements in a tuple and returns a new instance of a tuple. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
+
 ```swift
 var xs = (4,6,1,3,2,5)
 var ys = xs.sort((x,y) => x - y) //ys is [1,2,3,4,5,6]
 ```
+
 If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in a tuple implement operators `==`, `!=`, `>` and `<`.
 
 Tuples support sorting for both regular and tagged values, e.g.:
 
 ```swift
-var xs = (y = 2, x = 1)
-var ys = xs.sort((x,y) => x - y) //ys is (x = 1, y = 2)
+var xs = (y: 2, x: 1)
+var ys = xs.sort((x,y) => x - y) //ys is (x: 1, y: 2)
 ```
 
 <a name="iter"></a>
@@ -218,13 +223,16 @@ Returns an instance of an `Iterator`, that can be used to loop through the eleme
 ```swift
 indices()
 ```
+
 Returns indices of all the elements in a tuple, e.g.:
+
 ```swift
 var pair = (1,2)
 for x in pair.indices() {
     print(x)
 }
 ```
+
 outputs `0 1`.
 
 <a name="fst"></a>
@@ -233,6 +241,7 @@ outputs `0 1`.
 ```swift
 fst()
 ```
+
 Returns a first element of a tuple.
 
 <a name="snd"></a>
@@ -241,6 +250,7 @@ Returns a first element of a tuple.
 ```swift
 snd()
 ```
+
 Returns a second element of a tuple.
 
 <a name="static_methods"></a>
@@ -252,6 +262,7 @@ Returns a second element of a tuple.
 ```swift
 Tuple.pair(first, second)
 ```
+
 Creates a tuple with two elements.
 
 <a name="triple"></a>
@@ -260,6 +271,7 @@ Creates a tuple with two elements.
 ```swift
 Tuple.triple(first, second, third)
 ```
+
 Creates a tuple with three elements.
 
 <a name="ssort"></a>
@@ -271,11 +283,15 @@ Tuple.sort(tuple, comparator = nil)
 A static equivalent of an instance [sort](#sort) method.
 
 <a name="concat"></a>
+
 #### concat
+
 ```swift
 Tuple.concat(values...)
 ```
+
 Concatenates several tuples (or enumerables of other type) into a single tuple:
+
 ```swift
 Tuple.concat((1,2,3), "abc") //evaluates to (1, 2, 3, 'a', 'b', 'c')
 ```
@@ -289,6 +305,7 @@ Tuple.concat((1,2,3), "abc") //evaluates to (1, 2, 3, 'a', 'b', 'c')
 ```swift
 Tuple(values...) //or Tuple.Tuple(values...)
 ```
+
 A default constructor, creates a tuple with any number of elements, e.g.:
 
 ```swift
