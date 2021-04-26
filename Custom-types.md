@@ -35,6 +35,21 @@ var x = Foo(12)
 
 In all other aspects a constructor is a regular function, that can be named any way you like, accept any number of arguments and so on. Also a single type can have any number of constructors.
 
+```swift
+type FooBar
+
+static func FooBar.Foo(x) {
+    new(x)
+}
+
+static func FooBar.Bar(x) {
+    new(x)
+}
+
+var x = FooBar.Foo(1)
+var y = FooBar.Bar(2)
+```
+
 It is also possible to generate constructors automatically! A `Foo` constructor for the type `Foo` can be also defined like so:
 
 ```swift
