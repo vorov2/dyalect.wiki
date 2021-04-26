@@ -54,8 +54,8 @@ range(to = nil, step = 1)
 ```
 Returns an iterator to the specified value:
 ```swift
-var xs = 2.range(to = 5) //returns an iterator with values 2, 3, 4, 5
-var ys = 2.range(to = 10, step = 2) //returns an iterator with values 2, 4, 6, 8, 10
+var xs = 2.range(to: 5) //returns an iterator with values 2, 3, 4, 5
+var ys = 2.range(to: 10, step: 2) //returns an iterator with values 2, 4, 6, 8, 10
 ```
 This method is used to implement ranges, e.g. `2..5` is completely equivalent to `2.range(5)`. Also this method supports infinite ranges, if you don't specify a `to` parameter, than an infinite range is generated.
 
