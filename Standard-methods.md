@@ -81,7 +81,7 @@ has(member)
 `has` checks if a given object has a specified member. A `member` parameter expects a string, a member name:
 
 ```swift
-var x = 42
+let x = 42
 x.has("toString") //Evaluates to true
 ```
 
@@ -97,7 +97,7 @@ getType()
 `getType` returns an object with the type information for current value. E.g. you can type check a value like so:
 
 ```swift
-var x = 42
+let x = 42
 if x.getType() == Integer {
     //Do something with an integer number
 }
