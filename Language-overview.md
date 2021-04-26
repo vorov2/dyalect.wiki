@@ -118,7 +118,7 @@ let one = 1
 let two = 2
 ```
 
-Now if you try to change a value of any of these you will get a compilation error. It makes sense to use `let` in most of the cases when you don't need or plan to change a value of variables.
+Now if you try to change a value of any of these you will get a compilation error. It makes sense to use `let` in most of the cases when you don't need or plan to change a value of variables. In other words it is a good idea to consider using `let` *by default*.
 
 For a more in-depth discussion of variables you can refer to the [article](Variables) of the same name.
 
