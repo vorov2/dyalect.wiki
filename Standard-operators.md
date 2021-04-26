@@ -224,3 +224,5 @@ func Point.set(index, value) { } //Support write operations
 ```
 
 _Method access_ and _field access_ operators do not bound to methods (they are a part of Dyalect syntax) and cannot be overriden.
+
+For more information about custom types (like the one in an example above) please refer to the article about [custom types](Custom-types).
