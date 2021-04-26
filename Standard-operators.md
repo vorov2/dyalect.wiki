@@ -105,7 +105,7 @@ Field access operator is a shortcut for an indexer, which can be used in cases w
 
 ```swift
 let xs = (name: "John", surname: "Doe")
-xs.name //the same as xs["name"]
+xs::name //the same as xs["name"]
 ```
 
 <a name="nameof"></a>
@@ -170,15 +170,15 @@ if nil == true {
 <a name="operator_overloading"></a>
 ## Operator overloading
 
-Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, indexing operators (so called getters and setters) and unary plus and an inversion operator `!`. It is possible to overload operators for primitive types. Overloading is implemented through [traits](traits):
+Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, indexing operators (so called getters and setters) and unary plus and an inversion operator `!`. It is possible to overload operators for primitive types:
 
 ```swift
-func Integer +(x, y) {
+func Integer +(other) {
     //do something weird
 }
 ```
 
-For more information please refer to the article [Traits](traits).
+For more information please refer to the article about [methods](Functions#methods).
 
 <a name="opmethods"></a>
 ## Operators and methods
