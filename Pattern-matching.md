@@ -32,8 +32,8 @@ match expression {
 Let's take a look at a real code sample:
 
 ```swift
-var tup = (1, 2, 3)
-var res = match tup {
+let tup = (1, 2, 3)
+let res = match tup {
     (1, x) => x,
     (1, x, 4) => x * 4,
     (1, x, 3) => x * 3 
@@ -45,7 +45,7 @@ Here we test if a matched value is a collection of certain length and with speci
 But what happens if none of the patterns result in a successful match? A _Match failed_ exception is raised. If this is not a desired behavior you can add a default entry like so:
 
 ```swift
-var res = match tup {
+let res = match tup {
     (1, x) => x,
     (1, x, 4) => x * 4,
     (1, x, 3) => x * 3,
@@ -58,7 +58,7 @@ The latter would match any value. By the way a simple variable binding, e.g. `x 
 Patterns can be nested - you can place one pattern inside another pattern inside another pattern and so on. Also `match` expression supports guards in the following manner:
 
 ```swift
-var res = match tup {
+let res = match tup {
     (x, y, z) when x + y > z => x + y,
     (x, y) when y > x => y,
     x => x
@@ -71,7 +71,7 @@ var res = match tup {
 `is` operator is a short version of `match` when just a single entry is needed. The syntax is as follows:
 
 ```swift
-var xs = (1, 2, 3, ['a', 'b'])
+let xs = (1, 2, 3, ['a', 'b'])
 
 if xs is (1, _, 3, ['a', x]) {
     //Do something with x
@@ -83,7 +83,7 @@ Unlike `match` this operator never generates an exception but yields either `tru
 Patterns can be nested and you can also use `is` to declare new variables. In the example above a variable `x` would only be visible inside `if`, however in the following code:
 
 ```swift
-var res = xs is (1, _, 3, ['a', x])
+let res = xs is (1, _, 3, ['a', x])
 ```
 
 a variable `x` would become a global variable (it would accept a value of `nil` if match is not a success).
@@ -119,15 +119,15 @@ print(x, y) //Outputs "2, 1"
 Be careful though - if a pattern match fails, a _Match failed_ exception is thrown.
 
 <a name="var"></a>
-### var and const
+### var and let
 
-Similarly to `set`, `var` and `const` statements allow you to declare new variables using patterns:
+Similarly to `set`, `var` and `let` statements allow you to declare new variables using patterns:
 
 ```swift
-var [x, y] = [1..10]
+let [x, y] = [1..10]
 print(x, y) //Outputs "1, 2"
 ```
-`var` and `const` behave similar to `set`: if a pattern match fails, a _Match failed_ exception is thrown.
+`var` and `let` behave similar to `set`: if a pattern fails, a _Match failed_ exception is thrown.
 
 <a name="for"></a>
 ### for
@@ -136,7 +136,7 @@ It is also possible to do pattern matching inside `for` loop. If a match fails i
 
 ```swift
 for (1, x) in [(1, 2), (2, 'F'), (3, 'S'), (1, 3), (1, 4), (1.01, true)] {
-    print(x, terminator = " ")
+    print(x, terminator: " ")
 }
 ```
 
@@ -192,8 +192,8 @@ The code above would successfully match and evaluate to `3`.
 A _field pattern_ would match any entity with the specified field and do the binding to a specified variable. You can combine several field patterns in the following manner:
 
 ```swift
-match (x = 1, y = 2) {
-    (x = xVar, y = yVar) => xVar = yVar
+match (x: 1, y: 2) {
+    (x: xVar, y: yVar) => xVar = yVar
 }
 ```
 
