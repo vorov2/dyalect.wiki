@@ -490,13 +490,16 @@ Returns a name of a function.
 Function.compose(first, second)
 ```
 Accepts two functions and returns a new function which is a composition of the first two functions:
+
 ```swift
 func sum(x, y) {
     x + y
 }
+
 func fmt(res) {
     "result: \(res)"
 }
+
 let fun = Function.compose(sum, fmt)
 fun(13, 14) //Evaluates to "result: 27"
 ```
