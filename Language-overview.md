@@ -1,5 +1,6 @@
 * [Basic principles](#basic_principles)
 * [Variables](#vars)
+* [Control flow](#flow)
 * [Everything is an expression](#everything_is_an_expression)
 * [Functions](#functions)
 
@@ -122,6 +123,45 @@ Now if you try to change a value of any of these you will get a compilation erro
 
 For a more in-depth discussion of variables you can refer to the [article](Variables) of the same name.
 
+<a name="flow"></a>
+## Control flow
+
+Dyalect doesn't invent a wheel and uses control flow constructs which are pretty similar to other programming languages. The most basic of all is of course a conditional `if`-`else` operator which you have already seen in the code samples above:
+
+```swift
+let x = 2
+
+if x > 0 {
+    print("x is >0")
+} else {
+    print("x is <0")
+}
+```
+
+`else` clause is optional and can be omitted if you wish so.
+
+Dy supports cycles in the form of `while`, `do`-`while` and `for`. `while` is the most basic of them - it executes until its condition holds `true`:
+
+```swift
+var x = 10
+while x > 0 {
+     print(x)
+     x -= 1
+}
+```
+
+A `while true { }` loop would execute forever unless you decide to `break` its execution. `do`-`while` is pretty similar to this one with the only exception that it would execute at least once even if condition inside `while` doesn't evaluate to `true`.
+
+`for` can come in handy if you want to iterate through the elements of a collection:
+
+```swift
+for x in [1,2,3,4,5] {
+    print(x)
+}
+```
+
+Of course all these constructs have [much more](Control-flow) capabilities than shown here, but you should get the basic idea.
+
 <a name="everything_is_an_expression"></a>
 ## Everything is an expression
 
@@ -214,3 +254,36 @@ let div = (x, y) => {
     return (true, x / y)
 }
 ```
+
+Functions in Dyalect can have optional parameters. You can make any function parameter optional by assigning a default value to it:
+
+```swift
+func hello(username = "Anonymous") {
+   print("Hello, " + username + "!")
+}
+
+hello("John Doe") //Prints "Hello, John Doe!"
+hello() //Prints "Hello, Anonymous!"
+```
+
+Default values for function parameters must be of a primitive type (integers, floats, characters, strings or nil). A function can have any number of optional parameters (or none if you don't need that).
+
+Another interesting feature of Dyalect function is *named parameters*. You have probably noticed that all function parameters have distinct and unique names. Why not use them in function call? And Dyalect allows that - as a result you can pass arguments to a function using their names as well as their positions in a parameter list:
+
+```swift
+func sum(x, y, z) {
+    x + y + z
+}
+
+sum(1, 2, 3) //All arguments are passed based on their positions
+sum(x: 1, y: 2, z: 3) //All arguments are passed by name
+sum(1, z: 3, y: 2) //Mixed approach
+```
+
+When you pass arguments by name that can be provided in any order you like, e.g. you can call function `sum(x, y, z)` as `sum(z:, y: x:)`. You can also mix positional and named arguments. However there is one important limitation - positional arguments should always preceed named arguments. In other words, it is error to invoke a function like so:
+
+```swift
+sum(x: 1, 2, 3)
+```
+
+Functions have a lot of other cool features, you can read about them in an article about [functions](Functions).
