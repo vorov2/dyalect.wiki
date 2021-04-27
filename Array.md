@@ -233,9 +233,9 @@ outputs `0 1 2 3 4`.
 <a name="sort"></a>
 #### sort
 ```swift
-sort(comparator = nil)
+sort(by = nil)
 ```
-Sorts an array in place. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
+Sorts an array in place. A `by` is a function that accepts two elements and returns an integer, e.g.:
 ```swift
 let arr = [4,6,1,3,2,5]
 arr.sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
