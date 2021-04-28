@@ -367,7 +367,7 @@ func String.reverse() { }
 You can also fully qualify the name of a type (put a name of a module ahead):
 
 ```swift
-func moduleName.TypeName.someAction(someArg) { }
+func moduleName::TypeName.someAction(someArg) { }
 ```
 
 <a name="callable"></a>
