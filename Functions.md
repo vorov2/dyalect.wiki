@@ -450,7 +450,7 @@ Functions support the following standard operators:
 * `!` (not): always returns `false`
 
 <a name="mmethods"></a>
-### Methods and fields
+### Methods
 
 <a name="compose"></a>
 #### compose
