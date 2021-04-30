@@ -231,8 +231,8 @@ When a type is defined in a different module you can't define any new constructo
 ```swift
 import mytypes = lib/custom_types
 
-let some = mytypes::Option.Some(42)
+let some = mytypes.Option.Some(42)
 match some {
-    mytypes::Option.Some(x) => print(x)
+    mytypes.Option.Some(x) => print(x)
 }
 ```
