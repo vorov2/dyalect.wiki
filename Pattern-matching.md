@@ -241,3 +241,20 @@ match [1, 2, 3] {
 ```
 
 Now this pattern checks if a given value was created using an `Array` constructor and has a _length_ of three elements, where the first element is `1`, the last is `3`, and the second is bound to an `x` variable.
+
+Both type check and constructor check allows you to fully qualify type name, e.g. to prepend a module name to it. This might be useful for user defined types:
+
+```swift
+//A library that defines a type Foo
+import lib = directory/library_file
+
+//Create an instance of type Foo using constructor Bar
+let x = Foo.Bar(42)
+if x is lib.Foo? {
+    print("x is Foo")
+}
+
+match x {
+    lib.Foo.Bar(x) => print(x)
+}
+```
