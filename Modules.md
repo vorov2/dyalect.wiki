@@ -42,7 +42,7 @@ doubleMe(21) //Evaluates to 42
 or you can fully qualify it like so:
 
 ```swift
-foo.doubleMe(21) //The same result
+foo::doubleMe(21) //The same result
 ```
 
 The latter approach is useful if you have a local function with the same name.
@@ -51,12 +51,6 @@ You can also give an alias to a module in the following manner:
 
 ```swift
 import bar = foo
-bar.doubleMe(21)
-```
-
-Modules also support indexing operator like tuple, e.g. the code above can be written like so:
-
-```swift
 bar::doubleMe(21)
 ```
 
