@@ -56,23 +56,31 @@ func div(x, y) {
 }
 ```
 
-It is possible to use any data type as an exception object, e.g. you can throw compound values such as tuples, array, etc.:
+It is possible to use any data type as an exception object, e.g. you can throw compound values such as tuples, array, and so on.
+
+Dy uses a special `Error` data type to represent all exceptions. This type uses multiple constructors to represent different types of errors. By default an `UnexpectedError` constructor is used, e.g. the following code outputs `"Error!"`:
 
 ```swift
-throw ("InvalidOperand", operand: 12)
+try {
+    throw "Error!"
+} catch {
+    UnexpectedError(x) => print(x)
+}
 ```
 
-Dy uses a special `Error` data type to represent all exceptions. This type has multiple constructors that are used to represent different types of errors. In the example above an error with a constructor `UnexpectedError` is generated.
-
-Constructors for type `Error` can be dynamically generated, and usually a much better approach is to raise instances of `Error` type directly:
+Constructors for type `Error` can be dynamically generated. You can use `Error` to generate both standard (such as `InvalidType` or `IndexOutOfRange`) and custom exceptions. The following code outputs `"OperationName: 32"`
 
 ```swift
-throw InvalidOperand(12)
+try {
+    throw Error.InvalidOperation("OperationName", 32)
+} catch {
+    InvalidOperation(opName, arg) => print(opName + ": " + arg)
+}
 ```
 
-You can use any code of your exception instead of `InvalidOperand` here.
+Any other custom constructor instead of `InvalidOperation` would work here as well.
 
-You can use also a `throw` statement without an expression inside a `catch` block if you want to re-throw an exception and preserve stack trace:
+You can also use a `throw` statement without an expression inside a `catch` block if you want to re-throw an exception and preserve stack trace:
 
 ```swift
 [01]    func failMe() {
