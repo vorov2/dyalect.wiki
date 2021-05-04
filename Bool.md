@@ -1,8 +1,7 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
-    * [Static fields](#fields)
-    * [Constructors](#cons)
+    * [Static megthods](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -14,7 +13,7 @@ let t = true
 let f = false
 ```
 
-Booleans are somewhat special because all other data types can be implicitely converted to booleans. In fact everything, except `0`, empty string and `nil` is treated like `true`:
+Booleans are somewhat special because all other data types can be implicitly converted to booleans. In fact everything, except `0`, empty string and `nil` is treated like `true`:
 
 ```swift
 let x = "string"
@@ -37,19 +36,16 @@ Booleans support the following standard operators:
 * `!=` (not equals)
 * `!` (not): translates `true` to `false` and vice versa.
 
-<a name="fields"></a>
-### Fields
+<a name="cons"></a>
+### Static methods
 
 <a name="default"></a>
 #### default
 
 ```swift
-Bool.default
+Bool.default()
 ```
 Returns `false`.
-
-<a name="cons"></a>
-### Constructors
 
 <a name="Bool"></a>
 #### Bool
