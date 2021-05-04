@@ -452,6 +452,40 @@ Functions support the following standard operators:
 <a name="mmethods"></a>
 ### Methods
 
+<a name="name"></a>
+#### name
+
+```swift
+name()
+```
+
+Returns a name of function.
+
+<a name="parameters"></a>
+#### parameters
+
+```swift
+parameters()
+```
+
+Returns an array with function parameters, each parameter is represented as a tuple with the fields `name`, `hasDefault`, `default`, `varArg`:
+
+```swift
+func fn(x, y = 3, zs...) {}
+
+for p in fn.parameters() {
+    print(p)
+}
+```
+
+Outputs:
+
+```
+(name: x, hasDefault: false, default: nil, varArg: false)
+(name: y, hasDefault: true, default: 3, varArg: false)
+(name: zs, hasDefault: false, default: nil, varArg: true)
+```
+
 <a name="compose"></a>
 #### compose
 
