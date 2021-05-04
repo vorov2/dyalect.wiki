@@ -151,7 +151,7 @@ fold([1,2,3,4,5,6], (acc,x) => acc + x)
 
 The example above sums all elements in array.
 
-If a lambda doesn't accept any arguments just leave the empty parens (like with regular function).
+If a lambda doesn't accept any arguments just leave the empty parens (like with regular function) or start a function directly with a `=>` operator, e.g. `=> 2 + 2`.
 
 <a name="closures"></a>
 ## Closures
