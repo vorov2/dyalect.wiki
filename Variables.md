@@ -38,6 +38,14 @@ dy>arr
 
 This behavior is similar to `readonly` fields in C#.
 
+Variables in Dy (and that include function names) *should always start from a lowercase letter*. Dy assumes that if an identifer starts with an uppercase character it refers to a type or constructor name, while all other names are qualified as regular variables. For example:
+
+```swift
+let Foo = 42
+```
+
+Unless you have a type `Foo` declared this code won't even compile. It is interpreted by Dyalect in the following way: take a value `42` and test if this value is of type `Foo`.
+
 <a name="lexical_scoping"></a>
 ## Lexical scoping
 

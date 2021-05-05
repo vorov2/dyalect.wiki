@@ -22,7 +22,7 @@ print(args..., separator = ",", terminator = "\n")
 
 ```swift
 func runJob(id, mode, data) {
-    print(id, mode, data, separator = ";");
+    print(id, mode, data, separator: ";");
     //run some job
 }
 ```
@@ -71,7 +71,7 @@ rnd(max = 2147483647, min = 0, seed = nil)
 
 ```swift
 rnd() //generates random number with default settings
-rnd(min = -30, max = 30) //generates random number with explicit bounds
+rnd(min: -30, max: 30) //generates random number with explicit bounds
 ```
 
 <a name="round"></a>
@@ -134,7 +134,7 @@ Returns a reference to a caller function if any or `nil`.
 
 ```swift
 func foo() {
-    print("\(current()::name) is called by \(caller()::name)")
+    print("\(current().name()) is called by \(caller().name())")
 }
 
 func bar() {

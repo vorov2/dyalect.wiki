@@ -29,7 +29,11 @@ func sum(x, y) {
 }
 ```
 
-Functions start with a `func` keyword, followed by a function name and a list of arguments. A function body is enclosed in curly brackets. 
+Functions start with a `func` keyword, followed by a function name and a list of arguments. A function body is enclosed in curly brackets. If a function body consists of a single expression you can an alternative syntax like so:
+
+```swift
+func sum(x, y) => x + y
+```
 
 if a function doesn't accept arguments - just leave empty parens:
 
@@ -151,7 +155,7 @@ fold([1,2,3,4,5,6], (acc,x) => acc + x)
 
 The example above sums all elements in array.
 
-If a lambda doesn't accept any arguments just leave the empty parens (like with regular function).
+If a lambda doesn't accept any arguments just leave the empty parens (like with regular function) or start a function directly with a `=>` operator, e.g. `=> 2 + 2`.
 
 <a name="closures"></a>
 ## Closures
@@ -367,7 +371,7 @@ func String.reverse() { }
 You can also fully qualify the name of a type (put a name of a module ahead):
 
 ```swift
-func moduleName.TypeName.someAction(someArg) { }
+func moduleName::TypeName.someAction(someArg) { }
 ```
 
 <a name="callable"></a>
@@ -450,7 +454,41 @@ Functions support the following standard operators:
 * `!` (not): always returns `false`
 
 <a name="mmethods"></a>
-### Methods and fields
+### Methods
+
+<a name="name"></a>
+#### name
+
+```swift
+name()
+```
+
+Returns a name of function.
+
+<a name="parameters"></a>
+#### parameters
+
+```swift
+parameters()
+```
+
+Returns an array with function parameters, each parameter is represented as a tuple with the fields `name`, `hasDefault`, `default`, `varArg`:
+
+```swift
+func fn(x, y = 3, zs...) {}
+
+for p in fn.parameters() {
+    print(p)
+}
+```
+
+Outputs:
+
+```
+(name: x, hasDefault: false, default: nil, varArg: false)
+(name: y, hasDefault: true, default: 3, varArg: false)
+(name: zs, hasDefault: false, default: nil, varArg: true)
+```
 
 <a name="compose"></a>
 #### compose
@@ -470,15 +508,6 @@ func fmt(res) {
 let fun = sum.compose(with: fmt)
 fun(13, 14) //Evaluates to "result: 27"
 ```
-
-<a name="name"></a>
-#### name
-
-```swift
-obj:name
-```
-
-Returns a name of a function.
 
 <a name="static_methods"></a>
 ### Static methods

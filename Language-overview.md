@@ -121,6 +121,8 @@ let two = 2
 
 Now if you try to change a value of any of these you will get a compilation error. It makes sense to use `let` in most of the cases when you don't need or plan to change a value of variables. In other words it is a good idea to consider using `let` *by default*.
 
+It is important to remember that unlike many other languages variables in Dyalect (including function and method names) *should always start with a lowercase letter*, e.g. `let foo = 42` is a totally valid code, but `let Foo = 42` wouldn't even compile.
+
 For a more in-depth discussion of variables you can refer to the [article](Variables) of the same name.
 
 <a name="flow"></a>

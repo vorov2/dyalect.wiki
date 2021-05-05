@@ -4,7 +4,7 @@
     * [is](#is)
     * [set](#set)
     * [for](#for)
-    * [var and const](#var)
+    * [var and let](#var)
 * [Patterns](#patterns)
 
 <a name="overview"></a>
@@ -102,7 +102,9 @@ if xs is Tuple {
 }
 ```
 
-or to deconstruct values:
+(Please take into account that all types in Dyalect start with a capital letter - and that is why Dyalect can distinguish between "type test" pattern and binding pattern).
+
+You can also use `is` to deconstruct values:
 
 ```swift
 if xs is (x, y, z) {
@@ -116,8 +118,8 @@ if xs is (x, y, z) {
 `set` statement allows to reassign already declared variables using pattern matching. A classical example is swapping two variables:
 
 ```swift
-var x = 1
-var y = 2
+let x = 1
+let y = 2
 set (x, y) = (y, x)
 print(x, y) //Outputs "2, 1"
 ```
@@ -148,6 +150,14 @@ for (1, x) in [(1, 2), (2, 'F'), (3, 'S'), (1, 3), (1, 4), (1.01, true)] {
 
 would print `2 3 4`.
 
+`for` cycles also support guards that can help you to write more concise and readable code:
+
+```swift
+for (x, y) in tuple when x % 2 == 0 {
+    //Your code here
+}
+```
+
 <a name="patterns"></a>
 ## Patterns
 
@@ -169,8 +179,8 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Variable sequence   |`[1, 2, 3]`         |Matches any collection which length is >= number of elements in pattern. |
 |Field               |`(x: var1)`         |Matches a value with the specified field or fields and binds a field value to a variable.|
 |Range               |`1..10`             |Matches if a value falls into the specified range.                      |
-|Type check          |`Integer?`          |Matches if a given value is of a specified type                         |
-|Method check        |`.iter?`            |Matches if a value has a specified method.                              |
+|Type check          |`Integer`           |Matches if a given value is of a specified type                         |
+|Method check        |`.iter`             |Matches if a value has a specified method.                              |
 |Constructor check   |`Array(x, y, z)`    |Matches if a value has a given constructor (and, optionally, a set of provided values.)|
 |And                 |`x && y`            |Combines patterns using logical "and" operator.                         |
 |Or                  |`x \|\| y`          |Combines patterns using logical "or" operator.                          |
@@ -203,27 +213,45 @@ match (x: 1, y: 2) {
 }
 ```
 
-A _method check pattern_ can be used to verify if a value supports a method or an operator. In order to check for an operator an accompanying method name should be used:
+A _method check pattern_ can be used to verify if a value supports a method or an operator. In order to check for an operator an underlying method name should be used:
 
 ```swift
 match someObj {
-    .op_add? => true //Check if an object supports + operator
+    .op_add => true //Check if an object supports + operator
 }
 ```
 See [Standard operators](Standard-operators#opmethods) for a full list of methods that are backing operators.
+
+This pattern always starts with a dot `.` following a method name. You can also check several method using `or` pattern:
+
+```swift
+if obj is (.has && .clone && .toString) {
+    //You logic here
+}
+```
 
 A similar technique is used to check a type of a value:
 
 ```swift
 match someObj {
-    Integer? => true //Check if an object is an integer
+    Integer => true //Check if an object is an integer
 }
 ```
 
-Of course you can use both of this constructs inside `is` expression:
+A type name always starts with a capital letter, e.g. the following code:
 
 ```swift
-if someObj is Integer? {
+match someObj {
+    integer => true
+}
+```
+
+would be interpreted by Dyalect as binding of a matched value to a variable `integer`.
+
+Of course you can use any of these constructs inside `is` expression:
+
+```swift
+if someObj is Integer {
     //some code
 }
 ```
@@ -247,3 +275,20 @@ match [1, 2, 3] {
 ```
 
 Now this pattern checks if a given value was created using an `Array` constructor and has a _length_ of three elements, where the first element is `1`, the last is `3`, and the second is bound to an `x` variable.
+
+Both type check and constructor check allows you to fully qualify type name, e.g. to prepend a module name to it. This might be useful for user defined types:
+
+```swift
+//A library that defines a type Foo
+import lib = directory/library_file
+
+//Create an instance of type Foo using constructor Bar
+let x = Foo.Bar(42)
+if x is lib::Foo {
+    print("x is Foo")
+}
+
+match x {
+    lib::Foo.Bar(x) => print(x)
+}
+```
