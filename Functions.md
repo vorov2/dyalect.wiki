@@ -16,7 +16,6 @@
     * [Operators](#operators)
     * [Methods](#mmethods)
     * [Static methods](#static_methods)
-    * [Constructors](#cons)
 
 <a name="basic_syntax"></a>
 ## Basic syntax
@@ -536,20 +535,4 @@ func fmt(res) {
 
 let fun = Function.compose(sum, fmt)
 fun(13, 14) //Evaluates to "result: 27"
-```
-
-<a name="cons"></a>
-### Constructors
-
-<a name="Function"></a>
-#### Function
-
-```swift
-Function(value) //or Function.Function(value)
-```
-Creates an identity function for a given `value`:
-
-```swift
-let fn = Function(42)
-fn() == 42 //Evaluates to true
 ```
