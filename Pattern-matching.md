@@ -12,6 +12,12 @@
 
 Pattern matching is a more concise and declarative way to write conditional statements. Patterns can test that a value has a certain shape and  extract information from the value. For example you can test if a value is a collection of a particular length and bind certain elements of this collection to variables.
 
+You can combine several patterns using such constructs as `and`, `or`. Also patterns can be nested - e.g. you can test if a value can be treated as a tuple which elements has a specific constructor:
+
+```swift
+someValue is (Some(x), Some(y), Some([k, j]), None())
+```
+
 <a name="constructs"></a>
 ## Pattern matching constructs
 
@@ -152,7 +158,7 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Throw away          | `_`                |Irrefutable pattern, matches any value and throws it away.              |
 |Name                | `x`                |Irrefutable pattern, binds a value to a name.                           |
 |As                  |`(x, y) xs`         |Irrefutable pattern, binds an expression to a name.                     |
-|Group               |`(x && y) \|\| z`   |Grouping pattern, can group other patterns.                             |
+|Group               |`(x or y) and z`   |Grouping pattern, can group other patterns.                             |
 |Nil                 |`nil`               |Matches a `nil` value.                                                  |
 |String              |`"foo"`             |Matches a given string.                                                 |
 |Char                |`'F'`               |Matches a given character.                                              |
