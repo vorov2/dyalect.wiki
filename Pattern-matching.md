@@ -6,6 +6,7 @@
     * [for](#for)
     * [var and let](#var)
 * [Patterns](#patterns)
+* [Fully qualified types](#qual)
 
 <a name="overview"></a>
 ## Overview
@@ -182,8 +183,8 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Type check          |`Integer`           |Matches if a given value is of a specified type                         |
 |Method check        |`.iter`             |Matches if a value has a specified method.                              |
 |Constructor check   |`Array(x, y, z)`    |Matches if a value has a given constructor (and, optionally, a set of provided values.)|
-|And                 |`x && y`            |Combines patterns using logical "and" operator.                         |
-|Or                  |`x \|\| y`          |Combines patterns using logical "or" operator.                          |
+|And                 |`x and y`            |Combines patterns using logical "and" operator.                         |
+|Or                  |`x or y`          |Combines patterns using logical "or" operator.                          |
 
 It is important to understand that all patterns in Dy are polymorphic. A _fixed sequence pattern_ would match any collection if the size of this collection equals to the number of elements in pattern:
 
@@ -225,7 +226,7 @@ See [Standard operators](Standard-operators#opmethods) for a full list of method
 This pattern always starts with a dot `.` following a method name. You can also check several method using `or` pattern:
 
 ```swift
-if obj is (.has && .clone && .toString) {
+if obj is .has or .clone or .toString {
     //You logic here
 }
 ```
@@ -275,6 +276,28 @@ match [1, 2, 3] {
 ```
 
 Now this pattern checks if a given value was created using an `Array` constructor and has a _length_ of three elements, where the first element is `1`, the last is `3`, and the second is bound to an `x` variable.
+
+Patterns `and` and `or` allows you to combine several tests in one row:
+
+```swift
+match someValue {
+    (.len and .get) or .iter or Sequence() => "We have a sequence"
+}
+```
+
+Take into account that it is an error to introduce new variables inside `or` pattern, e.g. the following code wouldn't even compile:
+
+```swift
+match someValue {
+    Array or (x, y, z) => x + y + z
+}
+```
+
+Actually it is totally reasonable - depending on the actual runtime value of `someValue` the pattern `(x, y, z)` may not be executed at all. As result we might encounter uninitialized value at the right hand of expression. Dy prevents such a situation during compilation.
+
+
+<a name="qual"></a>
+## Fully qualified types
 
 Both type check and constructor check allows you to fully qualify type name, e.g. to prepend a module name to it. This might be useful for user defined types:
 

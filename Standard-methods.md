@@ -85,6 +85,12 @@ let x = 42
 x.has("toString") //Evaluates to true
 ```
 
+In order to test whether an object supports one of the standard operators you should use actual names of the methods invoked by these operators. (See [Operators and methods](#opmethods) for more details):
+
+```swift
+12.has("op_plus")
+```
+
 This method has a generic implementation for all data types and cannot be overriden.
 
 <a name="getType"></a>
@@ -101,6 +107,23 @@ let x = 42
 if x.getType() == Integer {
     //Do something with an integer number
 }
+```
+
+Of course you can achieve exactly the same behavior with [pattern matching](Pattern-matching):
+
+```swift
+let x = 42
+if x is Integer {
+    //Do something with an integer number
+}
+```
+
+Type information is Dyalect is a separate type by itself, you can pass it functions, query its fields, etc.:
+
+```swift
+let t = 42.getType()
+print(t::name) //prints: Integer
+print(t::id) //prints: 1 (a unique type ID)
 ```
 
 This method has a generic implementation for all data types and cannot be overriden.

@@ -7,8 +7,8 @@
 * [Operator nameof](#nameof)
 * [Operator new](#new)
 * [Operator valueof](#valueof)
-* [Operator ? (member of)](#memberof)
 * [Coalesce operator](#coalesce)
+* [Null conditional operator](#null)
 * [Operator overloading](#operator_overloading)
 * [Operators and methods](#opmethods)
 
@@ -125,28 +125,6 @@ nameof(foo.toString) //returns "toString"
 ## Operator valueof
 `valueof` is also a compiler defined function that can come up pretty handy when defining new types. For information refer to [Custom types](Custom-types#extending-custom-types).
 
-<a name="memberof"></a>
-## Operator ? (member of)
-
-An operator `?` can be used to test whether an object has a given method. For example, this code:
-
-```swift
-"string".clone?
-```
-
-evaluates to `true`, because string has a `len` method. However this code:
-
-```swift
-12.fooBar?
-```
-
-evaluates to `false`, because integers do not have a `fooBar` method (unless you kindly implement it for them).
-
-In order to test whether an object supports one of the standard operators you should use actual names of the methods invoked by these operators. (See [Operators and methods](#opmethods) for more details):
-
-```swift
-12.op_plus?
-```
 
 <a name="coalesce"></a>
 ## Coalesce operator
@@ -164,6 +142,37 @@ if nil == true {
     nil
 } else {
     42
+}
+```
+<a name="null"></a>
+## Null conditional operator
+
+In many cases you have to check if some value is `nil` before obtaining its methods, field, etc. Null conditional operator allows you to inline this logic in concise manner. All you have to do is prepend a dot `.` operator, `::`, `[]` or function call with a `?`:
+
+```swift
+foo?.bar?::zoo?()
+```
+
+The code above is a complete equivalent to:
+
+```swift
+if foo && foo.bar && foo.bar::zoo {
+    foo.bar::zoo()
+}
+```
+
+You can also use it with indexing operator:
+
+```swift
+let xs = getSomeTuple() //Obtain an instance of a tuple
+let x = xs?["foo"]
+```
+
+If tuple from this code is `nil` than `x` would obtain a value of `nil` - Dyalect wouldn't try to obtain a field `foo` from a nil value. However if `xs` is not nil Dy would try to obtain this field anyways which might case `IndexOutOfRange` exception if this field is not present in the tuple. If this is not a desired behavior you can use [pattern matching](Pattern-matching):
+
+```swift
+if x is (foo: foo_value) {
+    //Do something with foo_value
 }
 ```
 
