@@ -29,9 +29,9 @@ In fact `seq` in the code samples above is not really an iterator, but a functio
 This is how you can use an iterator:
 
 ```swift
-let x = seq()
-let y = seq()
-let z = seq()
+for x in seq {
+    print(x)
+}
 ```
 
 In the example above `x` will be equal to `1`, `y` to `2` and `z` to `3`. In fact a literal form of an iterator is no more than a syntax sugar for the following definition:
@@ -65,9 +65,9 @@ func myIterator(x, y, z) {
 
 let it = myIterator(7, 13, 42)
 
-let x = it() //Outputs "Preparing x" and returns 7
-let y = it() //Outputs "Now let's take a look at y" and returns 13
-let z = it() //Outputs "Last but not least - z" and returns 42
+let x = it.element(at: 0) //Outputs "Preparing x" and returns 7
+let y = it.element(at: 1) //Outputs "Now let's take a look at y" and returns 13
+let z = it.element(at: 2) //Outputs "Last but not least - z" and returns 42
 ```
 
 We called iterator three times, it memorized where it left and resumed execution. Function state (changes to local variables) is also preserved:
@@ -83,9 +83,9 @@ func myIterator(x, y, z) {
 }
 
 let it = myIterator(7, 13, 42)
-let x = it() //Returns (x: 20, y: 13, z: 42)
-let y = it() //Returns (x: 20, y: -29, z: 42)
-let z = it() //Returns (x: 20, y: -29, z: 840)
+let x = it.element(at: 0) //Returns (x: 20, y: 13, z: 42)
+let y = it.element(at: 1) //Returns (x: 20, y: -29, z: 42)
+let z = it.element(at: 2) //Returns (x: 20, y: -29, z: 840)
 ```
 
 Of course it is not always convenient to invoke iterators like regular functions. In most cases you can use `for` loop for that:
@@ -249,6 +249,13 @@ last()
 
 Returns a last element from a sequence.
 
+<a name="element"></a>
+#### element
+```swift
+element(at)
+```
+
+Returns an element `at` a given index.
 
 <a name="static_methods"></a>
 ### Static methods
@@ -264,9 +271,33 @@ Iterator.concat(values...)
 Combines several iterators (or instances of any objects that can be converted into an iterator) to a single iterator, e.g.:
 
 ```swift
-var it = Iterator.concat({1,2,3}, {4,5,6})
+var it = Iterator.concat(yields {1,2,3}, yields {4,5,6})
 it //Evaluates to {1,2,3,4,5,6}
 ```
+
+<a name="range"></a>
+#### range
+```swift
+Iterator.range(from = 0, to = nil, by = 1)
+```
+
+Creates a range of values. If you don't specify `to` an infinite range is created. For more details please refer to the article about [ranges](Ranges).
+
+<a name="empty"></a>
+#### empty
+```swift
+Iterator.empty()
+```
+
+Creates an empty iterator.
+
+<a name="repeat"></a>
+#### repeat
+```swift
+Iterator.repeat(value)
+```
+
+Creates an infitite iterator by repeating a given `value`. If this value is a function than it gets evaluated for every element of a resulting sequence.
 
 <a name="cons"></a>
 ### Constructors
@@ -279,11 +310,3 @@ Iterator(values...) //or Iterator.Iterator(value)
 ```
 A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `concat` method.
 
-
-<a name="range"></a>
-#### range
-```swift
-Iterator.range(from = 0, to = nil, by = 1)
-```
-
-Creates a range of values. If you don't specify `to` an infinite range is created. For more details please refer to the article about [ranges](Ranges).
