@@ -277,7 +277,7 @@ match [1, 2, 3] {
 
 Now this pattern checks if a given value was created using an `Array` constructor and has a _length_ of three elements, where the first element is `1`, the last is `3`, and the second is bound to an `x` variable.
 
-Patterns `and` and `or` allows you to combine several tests in one row:
+Patterns `and` and `or` allows you to combine several pattern evaluations in one row:
 
 ```swift
 match someValue {
@@ -285,15 +285,15 @@ match someValue {
 }
 ```
 
-Take into account that it is an error to introduce new variables inside `or` pattern, e.g. the following code wouldn't even compile:
+All variable bindings inside `or` patterns are initialized with `nil` by default.
 
 ```swift
-match someValue {
-    Array or (x, y, z) => x + y + z
+match [42] {
+    Array or [x] => x
 }
 ```
 
-Actually it is totally reasonable - depending on the actual runtime value of `someValue` the pattern `(x, y, z)` may not be executed at all. As result we might encounter uninitialized value at the right hand of expression. Dy prevents such a situation during compilation.
+In the code sample above a pattern `Array` would successed (as along as our test value is an array), therefore an actual binding of `x` to the first element of this array would never come to fruition. As a result an `x` receives its default value - `nil`, and an our `match` expression evalutes to `nil`.
 
 
 <a name="qual"></a>
