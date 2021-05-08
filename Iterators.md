@@ -257,6 +257,14 @@ element(at)
 
 Returns an element `at` a given index.
 
+<a name="reverse"></a>
+#### reverse
+```swift
+reverse()
+```
+
+Reverses an iterator, so that a sequence `{1, 2, 3}` becomes `{3, 2, 1}`.
+
 <a name="static_methods"></a>
 ### Static methods
 
