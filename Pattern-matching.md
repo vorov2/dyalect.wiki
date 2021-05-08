@@ -103,6 +103,14 @@ if xs is Tuple {
 }
 ```
 
+You can use `not` pattern in cases when you want to ensure that a value doesn't match a given pattern:
+
+```swift
+if xs is not Tuple {
+    //You code goes here
+}
+```
+
 (Please take into account that all types in Dyalect start with a capital letter - and that is why Dyalect can distinguish between "type test" pattern and binding pattern).
 
 You can also use `is` to deconstruct values:
@@ -183,6 +191,7 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Type check          |`Integer`           |Matches if a given value is of a specified type                         |
 |Method check        |`.iter`             |Matches if a value has a specified method.                              |
 |Constructor check   |`Array(x, y, z)`    |Matches if a value has a given constructor (and, optionally, a set of provided values.)|
+|Not                 |`not x`             |Matches if a pattern `x` wasn't a match                                 |
 |And                 |`x and y`            |Combines patterns using logical "and" operator.                         |
 |Or                  |`x or y`          |Combines patterns using logical "or" operator.                          |
 
@@ -254,6 +263,14 @@ Of course you can use any of these constructs inside `is` expression:
 ```swift
 if someObj is Integer {
     //some code
+}
+```
+
+and combine them with `or`, `and` and `not`:
+
+```swift
+if xs is not Tuple and not Array {
+    //You code goes here
 }
 ```
 
