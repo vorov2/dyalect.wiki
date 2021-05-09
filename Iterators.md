@@ -228,7 +228,7 @@ Returns a specified number of elements from the start of a sequence. This functi
 takeWhile(take)
 ```
 
-Take elements from a sequence while a condition `take` is met. Generates a new sequence.
+Take elements from a sequence while a condition `take` is met. A `take` lambda has a signature `Any => Boolean`. Generates a new sequence.
 
 <a name="skip"></a>
 #### skip
@@ -244,7 +244,7 @@ Bypasses a specified number of elements and then returns a sequence with the rem
 skipWhile(skip)
 ```
 
-Skips elements in a sequence while a condition `skip` is met. Generates a new sequence.
+Skips elements in a sequence while a condition `skip` is met. A `skip` lambda has a signature `Any -> Boolean`. Generates a new sequence.
 
 <a name="first"></a>
 #### first
@@ -284,7 +284,7 @@ Reverses an iterator, so that a sequence `{1, 2, 3}` becomes `{3, 2, 1}`.
 sort(by = nil)
 ```
 
-Returns a new sorted sequence. A `by` is a function that accepts two elements and returns an integer, e.g.:
+Returns a new sorted sequence. A `by` is a function that accepts two elements and returns an integer: `(Any, Any) -> Integer`.
 ```swift
 var seq = yields { 4,6,1,3,2,5 }
 seq = seq.sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
@@ -305,7 +305,7 @@ Returns a new sequence shuffled using a random number generator.
 map(transform)
 ```
 
-Loops over a sequence an applies a `transform` function to every elements of this sequence. This function returns a new sequence.
+Loops over a sequence an applies a `transform` function to every elements of this sequence. A `transform` lambda has the following signature: `Any -> Any`, it takes a single value and returns any transformed value. This function generates a new sequence.
 
 <a name="filter"></a>
 #### filter
@@ -313,7 +313,7 @@ Loops over a sequence an applies a `transform` function to every elements of thi
 filter(include)
 ```
 
-Loop over a sequence and return only those elements that match a provided `include` condition. This function returns a new sequence.
+Loop over a sequence and return only those elements that match a provided `include` condition. An `include` lambda has the following signature: `Any -> Boolean`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
 
 <a name="toArray"></a>
 #### toArray
