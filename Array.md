@@ -240,7 +240,7 @@ Sorts an array in place. A `by` is a function that accepts two elements and retu
 let arr = [4,6,1,3,2,5]
 arr.sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
 ```
-If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`.
+If `by` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
 <a name="slice"></a>
 #### slice
@@ -286,7 +286,7 @@ print(xs) //Outputs: [1,3,2]
 <a name="ssort"></a>
 #### sort
 ```swift
-Array.sort(array, comparator = nil)
+Array.sort(values, by = nil)
 ```
 
 A static equivalent of an instance [sort](#sort) method.
