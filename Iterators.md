@@ -278,6 +278,27 @@ seq = seq.sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
 ```
 If `by` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
+<a name="shuffle"></a>
+#### shuffle
+```swift
+shuffle()
+```
+
+Returns a new sequence shuffled using a random number generator.
+
+<a name="count"></a>
+#### count
+```swift
+count(by)
+```
+
+Counts all elements in the sequence that satisfies the given predicate:
+
+```swift
+let xs = yields {3,5,1,6,2,4}
+xs.count(x => x % 2 == 0) //Returns: 3
+```
+
 <a name="static_methods"></a>
 ### Static methods
 
@@ -327,6 +348,15 @@ Iterator.sort(values, by = nil)
 ```
 
 A static equivalent of an instance [sort](#sort) method.
+
+
+<a name="sshuffle"></a>
+#### shuffle
+```swift
+Iterator.shuffle(values)
+```
+
+A static equivalent of an instance [shuffle](#shuffle) method.
 
 <a name="cons"></a>
 ### Constructors
