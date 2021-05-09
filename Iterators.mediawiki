@@ -345,6 +345,34 @@ toTuple()
 ```
 Converts an iterator to a tuple.
 
+<a name-"toMap"></a>
+#### toMap
+
+```swift
+toMap(selectKey, selectValue = nil)
+```
+
+Converts an iterator to a [map](#Map), using provided key and value selectors. Both `selectKey` and `selectValue` have the following signature: `Any => Any`. They accept an element of a sequence and returns a part of this element which should be used either as a key or as a value. `selectValue` is optional, if it is not provided than the whole element is used as a value.
+
+```swift
+let xs = yields {
+    (key: 1, value: "Foo"),
+    (key: 2, value: "Bar"),
+    (key: 3, value: "Zoo")
+}
+var map = xs.toMap(selectKey: kv => kv::key, selectValue: kv => kv::value)
+for (key, value) in map {
+    print("\(key)=\(value)")
+}
+```
+
+Outputs:
+
+```
+1=Foo
+2=Bar
+3=Zoo
+```
 
 <a name="static_methods"></a>
 ### Static methods
