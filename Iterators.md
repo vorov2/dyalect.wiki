@@ -220,7 +220,15 @@ Returns an iterator with a "slice" of this iterator starting from an index `star
 take(count)
 ```
 
-Returns a specified number of elements from the start of a sequence.
+Returns a specified number of elements from the start of a sequence. This function generates a new sequence.
+
+<a name="takeWhile"></a>
+#### takeWhile
+```swift
+takeWhile(take)
+```
+
+Take elements from a sequence while a condition `take` is met. Generates a new sequence.
 
 <a name="skip"></a>
 #### skip
@@ -228,7 +236,15 @@ Returns a specified number of elements from the start of a sequence.
 skip(count)
 ```
 
-Bypasses a specified number of elements and then returns a sequence with the remaining elements.
+Bypasses a specified number of elements and then returns a sequence with the remaining elements. This function generates a new sequence.
+
+<a name="skipWhile"></a>
+#### skipWhile
+```swift
+skipWhile(skip)
+```
+
+Skips elements in a sequence while a condition `skip` is met. Generates a new sequence.
 
 <a name="first"></a>
 #### first
