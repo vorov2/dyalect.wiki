@@ -214,6 +214,20 @@ slice(start = 0, len = nil)
 ```
 Returns an iterator with a "slice" of this iterator starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`. You can also do slicing with the range syntax, like with other types, e.g. `xs[1..3]`. However, you should bear in mind that slicing might cause the whole iterator to be evaluated. For example, a slice `xs[-1..]` which returns the last element would evaluate the whole iterator.
 
+<a name="reduce"></a>
+#### reduce
+```swift
+reduce(initial = 0, calculate)
+```
+
+Reduces a sequence into a single value by applying a `calculate` lambda to all of its elements. An `initial` parameter is used as an initial accumulating value. A `calculate` value has the following signature: `(Any, Any) -> Any`. It takes two values and reduces them to one. E.g. this is how `sum` can be implemented using `reduce`:
+
+```swift
+let xs = yields { 1..10 }
+let res = xs.reduce(initial: 0, calculate: (x, y) => x + y)
+print(res) //Prints: 55
+```
+
 <a name="take"></a>
 #### take
 ```swift
