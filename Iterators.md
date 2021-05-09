@@ -265,6 +265,19 @@ reverse()
 
 Reverses an iterator, so that a sequence `{1, 2, 3}` becomes `{3, 2, 1}`.
 
+<a name="sort"></a>
+#### sort
+```swift
+sort(by = nil)
+```
+
+Returns a new sorted sequence. A `by` is a function that accepts two elements and returns an integer, e.g.:
+```swift
+var seq = yields { 4,6,1,3,2,5 }
+seq = seq.sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
+```
+If `by` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
+
 <a name="static_methods"></a>
 ### Static methods
 
@@ -306,6 +319,14 @@ Iterator.repeat(value)
 ```
 
 Creates an infitite iterator by repeating a given `value`. If this value is a function than it gets evaluated for every element of a resulting sequence.
+
+<a name="ssort"></a>
+#### sort
+```swift
+Iterator.sort(values, by = nil)
+```
+
+A static equivalent of an instance [sort](#sort) method.
 
 <a name="cons"></a>
 ### Constructors
