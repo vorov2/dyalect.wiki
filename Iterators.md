@@ -299,6 +299,22 @@ let xs = yields {3,5,1,6,2,4}
 xs.count(x => x % 2 == 0) //Returns: 3
 ```
 
+<a name="map"></a>
+#### map
+```swift
+map(transform)
+```
+
+Loops over a sequence an applies a `transform` function to every elements of this sequence. This function returns a new sequence.
+
+<a name="filter"></a>
+#### filter
+```swift
+filter(include)
+```
+
+Loop over a sequence and return only those elements that match a provided `include` condition. This function returns a new sequence.
+
 <a name="static_methods"></a>
 ### Static methods
 
