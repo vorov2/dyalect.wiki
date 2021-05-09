@@ -386,24 +386,7 @@ Creates an empty iterator.
 Iterator.repeat(value)
 ```
 
-Creates an infitite iterator by repeating a given `value`. If this value is a function than it gets evaluated for every element of a resulting sequence.
-
-<a name="ssort"></a>
-#### sort
-```swift
-Iterator.sort(values, by = nil)
-```
-
-A static equivalent of an instance [sort](#sort) method.
-
-
-<a name="sshuffle"></a>
-#### shuffle
-```swift
-Iterator.shuffle(values)
-```
-
-A static equivalent of an instance [shuffle](#shuffle) method.
+Creates an infinite iterator by repeating a given `value`. If this value is a function than it gets evaluated for every element of a resulting sequence.
 
 <a name="cons"></a>
 ### Constructors
