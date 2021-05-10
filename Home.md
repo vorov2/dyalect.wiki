@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-118-blue.svg)
+![](https://img.shields.io/badge/version-119-blue.svg)
 
 # Welcome to the Dyalect wiki!
 

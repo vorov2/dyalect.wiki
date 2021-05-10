@@ -217,14 +217,14 @@ Returns an iterator with a "slice" of this iterator starting from an index `star
 <a name="reduce"></a>
 #### reduce
 ```swift
-reduce(initial = 0, calculate)
+reduce(init = 0, by)
 ```
 
-Reduces a sequence into a single value by applying a `calculate` lambda to all of its elements. An `initial` parameter is used as an initial accumulating value. A `calculate` value has the following signature: `(Any, Any) -> Any`. It takes two values and reduces them to one. E.g. this is how `sum` can be implemented using `reduce`:
+Reduces a sequence into a single value by applying a `by` lambda to all of its elements. An `init` parameter is used as an initial accumulating value. A `by` value has the following signature: `(Any, Any) => Any`. It takes two values and reduces them to one. E.g. this is how `sum` can be implemented using `reduce`:
 
 ```swift
 let xs = yields { 1..10 }
-let res = xs.reduce(initial: 0, calculate: (x, y) => x + y)
+let res = xs.reduce(init: 0, by: (x, y) => x + y)
 print(res) //Prints: 55
 ```
 
@@ -239,10 +239,10 @@ Returns a specified number of elements from the start of a sequence. This functi
 <a name="takeWhile"></a>
 #### takeWhile
 ```swift
-takeWhile(take)
+takeWhile(predicate)
 ```
 
-Take elements from a sequence while a condition `take` is met. A `take` lambda has a signature `Any => Boolean`. Generates a new sequence.
+Take elements from a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Boolean`. Generates a new sequence.
 
 <a name="skip"></a>
 #### skip
@@ -255,10 +255,10 @@ Bypasses a specified number of elements and then returns a sequence with the rem
 <a name="skipWhile"></a>
 #### skipWhile
 ```swift
-skipWhile(skip)
+skipWhile(predicate)
 ```
 
-Skips elements in a sequence while a condition `skip` is met. A `skip` lambda has a signature `Any -> Boolean`. Generates a new sequence.
+Skips elements in a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Boolean`. Generates a new sequence.
 
 <a name="first"></a>
 #### first
@@ -298,7 +298,7 @@ Reverses an iterator, so that a sequence `{1, 2, 3}` becomes `{3, 2, 1}`.
 sort(by = nil)
 ```
 
-Returns a new sorted sequence. A `by` is a function that accepts two elements and returns an integer: `(Any, Any) -> Integer`.
+Returns a new sorted sequence. A `by` is a function that accepts two elements and returns an integer: `(Any, Any) => Integer`.
 ```swift
 var seq = yields { 4,6,1,3,2,5 }
 seq = seq.sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
@@ -316,18 +316,34 @@ Returns a new sequence shuffled using a random number generator.
 <a name="map"></a>
 #### map
 ```swift
-map(transform)
+map(select)
 ```
 
-Loops over a sequence an applies a `transform` function to every elements of this sequence. A `transform` lambda has the following signature: `Any -> Any`, it takes a single value and returns any transformed value. This function generates a new sequence.
+Loops over a sequence an applies a `select` function to every elements of this sequence. A `select` lambda has the following signature: `Any => Any`, it takes a single value and returns any transformed value. This function generates a new sequence.
 
 <a name="filter"></a>
 #### filter
 ```swift
-filter(include)
+filter(predicate)
 ```
 
-Loop over a sequence and return only those elements that match a provided `include` condition. An `include` lambda has the following signature: `Any -> Boolean`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
+Loop over a sequence and return only those elements that match a provided `predicate` condition. An `predicate` lambda has the following signature: `Any => Boolean`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
+
+<a name="any"></a>
+#### any
+```swift
+any(predicate)
+```
+
+Tests if at least one element of a sequence satisfies a given `predicate`.
+
+<a name="all"></a>
+#### all
+```swift
+all(predicate)
+```
+
+Tests if all elements of a sequence satisfies a given `predicate`.
 
 <a name="toArray"></a>
 #### toArray
@@ -345,14 +361,14 @@ toTuple()
 ```
 Converts an iterator to a tuple.
 
-<a name-"toMap"></a>
+<a name="toMap"></a>
 #### toMap
 
 ```swift
-toMap(selectKey, selectValue = nil)
+toMap(key, value = nil)
 ```
 
-Converts an iterator to a [map](#Map), using provided key and value selectors. Both `selectKey` and `selectValue` have the following signature: `Any => Any`. They accept an element of a sequence and returns a part of this element which should be used either as a key or as a value. `selectValue` is optional, if it is not provided than the whole element is used as a value.
+Converts an iterator to a [map](#Map), using provided key and value selectors. Both `key` and `value` have the following signature: `Any => Any`. They accept an element of a sequence and returns a part of this element which should be used either as a key or as a value. `value` is optional, if it is not provided than the whole element is used as a value.
 
 ```swift
 let xs = yields {
