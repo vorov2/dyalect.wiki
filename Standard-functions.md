@@ -41,10 +41,15 @@ readLine()
 ## assert
 
 ```swift
-assert(expected, got)
+assert(expect = true, got)
 ```
 
-`assert` function accepts two arguments, compares them and generates an exception if these arguments are not equal.
+`assert` function accepts two arguments, compares them and generates an exception if these arguments are not equal. An `expect` parameter is `true` by default, so you can use this function to assert true statements:
+
+```swift
+let xs = [1..10]
+assert(got: xs is Array)
+```
 
 <a name="parse"></a>
 ## parse
