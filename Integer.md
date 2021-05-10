@@ -2,7 +2,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
-    * [Static fields and methods](#static_methods)
+    * [Static methods](#static_methods)
     * [Constructors](#cons)
 
 <a name="overview"></a>
@@ -59,20 +59,28 @@ Tests if this integer is a multiple of a given value:
 ```
 
 <a name="static_methods"></a>
-### Static fields and methods
+### Static methods
+
+<a name="parse"></a>
+#### parse
+```swift
+Integer.parse(value)
+```
+
+Parse a provided string or char and returns an integer. If a given value cannot be translated into integer, a `nil` value is returned.
 
 <a name="min"></a>
 #### min
 
 ```swift
-Integer.min
+Integer.min()
 ```
 Returns the smallest possible value of an integer.
 <a name="max"></a>
 #### max
 
 ```swift
-Integer.max
+Integer.max()
 ```
 Returns the largest possible value of an integer.
 
@@ -80,7 +88,7 @@ Returns the largest possible value of an integer.
 #### default
 
 ```swift
-Integer.default
+Integer.default()
 ```
 Returns `0`.
 
