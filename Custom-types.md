@@ -212,16 +212,20 @@ static func Nat.Nat(x) {
 }
 
 func Nat + (other) {
-    if other is Nat {
+    var res
+    if other is RealNat {
         let otherPrivates = private(other)
-        var res = private()::num + otherPrivates::num
-        if (res < 0) {
-            return res
-        } else {
-            return Nat(res)
-        }
+        res = private()::num + otherPrivates::num
+    } else if other is Integer {
+        res = private()::num + other
+    } else {
+        throw Error.InvalidType(other.getType()::name)
     }
-    throw Error.InvalidType(other.getType()::name)
+    if (res < 0) {
+        res
+    } else {
+        RealNat(res)
+    }
 }
 ```
 
