@@ -71,6 +71,22 @@ let slice3 = xs[..2] //{'a', 'b'}
 let slice4 = xs[-2..] //{'e', 'f'}
 ```
 
+All elements in tuples are read-only by default. If you try to redefine an element of a tuple, a `FieldReadOnly` exception would be generates:
+
+```swift
+let xs = (x: 12, y: 24)
+xs::x = 6 //throws FieldReadOnly
+```
+
+If this is not a desired behavior you can declare certain tuple elements as mutable using `var` keyword:
+
+```swift
+//x is mutable, but y is not
+let xs = (var x: 12, y: 24)
+xs::x = 6 //Works fine
+xs::y = 12 //throws FieldReadOnly
+```
+
 <a name="members"></a>
 ## Type members
 

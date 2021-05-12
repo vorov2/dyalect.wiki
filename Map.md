@@ -132,6 +132,12 @@ outputs:
 (key: "x", value: 1)
 (key: "y", value: 2)
 ```
+<a name="toTuple"></a>
+#### toTuple
+```swift
+toTuple()
+```
+Converts map to a tuple.
 
 <a name="static_methods"></a>
 ### Static methods

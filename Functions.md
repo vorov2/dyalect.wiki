@@ -248,7 +248,7 @@ Sometimes you might need to access a variable from a base function (or from a gl
 func parent(x) {
     func child() {
         var x = "another x"
-        base.x    
+        base::x    
     }
     x + " and " + child()
 }

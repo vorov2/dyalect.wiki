@@ -316,10 +316,10 @@ Returns a new sequence shuffled using a random number generator.
 <a name="map"></a>
 #### map
 ```swift
-map(select)
+map(transform)
 ```
 
-Loops over a sequence an applies a `select` function to every elements of this sequence. A `select` lambda has the following signature: `Any => Any`, it takes a single value and returns any transformed value. This function generates a new sequence.
+Loops over a sequence an applies a `transform` function to every elements of this sequence. A `transform` lambda has the following signature: `Any => Any`, it takes a single value and returns any transformed value. This function generates a new sequence.
 
 <a name="filter"></a>
 #### filter

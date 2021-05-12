@@ -2,7 +2,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
-    * [Static fields and methods](#static_methods)
+    * [Static methods](#static_methods)
     * [Constructors](#cons)
 
 <a name="overview"></a>
@@ -46,34 +46,41 @@ Integer supports the following standard operators:
 <a name="methods"></a>
 ### Methods
 
-<a name="range"></a>
-#### range
+<a name="isMultiple"></a>
+#### isMultiple
 
 ```swift
-range(to = nil, step = 1)
+isMultiple(of)
 ```
-Returns an iterator to the specified value:
+Tests if this integer is a multiple of a given value:
+
 ```swift
-var xs = 2.range(to: 5) //returns an iterator with values 2, 3, 4, 5
-var ys = 2.range(to: 10, step: 2) //returns an iterator with values 2, 4, 6, 8, 10
+12.isMultiple(of: 2) //Returns: true
 ```
-This method is used to implement ranges, e.g. `2..5` is completely equivalent to `2.range(5)`. Also this method supports infinite ranges, if you don't specify a `to` parameter, than an infinite range is generated.
 
 <a name="static_methods"></a>
-### Static fields and methods
+### Static methods
+
+<a name="parse"></a>
+#### parse
+```swift
+Integer.parse(value)
+```
+
+Parse a provided string or char and returns an integer. If a given value cannot be translated into integer, a `nil` value is returned.
 
 <a name="min"></a>
 #### min
 
 ```swift
-Integer.min
+Integer.min()
 ```
 Returns the smallest possible value of an integer.
 <a name="max"></a>
 #### max
 
 ```swift
-Integer.max
+Integer.max()
 ```
 Returns the largest possible value of an integer.
 
@@ -81,7 +88,7 @@ Returns the largest possible value of an integer.
 #### default
 
 ```swift
-Integer.default
+Integer.default()
 ```
 Returns `0`.
 
