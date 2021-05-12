@@ -184,6 +184,7 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Integer             |`42`                |Matches a given integer.                                                |
 |Float               |`42.42`             |Matches a given floating point number.                                  |
 |Bool                |`true`              |Matches a boolean value.                                                |
+|Comparison          |`>2` `<=42`         |Matches if a result of a comparison operation with a literal is `true`. |
 |Fixed sequence      |`(1, 2, 3)`         |Matches any collection of the specified length.                         |
 |Variable sequence   |`[1, 2, 3]`         |Matches any collection which length is >= number of elements in pattern. |
 |Field               |`(x: var1)`         |Matches a value with the specified field or fields and binds a field value to a variable.|
@@ -204,6 +205,23 @@ match [1..3] {
 ```
 
 The code above would successfully match and evaluate to `6`. 
+
+Comparison pattern allows you to use all four Dyalect comparison operators: `>` (greater), `<` (lesser), `>=` (greater or equals) and `<=` (lesser or equals). You can only run comparison against literal values such as numbers or chars:
+
+```swift
+let x = 42
+if x is <0 or >42 {
+    //Do something
+}
+```
+
+The same inside `match` expression:
+
+```swift
+match x {
+    <0 or >42 => { /* your code goes here*/ }
+}
+```
 
 A _variable sequence pattern_ would match any collection which size is equal or greater than the number of elements in pattern:
 
