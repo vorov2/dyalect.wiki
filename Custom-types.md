@@ -221,7 +221,7 @@ func Nat + (other) {
             return Nat(res)
         }
     }
-    throw Error.InvalidType(x.getType()::name)
+    throw Error.InvalidType(other.getType()::name)
 }
 ```
 
