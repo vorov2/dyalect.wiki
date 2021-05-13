@@ -2,6 +2,7 @@
     * [if](#if)
     * [??](#coalesce)
     * [Guards](#guards)
+    * [Pattern matching](#match)
 * [Loops](#loops)
     * [while](#while)
     * [do / while](#dowhile)
@@ -52,6 +53,24 @@ let x = if foo {
 
 Now, if condition `foo` is not met, `x` would be initialized with a default value (a `nil`).
 
+
+<a name="match"></a>
+### Pattern matching
+
+[Pattern matching](Pattern-matching) can be seen as a more advanced alternative to `if` construct. For example, an `if` expression above can be rewritten like so:
+
+```swift
+let y = 
+    match x {
+        <0 => firstOption(x),
+        0 => secondOption(x),
+        _ => thirdOption(x)
+    }
+```
+
+
+Pattern matching allows you to match a given value with a set of predefined patterns, making code more concise and declarative. It is discussed in a [separate article](Pattern-matching).
+
 <a name="coalesce"></a>
 ### ??
 
@@ -87,7 +106,7 @@ Dy provides a support for _statement guards_. Statement guards are a syntax suga
 //For illustration purposes only
 func safeDiv(x, y) {
     if y == 0 {
-        return
+        return 0
     }
     return x / y
 }
@@ -97,14 +116,22 @@ and
 
 ```swift
 func safeDiv(x, y) {
-    return when y == 0
+    return 0 when y == 0
     x / y
+}
+```
+
+Or even shorter (by using an optional `else` clause):
+
+```swift
+func safeDiv(x, y) {
+    0 when y == 0 else x / y
 }
 ```
 
 Guards make the code more declarative and reduce the number of `{ }` blocks.
 
-Basically, a statement guard is a regular statement which is immediately followed by `when` keyword and a condition. E.g.:
+Basically, a statement guard is a regular statement which is immediately followed by `when` keyword and a condition (with or without an else `clause`). E.g.:
 
 ```swift
 var x = 0
@@ -121,6 +148,12 @@ print(x)
 ```
 
 would output `0`.
+
+Is is convinient to use guards in conjuction with `throw` statement like so:
+
+```swift
+throw Error.ArgumentNil() when arg is nil
+```
 
 <a name="loops"></a>
 ## Loops

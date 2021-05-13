@@ -205,27 +205,17 @@ type Nat using {
 }
 
 static func Nat.Nat(x) {
-    if x is not Integer {
-        throw Error.InvalidType(x.getType()::name)
-    }
+    throw Error.InvalidType(x.getType()) when x is not Integer
     private()::num = x
 }
 
 func Nat + (other) {
-    var res
-    if other is RealNat {
-        let otherPrivates = private(other)
-        res = private()::num + otherPrivates::num
-    } else if other is Integer {
-        res = private()::num + other
-    } else {
-        throw Error.InvalidType(other.getType()::name)
+    let res = match other {
+        RealNat => private()::num + private(other)::num,
+        Integer => private()::num + other,
+        _ => throw Error.InvalidType(other.getType())
     }
-    if (res < 0) {
-        res
-    } else {
-        RealNat(res)
-    }
+    RealNat(res) when res >= 0 else res
 }
 ```
 
