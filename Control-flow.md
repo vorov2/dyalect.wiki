@@ -152,6 +152,7 @@ Is is convinient to use guards in conjuction with `throw` statement like so:
 
 ```swift
 throw Error.ArgumentNil() when arg is nil
+```
 
 <a name="match"></a>
 ### Pattern matching
