@@ -56,7 +56,7 @@ This definition produces exactly the same type as the one above. Remember that b
 Types can have multiple constructors:
 
 ```swift
-type Option = Some(x) | None()
+type Option = Some(x) or None()
 ```
 
 When a constructor has a different name that its containting type you should prefix it with a type name when creating instances:
