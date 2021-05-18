@@ -60,7 +60,7 @@ Now, if condition `foo` is not met, `x` would be initialized with a default valu
 A ternary operator is a shortcut version of `if` that can also be used in an expression context:
 
 ```swift
-var res = x is null ? y : x
+var res = x is nil ? y : x
 ```
 
 It shares it syntax with other C-style languages like C#. Ternary operators can be nested enabling an ability to create complex conditions:
