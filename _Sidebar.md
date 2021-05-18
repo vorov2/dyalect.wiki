@@ -22,11 +22,12 @@
     * [Tuples](Tuple)
     * [Arrays](Array)
     * [Maps](Map)
+    * [Sets](Set)
     * [Functions](Functions)
     * [Iterators](Iterators)
 * **Advanced concepts**
     * [Ranges](Ranges)
     * [Pattern matching](Pattern-matching)
     * [Exception handling](Exception-handling)
-    * [Custom types](Custom-types)
     * [Modules](Modules)
+    * [Custom types](Custom-types)

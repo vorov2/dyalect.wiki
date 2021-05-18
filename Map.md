@@ -34,7 +34,7 @@ print(map["x"]) //Outputs: 2
 <a name="operators"></a>
 ### Operators
 
-Arrays support the following standard operators:
+Maps support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
