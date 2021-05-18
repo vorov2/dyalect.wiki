@@ -1,5 +1,6 @@
 * [Conditions](#conditions)
     * [if](#if)
+    * [Ternary operator](#ternary)
     * [??](#coalesce)
     * [Guards](#guards)
     * [Pattern matching](#match)
@@ -53,24 +54,22 @@ let x = if foo {
 
 Now, if condition `foo` is not met, `x` would be initialized with a default value (a `nil`).
 
+<a name="ternary"></a>
+### Ternary operator
 
-<a name="match"></a>
-### Pattern matching
-
-[Pattern matching](Pattern-matching) can be seen as a more advanced alternative to `if` construct. For example, an `if` expression above can be rewritten like so:
+A ternary operator is a shortcut version of `if` that can also be used in an expression context:
 
 ```swift
-let y = 
-    match x {
-        <0 => firstOption(x),
-        0 => secondOption(x),
-        _ => thirdOption(x)
-    }
+var res = x is null ? y : x
 ```
 
+It shares it syntax with other C-style languages like C#. Ternary operators can be nested enabling an ability to create complex conditions:
 
-Pattern matching allows you to match a given value with a set of predefined patterns, making code more concise and declarative. It is discussed in a [separate article](Pattern-matching).
-
+```swift
+var res = x > 0 
+   ? x : x < 0 
+   ? -x : throw Error.ArgumentError("x")
+```
 <a name="coalesce"></a>
 ### ??
 
@@ -153,6 +152,24 @@ Is is convinient to use guards in conjuction with `throw` statement like so:
 
 ```swift
 throw Error.ArgumentNil() when arg is nil
+
+<a name="match"></a>
+### Pattern matching
+
+[Pattern matching](Pattern-matching) can be seen as a more advanced alternative to `if` construct. For example, an `if` expression above can be rewritten like so:
+
+```swift
+let y = 
+    match x {
+        <0 => firstOption(x),
+        0 => secondOption(x),
+        _ => thirdOption(x)
+    }
+```
+
+
+Pattern matching allows you to match a given value with a set of predefined patterns, making code more concise and declarative. It is discussed in a [separate article](Pattern-matching).
+
 ```
 
 <a name="loops"></a>
