@@ -342,8 +342,14 @@ Tests if at least one element of a sequence satisfies a given `predicate`.
 ```swift
 all(predicate)
 ```
-
 Tests if all elements of a sequence satisfies a given `predicate`.
+
+<a name="contains"></a>
+#### contains
+```swift
+contains(value)
+```
+Checks if a sequence contains a specified `value`, returns `true` or `false`.
 
 <a name="toArray"></a>
 #### toArray

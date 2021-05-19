@@ -225,6 +225,14 @@ var xs = (y: 2, x: 1)
 var ys = xs.sort((x,y) => x - y) //ys is (x: 1, y: 2)
 ```
 
+<a name="contains"></a>
+#### contains
+```swift
+contains(label)
+```
+
+Checks if a tuple contains an item with a specified `label`.
+
 <a name="iter"></a>
 #### iter
 

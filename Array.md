@@ -207,6 +207,13 @@ lastIndexOf(item)
 ```
 Returns an index of the last occurence of a given item or `-1` if an item wasn't found.
 
+<a name="contains"></a>
+#### contains
+```swift
+contains(value)
+```
+Checks if an array contains a specified `value`, returns `true` or `false`.
+
 <a name="iter"></a>
 #### iter
 

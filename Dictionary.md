@@ -113,6 +113,14 @@ remove(key)
 Removes an element with the specified key from a dictionary, returns `true` 
 if an element was found, otherwise - `false`.
 
+<a name="contains"></a>
+#### contains
+```swift
+contains(key)
+```
+
+Checks if a dictionary contains a specified `key`.
+
 <a name="clear"></a>
 #### clear
 ```swift

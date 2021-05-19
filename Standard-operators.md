@@ -5,8 +5,7 @@
 * [Compound assignment](#compound_assignment)
 * [Method and field access](#access)
 * [Operator nameof](#nameof)
-* [Operator new](#new)
-* [Operator valueof](#valueof)
+* [Operator in](#in)
 * [Coalesce operator](#coalesce)
 * [Null conditional operator](#null)
 * [Operator overloading](#operator_overloading)
@@ -117,14 +116,31 @@ nameof(foo)          //returns "foo"
 nameof(foo.toString) //returns "toString"
 ```
 
-<a name="new"></a>
-## Operator new
-`new` is a compiler defined function that is used to construct instances of new types. For more information refer to [Custom types](Custom-types#ctor).
+<a name="in"></a>
+## Operator in
+`in` can be used to check whether a given value is present in a collection. This operator is a syntax sugar for standard `contains` function, e.g. the call:
 
-<a name="valueof"></a>
-## Operator valueof
-`valueof` is also a compiler defined function that can come up pretty handy when defining new types. For information refer to [Custom types](Custom-types#extending-custom-types).
+```swift
+2 in [1,2,3]
+```
 
+is a complete equivalent to:
+
+```swift
+[1,2,3].contains(2)
+```
+
+This operator supports regular collections such as [arrays](Array) and [tuples](Tuple), [dictionaries](Dictionary) and [sets](Set). For tuples and dictionaries you can `in` to check when a certain key exists in this collection:
+
+```swift
+let dict = Dictionary()
+dict["x"] = 42
+print("x" in dict) //Prints: true
+
+let xs = (x: 1, y: 2)
+print("x" in xs) //Prints: true
+print("z" in xs) //Prints: false
+```
 
 <a name="coalesce"></a>
 ## Coalesce operator
