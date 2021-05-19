@@ -22,6 +22,12 @@ print(typeInfo::id) //prints unique type ID (an integer number)
 let p = Point(10, 12) //create an instance of a type
 ```
 
+By they way, you can use [type annotations](Functions#anno) in your constructors in exactly the same manner as in a function parameter list, e.g.:
+
+```swift
+type Point(Integer x, Integer y)
+```
+
 You can access fields by names (`x` and `y`) or by positional indices:
 
 ```swift

@@ -1,4 +1,5 @@
 * [Basic syntax](#basic_syntax)
+* [Type annotations](#anno)
 * [Returning from functions](#returning_from_functions)
 * [Private functions](#private_functions)
 * [Functions as first class values](#functions_as_first_class_values)
@@ -41,6 +42,32 @@ func action() { }
 ```
 
 Empty body is also allowed (but is pretty pointless).
+
+<a name="anno"></a>
+## Type Annotations
+
+Dyalect allows to provide optional type annotations for function arguments, e.g.:
+
+```swift
+func sum(Integer x, Integer y) {
+    x + y
+}
+
+sum(1, 2) //Everything works
+sum(1, 12.2) //Fails, invalid type
+```
+
+Unlike statically type languages type annotation is not enforced by a compiler but dynamically checked during program execution. The code above would successfully compile but fail on a second invocation of function `sum`.
+
+You can use any types to annotate function parameters, including [custom types](Custom-types). If a type is defined in an external module you can prefix it with a module name like so:
+
+```swift
+func sum(numeric::ComplexNumber x, numeric::ComplexNumber y) {
+    //your code here
+}
+```
+
+Prefixes are not required but can be useful if you want to avoid name clashes.
 
 <a name="returning_from_functions"></a>
 ## Returning from functions

@@ -28,6 +28,16 @@ map["x"] = 2 //Change an existing item
 print(map["x"]) //Outputs: 2
 ```
 
+You can also pattern match a dictionary using a record pattern like so:
+
+```swift
+match map {
+    (x: varX, y: varY) => {
+        print(varX + varY) //prints: 3
+    }
+}
+```
+
 <a name="members"></a>
 ## Type members
 
