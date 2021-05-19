@@ -269,6 +269,13 @@ snd()
 
 Returns a second element of a tuple.
 
+<a name="toDictionary"></a>
+#### toDictionary
+```swift
+toDictionary()
+```
+Converts a given tuple to a dictionary.
+
 <a name="static_methods"></a>
 ### Static methods
 
