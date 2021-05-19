@@ -361,14 +361,14 @@ toTuple()
 ```
 Converts an iterator to a tuple.
 
-<a name="toMap"></a>
-#### toMap
+<a name="toDictionary"></a>
+#### toDictionary
 
 ```swift
-toMap(key, value = nil)
+toDictionary(key, value = nil)
 ```
 
-Converts an iterator to a [map](#Map), using provided key and value selectors. Both `key` and `value` have the following signature: `Any => Any`. They accept an element of a sequence and returns a part of this element which should be used either as a key or as a value. `value` is optional, if it is not provided than the whole element is used as a value.
+Converts an iterator to a [dictionary](#Dictionary), using provided key and value selectors. Both `key` and `value` have the following signature: `Any => Any`. They accept an element of a sequence and returns a part of this element which should be used either as a key or as a value. `value` is optional, if it is not provided than the whole element is used as a value.
 
 ```swift
 let xs = yields {
@@ -376,7 +376,7 @@ let xs = yields {
     (key: 2, value: "Bar"),
     (key: 3, value: "Zoo")
 }
-var map = xs.toMap(selectKey: kv => kv::key, selectValue: kv => kv::value)
+var map = xs.toDictionary(selectKey: kv => kv::key, selectValue: kv => kv::value)
 for (key, value) in map {
     print("\(key)=\(value)")
 }

@@ -21,7 +21,7 @@
 * **Complex types**
     * [Tuples](Tuple)
     * [Arrays](Array)
-    * [Maps](Map)
+    * [Dictionaries](Dictionary)
     * [Sets](Set)
     * [Functions](Functions)
     * [Iterators](Iterators)

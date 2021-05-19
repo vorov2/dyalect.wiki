@@ -25,7 +25,7 @@ xs.add(2)
 print(xs.len()) //Outputs: 2
 ```
 
-All elements in a set are unique. If you try to add an already existing element a set doesn't throw an exception (like Map), it simply terminates an operation and returns `false`:
+All elements in a set are unique. If you try to add an already existing element a set doesn't throw an exception (like Dictionary), it simply terminates an operation and returns `false`:
 
 ```swift
 print()
