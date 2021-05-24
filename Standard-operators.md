@@ -6,6 +6,7 @@
 * [Method and field access](#access)
 * [Operator nameof](#nameof)
 * [Operator in](#in)
+* [Operator using](#using)
 * [Coalesce operator](#coalesce)
 * [Null conditional operator](#null)
 * [Operator overloading](#operator_overloading)
@@ -140,6 +141,49 @@ print("x" in dict) //Prints: true
 let xs = (x: 1, y: 2)
 print("x" in xs) //Prints: true
 print("z" in xs) //Prints: false
+```
+
+<a name="using"></a>
+## Operator using
+
+`using` allows you to "open" a certain object in order to access its elements directly, without the need to prefix them with this object. A simple example:
+
+```swift
+using (var x: 1, y: 2)
+print(::x) //Prints: 1
+print(::y) //Prints: 2
+::x = ::y * 2
+print(::x) //Prints: 4
+```
+
+The code above is equivalent to:
+
+```swift
+let xs = (var x: 1, y: 2)
+print(xs::x)
+print(xs::y)
+xs::x = xs::y * 2
+print(xs::x)
+```
+
+You can use any expression right after the `using` keyword - it can be a function call, a literal expression, etc. In certain cases using can help you to keep your code concise.
+
+You can use both indexer operator (`::`) and member access operator (`.`) along with the `using`:
+
+```swift
+using "Hello world"
+.split(' ')[0] //Evaluates to: "Hello"
+```
+
+`using` works until the end of the current lexical scope, e.g.:
+
+```swift
+using 42
+{
+    using "Hello world"
+    print(.getType()::name) //prints: String
+}
+print(.getType()::name) //prints: Integer
 ```
 
 <a name="coalesce"></a>
