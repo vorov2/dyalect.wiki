@@ -235,16 +235,16 @@ trimEnd(chars...)
 ```
 Works like `trim` but only removes trailing characters from the end of a string.
 
-<a name="sub"></a>
-#### sub
+<a name="substring"></a>
+#### substring
 
 ```swift
-sub(start, len = nil)
+substring(start, len = nil)
 ```
 Returns a substring starting from index `start` with a provided length. The `len` argument can be omitted (in such a case the length is calculated as `string.len() - start`):
 ```swift
-"abcdef".sub(2, 4) //returns "cdef"
-"qwerty".sub(4) //returns "ty"
+"abcdef".substring(2, 4) //returns "cdef"
+"qwerty".substring(4) //returns "ty"
 ```
 <a name="isEmpty"></a>
 #### isEmpty
