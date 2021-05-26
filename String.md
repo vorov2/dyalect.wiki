@@ -292,11 +292,17 @@ Replaces a given `value` with a new value. The first two arguments can be either
 
 <a name="reverse"></a>
 #### reverse
-
 ```swift
 reverse()
 ```
 Reverses a string and returns a new string.
+
+<a name="toCharArray"></a>
+#### toCharArray
+```swift
+toCharArray()
+```
+Returns an array of chars representing this string.
 
 <a name="remove"></a>
 #### remove

@@ -7,6 +7,8 @@
 * [min](#min)
 * [max](#max)
 * [sign](#sign)
+* [sqrt](#sqrt)
+* [pow](#pow)
 * [current](#current)
 * [caller](#caller)
 * [eval](#eval)
@@ -116,8 +118,21 @@ Returns the larger of two numbers.
 ```swift
 sign(x)
 ```
-
 Returns an integer that indicates the sign of a number, e.g. `1` for a positive number, `-1` for a negative number and `0` for zero.
+
+<a name="sqrt"></a>
+## sqrt
+```swift
+sqrt(x)
+```
+Returns the square root of the number `x`.
+
+<a name="pow"></a>
+## pow
+```swift
+pow(x, y)
+```
+Returns `x` raised to the power of `y`.
 
 <a name="current"></a>
 ## current
