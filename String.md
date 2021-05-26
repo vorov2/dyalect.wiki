@@ -351,7 +351,7 @@ String.join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"
 String.repeat(value, count)
 ```
 
-Repeats a character (`value`) given number of times (`count`), e.g.:
+Repeats a `value` given number of times (`count`), e.g.:
 
 ```swift
 String.repeat('*', 5) //Evaluates to "*****"
