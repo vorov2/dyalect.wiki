@@ -3,6 +3,7 @@
 * [Returning from functions](#returning_from_functions)
 * [Private functions](#private_functions)
 * [Functions as first class values](#functions_as_first_class_values)
+* [Mutual recursion](#rec)
 * [Lambdas](#lambdas)
 * [Closures](#closures)
 * [Nested functions](#nested_functions)
@@ -152,6 +153,60 @@ func isEven(x) {
 
 var result = findBy([1,2,3,4,5,6], isEven)
 ```
+
+<a name="rec"></a>
+## Mutual recursion
+
+We have learned that functions in Dyalect are regular values and as a result they always act as such. It means that you can't reference a function before it is declared, e.g. the following code would produce a compilation error:
+
+```swift
+foo()
+
+func foo() {
+    "Hello from foo!"
+}
+```
+
+In other words a function declaration using a `func` keyword is essentially the same as variable declation. This behavior however might be pretty limiting. For example, the following code won't even compile:
+
+```swift
+func f(x) {
+    g(x - 1) when x > 0 else x
+}
+
+func g(x) {
+    f(x - 1) when x > 0 else x
+}
+```
+
+Here an `f` function references `g` function, while `g` function references `f` in its turn. This situation won't be a problem in such languages as C# when you stick with methods instead of functions (and methods are treated differently and are not first class values). Dyalect in fact can offer a similar solution - let's transform our functions to methods:
+
+```swift
+type FG
+
+static func FG.f(x) {
+    FG.g(x - 1) when x > 0 else x
+}
+
+static func FG.g(x) {
+    FG.f(x - 1) when x > 0 else x
+}
+```
+
+It would work however you had to introduce a new type `FG` without a need. There is another, a more elegant solution to a problem - you can declare these functions as _mutually recursive_ using `add` keyword:
+
+```swift
+func f(x) {
+    g(x - 1) when x > 0 else x
+}
+and g(x) {
+    f(x - 1) when x > 0 else x
+}
+```
+
+You can notice that a declaration `g` function starts directly with `and` keyword, omitting `func` - it makes both functions mutually recursive. You can declarate any number of functions as mutually recursive by chaining them using `and` keyword.
+
+Remember however that methods can't be declared as mutually recursive (and in fact there is no need for that).
 
 <a name="lambdas"></a>
 ## Lambdas
