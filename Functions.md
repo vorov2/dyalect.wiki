@@ -16,7 +16,7 @@
 * [Static methods](#static_methods)
 * [Function as a data type](#members)
     * [Operators](#operators)
-    * [Methods](#mmethods)
+    * [Methods and properties](#mmethods)
     * [Static methods](#static_methods)
 
 <a name="basic_syntax"></a>
@@ -330,7 +330,7 @@ Sometimes you might need to access a variable from a base function (or from a gl
 func parent(x) {
     func child() {
         var x = "another x"
-        base::x    
+        base.x    
     }
     x + " and " + child()
 }
@@ -528,6 +528,33 @@ var y = Foo(2) //The same as above
 
 This trick works only for static methods and is usually used to implement type constructors (see [Custom types](Custom-types) for more details).
 
+<a name="properties"></a>
+## Properties
+
+Properties are special methods declared with either `get` or `set` accessors. They allow to emulate behavior of regular fields using functions. Let's create a simple property for a standard type to emulate it:
+
+```swift
+func get Array.first() { 
+    this[0] when this.len() > 0
+}
+
+func set Array.first(val) {
+    this.add(val) when this.len() == 0 else this[0] = val
+}
+```
+
+We have added a property `first` to a standard type `Array`. This property can be used to access a first element of this array.
+
+```swift
+let xs = [1,2,3]
+
+print(xs.first) //Prints: 1 (by invoking "get Array.first")
+xs.first = 11 //Invoke "set Array.first"
+print(xs.first) //Prints: 11
+```
+
+It is possible to define only `get` accessor for read-only properties and even only `set` accessor for write-only properties. However the latter is not recommended.
+
 <a name="members"></a>
 ## Function as a data type
 
@@ -540,13 +567,13 @@ Functions support the following standard operators:
 * `!` (not): always returns `false`
 
 <a name="mmethods"></a>
-### Methods
+### Methods and properties
 
 <a name="name"></a>
 #### name
 
 ```swift
-name()
+name
 ```
 
 Returns a name of function.
@@ -555,7 +582,7 @@ Returns a name of function.
 #### parameters
 
 ```swift
-parameters()
+parameters
 ```
 
 Returns an array with function parameters, each parameter is represented as a tuple with the fields `name`, `hasDefault`, `default`, `varArg`:
@@ -563,7 +590,7 @@ Returns an array with function parameters, each parameter is represented as a tu
 ```swift
 func fn(x, y = 3, zs...) {}
 
-for p in fn.parameters() {
+for p in fn.parameters {
     print(p)
 }
 ```
