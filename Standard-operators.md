@@ -6,9 +6,7 @@
 * [Method and field access](#access)
 * [Operator nameof](#nameof)
 * [Operator in](#in)
-* [Operator using](#using)
 * [Coalesce operator](#coalesce)
-* [Null conditional operator](#null)
 * [Operator overloading](#operator_overloading)
 * [Operators and methods](#opmethods)
 
@@ -91,6 +89,15 @@ A compound assignment operator executes an operation (with the variable on the l
 * Subtract and assign (-=)
 * Null-coalescing assignment (??=)
 
+```swift
+var x = 2
+x += 1 //x is 3
+x ??= 42 //x is still 1
+
+var y //y is nil
+y ??= 42 //y is 42
+```
+
 <a name="access"></a>
 ## Method and field access
 
@@ -143,49 +150,6 @@ print("x" in xs) //Prints: true
 print("z" in xs) //Prints: false
 ```
 
-<a name="using"></a>
-## Operator using
-
-`using` allows you to "open" a certain object in order to access its elements directly, without the need to prefix them with this object. A simple example:
-
-```swift
-using (var x: 1, y: 2)
-print(::x) //Prints: 1
-print(::y) //Prints: 2
-::x = ::y * 2
-print(::x) //Prints: 4
-```
-
-The code above is equivalent to:
-
-```swift
-let xs = (var x: 1, y: 2)
-print(xs::x)
-print(xs::y)
-xs::x = xs::y * 2
-print(xs::x)
-```
-
-You can use any expression right after the `using` keyword - it can be a function call, a literal expression, etc. In certain cases using can help you to keep your code concise.
-
-You can use both indexer operator (`::`) and member access operator (`.`) along with the `using`:
-
-```swift
-using "Hello world"
-.split(' ')[0] //Evaluates to: "Hello"
-```
-
-`using` works until the end of the current lexical scope, e.g.:
-
-```swift
-using 42
-{
-    using "Hello world"
-    print(.getType()::name) //prints: String
-}
-print(.getType()::name) //prints: Integer
-```
-
 <a name="coalesce"></a>
 ## Coalesce operator
 
@@ -202,37 +166,6 @@ if nil == true {
     nil
 } else {
     42
-}
-```
-<a name="null"></a>
-## Null conditional operator
-
-In many cases you have to check if some value is `nil` before obtaining its methods, field, etc. Null conditional operator allows you to inline this logic in concise manner. All you have to do is prepend a dot `.` operator, `::`, `[]` or function call with a `?`:
-
-```swift
-foo?.bar?::zoo?()
-```
-
-The code above is a complete equivalent to:
-
-```swift
-if foo && foo.bar && foo.bar::zoo {
-    foo.bar::zoo()
-}
-```
-
-You can also use it with indexing operator:
-
-```swift
-let xs = getSomeTuple() //Obtain an instance of a tuple
-let x = xs?["foo"]
-```
-
-If tuple from this code is `nil` than `x` would obtain a value of `nil` - Dyalect wouldn't try to obtain a field `foo` from a nil value. However if `xs` is not nil Dy would try to obtain this field anyways which might case `IndexOutOfRange` exception if this field is not present in the tuple. If this is not a desired behavior you can use [pattern matching](Pattern-matching):
-
-```swift
-if x is (foo: foo_value) {
-    //Do something with foo_value
 }
 ```
 
