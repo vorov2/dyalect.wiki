@@ -172,7 +172,7 @@ for (x, y) in tuple when x % 2 == 0 {
 
 All patterns can be divided in two groups - irrefutable patterns that always match (such as name pattern that always does the binding even if the value is nil) and refutable patterns that may not match. Patterns can be nested at any level.
 
-| Pattern            | Sample             | Description                                                            |
+| Pattern            | Example             | Description                                                            |
 |--------------------|--------------------|------------------------------------------------------------------------|
 |Throw away          | `_`                |Irrefutable pattern, matches any value and throws it away.              |
 |Name                | `x`                |Irrefutable pattern, binds a value to a name.                           |
@@ -184,7 +184,7 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Integer             |`42`                |Matches a given integer.                                                |
 |Float               |`42.42`             |Matches a given floating point number.                                  |
 |Bool                |`true`              |Matches a boolean value.                                                |
-|Comparison          |`>2` `<=42`         |Matches if a result of a comparison operation with a literal is `true`. |
+|Comparison          |`>2`          |Matches if a result of a comparison operation with a literal is `true`. |
 |Fixed sequence      |`(1, 2, 3)`         |Matches any collection of the specified length.                         |
 |Variable sequence   |`[1, 2, 3]`         |Matches any collection which length is >= number of elements in pattern. |
 |Field               |`(x: var1)`         |Matches a value with the specified field or fields and binds a field value to a variable.|

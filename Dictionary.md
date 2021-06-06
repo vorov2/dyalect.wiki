@@ -14,7 +14,7 @@ Dictionaries can be created using a constructor, e.g.
 
 ```swift
 let m1 = Dictionary() //An empty dictionary
-let m2 = Dictionary.fromTuple( (x: 1, y: 2 ) ) //Dictionary is initialized from a tuple
+let m2 = Dictionary.fromTuple( (x: 1, y: 2 ) ) //Initialized from a tuple
 ```
 
 Keys in dictionaries can be of any type including [custom types](Custom-types).

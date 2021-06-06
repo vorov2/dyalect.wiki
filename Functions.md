@@ -234,9 +234,9 @@ func fold(xs, fn) {
 fold([1,2,3,4,5,6], (acc,x) => acc + x)
 ```
 
-The example above sums all elements in array.
+The example above sums all elements in array. 
 
-If a lambda doesn't accept any arguments just leave the empty parens (like with regular function):
+You can think of lambda syntax as of an operator `=>` that is applied to an argument list and a function body. If a lambda doesn't accept any arguments just leave the empty parens (like with regular function):
 
 ```swift
 let fn = () => 2 + 2
@@ -614,7 +614,7 @@ Takes a function and returns a function composition:
 ```swift
 func sum(x, y) {
     x + y
-}
+} 
 func fmt(res) {
     "result: \(res)"
 }

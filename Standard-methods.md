@@ -122,8 +122,8 @@ Type information is Dyalect is a separate type by itself, you can pass it functi
 
 ```swift
 let t = 42.getType()
-print(t::name) //prints: Integer
-print(t::id) //prints: 1 (a unique type ID)
+print(t.name) //prints: Integer
+print(t.id) //prints: 1 (a unique type ID)
 ```
 
 This method has a generic implementation for all data types and cannot be overriden.

@@ -74,7 +74,7 @@ let x = 42 //global variable
 
 func foo() {
     let x = 0.2 //local variable
-    base::x //evaluates to 42
+    base.x //evaluates to 42
 }
 ```
 

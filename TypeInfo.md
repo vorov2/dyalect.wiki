@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
-    * [Fields](#fields)
+    * [Properties](#props)
     * [Constructors](#cons)
 
 <a name="overview"></a>
@@ -30,8 +30,8 @@ ti == 42.getType() //Evaluates to true
 * `!=` (not equals)
 * `!` (not): always returns `false`
 
-<a name="fields"></a>
-### Fields
+<a name="props"></a>
+### Properties
 
 #### id
 
@@ -39,8 +39,8 @@ Returns a unique type ID:
 
 ```swift
 let t = 42.getType()
-t::id //Evaluates to 1
-Integer:id //Evaluates to 1
+t.id //Evaluates to 1
+Integer.id //Evaluates to 1
 ```
 
 #### name
@@ -49,8 +49,8 @@ Returns a type name (not neccessarily unique):
 
 ```swift
 let t = 42.getType()
-t::name //Evaluates to "Integer"
-Integer::name //Evaluates to "Integer"
+t.name //Evaluates to "Integer"
+Integer.name //Evaluates to "Integer"
 ```
 <a name="cons"></a>
 ### Constructors
