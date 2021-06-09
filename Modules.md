@@ -5,7 +5,6 @@
 * [Module as a first class value](#modules_as_first_class_values)
 * [Module as a data type](#members)
     * [Operators](#operators)
-    * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -201,14 +200,3 @@ len()
 ```
 
 Returns a number of public members in a module.
-
-<a name="cons"></a>
-### Constructors
-
-<a name="Module"></a>
-#### Module
-
-```swift
-Module() //or Module.Module()
-```
-A default constructor, returns an instance of an executing module.
