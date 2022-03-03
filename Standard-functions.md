@@ -1,4 +1,5 @@
 * [print](#print)
+* [setOut](#setOut)
 * [readLine](#readLine)
 * [assert](#assert)
 * [parse](#parse)
@@ -29,6 +30,22 @@ func runJob(id, mode, data) {
 }
 ```
 A `separator` is an optional argument that is printed between the provided values; it can be omitted and is `","` by default. A `terminator` is an optional argument that is printed after the values, by default it is equal to a new line character `"\n"`.
+
+<a name="setOut"></a>
+## setOut
+
+```swift
+setOut(output = nil)
+```
+
+`setOut` allows to override standard output for the `print` function, e.g.:
+
+```swift
+let xs = []
+setOut(str => xs.add(str))
+```
+
+Calling this function without arguments would reset output for the `print` function.
 
 <a name="readLine"></a>
 ## readLine
