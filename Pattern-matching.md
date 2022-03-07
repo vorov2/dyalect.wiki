@@ -190,7 +190,7 @@ All patterns can be divided in two groups - irrefutable patterns that always mat
 |Field               |`(x: var1)`         |Matches a value with the specified field or fields and binds a field value to a variable.|
 |Range               |`1..10`             |Matches if a value falls into the specified range.                      |
 |Type check          |`Integer`           |Matches if a given value is of a specified type                         |
-|Method check        |`.iter`             |Matches if a value has a specified method.                              |
+|Method check        |`.Iterate`          |Matches if a value has a specified method.                              |
 |Constructor check   |`Array(x, y, z)`    |Matches if a value has a given constructor (and, optionally, a set of provided values.)|
 |Not                 |`not x`             |Matches if a pattern `x` wasn't a match                                 |
 |And                 |`x and y`            |Combines patterns using logical "and" operator.                         |
@@ -245,7 +245,7 @@ A _method check pattern_ can be used to verify if a value supports a method or a
 
 ```swift
 match someObj {
-    .op_add => true //Check if an object supports + operator
+    .__op_add => true //Check if an object supports + operator
 }
 ```
 See [Standard operators](Standard-operators#opmethods) for a full list of methods that are backing operators.
@@ -253,7 +253,7 @@ See [Standard operators](Standard-operators#opmethods) for a full list of method
 This pattern always starts with a dot `.` following a method name. You can also check several method using `or` pattern:
 
 ```swift
-if obj is .has or .clone or .toString {
+if obj is .Has or .Clone or .ToString {
     //You logic here
 }
 ```
@@ -274,7 +274,7 @@ match someObj {
 }
 ```
 
-would be interpreted by Dyalect as binding of a matched value to a variable `integer`.
+would be interpreted by Dyalect as a binding of a matched value to a variable `integer`.
 
 Of course you can use any of these constructs inside `is` expression:
 
@@ -316,7 +316,7 @@ Patterns `and` and `or` allows you to combine several pattern evaluations in one
 
 ```swift
 match someValue {
-    (.len and .get) or .iter or Sequence() => "We have a sequence"
+    (.Length and .GetItem) or .Iterate or Sequence() => "We have a sequence"
 }
 ```
 
@@ -338,15 +338,15 @@ Both type check and constructor check allows you to fully qualify type name, e.g
 
 ```swift
 //A library that defines a type Foo
-import lib = directory/library_file
+import lib
 
 //Create an instance of type Foo using constructor Bar
 let x = Foo.Bar(42)
-if x is lib::Foo {
+if x is lib.Foo {
     print("x is Foo")
 }
 
 match x {
-    lib::Foo.Bar(x) => print(x)
+    lib.Foo.Bar(x) => print(x)
 }
 ```

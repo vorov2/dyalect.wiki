@@ -37,20 +37,20 @@ let name = person["name"]
 let age = person[1]
 ```
 
-However be careful - if your index is out of range a runtime exception would be thrown. You can calculate the number of elements in tuple using `len()` method:
+However be careful - if your index is out of range a runtime exception would be thrown. You can calculate the number of elements in tuple using `Length` method:
 
 ```swift
-if person.len() >= 3 {
+if person.Length() >= 3 {
     var thirdElement = person[2]
     //something else
 }
 ```
 
-It is also possible to access named elements of a tuple using a _field access_ syntax, e.g.:
+It is also possible to access named elements of a tuple using a member access syntax, e.g.:
 
 ```swift
-let name = person::name
-let age = person::age
+let name = person.name
+let age = person.age
 ```
 
 Tuples support negative indices, e.g.:
@@ -75,7 +75,7 @@ All elements in tuples are read-only by default. If you try to redefine an eleme
 
 ```swift
 let xs = (x: 12, y: 24)
-xs::x = 6 //throws FieldReadOnly
+xs.x = 6 //throws FieldReadOnly
 ```
 
 If this is not a desired behavior you can declare certain tuple elements as mutable using `var` keyword:
@@ -83,8 +83,8 @@ If this is not a desired behavior you can declare certain tuple elements as muta
 ```swift
 //x is mutable, but y is not
 let xs = (var x: 12, y: 24)
-xs::x = 6 //Works fine
-xs::y = 12 //throws FieldReadOnly
+xs.x = 6 //Works fine
+xs.y = 12 //throws FieldReadOnly
 ```
 
 <a name="members"></a>
@@ -120,18 +120,18 @@ t1 == t2 //evaluates to true
 ### Methods
 
 <a name="len"></a>
-#### len
+#### Length
 
 ```swift
-len()
+Length()
 ```
 Calculates the length of a tuple.
 
 <a name="add"></a>
-#### add
+#### Add
 
 ```swift
-add(item)
+Add(item)
 ```
 
 Adds an element to the end of a given tuple and a returns a new tuple. 
@@ -140,15 +140,15 @@ _This method doesn't change a tuple in-place but instead creates a new tuple:_
 
 ```swift
 let xs = (1,2,3)
-xs = xs.add(4)
+xs = xs.Add(4)
 xs //equals to (1,2,3,4)
 ```
 
 <a name="remove"></a>
-#### remove
+#### Remove
 
 ```swift
-remove(item)
+Remove(item)
 ```
 
 Removes a given element from a tuple.
@@ -157,15 +157,15 @@ _This method doesn't change a tuple in-place but instead creates a new tuple:_
 
 ```swift
 let xs = (1,2,3)
-xs = xs.remove(2)
+xs = xs.Remove(2)
 xs //equals to (1,3)
 ```
 
 <a name="removeAt"></a>
-#### removeAt
+#### RemoveAt
 
 ```swift
-remove(index)
+RemoveAt(index)
 ```
 
 Removes an element with a given index from a tuple.
@@ -174,28 +174,28 @@ _This method doesn't change a tuple in-place but instead creates a new tuple:_
 
 ```swift
 let xs = (1,2,3)
-xs = xs.removeAt(1)
+xs = xs.RemoveAt(1)
 xs //equals to (1,3)
 ```
 
 <a name="slice"></a>
-#### slice
+#### Slice
 
 ```swift
-slice(start = 0, len = nil)
+Slice(start = 0, len = nil)
 ```
-Returns an iterator with a "slice" of a tuple starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `tuple.len() - start`.
+Returns an iterator with a "slice" of a tuple starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `tuple.Length() - start`.
 
 <a name="keys"></a>
-#### keys
+#### Keys
 
 ```swift
-keys()
+Keys()
 ```
 Returns all the keys (or labels) in a tuple if any, e.g.:
 ```swift
 var point = (x: 1, 2, z: 3)
-for x in point.keys() {
+for x in point.Keys() {
     print(x, terminator: " ")
 }
 ```
@@ -203,17 +203,17 @@ outputs: `x z`.
 
 <a name="sort"></a>
 
-#### sort
+#### Sort
 
 ```swift
-sort(comparator = nil)
+Sort(comparator = nil)
 ```
 
 Sorts all elements in a tuple and returns a new instance of a tuple. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
 
 ```swift
 var xs = (4,6,1,3,2,5)
-var ys = xs.sort((x,y) => x - y) //ys is [1,2,3,4,5,6]
+var ys = xs.Sort((x,y) => x - y) //ys is [1,2,3,4,5,6]
 ```
 
 If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in a tuple implement operators `==`, `!=`, `>` and `<`.
@@ -222,37 +222,37 @@ Tuples support sorting for both regular and tagged values, e.g.:
 
 ```swift
 var xs = (y: 2, x: 1)
-var ys = xs.sort((x,y) => x - y) //ys is (x: 1, y: 2)
+var ys = xs.Sort((x,y) => x - y) //ys is (x: 1, y: 2)
 ```
 
 <a name="contains"></a>
-#### contains
+#### Contains
 ```swift
-contains(label)
+Contains(label)
 ```
 
 Checks if a tuple contains an item with a specified `label`.
 
 <a name="iter"></a>
-#### iter
+#### Iterate
 
 ```swift
-iter()
+Iterate()
 ```
 Returns an instance of an `Iterator`, that can be used to loop through the elements of a tuple.
 
 <a name="indices"></a>
-#### indices
+#### Indices
 
 ```swift
-indices()
+Indices()
 ```
 
 Returns indices of all the elements in a tuple, e.g.:
 
 ```swift
 var pair = (1,2)
-for x in pair.indices() {
+for x in pair.Indices() {
     print(x)
 }
 ```
@@ -260,27 +260,27 @@ for x in pair.indices() {
 outputs `0 1`.
 
 <a name="fst"></a>
-#### fst
+#### First
 
 ```swift
-fst()
+First()
 ```
 
 Returns a first element of a tuple.
 
 <a name="snd"></a>
-#### snd
+#### Second
 
 ```swift
-snd()
+Second()
 ```
 
 Returns a second element of a tuple.
 
 <a name="toDictionary"></a>
-#### toDictionary
+#### ToDictionary
 ```swift
-toDictionary()
+ToDictionary()
 ```
 Converts a given tuple to a dictionary.
 
@@ -288,19 +288,19 @@ Converts a given tuple to a dictionary.
 ### Static methods
 
 <a name="pair"></a>
-#### pair
+#### Pair
 
 ```swift
-Tuple.pair(first, second)
+Tuple.Pair(first, second)
 ```
 
 Creates a tuple with two elements.
 
 <a name="triple"></a>
-#### triple
+#### Triple
 
 ```swift
-Tuple.triple(first, second, third)
+Tuple.Triple(first, second, third)
 ```
 
 Creates a tuple with three elements.
@@ -308,23 +308,23 @@ Creates a tuple with three elements.
 <a name="ssort"></a>
 #### sort
 ```swift
-Tuple.sort(tuple, comparator = nil)
+Tuple.Sort(tuple, comparator = nil)
 ```
 
-A static equivalent of an instance [sort](#sort) method.
+A static equivalent of an instance [Sort](#sort) method.
 
 <a name="concat"></a>
 
-#### concat
+#### Concat
 
 ```swift
-Tuple.concat(values...)
+Tuple.Concat(values...)
 ```
 
 Concatenates several tuples (or enumerables of other type) into a single tuple:
 
 ```swift
-Tuple.concat((1,2,3), "abc") //evaluates to (1, 2, 3, 'a', 'b', 'c')
+Tuple.Concat((1,2,3), "abc") //evaluates to (1, 2, 3, 'a', 'b', 'c')
 ```
 
 <a name="cons"></a>

@@ -47,48 +47,48 @@ Integer supports the following standard operators:
 ### Methods
 
 <a name="isMultiple"></a>
-#### isMultiple
+#### IsMultiple
 
 ```swift
-isMultiple(of)
+IsMultiple(of)
 ```
 Tests if this integer is a multiple of a given value:
 
 ```swift
-12.isMultiple(of: 2) //Returns: true
+12.IsMultiple(of: 2) //Returns: true
 ```
 
 <a name="static_methods"></a>
 ### Static methods
 
 <a name="parse"></a>
-#### parse
+#### Parse
 ```swift
-Integer.parse(value)
+Integer.Parse(value)
 ```
 
 Parse a provided string or char and returns an integer. If a given value cannot be translated into integer, a `nil` value is returned.
 
 <a name="min"></a>
-#### min
+#### Min
 
 ```swift
-Integer.min()
+Integer.Min()
 ```
 Returns the smallest possible value of an integer.
 <a name="max"></a>
-#### max
+#### Max
 
 ```swift
-Integer.max()
+Integer.Max()
 ```
 Returns the largest possible value of an integer.
 
 <a name="default"></a>
-#### default
+#### Default
 
 ```swift
-Integer.default()
+Integer.Default()
 ```
 Returns `0`.
 

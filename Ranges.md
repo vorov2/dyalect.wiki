@@ -7,19 +7,19 @@
 
 Dy has a built-in for generating ranges of values. Ranges in Dy are [iterators](Iterators) and as a result are executed in a non-strict manner. At the very core ranges are close to `IEnumerable<>` in .NET.
 
-Typically ranges can be instantiated using a static `Iterator.range` method:
+Typically ranges can be instantiated using a static `Iterator.Range` method:
 
 ```swift
-Iterator.range(from = 0, to = nil, by = 1, exclusive = false)
+Iterator.Range(from = 0, to = nil, by = 1, exclusive = false)
 ```
 
 `by` specifies a step, `from` and `to` - bounds. If `to` is not specified this method would generate an infinite range. An `exclusive` parameter allows you to specify if you want to exclude the `to` bound from the result, e.g. an exclusive range from `1` to `3` would consist of only two values `1, 2`, while an inclusive would have the whole three `1, 2, 3`.
 
-You can feed method `Iterator.range` with values of any type that support operations `+`, `-`, `>`, `<`, `>=` and `<=`. For example, integers, floats and chars would work here:
+You can feed method `Iterator.Range` with values of any type that support operations `+`, `-`, `>`, `<`, `>=` and `<=`. For example, integers, floats and chars would work here:
 
 ```swift
-let xs = Iterator.range(from = 1, to = 3) //A range of integers: { 1, 2, 3 }
-let ys = Iterator.range(from = 'a', to = 'c') //A range of chars: { 'a', 'b', 'c' }
+let xs = Iterator.Range(from = 1, to = 3) //A range of integers: { 1, 2, 3 }
+let ys = Iterator.Range(from = 'a', to = 'c') //A range of chars: { 'a', 'b', 'c' }
 ```
 
 Dy also offers a special syntax for ranges, so you would rarely need to invoke this function directly:
@@ -54,7 +54,7 @@ As I already mentioned ranges are [iterators](Iterators), so everything that hol
 <a name="cons"></a>
 ## Constructing other types
 
-Ranges can be used to construct other types. Of course, you can do it through regular iterator methods such as `toArray` and `toTuple`, however there is another, more elegant way.
+Ranges can be used to construct other types. Of course, you can do it through regular iterator methods such as `ToArray` and `ToTuple`, however there is another, more elegant way.
 
 If you initialize an array whose only element is range than an array is generated based on this range:
 
@@ -74,21 +74,21 @@ In the case of tuples do not forget a trailing comma! Otherwise parens would be 
 <a name="slicing"></a>
 ## Slicing
 
-Range syntax can be used for slicing - e.g. to obtain a part of a given sequence (such as an [array](Array)) with the specified bounds. Slicing in Dy is supported through the `slice` method:
+Range syntax can be used for slicing - e.g. to obtain a part of a given sequence (such as an [array](Array)) with the specified bounds. Slicing in Dy is supported through the `Slice` method:
 
 ```swift
-slice(from = 0, to = nil)
+Slice(from = 0, to = nil)
 ```
 
 Arguments `from` and `to` can be used to specify indices of elements within the target collection.
 
-For collection types such as arrays this method normally returns an iterator (and doesn't create any copies of data in memory, allowing you to iterate through an established set of elements with the given bounds). For strings however (and strings in Dy can also be treated as collection types) `slice` returns a substring (which is a more logical and useful behavior).
+For collection types such as arrays this method normally returns an iterator (and doesn't create any copies of data in memory, allowing you to iterate through an established set of elements with the given bounds). For strings however (and strings in Dy can also be treated as collection types) `Slice` returns a substring (which is a more logical and useful behavior).
 
 As you can see from the signature above `from` by default is assumed to be `0` and `to` is dynamically calculated. And of course you don't have to call this method directly (unless you really want to), because there is a nice indexing syntax for that:
 
 ```swift
 let xs = [1..10]
-xs.slice(1, 2) //Returns {2, 3, 4}
+xs.Slice(1, 2) //Returns {2, 3, 4}
 xs[1..3] //The same as above, returns {2, 3, 4}
 ```
 

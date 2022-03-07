@@ -57,10 +57,10 @@ Float supports the following standard operators:
 ### Methods
 
 <a name="isNaN"></a>
-#### isNaN
+#### IsNaN
 
 ```swift
-isNaN()
+IsNaN()
 ```
 Returns `true` if a value is not a number, otherwise - `false`.
 
@@ -68,39 +68,39 @@ Returns `true` if a value is not a number, otherwise - `false`.
 ### Static methods
 
 <a name="parse"></a>
-#### parse
+#### Parse
 ```swift
-Float.parse(value)
+Float.Parse(value)
 ```
 
 Parse a provided string or char and returns a float. If a given value cannot be translated into float, a nil value is returned.
 
 <a name="min"></a>
-#### min
+#### Min
 ```swift
-Float.min()
+Float.Min()
 ```
 Returns the smallest possible value of a float.
 <a name="max"></a>
-#### max
+#### Max
 
 ```swift
-Float.max()
+Float.Max()
 ```
 Returns the largest possible value of a float.
 <a name="inf"></a>
-#### inf
+#### Inf
 
 ```swift
-Float.inf()
+Float.Inf()
 ```
 Returns positive infinity.
 
 <a name="default"></a>
-#### default
+#### Default
 
 ```swift
-Float.default()
+Float.Default()
 ```
 Returns `0.0`.
 

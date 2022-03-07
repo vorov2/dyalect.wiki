@@ -19,10 +19,10 @@ Set doesn't support indexing however you can add and remove elements:
 
 ```swift
 let xs = Set()
-xs.add(1)
-xs.add(2)
-xs.add(2)
-print(xs.len()) //Outputs: 2
+xs.Add(1)
+xs.Add(2)
+xs.Add(2)
+print(xs.Length()) //Outputs: 2
 ```
 
 All elements in a set are unique. If you try to add an already existing element a set doesn't throw an exception (like Dictionary), it simply terminates an operation and returns `false`:
@@ -30,7 +30,7 @@ All elements in a set are unique. If you try to add an already existing element 
 ```swift
 print()
 let xs = Set(1, 2, 3)
-print( xs.add(1) ) //Prints: false
+print( xs.Add(1) ) //Prints: false
 ```
 
 <a name="members"></a>
@@ -56,106 +56,106 @@ xs == ys //evaluates to true
 ### Methods
 
 <a name="len"></a>
-#### len
+#### Length
 
 ```swift
-len()
+Length()
 ```
 Calculates the number of elements in the set.
 
 <a name="add"></a>
-#### add
+#### Add
 
 ```swift
-add(value)
+Add(value)
 ```
 
 Adds a given `value` to a set. Returns `true` if a `value` was successfully added, `false` if is already present.
 
 <a name="remove"></a>
-#### remove
+#### Remove
 
 ```swift
-remove(value)
+Remove(value)
 ```
 
 Removes a given `value` to a set. Returns `true` if a `value` was successfully removed, `false` if is not present in a set.
 
 <a name="clear"></a>
-#### clear
+#### Clear
 ```swift
-clear()
+Clear()
 ```
 Removes all elements from a set.
 
 <a name="contains"></a>
-#### contains
+#### Contains
 ```swift
-contains(value)
+Contains(value)
 ```
 Return `true` if a set contains a `value`, otherwise - `false`.
 
 <a name="except"></a>
-#### except
+#### Except
 ```swift
-except(with)
+Except(with)
 ```
 Removes all elements from the specified sequence (any type convertible to an iterator) from the current set.
 
 <a name="intersect"></a>
-#### intersect
+#### Intersect
 ```swift
-intersect(with)
+Intersect(with)
 ```
 Modifies the current set to contain only elements that are present in itself and in the specified sequence (any type convertible to an iterator).
 
 <a name="union"></a>
-#### union
+#### Union
 ```swift
-union(with)
+Union(with)
 ```
 Modifies the current set to contain all elements that are present in itself, the specified sequence (any type convertible to an iterator), or both.
 
 <a name="overlaps"></a>
-#### overlaps
+#### Overlaps
 ```swift
-overlaps(with)
+Overlaps(with)
 ```
 Determines whether the current set and a specified sequence (any type convertible to an iterator) share common elements. Returns `true` of `false`.
 
 <a name="isSubset"></a>
-#### isSubset
+#### IsSubset
 ```swift
-isSubset(of)
+IsSubset(of)
 ```
 Determines whether the current set is a subset of the specified sequence (any type convertible to an iterator). Returns `true` of `false`.
 
 <a name="isSuperset"></a>
-#### isSuperset
+#### IsSuperset
 ```swift
-isSuperset(of)
+IsSuperset(of)
 ```
 Determines whether the current set is a superset of the specified sequence (any type convertible to an iterator). Returns `true` of `false`.
 
 <a name="iter"></a>
-#### iter
+#### Iterate
 
 ```swift
-iter()
+Iterate()
 ```
 Returns an instance of an `Iterator` that can be used to loop through the elements of a set.
 
 <a name="toTuple"></a>
-#### toTuple
+#### ToTuple
 ```swift
-toTuple()
+ToTuple()
 ```
 Converts a set to a tuple.
 
 <a name="toArray"></a>
-#### toTuple
+#### ToArray
 ```swift
-toTuple()
+ToArray()
 ```
 Converts a set to an array.
 
@@ -166,7 +166,7 @@ Converts a set to an array.
 #### Set
 
 ```swift
-Map(values...) //or Set.Set(values = null)
+Set(values...)
 ```
 
 A default constructor, creates a new set. It accepts an optional list of values that would be used to construct a set:

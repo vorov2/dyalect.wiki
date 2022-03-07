@@ -5,6 +5,7 @@
 * [Module as a first class value](#modules_as_first_class_values)
 * [Module as a data type](#members)
     * [Operators](#operators)
+    * [Methods](#methods)
 
 <a name="overview"></a>
 ## Overview
@@ -41,7 +42,7 @@ doubleMe(21) //Evaluates to 42
 or you can fully qualify it like so:
 
 ```swift
-foo::doubleMe(21) //The same result
+foo.doubleMe(21) //The same result
 ```
 
 The latter approach is useful if you have a local function with the same name.
@@ -50,7 +51,7 @@ You can also give an alias to a module in the following manner:
 
 ```swift
 import bar = foo
-bar::doubleMe(21)
+bar.doubleMe(21)
 ```
 
 <a name="export"></a>
@@ -162,7 +163,7 @@ The following function would work for both tuples and modules:
 import foo
 
 func run(obj, arg) {
-    obj::doubleMe(arg)
+    obj.doubleMe(arg)
 }
 
 run(foo, 21) //Still 42
@@ -195,8 +196,10 @@ match foo {
 <a name="methods"></a>
 ### Methods
 
+#### Length
+
 ```swift
-len()
+Length()
 ```
 
 Returns a number of public members in a module.

@@ -55,7 +55,7 @@ if x < 10 || x % 2 == 0 {
 
 In the code sample above an expression `x % 2 == 0` is not evaluated at all.
 
-An invesion operator `!` returns `true` if its operand is converted to `false` and `false` if its operand is converted to `true`. All Dy types can be converted to booleans. Zero numbers, empty strings and nils are converted to `false`, everything else - to `true`.
+An invesion operator `!` returns `true` if its operand can be converted to `false` and `false` if its operand can be converted to `true`. All Dy types can be converted to booleans and therefore support inversion operator. Zero numbers, empty strings and nils are converted to `false`, everything else - to `true`.
 
 <a name="assignment"></a>
 ## Assignment
@@ -112,7 +112,7 @@ Field access operator is a shortcut for an indexer, which can be used in cases w
 
 ```swift
 let xs = (name: "John", surname: "Doe")
-xs::name //the same as xs["name"]
+xs.name //the same as xs["name"]
 ```
 
 <a name="nameof"></a>
@@ -121,7 +121,7 @@ xs::name //the same as xs["name"]
 
 ```swift
 nameof(foo)          //returns "foo"
-nameof(foo.toString) //returns "toString"
+nameof(foo.ToString) //returns "toString"
 ```
 
 <a name="in"></a>
@@ -135,7 +135,7 @@ nameof(foo.toString) //returns "toString"
 is a complete equivalent to:
 
 ```swift
-[1,2,3].contains(2)
+[1,2,3].Contains(2)
 ```
 
 This operator supports regular collections such as [arrays](Array) and [tuples](Tuple), [dictionaries](Dictionary) and [sets](Set). For tuples and dictionaries you can `in` to check when a certain key exists in this collection:
@@ -197,32 +197,32 @@ x.has("op_add")
 <a name="oplist"></a>
 This section contains a complete list of all Dyalect operators and their mappings to methods.
 
-| Operator     | Method                     |
-|--------------|----------------------------|
-| `+`          | `op_add(other)`            |
-| `-`          | `op_sub(other)`            |
-| `*`          | `op_mul(other)`            |
-| `/`          | `op_div(other)`            |
-| `%`          | `op_rem(other)`            |
-| `==`         | `op_eq(other)`             |
-| `!=`         | `op_neq(other)`            |
-| `>`          | `op_gt(other)`             |
-| `<`          | `op_lt(other)`             |
-| `>=`         | `op_gte(other)`            |
-| `<=`         | `op_lte(other)`            |
-| `+` (unary)  | `op_plus()`                |
-| `-` (unary)  | `op_neg()`                 |
-| `!` (unary)  | `op_not()`                 |
-| `[]` (indexer)| `get` and `set`           |
+| Operator     | Method                       |
+|--------------|------------------------------|
+| `+`          | `__op_add(other)`            |
+| `-`          | `__op_sub(other)`            |
+| `*`          | `__op_mul(other)`            |
+| `/`          | `__op_div(other)`            |
+| `%`          | `__op_rem(other)`            |
+| `==`         | `__op_eq(other)`             |
+| `!=`         | `__op_neq(other)`            |
+| `>`          | `__op_gt(other)`             |
+| `<`          | `__op_lt(other)`             |
+| `>=`         | `__op_gte(other)`            |
+| `<=`         | `__op_lte(other)`            |
+| `+` (unary)  | `__op_plus()`                |
+| `-` (unary)  | `__op_neg()`                 |
+| `!` (unary)  | `__op_not()`                 |
+| `[]` (indexer)| `GetItem` and `SetItem`     |
 
-An indexer (`[]`) can be overrided using two methods - `get` to support read operations and `set` to support write operations:
+An indexer (`[]`) can be overrided using two methods - `GetItem` to support read operations and `SetItem` to support write operations:
 
 ```swift
 type Point
 
 static func Point.Point(x, y) { } //Constructor
-func Point.get(index) { } //Support read operations
-func Point.set(index, value) { } //Support write operations
+func Point.GetItem(index) { } //Support read operations
+func Point.SetItem(index, value) { } //Support write operations
 ```
 
 _Method access_ and _field access_ operators do not bound to methods (they are a part of Dyalect syntax) and cannot be overriden.

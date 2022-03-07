@@ -65,9 +65,9 @@ func myIterator(x, y, z) {
 
 let it = myIterator(7, 13, 42)
 
-let x = it.element(at: 0) //Outputs "Preparing x" and returns 7
-let y = it.element(at: 1) //Outputs "Now let's take a look at y" and returns 13
-let z = it.element(at: 2) //Outputs "Last but not least - z" and returns 42
+let x = it.Element(at: 0) //Outputs "Preparing x" and returns 7
+let y = it.Element(at: 1) //Outputs "Now let's take a look at y" and returns 13
+let z = it.Element(at: 2) //Outputs "Last but not least - z" and returns 42
 ```
 
 We called iterator three times, it memorized where it left and resumed execution. Function state (changes to local variables) is also preserved:
@@ -83,9 +83,9 @@ func myIterator(x, y, z) {
 }
 
 let it = myIterator(7, 13, 42)
-let x = it.element(at: 0) //Returns (x: 20, y: 13, z: 42)
-let y = it.element(at: 1) //Returns (x: 20, y: -29, z: 42)
-let z = it.element(at: 2) //Returns (x: 20, y: -29, z: 840)
+let x = it.Element(at: 0) //Returns (x: 20, y: 13, z: 42)
+let y = it.Element(at: 1) //Returns (x: 20, y: -29, z: 42)
+let z = it.Element(at: 2) //Returns (x: 20, y: -29, z: 840)
 ```
 
 Of course it is not always convenient to invoke iterators like regular functions. In most cases you can use `for` loop for that:
@@ -150,7 +150,7 @@ func foo() {
     yield bar()
 }
 
-foo().toArray() //[1,[2,3]]
+foo().ToArray() //[1,[2,3]]
 ```
 
 The code above would evaluate to an array `[1,[2,3]]`. However if you alter it like so:
@@ -166,7 +166,7 @@ func foo() {
     yield many bar()
 }
 
-foo().toArray() //[1,2,3]
+foo().ToArray() //[1,2,3]
 ```
 
 it would generate a flat `[1,2,3]` array.
@@ -194,30 +194,30 @@ len()
 Calculates a number of elements in an iterator. This method evaluates an iterator.
 
 <a name="count"></a>
-#### count
+#### Count
 ```swift
-count(by)
+Count(by)
 ```
 
 Counts all elements in the sequence that satisfies the given predicate:
 
 ```swift
 let xs = yields {3,5,1,6,2,4}
-xs.count(x => x % 2 == 0) //Returns: 3
+xs.Count(x => x % 2 == 0) //Returns: 3
 ```
 
 <a name="slice"></a>
-#### slice
+#### Slice
 
 ```swift
-slice(start = 0, len = nil)
+Slice(start = 0, len = nil)
 ```
 Returns an iterator with a "slice" of this iterator starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`. You can also do slicing with the range syntax, like with other types, e.g. `xs[1..3]`. However, you should bear in mind that slicing might cause the whole iterator to be evaluated. For example, a slice `xs[-1..]` which returns the last element would evaluate the whole iterator.
 
 <a name="reduce"></a>
-#### reduce
+#### Reduce
 ```swift
-reduce(init = 0, by)
+Reduce(init = 0, by)
 ```
 
 Reduces a sequence into a single value by applying a `by` lambda to all of its elements. An `init` parameter is used as an initial accumulating value. A `by` value has the following signature: `(Any, Any) => Any`. It takes two values and reduces them to one. E.g. this is how `sum` can be implemented using `reduce`:
@@ -229,141 +229,141 @@ print(res) //Prints: 55
 ```
 
 <a name="take"></a>
-#### take
+#### Take
 ```swift
-take(count)
+Take(count)
 ```
 
 Returns a specified number of elements from the start of a sequence. This function generates a new sequence.
 
 <a name="takeWhile"></a>
-#### takeWhile
+#### TakeWhile
 ```swift
-takeWhile(predicate)
+TakeWhile(predicate)
 ```
 
 Take elements from a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Boolean`. Generates a new sequence.
 
 <a name="skip"></a>
-#### skip
+#### Skip
 ```swift
-skip(count)
+Skip(count)
 ```
 
 Bypasses a specified number of elements and then returns a sequence with the remaining elements. This function generates a new sequence.
 
 <a name="skipWhile"></a>
-#### skipWhile
+#### SkipWhile
 ```swift
-skipWhile(predicate)
+SkipWhile(predicate)
 ```
 
 Skips elements in a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Boolean`. Generates a new sequence.
 
 <a name="first"></a>
-#### first
+#### First
 ```swift
-first()
+First()
 ```
 
 Returns a first element from a sequence.
 
 <a name="last"></a>
-#### last
+#### Last
 ```swift
-last()
+Last()
 ```
 
 Returns a last element from a sequence.
 
 <a name="element"></a>
-#### element
+#### Element
 ```swift
-element(at)
+Element(at)
 ```
 
 Returns an element `at` a given index.
 
 <a name="reverse"></a>
-#### reverse
+#### Reverse
 ```swift
-reverse()
+Reverse()
 ```
 
 Reverses an iterator, so that a sequence `{1, 2, 3}` becomes `{3, 2, 1}`.
 
 <a name="sort"></a>
-#### sort
+#### Sort
 ```swift
-sort(by = nil)
+Sort(by = nil)
 ```
 
 Returns a new sorted sequence. A `by` is a function that accepts two elements and returns an integer: `(Any, Any) => Integer`.
 ```swift
 var seq = yields { 4,6,1,3,2,5 }
-seq = seq.sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
+seq = seq.Sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
 ```
 If `by` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
 <a name="shuffle"></a>
-#### shuffle
+#### Shuffle
 ```swift
-shuffle()
+Shuffle()
 ```
 
 Returns a new sequence shuffled using a random number generator.
 
 <a name="map"></a>
-#### map
+#### Map
 ```swift
-map(transform)
+Map(transform)
 ```
 
 Loops over a sequence an applies a `transform` function to every elements of this sequence. A `transform` lambda has the following signature: `Any => Any`, it takes a single value and returns any transformed value. This function generates a new sequence.
 
 <a name="filter"></a>
-#### filter
+#### Filter
 ```swift
-filter(predicate)
+Filter(predicate)
 ```
 
 Loop over a sequence and return only those elements that match a provided `predicate` condition. An `predicate` lambda has the following signature: `Any => Boolean`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
 
 <a name="any"></a>
-#### any
+#### Any
 ```swift
-any(predicate)
+Any(predicate)
 ```
 
 Tests if at least one element of a sequence satisfies a given `predicate`.
 
 <a name="all"></a>
-#### all
+#### All
 ```swift
-all(predicate)
+All(predicate)
 ```
 Tests if all elements of a sequence satisfies a given `predicate`.
 
 <a name="contains"></a>
-#### contains
+#### Contains
 ```swift
-contains(value)
+Contains(value)
 ```
 Checks if a sequence contains a specified `value`, returns `true` or `false`.
 
 <a name="toArray"></a>
-#### toArray
+#### ToArray
 
 ```swift
-toArray()
+ToArray()
 ```
 Converts an iterator to an array.
 
 <a name="toTuple"></a>
-#### toTuple
+#### ToTuple
 
 ```swift
-toTuple()
+ToTuple()
 ```
 Converts an iterator to a tuple.
 
@@ -382,7 +382,7 @@ let xs = yields {
     (key: 2, value: "Bar"),
     (key: 3, value: "Zoo")
 }
-var map = xs.toDictionary(selectKey: kv => kv::key, selectValue: kv => kv::value)
+var map = xs.ToDictionary(selectKey: kv => kv.key, selectValue: kv => kv.value)
 for (key, value) in map {
     print("\(key)=\(value)")
 }
@@ -402,38 +402,38 @@ Outputs:
 Iterators support the following static methods:
 
 <a name="concat"></a>
-#### concat 
+#### Concat 
 
 ```swift
-Iterator.concat(values...)
+Iterator.Concat(values...)
 ```
 Combines several iterators (or instances of any objects that can be converted into an iterator) to a single iterator, e.g.:
 
 ```swift
-var it = Iterator.concat(yields {1,2,3}, yields {4,5,6})
+var it = Iterator.Concat(yields {1,2,3}, yields {4,5,6})
 it //Evaluates to {1,2,3,4,5,6}
 ```
 
 <a name="range"></a>
-#### range
+#### Range
 ```swift
-Iterator.range(from = 0, to = nil, by = 1)
+Iterator.Range(from = 0, to = nil, by = 1)
 ```
 
 Creates a range of values. If you don't specify `to` an infinite range is created. For more details please refer to the article about [ranges](Ranges).
 
 <a name="empty"></a>
-#### empty
+#### Empty
 ```swift
-Iterator.empty()
+Iterator.Empty()
 ```
 
 Creates an empty iterator.
 
 <a name="repeat"></a>
-#### repeat
+#### Repeat
 ```swift
-Iterator.repeat(value)
+Iterator.Repeat(value)
 ```
 
 Creates an infinite iterator by repeating a given `value`. If this value is a function than it gets evaluated for every element of a resulting sequence.

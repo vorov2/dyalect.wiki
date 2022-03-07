@@ -14,7 +14,7 @@ Dictionaries can be created using a constructor, e.g.
 
 ```swift
 let m1 = Dictionary() //An empty dictionary
-let m2 = Dictionary.fromTuple( (x: 1, y: 2 ) ) //Initialized from a tuple
+let m2 = Dictionary.FromTuple( (x: 1, y: 2 ) ) //Initialized from a tuple
 ```
 
 Keys in dictionaries can be of any type including [custom types](Custom-types).
@@ -52,8 +52,8 @@ Dictionaries support the following standard operators:
 Bear in mind that dictionaries are always compared by reference, e.g.:
 
 ```swift
-let xs = Dictionary.fromTuple((x = 1, y = 2))
-let ys = Dictionary.fromTuple((x = 1, y = 2))
+let xs = Dictionary.FromTuple((x = 1, y = 2))
+let ys = Dictionary.FromTuple((x = 1, y = 2))
 xs == ys //evaluates to false
 ```
 
@@ -61,36 +61,36 @@ xs == ys //evaluates to false
 ### Methods
 
 <a name="len"></a>
-#### len
+#### Length
 
 ```swift
-len()
+Length()
 ```
 Calculates the number of elements in the dictionary.
 
 <a name="add"></a>
-#### add
+#### Add
 
 ```swift
-add(key, value)
+Add(key, value)
 ```
 
 Adds an element with the specified key and value into the dictionary.
 
 <a name="tryAdd"></a>
-#### tryAdd
+#### TryAdd
 
 ```swift
-tryAdd(key, value)
+TryAdd(key, value)
 ```
 Makes an attempt to add an element with the specified key and value into the
 dictionary and returns `true` if an element was added or `false` if it wasn't.
 
 <a name="tryGet"></a>
-#### tryGet
+#### TryGet
 
 ```swift
-tryGet(key)
+TryGet(key)
 ```
 
 Attempts to obtain an element with the specified key and returns its value if
@@ -99,45 +99,45 @@ such a key is present in the dictionary, otherwise returns `nil`:
 ```swift
 let map = Dictionary()
 map["foo"] = "bar"
-print( map.tryGet("foo") ) //Outputs "bar"
-print( map.tryGet("zoo") ) //Outputs nil
+print( map.TryGet("foo") ) //Outputs "bar"
+print( map.TryGet("zoo") ) //Outputs nil
 ```
 
 <a name="remove"></a>
-#### remove
+#### Remove
 
 ```swift
-remove(key)
+Remove(key)
 ```
 
 Removes an element with the specified key from a dictionary, returns `true` 
 if an element was found, otherwise - `false`.
 
 <a name="contains"></a>
-#### contains
+#### Contains
 ```swift
-contains(key)
+Contains(key)
 ```
 
 Checks if a dictionary contains a specified `key`.
 
-<a name="clear"></a>
+<a name="Clear"></a>
 #### clear
 ```swift
-clear()
+Clear()
 ```
 Removes all elements from a dictionary.
 
 <a name="iter"></a>
-#### iter
+#### Iterate
 
 ```swift
-iter()
+Iterate()
 ```
 Returns an instance of an `Iterator` that can be used to loop through the elements of a dictionary. Each element is represented by a tuple with two values labeled as `"key"` and `"value"`. For example, the following code:
 
 ```swift
-let map = Dictionary.fromTuple( (x = 1, y = 2) )
+let map = Dictionary.FromTuple( (x = 1, y = 2) )
 
 for x in map {
     print(x)
@@ -151,9 +151,9 @@ outputs:
 (key: "y", value: 2)
 ```
 <a name="toTuple"></a>
-#### toTuple
+#### ToTuple
 ```swift
-toTuple()
+ToTuple()
 ```
 Converts dictionary to a tuple.
 
@@ -161,10 +161,10 @@ Converts dictionary to a tuple.
 ### Static methods
 
 <a name="fromTuple"></a>
-#### fromTuple
+#### FromTuple
 
 ```swift
-Dictionary.fromTuple(values)
+Dictionary.FromTuple(values)
 ```
 
 Constructs a new dictionary from a given tuple. If you pass an instance of another type the method would fail.

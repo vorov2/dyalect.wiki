@@ -19,7 +19,7 @@ The code above defines a type `Point` with a single *constructor* of the same na
 ```swift
 let typeInfo = Point
 print(typeInfo.name) //prints: Point
-print(typeInfo.id) //prints unique type ID (an integer number)
+print(typeInfo.code) //prints unique type ID
 
 let p = Point(10, 12) //create an instance of a type
 ```
@@ -27,13 +27,13 @@ let p = Point(10, 12) //create an instance of a type
 You can access fields by names (`x` and `y`) or by positional indices:
 
 ```swift
-print(p::x) //prints: 10
-print(p::y) //prints: 12
+print(p.x) //prints: 10
+print(p.y) //prints: 12
 print(p[0]) //prints: 10
 print(p[1]) //prints: 12
 ```
 
-Dyalect generates implementations of indexers so that code above can work without any additional programming. It also generates implementations of `len` (length measurement) and equality operators. As a result you can pattern match your types like so:
+Dyalect generates implementations of indexers so that code above can work without any additional programming. It also generates implementations of `Length` (length measurement) and equality operators. As a result you can pattern match your types like so:
 
 ```swift
 match p {
@@ -45,13 +45,13 @@ Bear in mind that by default all fields in constructors are read-only, so you wo
 
 ```swift
 let p = Point(x: 1, y: 2)
-p::x = 10
+p.x = 10
 ```
 
-Last but not least Dyalect also provides an implementation of `toString` method:
+Last but not least Dyalect also provides an implementation of `ToString` method:
 
 ```swift
-print(p.toString()) //Prints: "Point(x: 10, y: 12)"
+print(p.ToString()) //Prints: "Point(x: 10, y: 12)"
 ```
 
 Types in Dyalect can define multiple constructors. Type `Point` from our examples has a single constructor of the same name as the type itself. The definition in the form `Point(x, y)` is in fact a shortcut. This is how a full definition looks like:
@@ -60,15 +60,17 @@ Types in Dyalect can define multiple constructors. Type `Point` from our example
 type Point = Point(x, y)
 ```
 
-This definition produces exactly the same type as the one above. Type names should always start with an uppercase letter, doing otherwise would cause a compilation error. Constructors however can start from both uppercase and lowercase letters. Constructors that start with lowercase letters are _private constructors_ and can only be invoked (and used in pattern matching) inside a declaring module:
+This definition is completely equivalent to the former. Type names should always start with an uppercase letter, doing otherwise would cause a compilation error. The same works for constructors - only uppercase letters are allowed.
+
+You can define both public (a default behavior) and _private constructors_. Private constructors can only be invoked withing the parent module. You can use a `private` modifier to declare a private constructor.
 
 ```swift
 type Foo = Foo(x) //Public constructors
 
-type Bar = bar(x) //Private constructor
+type Bar = private Bar(x) //Private constructor
 ```
 
-Types can have multiple constructors:
+As we have already mentioned types can have multiple constructors:
 
 ```swift
 type Option = Some(x) or None()
@@ -114,17 +116,17 @@ You can define any number of constructors for the same type. You can also extend
 You can reference a current instance of a type in methods and operators through a special `this` constant:
 
 ```swift
-func Option.extractValue() {
+func Option.ExtractValue() {
     if this is Some(x) {
         x
     }
 }
 
-print(some.extractValue()) //prints: 42
+print(some.ExtractValue()) //prints: 42
 
 func Point + (other) {
     if other is Point(x, y) {
-        Point(x + this::x, y + this::y)
+        Point(x + this.x, y + this.y)
     }
 }
 
@@ -134,22 +136,22 @@ print(Point(1, 2) + Point(3, 4)) //prints: Point(x: 4, y: 6)
 Of course, `this` is not available in static methods (except of constructors). This is how a static method can be defined for a type:
 
 ```swift
-static func Point.sum(fst, snd) {
+static func Point.Sum(fst, snd) {
     if fst is Point(x, y) && snd is Point(xx, yy) {
         return new Point(x + xx, y + yy)
     } else if fst is Point {
-        throw Error.InvalidType(snd.getType())
+        throw Error.InvalidType(snd.GetType())
     } else {
-        throw Error.InvalidType(fst.getType())
+        throw Error.InvalidType(fst.GetType())
     }
 }
 
 //You can invoke a static method directly through a type name:
-Point.sum(Point(1,2), Point(3,4))
+Point.Sum(Point(1,2), Point(3,4))
 
 //However, it is an error to call a static method through an instance:
 let p = Point(1, 2)
-p.sum(Point(1,2), Point(3,4)) //Generates an exception
+p.Sum(Point(1,2), Point(3,4)) //Generates an exception
 ```
 
 <a name="anno"></a>
@@ -178,8 +180,8 @@ type Rectangle(Point x, Point y)
 is perfectly valid. If a custom type is defined in another module you can (optionally) prefix it with a module alias to prevent name clashing:
 
 ```swift
-import my = mytypes
-type Rectangle(my::Point x, my::Point y)
+import mylib
+type Rectangle(mylib.Point x, mylib.Point y)
 ```
 
 As I already mentioned above all fields in autogenerated constructors are read-only by default. You can however override this behavior by explicit modifier like so:
@@ -192,8 +194,8 @@ Now a field `x` is mutable and allows you to change its value at run-time, and f
 
 ```swift
 let f = Foo(12, 24)
-f::x = 120 //Works
-f::y = 240 //Raises an exception
+f.x = 120 //Works
+f.y = 240 //Raises an exception
 ```
 
 Of course you can mix type annotations and mutability modifier:
@@ -206,8 +208,8 @@ In this case you won't be able to assign to mutable fields values of a different
 
 ```swift
 let b = Bar(x: 12, y: 1.34, tag: "additional info")
-b::x = 42 //Works OK
-b::x = "123" //Raises an exception
+b.x = 42 //Works OK
+b.x = "123" //Raises an exception
 ```
 
 <a name="encap"></a>
@@ -218,30 +220,30 @@ You can use private type constructors for encapsulation purposes.
 Let's create a `Lazy` type which takes a function but executes it only once and caches the result. This type can be used for deferred evaluation:
 
 ```swift
-type Lazy = lazy(var lambda, var cache)
+type Lazy = private MakeLazy(var lambda, var cache)
 ```
 
-The type declared above has a private constructor `lazy` with two mutable fields - `lambda` and `cache`. This constructor can only be call inside its parent module.
+The type declared above has a private constructor `MakeLazy` with two mutable fields - `lambda` and `cache`. This constructor can only be call inside parent module.
 
 Let's implement a static `Lazy` function that would be used as a public constructor:
 
 ```swift
 static func Lazy.Lazy(fn) {
-    return Lazy.lazy(fn, nil)
+    return Lazy.MakeLazy(fn, nil)
 }
 ```
 
 This function allows us to create an instance of this type outside of its declaring module.
 
-Now we only need a `value` function that can be implemented like this:
+Now we only need a `Value` function that can be implemented like so:
 
 ```swift
-func Lazy.value() {
-    if this::lambda {
-        this::cache = this::lambda()
-        this::lambda = nil
+func Lazy.Value() {
+    if this.lambda {
+        this.cache = this.lambda()
+        this.lambda = nil //We no longer need it
     }
-    return this::cache
+    return this.cache
 }
 ```
 
@@ -254,8 +256,8 @@ let thunk = Lazy(() => {
     2 + 2
 })
 
-print(thunk.value())
-print(thunk.value())
+print(thunk.Value())
+print(thunk.Value())
 ```
 
 The code above would output:
@@ -271,18 +273,18 @@ As you can see the value is calculated only once.
 Another examples involves methods with more complex behavior. Let's implement a natural number:
 
 ```swift
-type Nat = nat(num)
+type Nat = private MakeNat(num)
 
 static func Nat.Nat(x) {
-    throw Error.InvalidType(x.getType()) when x is not Integer
-    Nat.nat(x)
+    throw Error.InvalidType(x.GetType()) when x is not Integer
+    Nat.MakeNat(x)
 }
 
 func Nat + (other) {
     let res = match other {
-        Nat => this::num + other::num,
-        Integer => this::num + other,
-        _ => throw Error.InvalidType(other.getType())
+        Nat => this.num + other.num,
+        Integer => this.num + other,
+        _ => throw Error.InvalidType(other.GetType())
     }
     Nat(res) when res >= 0 else res
 }
@@ -301,29 +303,25 @@ print(Nat(5) + -12) //Prints: -7
 You can implement operators, instance and static functions for your types:
 
 ```swift
-type Foo = foo(value)
+type Foo(value)
 
-static func Foo.Foo(x) {
-    Foo.foo(x)
+static func Foo.FromInteger(Integer x) {
+    Foo(x)
 }
 
-static func Foo.fromInteger(Integer x) {
-    Foo.foo(x)
+func Foo.ToInteger() {
+    this.value
 }
 
-func Foo.toInteger() {
-    this::value
-}
-
-func Foo.toString() {
-    "Foo(" + this::value + ")"
+func Foo.ToString() {
+    "Foo(" + this.value + ")"
 }
 ```
 
-Also you can add an ability to invoke your types like functions by adding a special `call` method:
+Also you can add an ability to invoke your types like functions by adding a special `Call` method:
 
 ```swift
-func Foo.call(x, y) {
+func Foo.Call(x, y) {
     Foo(x + y)
 }
 
@@ -339,18 +337,18 @@ print(f) //Outputs: "Foo(5)"
 Properties are special functions declared with either `get` or `set` modifier which you can use like regular fields. Let's create a simple type to illustrate them:
 
 ```swift
-type Box = box(var value)
+type Box = private MakeBox(var value)
 
 static func Box.Box() {
-    Box.box(nil) //No initial value
+    Box.MakeBox(nil) //No initial value
 }
 
-func get Box.value() {
-    this::value
+func get Box.Value() {
+    this.value
 }
 
-func set Box.value(val) {
-    this::value = val
+func set Box.Value(val) {
+    this.value = val
 }
 ```
 
@@ -359,8 +357,8 @@ This is how you can use properties:
 ```swift
 let box = Box()
 
-box.value = 42 //Invoke "set Box.value" function
-print(box.value) //Invoke "get Box.value" function, outputs "42"
+box.Value = 42 //Invoke "set Box.Value" function
+print(box.Value) //Invoke "get Box.Value" function, outputs "42"
 ```
 
 The code above outputs `42`. `get` and `set` functions are called `accessors`. It is possible to define only `get` accessor for read-only properties and even only `set` accessor for write-only properties. However the latter is not recommended.
@@ -371,10 +369,10 @@ The code above outputs `42`. `get` and `set` functions are called `accessors`. I
 When a type is defined in a different module you can't define any new constructors for this type. However you can a support for regular functions, both instance and static. Also in a case of name clashes you can prefix a name of a type with a module alias:
 
 ```swift
-import mytypes = custom_types
+import mylib
 
-let some = mytypes::Option.Some(42)
+let some = mylib.Option.Some(42)
 match some {
-    mytypes::Option.Some(x) => print(x)
+    mylib.Option.Some(x) => print(x)
 }
 ```

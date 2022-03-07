@@ -38,7 +38,7 @@ dy>arr
 
 This behavior is similar to `readonly` fields in C#.
 
-Variables in Dy (and that include function names) *should always start from a lowercase letter*. Dy assumes that if an identifer starts with an uppercase character it refers to a type or constructor name, while all other names are qualified as regular variables. For example:
+Variables in Dy (and that include function names) *should always start from a lowercase letter*. Dy assumes that if an identifer starts with an uppercase character it refers to a type, constructor or method name. For example:
 
 ```swift
 let Foo = 42
@@ -88,12 +88,12 @@ func readFromFile(fileName) {
     let file = openFile(fileName)
     let txt = readAllText(file)
     //sometime later
-    file.dispose()
+    file.Dispose() //A method call
     return txt
 }
 ```
 
-What if an exception occurs before you call `dispose` method? What if you simply forget to close it?
+What if an exception occurs before you call `Dispose` method? What if you simply forget to close it?
 
 Dyalect offers a simple and convinient way to resolve these difficulties. A variable like the one above can be declared with the special `auto` keyword:
 
@@ -106,7 +106,7 @@ func readFromFile(fileName) {
 } //a file is automatically closed right before the function returns
 ```
 
-Now run-time environment would automatically call `dispose` method for your object each time it encounters an end of the scope. You can even create your lexical scope with pair of curly brakets and and Dyalect would `dispose` the file at the closing braket:
+Now run-time environment would automatically call `Dispose` method for your object each time it encounters an end of the scope. You can even create your lexical scope with pair of curly brakets and and Dyalect would `Dispose` the file at the closing braket:
 
 ```swift
 func readFromFile(fileName) {
@@ -119,6 +119,6 @@ func readFromFile(fileName) {
 } 
 ```
 
-This approach works with `return`, `yield`, `break` and `continue`. If an object is initialized through an `auto` statement its `dispose` method would be called no matter what - even if an exception is generated right after the declaration.
+This approach works with `return`, `yield`, `break` and `continue`. If an object is initialized through an `auto` statement its `Dispose` method would be called no matter what - even if an exception is generated right after the declaration.
 
 All variables declared using `auto` are constants - you cannot modify their value at run-time.

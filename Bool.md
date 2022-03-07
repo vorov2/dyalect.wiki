@@ -40,10 +40,10 @@ Booleans support the following standard operators:
 ### Static methods
 
 <a name="default"></a>
-#### default
+#### Default
 
 ```swift
-Bool.default()
+Bool.Default()
 ```
 Returns `false`.
 

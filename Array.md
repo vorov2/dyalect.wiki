@@ -88,64 +88,64 @@ xs == ys //evaluates to false
 ### Methods
 
 <a name="len"></a>
-#### len
+#### Length
 
 ```swift
-len()
+Length()
 ```
 Calculates the length of an array.
 
 <a name="add"></a>
-#### add
+#### Add
 
 ```swift
-add(item)
+Add(item)
 ```
 Adds an element to an array.
 
 <a name="insert"></a>
-#### insert
+#### Insert
 
 ```swift
-insert(index, item)
+Insert(index, item)
 ```
 Inserts an element at a given index, throws an "index out of range" exception if an index is out of range.
 
 <a name="addRange"></a>
-#### addRange
+#### AddRange
 ```swift
-addRange(items)
+AddRange(items)
 ```
 
 Adds a range of elements, this method accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings and arrays are welcome here).
 
-#### insertRange
+#### InsertRange
 ```swift
-insertRange(index, items)
+InsertRange(index, items)
 ```
 
 Inserts elements at the specified index. This methods accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings, arrays, etc.).
 
 <a name="remove"></a>
-#### remove
+#### Remove
 
 ```swift
-remove(item)
+Remove(item)
 ```
 
 Removes an element from an array, returns `true` if an element was found, otherwise - `false`.
 
 <a name="removeAt"></a>
-#### removeAt
+#### RemoveAt
 ```swift
-removeAt(index)
+RemoveAt(index)
 ```
 Removes an element at a given index, throws an "index out of range" exception if an index is out of range.
 
 <a name="removeRange"></a>
-#### removeRange
+#### RemoveRange
 ```swift
-removeRange(items)
+RemoveRange(items)
 ```
 Removes a given range of `items` from an array. An `items` argument can be of any type that is convertible to an interator, e.g.:
 
@@ -156,134 +156,134 @@ func filter() {
         yield x
     }
 }
-xs.removeRange(filter())
+xs.RemoveRange(filter())
 //Now xs == [1,3,5,7,9]
 ```
 
 <a name="removeRangeAt"></a>
-#### removeRangeAt
+#### RemoveRangeAt
 ```swift
-removeRangeAt(start, len = nil)
+RemoveRangeAt(start, len = nil)
 ```
 Removes a range of elements from the given array starting from index `start`. A number of elements is controller by a `len` argument; if this argument is not provided than length is calculated automatically using formula: `arr.len - start`.
 
 ```swift
 let xs = [1..10]
-xs.removeRangeAt(3)
+xs.RemoveRangeAt(3)
 //Now xs == [1,2,3]
 ```
 
 <a name="removeAll"></a>
-#### removeAll
+#### RemoveAll
 ```swift
-removeAll(predicate)
+RemoveAll(predicate)
 ```
 Removes all the elements that match the conditions defined by the specified predicate.
 
 ```swift
 let xs = [1..10]
-xs.removeAll(x => x % 2 == 0)
+xs.RemoveAll(x => x % 2 == 0)
 //Now xs == [1,3,5,7,9]
 ```
 
 <a name="clear"></a>
-#### clear
+#### Clear
 ```swift
-clear()
+Clear()
 ```
 Removes all elements from an array.
 
 <a name="indexOf"></a>
-#### indexOf
+#### IndexOf
 ```swift
-indexOf(item)
+IndexOf(item)
 ```
 Returns an index of the first occurence of a given item or `-1` if an item wasn't found.
 
 <a name="lastIndexOf"></a>
-#### lastIndexOf
+#### LastIndexOf
 ```swift
-lastIndexOf(item)
+LastIndexOf(item)
 ```
 Returns an index of the last occurence of a given item or `-1` if an item wasn't found.
 
 <a name="contains"></a>
 #### contains
 ```swift
-contains(value)
+Contains(value)
 ```
 Checks if an array contains a specified `value`, returns `true` or `false`.
 
 <a name="iter"></a>
-#### iter
+#### Iterate
 
 ```swift
-iter()
+Iterate()
 ```
 Returns an instance of an `Iterator` that can be used to loop through the elements of an array.
 
 <a name="indices"></a>
-#### indices
+#### Indices
 
 ```swift
-indices()
+Indices()
 ```
 Returns an iterator with all indices in the array, e.g. the code:
 ```swift
 let xs = [1,2,3,4,5]
-for x in xs.indices() {
+for x in xs.Indices() {
     print(x, terminator: " ")
 }
 ```
 outputs `0 1 2 3 4`.
 
 <a name="sort"></a>
-#### sort
+#### Sort
 ```swift
-sort(by = nil)
+Sort(by = nil)
 ```
 Sorts an array in place. A `by` is a function that accepts two elements and returns an integer, e.g.:
 ```swift
 let arr = [4,6,1,3,2,5]
-arr.sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
+arr.Sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
 ```
 If `by` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
 <a name="slice"></a>
-#### slice
+#### Slice
 
 ```swift
-slice(start = 0, len = nil)
+Slice(start = 0, len = nil)
 ```
 Returns an iterator with a "slice" of an array starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`.
 
 <a name="compact"></a>
-#### compact
+#### Compact
 
 ```swift
-compact()
+Compact()
 ```
 Removes all `nil`-s from an array. An array is modified in-place.
 
 <a name="reverse"></a>
-#### reverse
+#### Reverse
 
 ```swift
-reverse()
+Reverse()
 ```
 Reverses the sequence of elements. An array is modified in-place.
 
 <a name="swap"></a>
-#### swap
+#### Swap
 ```swift
-swap(fst, snd)
+Swap(fst, snd)
 ```
 Swaps values of two elements in an array. Elements are identified by
 their indices (`fst` and `snd` respectively):
 
 ```swift
 let xs = [1,2,3]
-xs.swap(1, 3)
+xs.Swap(1, 3)
 print(xs) //Outputs: [1,3,2]
 ```
 
@@ -291,18 +291,18 @@ print(xs) //Outputs: [1,3,2]
 ### Static methods
 
 <a name="ssort"></a>
-#### sort
+#### Sort
 ```swift
-Array.sort(values, by = nil)
+Array.Sort(values, by = nil)
 ```
 
 A static equivalent of an instance [sort](#sort) method.
 
 <a name="empty"></a>
-#### empty
+#### Rmpty
 
 ```swift
-Array.empty(size, default = nil)
+Array.Rmpty(size, default = nil)
 ```
 Creates an array of the specified `size` filled with default values. If a `default` value is a function than this function gets evaluated for every element in the array, e.g.:
 ```swift
@@ -313,29 +313,30 @@ func defaultValue() {
         i += 1
     }
 }
-Array.empty(10, defaultValue())
+Array.Empty(10, defaultValue())
 ```
 evaluates to `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.
 
 <a name="concat"></a>
-#### concat
+#### Concat
 ```swift
-Array.concat(values...)
+Array.Concat(values...)
 ```
 Concatenates several arrays (or sequences of other type) into a single array:
 ```swift
-Array.concat([1,2,3], "abc") //evaluates to [1, 2, 3, 'a', 'b', 'c']
+//evaluates to [1, 2, 3, 'a', 'b', 'c']
+Array.Concat([1,2,3], "abc") 
 ```
 
 <a name="copy"></a>
-#### copy
+#### Copy
 ```swift
-Array.copy(from, fromIndex = 0, to = nil, toIndex = 0, count)
+Array.Copy(from, fromIndex = 0, to = nil, toIndex = 0, count)
 ```
 Copies elements from the source array (`from`) to the destination array (`to`). `fromIndex` (by default `0`) determines from which index in the source array the copying starts. `toIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. It is possible to omit a destination array `to`, in such a case a destination array is generated automatically. Thus the shortest form for this method is:
 ```swift
 let xs = [1, 2, 3, 4, 5]
-let ys = Array.copy(xs, count: 3) //Evaluates to [1, 2, 3]
+let ys = Array.Copy(xs, count: 3) //Evaluates to [1, 2, 3]
 ```
 This method modifies a destination array in-place and also yields it as a return value.
 

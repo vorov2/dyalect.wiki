@@ -1,24 +1,24 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
-    * [Properties](#props)
+    * [Fields](#props)
     * [Constructors](#cons)
 
 <a name="overview"></a>
 ## Overview
 
-`TypeInfo` is a special Dyalect type that is used to describe a type of a value. You can obtain `TypeInfo` using a method `getType` which is universally supported by all values:
+`TypeInfo` is a special Dyalect type that is used to describe a type of a value. You can obtain `TypeInfo` using a method `GetType` which is universally supported by all values:
 
 ```swift
 let x = 42
-let ti = x.getType()
+let ti = x.GetType()
 ```
 
 You can also reference a type by its name, e.g.:
 
 ```swift
 let ti = Integer
-ti == 42.getType() //Evaluates to true
+ti == 42.GetType() //Evaluates to true
 ```
 <a name="members"></a>
 ## Type members
@@ -31,16 +31,16 @@ ti == 42.getType() //Evaluates to true
 * `!` (not): always returns `false`
 
 <a name="props"></a>
-### Properties
+### Fields
 
-#### id
+#### code
 
 Returns a unique type ID:
 
 ```swift
-let t = 42.getType()
-t.id //Evaluates to 1
-Integer.id //Evaluates to 1
+let t = 42.GetType()
+t.code //Evaluates to 2
+Integer.code //Evaluates to 2
 ```
 
 #### name
@@ -48,7 +48,7 @@ Integer.id //Evaluates to 1
 Returns a type name (not neccessarily unique):
 
 ```swift
-let t = 42.getType()
+let t = 42.GetType()
 t.name //Evaluates to "Integer"
 Integer.name //Evaluates to "Integer"
 ```

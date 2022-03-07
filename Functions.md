@@ -63,7 +63,7 @@ Unlike statically type languages type annotation is not enforced by a compiler b
 You can use any types to annotate function parameters, including [custom types](Custom-types). If a type is defined in an external module you can prefix it with a module name like so:
 
 ```swift
-func sum(numeric::ComplexNumber x, numeric::ComplexNumber y) {
+func sum(numeric.ComplexNumber x, numeric.ComplexNumber y) {
     //your code here
 }
 ```
@@ -184,12 +184,12 @@ Here an `f` function references `g` function, while `g` function references `f` 
 ```swift
 type FG
 
-static func FG.f(x) {
-    FG.g(x - 1) when x > 0 else x
+static func FG.F(x) {
+    FG.G(x - 1) when x > 0 else x
 }
 
-static func FG.g(x) {
-    FG.f(x - 1) when x > 0 else x
+static func FG.G(x) {
+    FG.F(x - 1) when x > 0 else x
 }
 ```
 
@@ -436,46 +436,48 @@ print(1, 2, 3, terminator: ".") //terminator is ".", separator - default
 <a name="methods"></a>
 ## Methods
 
-Methods are functions that extend the behavior of types. It is pretty similar to methods in such languages as C#. The only real difference that unlike C# methods in Dy can be declared "outside" of their type - even in a different module. As a result you can define new method even for primitive types:
+Methods are functions that extend the behavior of types. This concept is pretty similar to methods in such languages as C#. The only real difference is that unlike C# methods in Dy can be declared "outside" of their type - even in a different module. As a result you can define new methods even for primitive types:
 
 ```swift
-func Integer.double() {
+func Integer.Double() {
     this + this
 }
 
-12.double() //would output 24
+12.Double() //would output 24
 ```
 
-Have you noticed `this` keyword? It is also pretty similar to the C# style languages. `this` returns a reference to the instance of a type which is being extended by our function.
+Have you noticed `this` keyword? It is also pretty similar to the C# style languages. `this` returns a reference to the instance of a type which is tied to our method.
+
+Another important thing is that names of methods _should always start with a capital letter_. This is a naming guideline which is built in the Dyalect compiler - for example if we name the above method `double` instead of `Double` that would cause a compilation error.
 
 In order to define a method you should use regular function declaration syntax with an additional type specification, e.g.:
 
 ```swift
-func String.reverse() { }
+func String.Reverse() { }
 ```
 
 You can also fully qualify the name of a type (put a name of a module ahead):
 
 ```swift
-func moduleName::TypeName.someAction(someArg) { }
+func moduleName.TypeName.SomeAction(someArg) { }
 ```
 
 <a name="callable"></a>
 ## Callable objects
 
-Every object in Dy can be treated like a functor - in other words, you can invoke an objects (even one of the built-ins) exactly like a function. All you need to do is to implement special `call` method like so:
+Every object in Dy can be treated like a functor - in other words, you can invoke an objects (even one of the built-ins) exactly like a function. All you need to do is to implement special `Call` method like so:
 
 ```swift
-func Integer.call() {
+func Integer.Call() {
     this + this
 }
 
 print( 14() )
 ```
 
-Now integers support invocation like functions. The code above would print to console the value `28`.
+Now integers can be called like functions! The code above would print to console the value `28`.
 
-A `call` method can accept any number of arguments. You can implement `call` for both standard and custom data types.
+A `Call` method can accept any number of arguments. You can implement `Call` for both standard and custom data types.
 
 <a name="operators"></a>
 ## Operators
@@ -504,7 +506,7 @@ func Integer - () {
 Methods can also be static - such methods are declared using `static` keyword:
 
 ```swift
-static func Array.empty(size, default = nil) { }
+static func Array.Empty(size, default = nil) { }
 ```
 
 Static methods are called against a type and not an instance. As a result static methods do not have `this` available.
@@ -512,7 +514,7 @@ Static methods are called against a type and not an instance. As a result static
 Static methods are useful for construction of object instances. For example, this is how you can create an empty array using a static method:
 
 ```swift
-var xs = Array.empty(3, default: 0) //Evaluates to [0, 0, 0]
+var xs = Array.Empty(3, default: 0) //Evaluates to [0, 0, 0]
 ```
 
 If a static method has the same name as the type it can be called using a shortcut syntax like so:
@@ -534,23 +536,23 @@ This trick works only for static methods and is usually used to implement type c
 Properties are special methods declared with either `get` or `set` accessors. They allow to emulate behavior of regular fields using functions. Let's create a simple property for a standard type to emulate it:
 
 ```swift
-func get Array.first() { 
-    this[0] when this.len() > 0
+func get Array.First() { 
+    this[0] when this.Length() > 0
 }
 
-func set Array.first(val) {
-    this.add(val) when this.len() == 0 else this[0] = val
+func set Array.First(val) {
+    this.Add(val) when this.Length() == 0 else this[0] = val
 }
 ```
 
-We have added a property `first` to a standard type `Array`. This property can be used to access a first element of this array.
+We have added a property `First` to a standard type `Array`. This property can be used to access a first element of this array.
 
 ```swift
 let xs = [1,2,3]
 
-print(xs.first) //Prints: 1 (by invoking "get Array.first")
-xs.first = 11 //Invoke "set Array.first"
-print(xs.first) //Prints: 11
+print(xs.First) //Prints: 1 (by invoking "get Array.first")
+xs.First = 11 //Invoke "set Array.first"
+print(xs.First) //Prints: 11
 ```
 
 It is possible to define only `get` accessor for read-only properties and even only `set` accessor for write-only properties. However the latter is not recommended.
@@ -570,19 +572,19 @@ Functions support the following standard operators:
 ### Methods and properties
 
 <a name="name"></a>
-#### name
+#### Name
 
 ```swift
-name
+Name
 ```
 
 Returns a name of function.
 
 <a name="parameters"></a>
-#### parameters
+#### Parameters
 
 ```swift
-parameters
+Parameters
 ```
 
 Returns an array with function parameters, each parameter is represented as a tuple with the fields `name`, `hasDefault`, `default`, `varArg`:
@@ -590,7 +592,7 @@ Returns an array with function parameters, each parameter is represented as a tu
 ```swift
 func fn(x, y = 3, zs...) {}
 
-for p in fn.parameters {
+for p in fn.Parameters {
     print(p)
 }
 ```
@@ -604,10 +606,10 @@ Outputs:
 ```
 
 <a name="compose"></a>
-#### compose
+#### Compose
 
 ```swift
-compose(with)
+Compose(with)
 ```
 Takes a function and returns a function composition:
 
@@ -618,7 +620,7 @@ func sum(x, y) {
 func fmt(res) {
     "result: \(res)"
 }
-let fun = sum.compose(with: fmt)
+let fun = sum.Compose(with: fmt)
 fun(13, 14) //Evaluates to "result: 27"
 ```
 
@@ -626,10 +628,10 @@ fun(13, 14) //Evaluates to "result: 27"
 ### Static methods
 
 <a name="scompose"></a>
-#### compose
+#### Compose
 
 ```swift
-Function.compose(first, second)
+Function.Compose(first, second)
 ```
 Accepts two functions and returns a new function which is a composition of the first two functions:
 
@@ -642,6 +644,6 @@ func fmt(res) {
     "result: \(res)"
 }
 
-let fun = Function.compose(sum, fmt)
+let fun = Function.Compose(sum, fmt)
 fun(13, 14) //Evaluates to "result: 27"
 ```

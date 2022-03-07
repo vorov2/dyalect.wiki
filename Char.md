@@ -51,92 +51,92 @@ Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates
 ### Methods
 
 <a name="range"></a>
-#### range
+#### Range
 
 ```swift
-range(to = nil, step = 1)
+Range(to = nil, step = 1)
 ```
 Returns an iterator to the specified value:
 ```swift
-var xs = 'a'.range(to: 'd') //returns an iterator: 'a', 'b', 'c', 'd'
-var ys = 'a'.range(to: 'f', step: 2) //returns an iterator: 'a', 'c', 'e'
+var xs = 'a'.Range(to: 'd') //returns an iterator: 'a', 'b', 'c', 'd'
+var ys = 'a'.Range(to: 'f', step: 2) //returns an iterator: 'a', 'c', 'e'
 ```
-This method is used to implement ranges, e.g. `'a'..'d'` is completely equivalent to `'a'.range('d')`. Also this method supports infinite ranges, if you don't specify a `to` parameter, than an infinite range is generated.
+This method is used to implement ranges, e.g. `'a'..'d'` is completely equivalent to `'a'.Range('d')`. Also this method supports infinite ranges, if you don't specify a `to` parameter, than an infinite range is generated.
 
 <a name="isControl"></a>
-#### isControl
+#### IsControl
 
 ```swift
-isControl()
+IsControl()
 ```
 Checks if a character is a control character.
 
 <a name="isDigit"></a>
-#### isDigit
+#### IsDigit
 
 ```swift
-isDigit()
+IsDigit()
 ```
 Checks if a character is a digit.
 <a name="isLetter"></a>
-#### isLetter
+#### IsLetter
 
 ```swift
-isLetter()
+IsLetter()
 ```
 Checks if a character is a letter.
 
 <a name="isLetterOrDigit"></a>
-#### isLetterOrDigit
+#### IsLetterOrDigit
 
 ```swift
-isLetterOrDigit()
+IsLetterOrDigit()
 ```
 Checks if a character is a letter or digit.
 <a name="isWhiteSpace"></a>
-#### isWhiteSpace
+#### IsWhiteSpace
 
 ```swift
-isWhiteSpace()
+IsWhiteSpace()
 ```
 Checks if a character is a white space character.
 
 <a name="isUpper"></a>
-#### isUpper
+#### IsUpper
 
 ```swift
-isUpper()
+IsUpper()
 ```
 Checks if a character is an upper case character.
 
 <a name="isLower"></a>
-#### isLower
+#### IsLower
 
 ```swift
-isLower()
+IsLower()
 ```
 Checks if a character is a lower case character.
 
 <a name="lower"></a>
-#### lower
+#### Lower
 
 ```swift
-lower()
+Lower()
 ```
 Converts a character to a lower case.
 <a name="upper"></a>
-#### upper
+#### Upper
 
 ```swift
-upper()
+Upper()
 ```
 Converts a character to an upper case.
 
 <a name="order"></a>
-#### order
+#### Order
 
 ```swift
-order()
+Order()
 ```
 
 Returns a codepoint of the character.
@@ -145,27 +145,27 @@ Returns a codepoint of the character.
 ### Static fields and methods
 
 <a name="min"></a>
-#### min
+#### Min
 
 ```swift
-Char.min
+Char.Min
 ```
 Returns the smallest possible value of a char.
 <a name="max"></a>
-#### max
+#### Max
 
 ```swift
-Char.max
+Char.Max
 ```
 Returns the largest possible value of a char.
 
 <a name="default"></a>
-#### default
+#### Default
 
 ```swift
-Char.default
+Char.Default
 ```
-Returns `'\0'` (the same value as `Char.min`).
+Returns `'\0'` (the same value as `Char.Min`).
 
 <a name="cons"></a>
 ### Constructors

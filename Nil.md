@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
+    * [Static methods](#static_methods)
     * [Constructors](#cons)
 
 <a name="overview"></a>
@@ -34,6 +35,16 @@ The data type for `nil` is called `Nil` (with a capital letter), while the only 
 * `==` (equals): returns `false` for all arguments except `nil`
 * `!=` (not equals): returns `true` for all arguments except `nil`
 * `!` (not): always returns `true`
+
+<a name="static_methods"></a>
+### Static methods
+<a name="default"></a>
+#### Default
+
+```swift
+Nil.Default()
+```
+Returns an instance of `Nil`.
 
 <a name="cons"></a>
 ### Constructors
