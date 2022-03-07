@@ -186,10 +186,10 @@ Iterators support the following standard operators:
 ### Methods
 
 <a name="len"></a>
-#### len
+#### Length
 
 ```swift
-len()
+Length()
 ```
 Calculates a number of elements in an iterator. This method evaluates an iterator.
 
@@ -224,7 +224,7 @@ Reduces a sequence into a single value by applying a `by` lambda to all of its e
 
 ```swift
 let xs = yields { 1..10 }
-let res = xs.reduce(init: 0, by: (x, y) => x + y)
+let res = xs.Reduce(init: 0, by: (x, y) => x + y)
 print(res) //Prints: 55
 ```
 
@@ -445,7 +445,7 @@ Creates an infinite iterator by repeating a given `value`. If this value is a fu
 #### Iterator
 
 ```swift
-Iterator(values...) //or Iterator.Iterator(value)
+Iterator(values...) //or Iterator.Iterator(values...)
 ```
 A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `concat` method.
 

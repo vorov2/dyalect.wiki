@@ -105,7 +105,7 @@ Dyalect has two operators (which are in fact a part of the language syntax) - _m
 
 ```swift
 let x = 12
-let xStr = x.toString()
+let xStr = x.ToString()
 ```
 
 Field access operator is a shortcut for an indexer, which can be used in cases when an index is a solid string, e.g.:
@@ -187,7 +187,7 @@ For more information please refer to the article about [methods](Functions#metho
 
 Dyalect has a notion of [methods](Functions#methods). Methods are functions that extend the behavior of types. Unlike regular functions that have an explicit list of all arguments methods have a special implicit `this` argument, a reference to an instance of a type.
 
-In fact most of Dyalect operators is a syntax sugar over methods calls. For example, `x + y` is the same as `x.op_add(y)`. Sometimes it is useful to know the underlying method name, e.g. if you want to check if an object implements a certain operation using `has` method:
+In fact most of Dyalect operators is a syntax sugar over methods calls. Sometimes it is useful to know the underlying method name, e.g. if you want to check if an object implements a certain operation using `Has` method:
 
 ```swift
 let x = 42

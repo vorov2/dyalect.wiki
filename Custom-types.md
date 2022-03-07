@@ -293,7 +293,7 @@ func Nat + (other) {
 The code above implements a natural number - if its value becomes less than zero it is transformed to an integer:
 
 ```swift
-print(Nat(5) + 12) //Prints: Nat.nat(num: 17)
+print(Nat(5) + 12) //Prints: Nat.MakeNat(num: 17)
 print(Nat(5) + -12) //Prints: -7
 ```
 

@@ -166,7 +166,7 @@ Converts a set to an array.
 #### Set
 
 ```swift
-Set(values...)
+Set(values...) //or Set.Set(values...)
 ```
 
 A default constructor, creates a new set. It accepts an optional list of values that would be used to construct a set:

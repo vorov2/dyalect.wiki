@@ -128,7 +128,7 @@ Returns a length of a string.
 ```swift
 Slice(start = 0, len = nil)
 ```
-Returns a substring starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `string.len() - start`.
+Returns a substring starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `string.Length() - start`.
 
 <a name="contains"></a>
 #### Contains

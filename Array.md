@@ -25,8 +25,8 @@ let arr = []
 An array initialized with some default value can be created like so:
 
 ```swift
-let xs = Array.empty(5, 0) //evaluates to [0, 0, 0, 0, 0]
-let nils = Array.empty(3) //evaluates to [nil, nil, nil]
+let xs = Array.Empty(5, 0) //evaluates to [0, 0, 0, 0, 0]
+let nils = Array.Empty(3) //evaluates to [nil, nil, nil]
 ```
 
 Arrays as well as tuples support indexing, however only indices of type `Integer` are allowed:
