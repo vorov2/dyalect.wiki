@@ -3,7 +3,7 @@
 <a name="overview"></a>
 ## Overview
 
-Dyalect can be easily embedded into .NET Capplication. Dyalect core is a single library with no dependencies - `Dyalect.dll`.
+Dyalect can be easily embedded into .NET application. Dyalect core is a single library with no dependencies - `Dyalect.dll`.
 
 The simplest way to execute Dyalect code is to use `Exe` class in the following
 manner:
