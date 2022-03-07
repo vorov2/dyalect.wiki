@@ -45,11 +45,25 @@ try {
 
 #### code
 
+
 Returns an exception code. All standard exceptions are numbers, however all custom exceptions share the same code `601`.
 
 #### detail
 
 Returns a detailed description of an error.
+
+#### items
+
+Returns a tuple with all data items from this error object:
+
+```swift
+try {
+    throw Error.Foo(1, "Foo", true)
+} catch e {
+    //Outputs: (1, Foo, true)
+    print(e.items)
+}
+```
 
 <a name="cons"></a>
 ### Constructors
