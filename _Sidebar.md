@@ -25,6 +25,7 @@
     * [Sets](Set)
     * [Functions](Functions)
     * [Iterators](Iterators)
+    * [Errors](Error)
 * **Advanced concepts**
     * [Ranges](Ranges)
     * [Pattern matching](Pattern-matching)
