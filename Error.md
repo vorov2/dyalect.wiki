@@ -46,7 +46,7 @@ try {
 #### code
 
 
-Returns an exception code. All standard exceptions are numbers, however all custom exceptions share the same code `601`.
+Returns an exception code. All standard exceptions have unique codes, however all custom exceptions share the same code `601`.
 
 #### detail
 
