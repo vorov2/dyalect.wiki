@@ -14,6 +14,8 @@
 * [Callable objects](#callable)
 * [Operators](#operators)
 * [Static methods](#static_methods)
+* [Properties](#properties)
+* [Indexers](#indexers)
 * [Function as a data type](#members)
     * [Operators](#operators)
     * [Methods and properties](#mmethods)
@@ -556,6 +558,48 @@ print(xs.First) //Prints: 11
 ```
 
 It is possible to define only `get` accessor for read-only properties and even only `set` accessor for write-only properties. However the latter is not recommended.
+
+<a name="indexers"></a>
+## Indexers
+
+Dy also allows you to define (or redefine) an indexer method. A indexer is a method that is typically used by collections to get or set an element, e.g.:
+
+```swift
+let xs = [1, 2, 3]
+print(xs[1]) //Outputs: 2
+xs[1] = 22
+print(xs[1]) //Outputs: 22
+```
+
+It is possible to define custom behavior for an indexer like so:
+
+```swift
+type Foo()
+
+func get Foo[index] { 
+    //Your logic here
+}
+
+func set Foo[index, value] {
+    //Your logic here
+}
+```
+
+An idexer is represented by a pair of functions - a getter function and a setter function. You can think of an indexer as of a _default_ property of an object.
+
+You can define only a getter, only a setter or both. A setter should have two arguments (an index that comes first and a value):
+
+```swift
+let f = Foo()
+f[0] = 42
+
+func set Foo[index, value] {
+    //index is 0
+    //value is 42
+}
+```
+
+A getter should always a single `index` argument. Also it is an error to define getter and setter as static functions.
 
 <a name="members"></a>
 ## Function as a data type

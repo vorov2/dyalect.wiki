@@ -51,10 +51,10 @@ let x = 42
 x.Has("ToString") //Evaluates to true
 ```
 
-In order to test whether an object supports one of the standard operators you should use actual names of the methods invoked by these operators. (See [Operators and methods](#opmethods) for more details):
+You can also use this method to check if an object supports one of the standard operators:
 
 ```swift
-12.Has("__op_plus")
+12.Has("+")
 ```
 
 This method has a generic implementation for all data types and cannot be overriden.

@@ -180,51 +180,19 @@ func Integer +(other) {
 }
 ```
 
-For more information please refer to the article about [methods](Functions#methods).
 
-<a name="opmethods"></a>
-## Operators and methods
-
-Dyalect has a notion of [methods](Functions#methods). Methods are functions that extend the behavior of types. Unlike regular functions that have an explicit list of all arguments methods have a special implicit `this` argument, a reference to an instance of a type.
-
-In fact most of Dyalect operators is a syntax sugar over methods calls. Sometimes it is useful to know the underlying method name, e.g. if you want to check if an object implements a certain operation using `Has` method:
-
-```swift
-let x = 42
-x.has("op_add")
-```
-
-<a name="oplist"></a>
-This section contains a complete list of all Dyalect operators and their mappings to methods.
-
-| Operator     | Method                       |
-|--------------|------------------------------|
-| `+`          | `__op_add(other)`            |
-| `-`          | `__op_sub(other)`            |
-| `*`          | `__op_mul(other)`            |
-| `/`          | `__op_div(other)`            |
-| `%`          | `__op_rem(other)`            |
-| `==`         | `__op_eq(other)`             |
-| `!=`         | `__op_neq(other)`            |
-| `>`          | `__op_gt(other)`             |
-| `<`          | `__op_lt(other)`             |
-| `>=`         | `__op_gte(other)`            |
-| `<=`         | `__op_lte(other)`            |
-| `+` (unary)  | `__op_plus()`                |
-| `-` (unary)  | `__op_neg()`                 |
-| `!` (unary)  | `__op_not()`                 |
-| `[]` (indexer)| `GetItem` and `SetItem`     |
-
-An indexer (`[]`) can be overrided using two methods - `GetItem` to support read operations and `SetItem` to support write operations:
+An indexer `[]` can be overloaded using two methods - a getter and a setter:
 
 ```swift
 type Point
 
 static func Point.Point(x, y) { } //Constructor
-func Point.GetItem(index) { } //Support read operations
-func Point.SetItem(index, value) { } //Support write operations
+
+func get Point[index] { } //A getter
+
+func set Point[index, value] { } //A setter
 ```
 
-_Method access_ and _field access_ operators do not bound to methods (they are a part of Dyalect syntax) and cannot be overriden.
+For more information about overloading please refer to the article about [methods](Functions#methods).
 
-For more information about custom types (like the one in an example above) please refer to the article about [custom types](Custom-types).
+_Method access_ operator `.` is a part of Dyalect syntax and cannot be overloaded.

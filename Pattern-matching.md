@@ -241,11 +241,11 @@ match (x: 1, y: 2) {
 }
 ```
 
-A _method check pattern_ can be used to verify if a value supports a method or an operator. In order to check for an operator an underlying method name should be used:
+A _method check pattern_ can be used to verify if a value supports a method or an operator. In order to check an operator its name should be enclosed in parens:
 
 ```swift
 match someObj {
-    .__op_add => true //Check if an object supports + operator
+    .(+) => true //Check if an object supports addition operator
 }
 ```
 See [Standard operators](Standard-operators#opmethods) for a full list of methods that are backing operators.
@@ -253,7 +253,7 @@ See [Standard operators](Standard-operators#opmethods) for a full list of method
 This pattern always starts with a dot `.` following a method name. You can also check several method using `or` pattern:
 
 ```swift
-if obj is .Has or .Clone or .ToString {
+if obj is .Has or .Clone or .ToString or .(>=) {
     //You logic here
 }
 ```
