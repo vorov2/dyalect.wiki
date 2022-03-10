@@ -140,10 +140,10 @@ import Dyalect.Library.dll/math
 However it is possible to use a shortcut like so:
 
 ```swift
-import std/math
+import math
 ```
 
-The `std` part is handled in a special manner and only works for modules from standard library. Also if you happen to have a physical `std` directory with a math module inside it, Dy will load it instead.
+If you reference a module directly by it's name without specifying a DLL or a local folder Dyalect will try to look for this module in the standard library.
 
 <a name="modules_as_first_class_values"></a>
 ## Modules as first class values
