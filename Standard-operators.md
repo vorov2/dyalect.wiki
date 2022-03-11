@@ -4,6 +4,7 @@
 * [Assignment](#assignment)
 * [Compound assignment](#compound_assignment)
 * [Method and field access](#access)
+* [Operator as](#as)
 * [Operator nameof](#nameof)
 * [Operator in](#in)
 * [Coalesce operator](#coalesce)
@@ -113,6 +114,29 @@ Field access operator is a shortcut for an indexer, which can be used in cases w
 ```swift
 let xs = (name: "John", surname: "Doe")
 xs.name //the same as xs["name"]
+```
+
+<a name="as"></a>
+## Operator as
+
+Operator `as` is used to convert values to other types, e.g.:
+
+```swift
+let x = 42
+print(x as String) //Outputs: "42"
+```
+
+If conversion is not possible an `InvalidCast` exception is raised.
+
+Operator `as` provides an extensible type conversion. You can add new type conversions (or override existing):
+
+```swift
+type Foo(Integer x)
+
+func Foo as Integer { this. x }
+
+let f = Foo(42)
+print(f as Integer) //Outputs: "42"
 ```
 
 <a name="nameof"></a>

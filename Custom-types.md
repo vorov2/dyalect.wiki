@@ -363,6 +363,12 @@ print(box.Value) //Invoke "get Box.Value" function, outputs "42"
 
 The code above outputs `42`. `get` and `set` functions are called `accessors`. It is possible to define only `get` accessor for read-only properties and even only `set` accessor for write-only properties. However the latter is not recommended.
 
+<a name="operators"></a>
+## Operators
+You can define operators for your custom type. Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, indexing operators (so called getters, setters), unary plus, an inversion operator `!` and type conversion operator `as`.
+
+For more information about operator overloading please refer to the aticle about [operators](Standard-operators).
+
 <a name="modules"></a>
 ## Types and modules
 
