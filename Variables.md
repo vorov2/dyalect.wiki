@@ -122,3 +122,53 @@ func readFromFile(fileName) {
 This approach works with `return`, `yield`, `break` and `continue`. If an object is initialized through an `auto` statement its `Dispose` method would be called no matter what - even if an exception is generated right after the declaration.
 
 All variables declared using `auto` are constants - you cannot modify their value at run-time.
+
+<a name="lazy"></a>
+## Lazy variables
+
+Dyalect has a concept of _lazy variables_. Lazy variables (or to be more precise - lazy constants) are variables with deferred execution
+of the initialization block. A regular variable binding is executed immediately. The following code:
+
+```swift
+let x = {
+    print("Hello, world!")
+}
+```
+
+outputs `"Hello, world!"`. Lazy variable works differently. The code like so:
+
+```swift
+lazy x = {
+    print("Hello, world!")
+}
+```
+
+would run silently, with no console output, because code on the right hand of the `x` assignment is not yet executed. It will only get executed if you need it's value or explicitly invoke built-in `force` function:
+
+```swift
+force(x) //Outputs: "Hello, world!"
+```
+
+Let's take another example:
+
+```swift
+lazy x = {
+    print("Lazy is executed")
+    2 + 2
+}
+
+print(x + x)
+print(x + 2)
+print(x * 2)
+```
+
+This code would output the following to the console:
+
+```
+Lazy is executed
+8
+6
+8
+```
+
+As you can noticed `"Lazy is executed"` is printed only once - this is because lazy variables cache their value and evaluate it only once.
