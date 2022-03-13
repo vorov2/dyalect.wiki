@@ -2,7 +2,7 @@
 * [Lexical scoping](#lexical_scoping)
 * [Variables and automatic release of resources](#autos)
 
-<a name="variables_and_constants"></a>
+<a name="variables_and_constants"></a> 
 ## Variables and constants
 
 Variables in Dy are declared using `var` keyword. Constants - with `let` keyword.
