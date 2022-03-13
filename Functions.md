@@ -6,7 +6,7 @@
 * [Mutual recursion](#rec)
 * [Lambdas](#lambdas)
 * [Closures](#closures)
-* [Nested functions](#nested_functions)
+* [Nested functions](#nested_functions) 
 * [Variadic functions](#variadic_functions)
 * [Named arguments](#named_arguments)
 * [Optional parameters](#optional_parameters)
