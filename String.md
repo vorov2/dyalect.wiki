@@ -382,7 +382,7 @@ String.Default()
 Returns an empty string.
 
 
-<a name="format"></a>
+<a name="sformat"></a>
 #### Format
 
 ```swift
