@@ -3,7 +3,7 @@
 * [Encapsulation](#encap)
 * [Extending custom types](#methods)
 * [Properties](#properties)
-* [Types and modules](#modules)
+* [Types and modules](#modules) 
 
 <a name="overview"></a>
 ## Overview
