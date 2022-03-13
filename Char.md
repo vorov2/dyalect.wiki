@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators)
-    * [Methods](#methods)
+    * [Methods](#methods) 
     * [Static methods](#static_methods)
     * [Constructors](#cons)
 
