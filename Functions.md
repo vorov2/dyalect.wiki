@@ -502,6 +502,14 @@ func Integer - () {
 }
 ```
 
+Dy also allows you to define (or override) type conversion operator `as`:
+
+```swift
+func Integer as Float {
+    //Type conversion logic here
+}
+```
+
 <a name="static_methods"></a>
 ## Static methods
 

@@ -94,3 +94,4 @@ As it was already mentioned the `Error` type can autogenerate constructors for y
 |StackCorrupted          | 0
 |StackOverflow           | 0
 |TooManyArguments        | 0 or 3
+|InvalidCast             | 0 or 2
