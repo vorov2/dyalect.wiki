@@ -1,0 +1,59 @@
+<script type="text/javascript">
+function getChild(el) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+        if (el.childNodes[i].tagName == "UL")
+            return el.childNodes[i];
+    }
+}
+
+function toggle(el) {
+    var c = getChild(el);
+    if (c.style.display == "none") {
+        c.style.display = "block";
+        el.className = "mminus";
+    } else {
+        c.style.display = "none";
+        el.className = "mplus";
+    }
+    
+}
+</script>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+<style>
+ul 
+{
+  list-style: none;
+  padding: 0;
+}
+li 
+{
+  padding-left: 1.3em;
+}
+li:before {
+    font-family: FontAwesome;
+    display: inline-block;
+    margin-left: -1.3em; /* same as padding-left set on li */
+    width: 1.3em; /* same as padding-left set on li */
+}
+.mplus:before {
+    content: "\f067"; /* FontAwesome Unicode */  
+}
+.mminus:before {
+    content: "\f068"; /* FontAwesome Unicode */  
+}
+</style>
+
+<h1>Language reference</h1>
+<ul>
+    <li class="mminus" onclick="toggle(this)">Tools
+        <ul>
+            <li>Dyalect console</li>
+            <li>Embedding</li>
+        </ul>
+    </li>
+    <li class="mplus">Basics</li>
+    <li class="mplus">Primitive types</li>
+    <li class="mplus">Complex types</li>
+    <li class="mplus">Advanced concepts</li>
+</ul>

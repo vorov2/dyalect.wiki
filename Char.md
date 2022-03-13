@@ -2,7 +2,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
-    * [Static fields and methods](#static_methods)
+    * [Static methods](#static_methods)
     * [Constructors](#cons)
 
 <a name="overview"></a>
@@ -142,20 +142,20 @@ Order()
 Returns a codepoint of the character.
 
 <a name="static_methods"></a>
-### Static fields and methods
+### Static methods
 
 <a name="min"></a>
 #### Min
 
 ```swift
-Char.Min
+Char.Min()
 ```
 Returns the smallest possible value of a char.
 <a name="max"></a>
 #### Max
 
 ```swift
-Char.Max
+Char.Max()
 ```
 Returns the largest possible value of a char.
 
@@ -163,7 +163,7 @@ Returns the largest possible value of a char.
 #### Default
 
 ```swift
-Char.Default
+Char.Default()
 ```
 Returns `'\0'` (the same value as `Char.Min`).
 

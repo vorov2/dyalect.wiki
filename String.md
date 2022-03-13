@@ -4,7 +4,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Methods](#methods)
-    * [Static fields and methods](#static_methods)
+    * [Static methods](#static_methods)
     * [Constructors](#cons)
 
 <a name="overview"></a>
@@ -317,8 +317,22 @@ Removes characters from a string starting from index `from`. If the second argum
 "from to".Remove(3, 4) //Evaluates to "fro"
 ```
 
+<a name="format"></a>
+#### Format
+
+```swift
+Format(values...)
+```
+
+This method is similar to the string formatting routine in .NET: it takes a format string and fills placeholders in it using the `values` provided:
+
+```swift
+let s = "{0} and {1} and {3}".Format(1, 2, 3)
+print(s) //Outputs: "1 and 2 and 3"
+```
+
 <a name="static_methods"></a>
-### Static fields and methods
+### Static methods
 
 <a name="concat"></a>
 #### Concat
@@ -363,9 +377,19 @@ This method accepts only values of type `Char` as `value` and values of type `In
 #### Default
 
 ```swift
-String.Default
+String.Default()
 ```
 Returns an empty string.
+
+
+<a name="format"></a>
+#### Format
+
+```swift
+String.Format(template, values...)
+```
+
+Similar to the instance [Format](#Format) method but in a form of a static function.
 
 <a name="cons"></a>
 ### Constructors
