@@ -1,6 +1,6 @@
 * [Overview](#overview)
 * [Type members](#members)
-    * [Operators](#operators)
+    * [Operators](#operators) 
     * [Static megthods](#cons)
 
 <a name="overview"></a>
