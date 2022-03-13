@@ -2,7 +2,7 @@
 * [Type members](#members)
     * [Operators](#operators)
     * [Fields](#props)
-    * [Constructors](#cons)
+    * [Constructors](#cons) 
 
 <a name="overview"></a>
 ## Overview
