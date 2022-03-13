@@ -3,7 +3,7 @@
     * [ToString](#toString)
     * [Clone](#clone)
     * [Has](#has)
-    * [GetType](#getType)
+    * [GetType](#getType) 
 
 <a name="overview"></a>
 ## Overview
