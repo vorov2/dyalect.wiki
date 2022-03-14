@@ -157,6 +157,22 @@ ToTuple()
 ```
 Converts dictionary to a tuple.
 
+<a name="containsValue"></a>
+
+#### ContainsValue
+```swift
+ContainsValue(value)
+```
+
+Checks if a dictionary contains a given `value`.
+
+#### GetAndRemove
+```swift
+GetAndRemove(key)
+```
+
+Obtains an element with the specified `key` from a dictionary and removes it by performing a single search of this element. Returns a found element or `nil` if nothing was found.
+
 <a name="static_methods"></a>
 ### Static methods
 
