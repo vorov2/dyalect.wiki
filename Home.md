@@ -39,4 +39,4 @@ This wiki contains Dy programming language and standard library reference.
     * [Modules](Modules)
     * [Custom types](Custom-types)
 
-[lib/LibCore.md](lib/LibCore.md)
+[LibCore](LibCore.md)
