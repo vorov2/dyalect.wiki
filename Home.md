@@ -1,16 +1,14 @@
-![](https://img.shields.io/badge/version-150-blue.svg)
+![](https://img.shields.io/badge/version-151-blue.svg)
 
-# Welcome to the Dyalect wiki!
+Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
-This wiki contains Dy programming language and standard library reference.
-
-## Language reference
+# Language reference
 * **Tools**
     * [Dyalect console](Dyalect-console)
     * [Embedding](Embedding)
 * **Basics**
-    * [Compiler directives](Compiler-directives)
     * [Language overview](Language-overview)
+    * [Compiler directives](Compiler-directives)
     * [Variables](Variables)
     * [Control flow](Control-flow)
     * [Standard operators](Standard-operators)
@@ -39,4 +37,3 @@ This wiki contains Dy programming language and standard library reference.
     * [Modules](Modules)
     * [Custom types](Custom-types)
 
-[LibCore](LibCore.md)
