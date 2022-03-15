@@ -88,17 +88,6 @@ func doubleMe(Integer|Natural|Float|Decimal x) {
 }
 ```
 
-Normally you don't have to specify a double annotation for `Integer` and `Float` - the `Float` annotation also allows
-`Integer` as soon as `Integer` is always implicitly converted to `Float`:
-
-```swift
-func sum(Float x, Float y) {
-    x + y
-}
-
-sum(2, 2.12) //Outputs: 4.12
-```
-
 <a name="returning_from_functions"></a>
 ## Returning from functions
 
