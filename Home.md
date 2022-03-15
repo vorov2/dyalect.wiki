@@ -27,12 +27,12 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [Array](Array) - dynamic arrays
     * [Dictionary](Dictionary) - a collection of key and value pairs
     * [Set](Set) - a collection of unique values
-    * [Function](Functions) - a complete discussion of functions, including lambdas, methods and properties
-    * [Iterator](Iterators) - a discussion on iterators (also called generators)
+    * [Function](Functions) - a complete discussion about functions, including lambdas, methods and properties
+    * [Iterator](Iterators) - a discussion about iterators (also called generators)
     * [Error](Error) - a data type to represent errors
 * ## Advanced concepts
-    * [Ranges](Ranges) - a discussion on ranges which can be used to generate iterators
-    * [Pattern matching](Pattern-matching) - a complete discussion on pattern matching with a list of all supported patterns
+    * [Ranges](Ranges) - a discussion about ranges which can be used to generate iterators
+    * [Pattern matching](Pattern-matching) - a complete discussion about pattern matching with a list of all supported patterns
     * [Exception handling](Exception-handling) - exception handling and generation constructs and strategies
     * [Modules](Modules) - modules as a translation unit and as a data type
     * [Custom types](Custom-types) - how to create and extend types in Dyalect
