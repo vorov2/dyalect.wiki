@@ -25,7 +25,7 @@ xs.Add(2)
 print(xs.Length()) //Outputs: 2
 ```
 
-All elements in a set are unique. If you try to add an already existing element a set doesn't throw an exception (like Dictionary), it simply terminates an operation and returns `false`:
+All elements in a set are unique. If you try to add an already existing element a set doesn't throw an exception (like `Dictionary`), it simply terminates an operation and returns `false`:
 
 ```swift
 print()
@@ -96,44 +96,44 @@ Contains(value)
 Return `true` if a set contains a `value`, otherwise - `false`.
 
 <a name="except"></a>
-#### Except
+#### ExceptOf
 ```swift
-Except(with)
+ExceptOf(other)
 ```
 Removes all elements from the specified sequence (any type convertible to an iterator) from the current set.
 
 <a name="intersect"></a>
-#### Intersect
+#### IntersectWith
 ```swift
-Intersect(with)
+IntersectWith(other)
 ```
 Modifies the current set to contain only elements that are present in itself and in the specified sequence (any type convertible to an iterator).
 
 <a name="union"></a>
-#### Union
+#### UnionWith
 ```swift
-Union(with)
+UnionWith(other)
 ```
 Modifies the current set to contain all elements that are present in itself, the specified sequence (any type convertible to an iterator), or both.
 
 <a name="overlaps"></a>
-#### Overlaps
+#### OverlapsWith
 ```swift
-Overlaps(with)
+OverlapsWith(other)
 ```
 Determines whether the current set and a specified sequence (any type convertible to an iterator) share common elements. Returns `true` of `false`.
 
 <a name="isSubset"></a>
-#### IsSubset
+#### IsSubsetOf
 ```swift
-IsSubset(of)
+IsSubsetOf(other)
 ```
 Determines whether the current set is a subset of the specified sequence (any type convertible to an iterator). Returns `true` of `false`.
 
 <a name="isSuperset"></a>
-#### IsSuperset
+#### IsSupersetOf
 ```swift
-IsSuperset(of)
+IsSupersetOf(other)
 ```
 Determines whether the current set is a superset of the specified sequence (any type convertible to an iterator). Returns `true` of `false`.
 

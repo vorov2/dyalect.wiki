@@ -44,7 +44,7 @@ let xs = "abc"
 xs[-1] //returns last element of an array
 xs[-3] //returns first element of an array
 ```
-It is also possible to obtain a "slice" of a string (see [slice](#slice) method) using range syntax. Slicing a string always create a new string:
+It is also possible to obtain a slice of a string (see [Slice](#slice) method) using range syntax. Slicing a string always create a new string:
 
 ```swift
 let xs = "abcdef"
@@ -105,7 +105,7 @@ String supports the following standard operators:
 * `+` (add): concatenates two strings (or a string and another value)
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): returns `true` if `isEmpty()` method returns `true`, otherwise - `false`.
+* `!` (not): returns `true` if `IsEmpty()` method returns `true`, otherwise - `false`.
 * `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)
@@ -140,7 +140,7 @@ Returns a length of a string.
 #### Slice
 
 ```swift
-Slice(start = 0, len = nil)
+Slice(index = 0, size = nil)
 ```
 Returns a substring starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `string.Length() - start`.
 
@@ -253,9 +253,9 @@ Works like `Trim` but only removes trailing characters from the end of a string.
 #### Substring
 
 ```swift
-Substring(start, len = nil)
+Substring(index, count = nil)
 ```
-Returns a substring starting from index `start` with a provided length. The `len` argument can be omitted (in such a case the length is calculated as `string.Length() - start`):
+Returns a substring starting from a given `index` with a provided length. The `count` argument can be omitted (in such a case the length is calculated as `[string].Length() - index`):
 ```swift
 "abcdef".Substring(2, 4) //returns "cdef"
 "qwerty".Substring(4) //returns "ty"
@@ -272,21 +272,21 @@ Returns `true` if a string is empty or includes only white space characters (`'\
 #### PadLeft
 
 ```swift
-PadLeft(to, with = '\s')
+PadLeft(width, char = '\s')
 ```
 
 Returns a new string that right-aligns the characters by padding them on the left with a given symbol:
 
 ```swift
 var str = "12"
-str.PadLeft(to: 5, with: '0') //Evaluates to "00012"
+str.PadLeft(width: 5, char: '0') //Evaluates to "00012"
 ```
 
 <a name="padRight"></a>
 #### PadRight
 
 ```swift
-PadRight(to, with = '\s')
+PadRight(width, char = '\s')
 ```
 
 Returns a new string that left-aligns the characters by padding them on the right with a given symbol.
@@ -295,7 +295,7 @@ Returns a new string that left-aligns the characters by padding them on the righ
 #### Replace
 
 ```swift
-Replace(value, with, ignoreCase = false)
+Replace(value, other, ignoreCase = false)
 ```
 
 Replaces a given `value` with a new value. The first two arguments can be either strings or characters (otherwise a type error is generated). An `ignoreCase` arguments determines whether character casing should be ignored (not ignored by default):
@@ -322,10 +322,10 @@ Returns an array of chars representing this string.
 #### Remove
 
 ```swift
-Remove(from, count = nil)
+Remove(index, count = nil)
 ```
 
-Removes characters from a string starting from index `from`. If the second argument is not specified the characters are remove till the end of the string, otherwise a specified number of characters is removed.
+Removes characters from a string starting from the given `index` If the second argument is not specified the characters are remove till the end of the string, otherwise a specified number of characters is removed.
 
 ```swift
 "from to".Remove(3, 4) //Evaluates to "fro"
@@ -366,7 +366,7 @@ The code above evaluates to a string `"x is 42"`.
 ```swift
 String.Join(values..., separator = ",")
 ```
-Concatenates all the elements to a string, using a specified separator between each element. A `","` is used as a default separator.
+Concatenates all the elements to a string, using a specified separator between each element. A comma `","` is used as a default separator.
 
 ```swift
 String.Join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"

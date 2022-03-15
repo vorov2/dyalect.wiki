@@ -121,8 +121,24 @@ Contains(key)
 
 Checks if a dictionary contains a specified `key`.
 
+<a name="containsValue"></a>
+
+#### ContainsValue
+```swift
+ContainsValue(value)
+```
+
+Checks if a dictionary contains a given `value`.
+
+#### Compact
+```swift
+Compact(predicate = nil)
+```
+
+Compacts a dictionary. If `predicate` is not provided than all entries with `nil` values are removed from dictionary. If `predicate` is provided it is applied to each value in a dictionary; if is returns `true` than the entry with this value is removed. The dictionary is modified in-place.
+
 <a name="Clear"></a>
-#### clear
+#### Clear
 ```swift
 Clear()
 ```
@@ -157,21 +173,13 @@ ToTuple()
 ```
 Converts dictionary to a tuple.
 
-<a name="containsValue"></a>
-
-#### ContainsValue
-```swift
-ContainsValue(value)
-```
-
-Checks if a dictionary contains a given `value`.
-
 #### GetAndRemove
 ```swift
 GetAndRemove(key)
 ```
 
 Obtains an element with the specified `key` from a dictionary and removes it by performing a single search of this element. Returns a found element or `nil` if nothing was found.
+
 
 <a name="static_methods"></a>
 ### Static methods

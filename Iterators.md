@@ -196,10 +196,10 @@ Calculates a number of elements in an iterator. This method evaluates an iterato
 <a name="count"></a>
 #### Count
 ```swift
-Count(by)
+Count(predicate)
 ```
 
-Counts all elements in the sequence that satisfies the given predicate:
+Counts all elements in the sequence that satisfies the given `predicate`:
 
 ```swift
 let xs = yields {3,5,1,6,2,4}
@@ -210,17 +210,17 @@ xs.Count(x => x % 2 == 0) //Returns: 3
 #### Slice
 
 ```swift
-Slice(start = 0, len = nil)
+Slice(index = 0, endIndex = nil)
 ```
-Returns an iterator with a "slice" of this iterator starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`. You can also do slicing with the range syntax, like with other types, e.g. `xs[1..3]`. However, you should bear in mind that slicing might cause the whole iterator to be evaluated. For example, a slice `xs[-1..]` which returns the last element would evaluate the whole iterator.
+Returns a new iterator with a slice of this iterator starting from an index `index` and ending with an index `endIndex`. If `endIndex` parameter is not provided the end index is calculated automatically as `[iterator].Length() - index`. You can also do slicing with the range syntax, like with other types, e.g. `xs[1..3]`. However, you should bear in mind that slicing might cause the whole iterator to be evaluated. For example, a slice `xs[-1..]` which returns the last element would evaluate the whole iterator.
 
 <a name="reduce"></a>
 #### Reduce
 ```swift
-Reduce(init = 0, by)
+Reduce(initial = 0, converter)
 ```
 
-Reduces a sequence into a single value by applying a `by` lambda to all of its elements. An `init` parameter is used as an initial accumulating value. A `by` value has the following signature: `(Any, Any) => Any`. It takes two values and reduces them to one. E.g. this is how `sum` can be implemented using `reduce`:
+Reduces a sequence into a single value by applying a `converter` lambda to all of its elements. An `initial` parameter is used as an initial accumulating value. A `converter` value has the following signature: `(Any, Any) => Any`. It takes two values and reduces them to one. E.g. this is how `sum` can be implemented using `Reduce`:
 
 ```swift
 let xs = yields { 1..10 }
@@ -277,12 +277,12 @@ Last()
 Returns a last element from a sequence.
 
 <a name="element"></a>
-#### Element
+#### ElementAt
 ```swift
-Element(at)
+ElementAt(index)
 ```
 
-Returns an element `at` a given index.
+Returns an element at a given `index`.
 
 <a name="reverse"></a>
 #### Reverse
@@ -295,10 +295,11 @@ Reverses an iterator, so that a sequence `{1, 2, 3}` becomes `{3, 2, 1}`.
 <a name="sort"></a>
 #### Sort
 ```swift
-Sort(by = nil)
+Sort(comparer = nil)
 ```
 
-Returns a new sorted sequence. A `by` is a function that accepts two elements and returns an integer: `(Any, Any) => Integer`.
+Returns a new sorted sequence. A `comparer` is a function that accepts two elements and returns an integer: `(Any, Any) => Integer`.
+
 ```swift
 var seq = yields { 4,6,1,3,2,5 }
 seq = seq.Sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
@@ -316,10 +317,10 @@ Returns a new sequence shuffled using a random number generator.
 <a name="map"></a>
 #### Map
 ```swift
-Map(transform)
+Map(converter)
 ```
 
-Loops over a sequence an applies a `transform` function to every elements of this sequence. A `transform` lambda has the following signature: `Any => Any`, it takes a single value and returns any transformed value. This function generates a new sequence.
+Loops over a sequence an applies a `converter` function to every elements of this sequence. A `converter` lambda has the following signature: `Any => Any`, it takes a single value and returns any projected value. This function generates a new sequence.
 
 <a name="filter"></a>
 #### Filter
@@ -330,6 +331,7 @@ Filter(predicate)
 Loop over a sequence and return only those elements that match a provided `predicate` condition. An `predicate` lambda has the following signature: `Any => Boolean`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
 
 <a name="any"></a>
+
 #### Any
 ```swift
 Any(predicate)
@@ -338,6 +340,7 @@ Any(predicate)
 Tests if at least one element of a sequence satisfies a given `predicate`.
 
 <a name="all"></a>
+
 #### All
 ```swift
 All(predicate)
@@ -345,6 +348,7 @@ All(predicate)
 Tests if all elements of a sequence satisfies a given `predicate`.
 
 <a name="contains"></a>
+
 #### Contains
 ```swift
 Contains(value)
@@ -368,10 +372,10 @@ ToTuple()
 Converts an iterator to a tuple.
 
 <a name="toDictionary"></a>
-#### toDictionary
+#### ToDictionary
 
 ```swift
-toDictionary(key, value = nil)
+ToDictionary(keySelector, valueSelector = nil)
 ```
 
 Converts an iterator to a [dictionary](#Dictionary), using provided key and value selectors. Both `key` and `value` have the following signature: `Any => Any`. They accept an element of a sequence and returns a part of this element which should be used either as a key or as a value. `value` is optional, if it is not provided than the whole element is used as a value.
@@ -417,7 +421,7 @@ it //Evaluates to {1,2,3,4,5,6}
 <a name="range"></a>
 #### Range
 ```swift
-Iterator.Range(from = 0, to = nil, by = 1)
+Iterator.Range(start = 0, end = nil, step = 1, exclusive = false)
 ```
 
 Creates a range of values. If you don't specify `to` an infinite range is created. For more details please refer to the article about [ranges](Ranges).

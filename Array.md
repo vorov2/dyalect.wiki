@@ -45,7 +45,7 @@ let xs = [1,2,3]
 let[-1] //returns last element of an array
 let[-3] //returns first element of an array
 ```
-It is also possible to obtain a "slice" of an array (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to arrays using `toArray` method.
+It is also possible to obtain a slice of an array (see [Slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to arrays using `ToArray` method.
 
 ```swift
 let xs = ['a', 'b', 'c', 'd', 'e', 'f']
@@ -114,7 +114,7 @@ Calculates the length of an array.
 #### Add
 
 ```swift
-Add(item)
+Add(value)
 ```
 Adds an element to an array.
 
@@ -122,21 +122,21 @@ Adds an element to an array.
 #### Insert
 
 ```swift
-Insert(index, item)
+Insert(index, value)
 ```
-Inserts an element at a given index, throws an "index out of range" exception if an index is out of range.
+Inserts an element at a given `index`, throws an `IndexOutOfRange` exception if an index is out of range.
 
 <a name="addRange"></a>
 #### AddRange
 ```swift
-AddRange(items)
+AddRange(values)
 ```
 
 Adds a range of elements, this method accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings and arrays are welcome here).
 
 #### InsertRange
 ```swift
-InsertRange(index, items)
+InsertRange(index, values)
 ```
 
 Inserts elements at the specified index. This methods accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings, arrays, etc.).
@@ -145,7 +145,7 @@ Inserts elements at the specified index. This methods accepts either an `Iterato
 #### Remove
 
 ```swift
-Remove(item)
+Remove(value)
 ```
 
 Removes an element from an array, returns `true` if an element was found, otherwise - `false`.
@@ -160,9 +160,9 @@ Removes an element at a given index, throws an "index out of range" exception if
 <a name="removeRange"></a>
 #### RemoveRange
 ```swift
-RemoveRange(items)
+RemoveRange(values)
 ```
-Removes a given range of `items` from an array. An `items` argument can be of any type that is convertible to an interator, e.g.:
+Removes a given range of `values` from an array. `values` argument can be of any type that is convertible to an interator, e.g.:
 
 ```swift
 let xs = [1..10]
@@ -178,9 +178,9 @@ xs.RemoveRange(filter())
 <a name="removeRangeAt"></a>
 #### RemoveRangeAt
 ```swift
-RemoveRangeAt(start, len = nil)
+RemoveRangeAt(index, count = nil)
 ```
-Removes a range of elements from the given array starting from index `start`. A number of elements is controller by a `len` argument; if this argument is not provided than length is calculated automatically using formula: `arr.len - start`.
+Removes a range of elements from the given array starting from index `index`. A number of elements is controller by a `count` argument; if this argument is not provided than length is calculated automatically using formula: `[array].Length() - index`.
 
 ```swift
 let xs = [1..10]
@@ -211,14 +211,14 @@ Removes all elements from an array.
 <a name="indexOf"></a>
 #### IndexOf
 ```swift
-IndexOf(item)
+IndexOf(value)
 ```
 Returns an index of the first occurence of a given item or `-1` if an item wasn't found.
 
 <a name="lastIndexOf"></a>
 #### LastIndexOf
 ```swift
-LastIndexOf(item)
+LastIndexOf(value)
 ```
 Returns an index of the last occurence of a given item or `-1` if an item wasn't found.
 
@@ -255,30 +255,38 @@ outputs `0 1 2 3 4`.
 <a name="sort"></a>
 #### Sort
 ```swift
-Sort(by = nil)
+Sort(comparer = nil)
 ```
-Sorts an array in place. A `by` is a function that accepts two elements and returns an integer, e.g.:
+Sorts an array in place. A `comparer` is a function that accepts two elements and returns an integer, e.g.:
 ```swift
 let arr = [4,6,1,3,2,5]
 arr.Sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
 ```
-If `by` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
+If `comparer` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
 <a name="slice"></a>
 #### Slice
 
 ```swift
-Slice(start = 0, len = nil)
+Slice(index = 0, count = nil)
 ```
-Returns an iterator with a "slice" of an array starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `array.len() - start`.
+Returns an iterator with a slice of an array starting from a given `index` with a length specified by `count`. If a `count` parameter is not provided the length is calculated automatically as `[array].Length() - index`.
 
 <a name="compact"></a>
 #### Compact
+```swift
+Compact(predicate = nil)
+```
+
+Compacts an array. If `predicate` is not provided than all `nil` values are removed from an array. If `predicate` is provided it is applied to each value in an array; if is returns `true` than this value is removed.
+
+The array is modified in-place:
 
 ```swift
-Compact()
+let xs = [1, 2, nil, 3]
+xs.Compact()
+print(xs) //Outputs: "(1, 2, 3)"
 ```
-Removes all `nil`-s from an array. An array is modified in-place.
 
 <a name="reverse"></a>
 #### Reverse
@@ -291,10 +299,10 @@ Reverses the sequence of elements. An array is modified in-place.
 <a name="swap"></a>
 #### Swap
 ```swift
-Swap(fst, snd)
+Swap(value, other)
 ```
 Swaps values of two elements in an array. Elements are identified by
-their indices (`fst` and `snd` respectively):
+their indices (`value` and `other` respectively):
 
 ```swift
 let xs = [1,2,3]
@@ -308,18 +316,18 @@ print(xs) //Outputs: [1,3,2]
 <a name="ssort"></a>
 #### Sort
 ```swift
-Array.Sort(values, by = nil)
+Array.Sort(values, comparer = nil)
 ```
 
-A static equivalent of an instance [sort](#sort) method.
+A static equivalent of an instance [Sort](#sort) method.
 
 <a name="empty"></a>
 #### Rmpty
 
 ```swift
-Array.Rmpty(size, default = nil)
+Array.Empty(count, default = nil)
 ```
-Creates an array of the specified `size` filled with default values. If a `default` value is a function than this function gets evaluated for every element in the array, e.g.:
+Creates an array of the specified `count` filled with default values. If a `default` value is a function than this function gets evaluated for every element in the array, e.g.:
 ```swift
 func defaultValue() {
     var i = 0
@@ -346,14 +354,24 @@ Array.Concat([1,2,3], "abc")
 <a name="copy"></a>
 #### Copy
 ```swift
-Array.Copy(from, fromIndex = 0, to = nil, toIndex = 0, count)
+Array.Copy(source, index = 0, destination = nil, toIndex = 0, count = nil)
 ```
-Copies elements from the source array (`from`) to the destination array (`to`). `fromIndex` (by default `0`) determines from which index in the source array the copying starts. `toIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. It is possible to omit a destination array `to`, in such a case a destination array is generated automatically. Thus the shortest form for this method is:
+Copies elements from the `source` array to the `destination` array. `index` (by default `0`) determines from where the copying starts. `destinationIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. If `count` is not provided it is assumed to be of the length of the `source` array:
+
+```swift
+let xs = [1, 2, 3]
+let ys = [0, 0, 0, 0]
+Array.Copy(xs, destination: ys, destinationIndex: 1)
+print(ys) //Outputs: [0, 1, 2, 3]
+```
+This method modifies a `destination` array in-place and also returns it as a return value.
+
+It is possible to omit a `destination` array, in such a case a destination array is generated automatically. As a result the shortest form for this method is:
+
 ```swift
 let xs = [1, 2, 3, 4, 5]
 let ys = Array.Copy(xs, count: 3) //Evaluates to [1, 2, 3]
 ```
-This method modifies a destination array in-place and also yields it as a return value.
 
 <a name="cons"></a>
 ### Constructors

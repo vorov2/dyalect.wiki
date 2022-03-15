@@ -61,7 +61,7 @@ xs[-1] //returns last element
 xs[-3] //returns first element
 ```
 
-Last, but not least it is possible to obtain a "slice" of a tuple (see [slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to tuples using `toTuple` method.
+Last, but not least it is possible to obtain a slice of a tuple (see [Slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to tuples using `ToTuple` method.
 
 ```swift
 let xs = ('a', 'b', 'c', 'd', 'e', 'f')
@@ -146,7 +146,7 @@ Calculates the length of a tuple.
 #### Add
 
 ```swift
-Add(item)
+Add(value)
 ```
 
 Adds an element to the end of a given tuple and a returns a new tuple. 
@@ -163,7 +163,7 @@ xs //equals to (1,2,3,4)
 #### Remove
 
 ```swift
-Remove(item)
+Remove(value)
 ```
 
 Removes a given element from a tuple.
@@ -197,9 +197,9 @@ xs //equals to (1,3)
 #### Slice
 
 ```swift
-Slice(start = 0, len = nil)
+Slice(index = 0, count = nil)
 ```
-Returns an iterator with a "slice" of a tuple starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `tuple.Length() - start`.
+Returns an iterator with a slice of a tuple starting from a given `index` with a length specified by `count`. If a `count` parameter is not provided the length is calculated automatically as `[tuple].Length() - index`.
 
 <a name="keys"></a>
 #### Keys
@@ -221,17 +221,17 @@ outputs: `x z`.
 #### Sort
 
 ```swift
-Sort(comparator = nil)
+Sort(comparer = nil)
 ```
 
-Sorts all elements in a tuple and returns a new instance of a tuple. A `comparator` is a function that accepts two elements and returns an integer, e.g.:
+Sorts all elements in a tuple and returns a new instance of a tuple. A `comparer` is a function that accepts two elements and returns an integer, e.g.:
 
 ```swift
 var xs = (4,6,1,3,2,5)
 var ys = xs.Sort((x,y) => x - y) //ys is [1,2,3,4,5,6]
 ```
 
-If `comparator` is not provided, a default sorting algorithm is used (it assumes that values in a tuple implement operators `==`, `!=`, `>` and `<`.
+If `comparer` is not provided, a default sorting algorithm is used (it assumes that values in a tuple implement operators `==`, `!=`, `>` and `<`.
 
 Tuples support sorting for both regular and tagged values, e.g.:
 
@@ -243,10 +243,10 @@ var ys = xs.Sort((x,y) => x - y) //ys is (x: 1, y: 2)
 <a name="contains"></a>
 #### Contains
 ```swift
-Contains(label)
+Contains(key)
 ```
 
-Checks if a tuple contains an item with a specified `label`.
+Checks if a tuple contains an item with a specified label.
 
 <a name="iter"></a>
 #### Iterate
@@ -292,6 +292,23 @@ Second()
 
 Returns a second element of a tuple.
 
+<a name="compact"></a>
+#### Compact
+```swift
+Compact(predicate = nil)
+```
+
+Compacts a tuple. If `predicate` is not provided than all `nil` values are removed from tuple. If `predicate` is provided it is applied to each value in a tuple; if is returns `true` than this value is removed. 
+
+`Compact` method always creates a new tuple:
+
+```swift
+let xs = (1, 2, nil, 3)
+let ys = xs.Compact()
+print(xs) //Outputs: "(1, 2, nil, 3)"
+print(ys) //Outputs: "(1, 2, 3)"
+```
+
 <a name="toArray"></a>
 #### ToArray
 ```swift
@@ -331,7 +348,7 @@ Creates a tuple with three elements.
 <a name="ssort"></a>
 #### sort
 ```swift
-Tuple.Sort(tuple, comparator = nil)
+Tuple.Sort(tuple, comparer = nil)
 ```
 
 A static equivalent of an instance [Sort](#sort) method.
