@@ -14,10 +14,10 @@
     * [return](#return)
 
 <a name="conditions"></a>
-## Conditions
+# Conditions
 
 <a name="if"></a>
-### if
+## if
 
 In Dy `if` can be used as both expression and statement. Statement usage:
 
@@ -55,7 +55,7 @@ let x = if foo {
 Now, if condition `foo` is not met, `x` would be initialized with a default value (a `nil`).
 
 <a name="ternary"></a>
-### Ternary operator
+## Ternary operator
 
 A ternary operator is a shortcut version of `if` that can also be used in an expression context:
 
@@ -71,7 +71,7 @@ var res = x > 0
    ? -x : throw Error.ArgumentError("x")
 ```
 <a name="coalesce"></a>
-### ??
+## ??
 
 An operator `??` returns its first operand if it equals `true`. Otherwise a second operand is returned:
 
@@ -97,7 +97,7 @@ x ?? 42 //evaluates to 42
 ```
 
 <a name="Guards"></a>
-### Guards
+## Guards
 
 Dy provides a support for _statement guards_. Statement guards are a syntax sugar that allows you to write more concise and readable code. Compare the two:
 
@@ -147,7 +147,7 @@ throw Error.ArgumentNil() when arg is nil
 ```
 
 <a name="match"></a>
-### Pattern matching
+## Pattern matching
 
 [Pattern matching](Pattern-matching) can be seen as a more advanced alternative to `if` construct. For example, an `if` expression above can be rewritten like so:
 ```swift
@@ -161,10 +161,11 @@ let y =
 Pattern matching allows you to match a given value with a set of predefined patterns, making code more concise and declarative. It is discussed in a [separate article](Pattern-matching).
 
 <a name="loops"></a>
-## Loops
+# Loops
 
 <a name="while"></a>
-### while
+
+## while
 A `while` is a basic loop that executes a block of code as long as a given condition evaluates to `true`. Therefore you can easily write an endless loop like so:
 ```swift
 while true {
@@ -174,7 +175,8 @@ while true {
 `while` also creates its own lexical scope.
 
 <a name="dowhile"></a>
-### do / while
+
+## do / while
 The `do / while` statement is similar to `while` with the only exception - it executes hte provided code block at least once, e.g.:
 ```swift
 while false {
@@ -187,7 +189,8 @@ do {
 `do / while` creates its own lexical scope in the same way as `while`.
 
 <a name="for"></a>
-### for
+
+## for
 `for` expects an [iterator](iterators) (or an instance of a type that can be converted to an iterator) and loops through all the elements:
 ```swift
 let xs = [1,2,3,4,5]
@@ -211,8 +214,7 @@ The code above would output `"1 2"`.
 
 `for` creates two lexical scopes - one for a variable that is used to loop through the elements and another for the block inside curly brackets.
 
-#### Guards
-`for` loop supports so called guards:
+Also `for` loop supports so called guards:
 ```swift
 for x in [1..10] when x % 2 == 0 {
     //Do something with x
@@ -227,8 +229,7 @@ for x in [1..10] {
 }
 ```
 
-#### Pattern matching
-`for` loop supports [pattern matching](Pattern-matching). All patterns are supported, it is also possible to use nested patterns. `for` however behaves other than `match` expression. If match fails, `for` doesn't generate an exception but skips to the next iteration, e.g.:
+Last but not least `for` loop supports [pattern matching](Pattern-matching). All patterns are supported, it is also possible to use nested patterns. `for` however behaves other than `match` expression. If match fails, `for` doesn't generate an exception but skips to the next iteration, e.g.:
 ```swift
 for (x, 1) in [(1, 1), (1, 2), (2, 1)] {
     print(x, terminator = " ")
@@ -237,10 +238,12 @@ for (x, 1) in [(1, 1), (1, 2), (2, 1)] {
 The code above would output `"1 2"`.
 
 <a name="control_flow_in_loops"></a>
-## Control flow in loops
+
+# Control flow in loops
 
 <a name="continue"></a>
-### continue
+
+## continue
 `continue` has a simple behavior - it doesn't accept any arguments and simply skips to the next iteration of a cycle, e.g.:
 ```swift
 var inc = 0;
@@ -253,7 +256,8 @@ while true {
 ```
 
 <a name="break"></a>
-### break
+
+## break
 `break` has a more interesting behavior. If used without arguments it would escape from the current cycle. However it is possible to use `break` with an argument - an in this case it would fetch a value out of a loop. For example:
 ```swift
 var firstEven =
@@ -268,7 +272,8 @@ var firstEven =
 The code sample above would assign `firstEven` with the first even number from a sequence `xs` (or with a `nil` if no even numbers where found).
 
 <a name="return"></a>
-### return
+
+## return
 `return` can only be used inside a function to break execution and to return to a caller. In certain cases `return` can be used to escape from a nested loop:
 ```swift
 func nestedLoop() {
