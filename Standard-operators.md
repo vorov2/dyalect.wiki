@@ -12,7 +12,7 @@
 * [Operators and methods](#opmethods)
 
 <a name="arithmetic_operators"></a>
-## Arithmetic operators
+# Arithmetic operators
 
 Dy support the following arithmetic operators (operator priority is the same as in C style languages):
 
@@ -28,7 +28,7 @@ Additionally Dy support two unary operators:
 * Unary plus `+` (for primitives it does nothing)
 
 <a name="comparison_and_equality"></a>
-## Comparison and equality
+# Comparison and equality
 
 Dy support C style comparison and equality operators:
 
@@ -43,7 +43,7 @@ x >= y //x equals or greater than y
 Equality operators `==` and `!=` are supported by all Dyalect types, however comparison operators are not. If you try to apply comparison operators to a type that doesn't support it a runtime exception would be generated. Numbers (integers and floats) and strings are the only standard Dyalect types that support comparison operators.
 
 <a name="logical"></a>
-## Logical
+# Logical
 
 Dy support an inversion operator `!`, a logical and operator `&&` and a logical or operator `||`. Their behavior is similar to that of C style languages. Logical and/or operators are lazy by their second argument, e.g.:
 
@@ -59,7 +59,7 @@ In the code sample above an expression `x % 2 == 0` is not evaluated at all.
 An invesion operator `!` returns `true` if its operand can be converted to `false` and `false` if its operand can be converted to `true`. All Dy types can be converted to booleans and therefore support inversion operator. Zero numbers, empty strings and nils are converted to `false`, everything else - to `true`.
 
 <a name="assignment"></a>
-## Assignment
+# Assignment
 
 An assignment operator `=` takes a value (calculated from the right hand expression) and writes it either to a variable or indexer (on the left hand side of an expression):
 
@@ -79,7 +79,7 @@ func foo(x) {
 The function `foo` above returns `nil`.
 
 <a name="compound_assignment"></a>
-## Compound assignment
+# Compound assignment
 
 A compound assignment operator executes an operation (with the variable on the left being the left operand) and then assigns the result to the variable on the left. Dy supports the following compound assignment operators:
 
@@ -100,7 +100,7 @@ y ??= 42 //y is 42
 ```
 
 <a name="access"></a>
-## Method and field access
+# Method and field access
 
 Dyalect has two operators (which are in fact a part of the language syntax) - _method access_ and _field access_. Method access operator is represented by a to (`.`) symbol and is used to invoke methods associated with types, e.g.:
 
@@ -117,7 +117,7 @@ xs.name //the same as xs["name"]
 ```
 
 <a name="as"></a>
-## Operator as
+# Operator as
 
 Operator `as` is used to convert values to other types, e.g.:
 
@@ -140,7 +140,7 @@ print(f as Integer) //Outputs: "42"
 ```
 
 <a name="nameof"></a>
-## Operator nameof
+# Operator nameof
 `nameof` is a compiler defined function that is executed in compile time and returns a "name" of a given expression. For example, if its argument is a varaible it returns a name of this variable; if it is a member access expession it returns a name of accessed member, etc.
 
 ```swift
@@ -149,7 +149,7 @@ nameof(foo.ToString) //returns "toString"
 ```
 
 <a name="in"></a>
-## Operator in
+# Operator in
 `in` can be used to check whether a given value is present in a collection. This operator is a syntax sugar for standard `contains` function, e.g. the call:
 
 ```swift
@@ -175,7 +175,7 @@ print("z" in xs) //Prints: false
 ```
 
 <a name="coalesce"></a>
-## Coalesce operator
+# Coalesce operator
 
 An operator `??` returns its first operand if it equals `true`. Otherwise a second operand is returned:
 
@@ -194,7 +194,7 @@ if nil == true {
 ```
 
 <a name="operator_overloading"></a>
-## Operator overloading
+# Operator overloading
 
 Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, indexing operators (so called getters and setters) and unary plus and an inversion operator `!`. It is possible to overload operators for primitive types:
 
@@ -219,4 +219,4 @@ func set Point[index, value] { } //A setter
 
 For more information about overloading please refer to the article about [methods](Functions#methods).
 
-_Method access_ operator `.` is a part of Dyalect syntax and cannot be overloaded.
+_Method access_ operator `"."` is a part of Dyalect syntax and cannot be overloaded.

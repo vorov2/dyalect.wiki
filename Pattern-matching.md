@@ -9,7 +9,7 @@
 * [Fully qualified types](#qual)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Pattern matching is a more concise and declarative way to write conditional statements. Patterns can test that a value has a certain shape and  extract information from the value. For example you can test if a value is a collection of a particular length and bind certain elements of this collection to variables.
 
@@ -20,10 +20,10 @@ someValue is (Some(x), Some(y), Some([k, j]), None())
 ```
 
 <a name="constructs"></a>
-## Pattern matching constructs
+# Pattern matching constructs
 
 <a name="match"></a>
-### match
+## match
 
 The main operator for pattern matching is `match`. `match` can be used in both expression and statement contexts and has the following syntax:
 
@@ -73,7 +73,7 @@ let res = match tup {
 ```
 
 <a name="is"></a>
-### is
+## is
 
 `is` operator is a short version of `match` when just a single entry is needed. The syntax is as follows:
 
@@ -122,7 +122,7 @@ if xs is (x, y, z) {
 ```
 
 <a name="set"></a>
-### set
+## set
 
 `set` statement allows to reassign already declared variables using pattern matching. A classical example is swapping two variables:
 
@@ -136,7 +136,7 @@ print(x, y) //Outputs "2, 1"
 Be careful though - if a pattern match fails, a _Match failed_ exception is thrown.
 
 <a name="var"></a>
-### var and let
+## var and let
 
 Similarly to `set`, `var` and `let` statements allow you to declare new variables using patterns:
 
@@ -147,7 +147,7 @@ print(x, y) //Outputs "1, 2"
 `var` and `let` behave similar to `set`: if a pattern fails, a _Match failed_ exception is thrown.
 
 <a name="for"></a>
-### for
+## for
 
 It is also possible to do pattern matching inside `for` loop. If a match fails inside `for` we simply skip to the next iteration of a loop, e.g.:
 
@@ -168,7 +168,7 @@ for (x, y) in tuple when x % 2 == 0 {
 ```
 
 <a name="patterns"></a>
-## Patterns
+# Patterns
 
 All patterns can be divided in two groups - irrefutable patterns that always match (such as name pattern that always does the binding even if the value is nil) and refutable patterns that may not match. Patterns can be nested at any level.
 
@@ -332,7 +332,7 @@ In the code sample above a pattern `Array` would successed (as along as our test
 
 
 <a name="qual"></a>
-## Fully qualified types
+# Fully qualified types
 
 Both type check and constructor check allows you to fully qualify type name, e.g. to prepend a module name to it. This might be useful for user defined types:
 

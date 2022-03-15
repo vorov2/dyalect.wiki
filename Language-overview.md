@@ -2,11 +2,14 @@
 * [Variables](#vars)
 * [Control flow](#flow)
 * [Everything is an expression](#everything_is_an_expression)
+* [Data types](#datatypes)
 * [Functions](#functions)
+* [Methods](#methods)
+* [Custom types](#custom-types)
 
 
 <a name="basic_principles"></a>
-## Basic principles
+# Basic principles
 
 Dy has a C style syntax, heavily inspired by such languages as Swift, Go and C#. Semicolons in Dy are optional, however you might need them if you want to place several statements on one line. For example, the following code doesn't need semicolons:
 
@@ -96,7 +99,7 @@ x = foo[1]
 Ok, let's move forward.
 
 <a name="vars"></a>
-## Variables
+# Variables
 
 As you can see from the code above you cand declare a new variable using a `var` keyword like so:
 
@@ -126,7 +129,7 @@ It is important to remember that unlike many other languages variables in Dyalec
 For a more in-depth discussion of variables you can refer to the [article](Variables) of the same name.
 
 <a name="flow"></a>
-## Control flow
+# Control flow
 
 Dyalect doesn't invent a wheel and uses control flow constructs which are pretty similar to other programming languages. The most basic of all is of course a conditional `if`-`else` operator which you have already seen in the code samples above:
 
@@ -165,7 +168,7 @@ for x in [1,2,3,4,5] {
 Of course all these constructs have [much more](Control-flow) capabilities than shown here, but you should get the basic idea.
 
 <a name="everything_is_an_expression"></a>
-## Everything is an expression
+# Everything is an expression
 
 Dy is an expression centric language, which means that almost everything in Dy is an expression. (By the way expression is something that always yields a value).
 
@@ -216,8 +219,24 @@ y
 
 The code above evaluates to `8`.
 
+<a name="datatypes"></a>
+# Data types
+
+Dyalect comes with a broad set of built-in data types: 
+* a [nil](Nil) data type which is somewhat similar to `null` in other languages but is a regular value with a set of supported operations;
+* numeric types (such as [integers](Integer) and [floats](Float));
+* [boolean](Bool) type, that can be used to represent `true` and `false` values;
+* [string](String) type for representation of an arbitrary text through a collection of [characters](Char);
+* various collections, including fixed length [tuples](Tuple), dynamic [arrays](Array), [dictionaries](Dictionary) for representing a collection of key and value pairs based on hashing algorithm, [sets](Set) for collections of unique values and [iterators](Iterator) which can be seen as an abstraction for all other collections (including string);
+* [modules](Modules) that can help you to split programs in separate unit and are also first class values;
+* [errors](Error) for representing built-in errors and constructing custom errors;
+* [types](TypeInfo) for representing type information which can be manupulated as a regular value;
+* and, of course, [functions](Functions).
+
+You can read about all these data types in separate articles.
+
 <a name="functions"></a>
-## Functions
+# Functions
 
 Dy like many other languages supports a concept of *first-class functions*. These are functions that can be treated like regular values. You can store them in variables, pass as arguments to other functions and so on. For example:
 
@@ -289,3 +308,76 @@ sum(x: 1, 2, 3)
 ```
 
 Functions have a lot of other cool features, you can read about them in an article about [functions](Functions).
+
+<a href="methods"></a>
+# Methods
+
+A _method_ is a function that is a member of some data type. For example, an `Integer` data type has a member function (or a _method_) `IsMultiple`:
+
+```swift
+let x = 42
+x.IsMultiple(2)
+```
+
+You can add a new method to an existing type such as integer like so:
+
+```swift
+func Integer.DoubleMe() {
+    this + this
+}
+```
+
+An instance of a type is always accessible inside method through a special `this` variable, as you can see from an example above.
+
+Dyalect also has a notion of _static methods_ - these are methods that can be invoked against a type itself, and not an instance. For example:
+
+```swift
+Integer.Max() //Returns maximum value for an integer
+```
+
+This is how you can write your own static methods:
+
+```swift
+func static Integer.IsPositive(n) {
+    return n > 0
+}
+```
+
+<a href="custom-types"></a>
+# Custom types
+
+Dyalect allows you to create [your own data types](Custom-types). In the simplest form a custom data type looks like so:
+
+```swift
+type Foo(x)
+```
+
+This type has a single constructor `Foo` (of the same name as type itself) which accepts a single argument of any type. You can add your methods to this type in the same way as for built-in types:
+
+```swift
+func Foo.GetValue() {
+    return this.x
+}
+
+let f = Foo(42)
+print(f.GetValue()) //Prints: 42
+```
+
+Of course you can create types with multiple constructors like so:
+
+```swift
+type Option = Some(x) or None()
+```
+
+You can check which constructors was used to create a type through [pattern matching](Pattern-matching) like so:
+
+```swift
+//You can to specify a name of the type if
+//a constructor has a different name
+let v = Option.Some(42)
+
+match v {
+    Some(x) => print(x),
+    None() = > print("We've got nothing.")
+}
+```

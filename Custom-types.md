@@ -6,7 +6,7 @@
 * [Types and modules](#modules) 
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Dyalect allows to define custom types. The syntax is as simple as it can be:
 
@@ -155,7 +155,7 @@ p.Sum(Point(1,2), Point(3,4)) //Generates an exception
 ```
 
 <a name="anno"></a>
-## Type annotations and mutable fields
+# Type annotations and mutable fields
 
 You can use [type annotations](Functions#anno) in your constructors in exactly the same manner as in a function parameter list, e.g.:
 
@@ -213,7 +213,7 @@ b.x = "123" //Raises an exception
 ```
 
 <a name="encap"></a>
-## Encapsulation
+# Encapsulation
 
 You can use private type constructors for encapsulation purposes.
 
@@ -298,7 +298,7 @@ print(Nat(5) + -12) //Prints: -7
 ```
 
 <a name="methods"></a>
-## Extending custom types
+# Extending custom types
 
 You can implement operators, instance and static functions for your types:
 
@@ -332,7 +332,7 @@ print(f) //Outputs: "Foo(5)"
 ```
 
 <a name="properties"></a>
-## Properties
+# Properties
 
 Properties are special functions declared with either `get` or `set` modifier which you can use like regular fields. Let's create a simple type to illustrate them:
 
@@ -364,13 +364,13 @@ print(box.Value) //Invoke "get Box.Value" function, outputs "42"
 The code above outputs `42`. `get` and `set` functions are called `accessors`. It is possible to define only `get` accessor for read-only properties and even only `set` accessor for write-only properties. However the latter is not recommended.
 
 <a name="operators"></a>
-## Operators
+# Operators
 You can define operators for your custom type. Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, indexing operators (so called getters, setters), unary plus, an inversion operator `!` and type conversion operator `as`.
 
 For more information about operator overloading please refer to the aticle about [operators](Standard-operators).
 
 <a name="modules"></a>
-## Types and modules
+# Types and modules
 
 When a type is defined in a different module you can't define any new constructors for this type. However you can a support for regular functions, both instance and static. Also in a case of name clashes you can prefix a name of a type with a module alias:
 

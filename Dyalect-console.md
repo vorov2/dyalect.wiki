@@ -3,7 +3,7 @@
 * [Command line mode](#switches)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Dyalect console (or `dya`) is a cross-platform command line utility
 that can be used as an interactive environment and as an interface
@@ -41,7 +41,7 @@ dy>x * z
 ```
 
 <a name="imode"></a>
-## Interactive mode
+# Interactive mode
 
 Interactive mode supports the following commands:
 
@@ -58,7 +58,7 @@ Interactive mode supports the following commands:
 
 
 <a name="switches"></a>
-## Command line mode
+# Command line mode
 
 The primary usage for command line mode is to execute a given Dyalect
 file. For example:

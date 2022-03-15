@@ -6,7 +6,7 @@
     * [Constructors](#cons)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Nil is is a singleton type - it
 has a single immutable instance which is referenced
@@ -28,20 +28,20 @@ Also when a function doesn't explicitely return something, it in fact returns `n
 The data type for `nil` is called `Nil` (with a capital letter), while the only available value of this type is referenced by a `nil` keyword (with a small letter).
 
 <a name="members"></a>
-## Type members
+# Type members
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 * `==` (equals): returns `false` for all arguments except `nil`
 * `!=` (not equals): returns `true` for all arguments except `nil`
 * `!` (not): always returns `true`
 
 <a name="methods"></a>
-### Methods
+## Methods
 
 <a name="lit"></a>
-#### ToLiteral
+### ToLiteral
 
 ```swift
 ToLiteral()
@@ -51,9 +51,9 @@ Converts nil to a string literal, this method has the same effect as `ToString`.
 
 
 <a name="static_methods"></a>
-### Static methods
+## Static methods
 <a name="default"></a>
-#### Default
+### Default
 
 ```swift
 Nil.Default()
@@ -61,10 +61,10 @@ Nil.Default()
 Returns an instance of `Nil`.
 
 <a name="cons"></a>
-### Constructors
+## Constructors
 
 <a name="Nil"></a>
-#### Nil
+### Nil
 
 ```swift
 Nil() //or Nil.Nil()

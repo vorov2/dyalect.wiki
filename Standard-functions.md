@@ -15,7 +15,7 @@
 * [eval](#eval)
 
 <a name="print"></a>
-## print
+# print
 
 ```swift
 print(args..., separator = ",", terminator = "\n")
@@ -32,7 +32,7 @@ func runJob(id, mode, data) {
 A `separator` is an optional argument that is printed between the provided values; it can be omitted and is `","` by default. A `terminator` is an optional argument that is printed after the values, by default it is equal to a new line character `"\n"`.
 
 <a name="setOut"></a>
-## setOut
+# setOut
 
 ```swift
 setOut(output = nil)
@@ -48,7 +48,7 @@ setOut(str => xs.add(str))
 Calling this function without arguments would reset output for the `print` function.
 
 <a name="readLine"></a>
-## readLine
+# readLine
 
 ```swift
 readLine()
@@ -57,7 +57,7 @@ readLine()
 `readLine` function is used to read the input from the user.
 
 <a name="assert"></a>
-## assert
+# assert
 
 ```swift
 assert(expect = true, got)
@@ -71,7 +71,7 @@ assert(got: xs is Array)
 ```
 
 <a name="parse"></a>
-## parse
+# parse
 
 ```swift
 parse(expression)
@@ -85,7 +85,7 @@ xs //xs is an array: [1, 2, 3, ('c', true, 23. 4), nil]
 ```
 
 <a name="rnd"></a>
-## rnd
+# rnd
 
 ```swift
 rnd(max = 2147483647, min = 0, seed = nil)
@@ -99,7 +99,7 @@ rnd(min: -30, max: 30) //generates random number with explicit bounds
 ```
 
 <a name="round"></a>
-## round
+# round
 
 ```round
 round(number, digits = 2)
@@ -115,7 +115,7 @@ round(42.12345, 4) //Evaluates to 42.1234
 ```
 
 <a name="min"></a>
-## min
+# min
 ```swift
 min(x, y)
 ```
@@ -123,7 +123,7 @@ min(x, y)
 Returns the smaller of two numbers.
 
 <a name="max"></a>
-## max
+# max
 ```swift
 max(x, y)
 ```
@@ -131,28 +131,28 @@ max(x, y)
 Returns the larger of two numbers.
 
 <a name="sign"></a>
-## sign
+# sign
 ```swift
 sign(x)
 ```
 Returns an integer that indicates the sign of a number, e.g. `1` for a positive number, `-1` for a negative number and `0` for zero.
 
 <a name="sqrt"></a>
-## sqrt
+# sqrt
 ```swift
 sqrt(x)
 ```
 Returns the square root of the number `x`.
 
 <a name="pow"></a>
-## pow
+# pow
 ```swift
 pow(x, y)
 ```
 Returns `x` raised to the power of `y`.
 
 <a name="current"></a>
-## current
+# current
 
 ```swift
 current()
@@ -161,7 +161,7 @@ current()
 Returns a reference to a current function (if called inside a function) or nil.
 
 <a name="caller"></a>
-## caller
+# caller
 
 ```swift
 caller()
@@ -184,7 +184,7 @@ bar()
 The code above outputs a string `"foo is called by bar"`.
 
 <a name="eval"></a>
-## eval
+# eval
 
 ```swift
 eval(source, args)

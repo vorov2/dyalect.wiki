@@ -5,7 +5,7 @@
     * [Constructors](#cons) 
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 `TypeInfo` is a special Dyalect type that is used to describe a type of a value. You can obtain `TypeInfo` using a method `GetType` which is universally supported by all values:
 
@@ -21,19 +21,19 @@ let ti = Integer
 ti == 42.GetType() //Evaluates to true
 ```
 <a name="members"></a>
-## Type members
+# Type members
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
 
 <a name="props"></a>
-### Fields
+## Fields
 
-#### code
+### code
 
 Returns a unique type ID:
 
@@ -43,7 +43,7 @@ t.code //Evaluates to 2
 Integer.code //Evaluates to 2
 ```
 
-#### name
+### name
 
 Returns a type name (not neccessarily unique):
 
@@ -53,10 +53,10 @@ t.name //Evaluates to "Integer"
 Integer.name //Evaluates to "Integer"
 ```
 <a name="cons"></a>
-### Constructors
+## Constructors
 
 <a name="TypeInfo"></a>
-#### TypeInfo
+### TypeInfo
 
 ```swift
 TypeInfo(value) //or TypeInfo.TypeInfo(value)

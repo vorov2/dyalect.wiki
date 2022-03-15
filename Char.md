@@ -6,7 +6,8 @@
     * [Constructors](#cons)
 
 <a name="overview"></a>
-## Overview
+
+# Overview
 
 Represents a single unicode character. Data type name is `Char`.
 
@@ -29,10 +30,12 @@ Chars support the following escape codes:
 * `\uХХХХ` (unicode character with code ХХХХ)
 
 <a name="members"></a>
-## Type members
+
+# Type members
 
 <a name="operators"></a>
-### Operators
+
+## Operators
 
 Chars support the following standard operators:
 
@@ -48,10 +51,12 @@ Chars support the following standard operators:
 Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates to `true`. An expression `"cc" > 'c'` is valid as well and also evaluates to `true`.
 
 <a name="methods"></a>
-### Methods
+
+## Methods
 
 <a name="lit"></a>
-#### ToLiteral
+
+### ToLiteral
 
 ```swift
 ToLiteral()
@@ -66,7 +71,8 @@ print(c.ToLiteral()) //Outputs: 'A'
 
 
 <a name="range"></a>
-#### Range
+
+### Range
 
 ```swift
 Range(to = nil, step = 1)
@@ -79,7 +85,8 @@ var ys = 'a'.Range(to: 'f', step: 2) //returns an iterator: 'a', 'c', 'e'
 This method is used to implement ranges, e.g. `'a'..'d'` is completely equivalent to `'a'.Range('d')`. Also this method supports infinite ranges, if you don't specify a `to` parameter, than an infinite range is generated.
 
 <a name="isControl"></a>
-#### IsControl
+
+### IsControl
 
 ```swift
 IsControl()
@@ -87,14 +94,16 @@ IsControl()
 Checks if a character is a control character.
 
 <a name="isDigit"></a>
-#### IsDigit
+
+### IsDigit
 
 ```swift
 IsDigit()
 ```
 Checks if a character is a digit.
 <a name="isLetter"></a>
-#### IsLetter
+
+### IsLetter
 
 ```swift
 IsLetter()
@@ -102,14 +111,16 @@ IsLetter()
 Checks if a character is a letter.
 
 <a name="isLetterOrDigit"></a>
-#### IsLetterOrDigit
+
+### IsLetterOrDigit
 
 ```swift
 IsLetterOrDigit()
 ```
 Checks if a character is a letter or digit.
 <a name="isWhiteSpace"></a>
-#### IsWhiteSpace
+
+### IsWhiteSpace
 
 ```swift
 IsWhiteSpace()
@@ -117,7 +128,8 @@ IsWhiteSpace()
 Checks if a character is a white space character.
 
 <a name="isUpper"></a>
-#### IsUpper
+
+### IsUpper
 
 ```swift
 IsUpper()
@@ -125,7 +137,8 @@ IsUpper()
 Checks if a character is an upper case character.
 
 <a name="isLower"></a>
-#### IsLower
+
+### IsLower
 
 ```swift
 IsLower()
@@ -133,14 +146,16 @@ IsLower()
 Checks if a character is a lower case character.
 
 <a name="lower"></a>
-#### Lower
+
+### Lower
 
 ```swift
 Lower()
 ```
 Converts a character to a lower case.
 <a name="upper"></a>
-#### Upper
+
+### Upper
 
 ```swift
 Upper()
@@ -148,7 +163,8 @@ Upper()
 Converts a character to an upper case.
 
 <a name="order"></a>
-#### Order
+
+### Order
 
 ```swift
 Order()
@@ -157,17 +173,20 @@ Order()
 Returns a codepoint of the character.
 
 <a name="static_methods"></a>
-### Static methods
+
+## Static methods
 
 <a name="min"></a>
-#### Min
+
+### Min
 
 ```swift
 Char.Min()
 ```
 Returns the smallest possible value of a char.
 <a name="max"></a>
-#### Max
+
+### Max
 
 ```swift
 Char.Max()
@@ -175,7 +194,8 @@ Char.Max()
 Returns the largest possible value of a char.
 
 <a name="default"></a>
-#### Default
+
+### Default
 
 ```swift
 Char.Default()
@@ -183,10 +203,12 @@ Char.Default()
 Returns `'\0'` (the same value as `Char.Min`).
 
 <a name="cons"></a>
-### Constructors
+
+## Constructors
 
 <a name="Char"></a>
-#### Char
+
+### Char
 
 ```swift
 Char(value) //or Char.Char(value)

@@ -8,7 +8,7 @@
     * [Constructors](#cons)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 String is a sequence of unicode characters. The name of a data type is `String`. Dy has a standard literal for strings:
 
@@ -55,7 +55,7 @@ let slice4 = xs[-2..] //"ef"
 ```
 
 <a name="interpolation"></a>
-## String interpolation
+# String interpolation
 
 String interpolation allows to construct a string by directly injecting expressions into a string literal. It is done in the following manner:
 
@@ -68,7 +68,7 @@ let str = "x = \(x), y = \(y) and (x + y) = \(x + y)"
 The value of `str` would be `"x = 2, y = 22, and (x + y) = 24"`. String interpolation is performed by a compiler and doesn't introduce any additional performance cost.
 
 <a name="multiline"></a>
-## Multiline strings
+# Multiline strings
 
 Dy supports the following notation for multiline strings:
 
@@ -95,10 +95,10 @@ xs[-3] //returns first char
 ```
 
 <a name="members"></a>
-## Type members
+# Type members
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 String supports the following standard operators:
 
@@ -112,10 +112,10 @@ String supports the following standard operators:
 * `<=` (lesser or equals)
 
 <a name="methods"></a>
-### Methods
+## Methods
 
 <a name="lit"></a>
-#### ToLiteral
+### ToLiteral
 
 ```swift
 ToLiteral()
@@ -129,7 +129,7 @@ print(str.ToLiteral()) //Outputs: "Foo"
 ```
 
 <a name="len"></a>
-#### Length
+### Length
 
 ```swift
 Length()
@@ -137,7 +137,7 @@ Length()
 Returns a length of a string.
 
 <a name="slice"></a>
-#### Slice
+### Slice
 
 ```swift
 Slice(index = 0, size = nil)
@@ -145,7 +145,7 @@ Slice(index = 0, size = nil)
 Returns a substring starting from an index `start` with a length `len`. If a `len` parameter is not provided the length is calculated automatically as `string.Length() - start`.
 
 <a name="contains"></a>
-#### Contains
+### Contains
 
 ```swift
 Contains(value)
@@ -153,7 +153,7 @@ Contains(value)
 Returns `true` if a `value` (which can be either a string or a char) is inside of a string, otherwise - `false`.
 
 <a name="indexOf"></a>
-#### IndexOf
+### IndexOf
 
 ```swift
 IndexOf(value, fromIndex = 0, count = nil)
@@ -161,7 +161,7 @@ IndexOf(value, fromIndex = 0, count = nil)
 Returns a first index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string. `fromIndex` determines an index from which to start searching (`0` by default) and `count` determines a number of characters to examine (examines all the characters after the `fromIndex` by default).
 
 <a name="lastIndexOf"></a>
-#### LastIndexOf
+### LastIndexOf
 
 ```swift
 LastIndexOf(value, fromIndex = nil, count = nil)
@@ -169,7 +169,7 @@ LastIndexOf(value, fromIndex = nil, count = nil)
 Returns a last index of a `value` (which can be either a string or a char) or `-1` if such a value cannot be found in a string. `fromIndex` determines an index from which to start searching (length of the string minus one by default) and `count` determines a number of characters to examine (examines all the characters from the end of the string to `fromIndex`).
 
 <a name="split"></a>
-#### Split
+### Split
 
 ```swift
 Split(separators...)
@@ -182,7 +182,7 @@ arr //arr is ["Name", "John", "Surname", "Doe"]
 ```
 
 <a name="upper"></a>
-#### Upper
+### Upper
 
 ```swift
 Upper()
@@ -190,7 +190,7 @@ Upper()
 Converts all letters in a string to upper case.
 
 <a name="lower"></a>
-#### Lower
+### Lower
 
 ```swift
 Lower()
@@ -198,7 +198,7 @@ Lower()
 Converts all letters in a string to lower case.
 
 <a name="capitalize"></a>
-#### Capitalize
+### Capitalize
 
 ```swift
 Capitalize()
@@ -206,7 +206,7 @@ Capitalize()
 Converts first letter in a string to upper case.
 
 <a name="startsWith"></a>
-#### StartsWith
+### StartsWith
 
 ```swift
 StartsWith(value)
@@ -214,7 +214,7 @@ StartsWith(value)
 Returns `true` if a string starts with `value`, otherwise - `false`.
 
 <a name="endsWith"></a>
-#### EndsWith
+### EndsWith
 
 ```swift
 EndsWith(value)
@@ -222,7 +222,7 @@ EndsWith(value)
 Returns `true` if a string ends with `value`, otherwise - `false`.
 
 <a name="trim"></a>
-#### Trim
+### Trim
 
 ```swift
 Trim(chars...)
@@ -234,7 +234,7 @@ Removes trailing characters from a string (these characters can be provided as a
 ```
 
 <a name="trimStart"></a>
-#### TrimStart
+### TrimStart
 
 ```swift
 TrimStart(chars...)
@@ -242,7 +242,7 @@ TrimStart(chars...)
 Works like `Trim` but only removes trailing characters from the start of a string.
 
 <a name="TrimEnd"></a>
-#### TrimEnd
+### TrimEnd
 
 ```swift
 TrimEnd(chars...)
@@ -250,7 +250,7 @@ TrimEnd(chars...)
 Works like `Trim` but only removes trailing characters from the end of a string.
 
 <a name="substring"></a>
-#### Substring
+### Substring
 
 ```swift
 Substring(index, count = nil)
@@ -261,7 +261,7 @@ Returns a substring starting from a given `index` with a provided length. The `c
 "qwerty".Substring(4) //returns "ty"
 ```
 <a name="isEmpty"></a>
-#### IsEmpty
+### IsEmpty
 
 ```swift
 IsEmpty()
@@ -269,7 +269,7 @@ IsEmpty()
 Returns `true` if a string is empty or includes only white space characters (`'\u0020'`), tabs (`'\t'`), carriage return (`'\r'`) or new lines (`'\n'`).
 
 <a name="padLeft"></a>
-#### PadLeft
+### PadLeft
 
 ```swift
 PadLeft(width, char = '\s')
@@ -283,7 +283,7 @@ str.PadLeft(width: 5, char: '0') //Evaluates to "00012"
 ```
 
 <a name="padRight"></a>
-#### PadRight
+### PadRight
 
 ```swift
 PadRight(width, char = '\s')
@@ -292,7 +292,7 @@ PadRight(width, char = '\s')
 Returns a new string that left-aligns the characters by padding them on the right with a given symbol.
 
 <a name="replace"></a>
-#### Replace
+### Replace
 
 ```swift
 Replace(value, other, ignoreCase = false)
@@ -305,21 +305,21 @@ Replaces a given `value` with a new value. The first two arguments can be either
 ```
 
 <a name="reverse"></a>
-#### Reverse
+### Reverse
 ```swift
 Reverse()
 ```
 Reverses a string and returns a new string.
 
 <a name="toCharArray"></a>
-#### ToCharArray
+### ToCharArray
 ```swift
 ToCharArray()
 ```
 Returns an array of chars representing this string.
 
 <a name="remove"></a>
-#### Remove
+### Remove
 
 ```swift
 Remove(index, count = nil)
@@ -332,7 +332,7 @@ Removes characters from a string starting from the given `index` If the second a
 ```
 
 <a name="format"></a>
-#### Format
+### Format
 
 ```swift
 Format(values...)
@@ -346,10 +346,10 @@ print(s) //Outputs: "1 and 2 and 3"
 ```
 
 <a name="static_methods"></a>
-### Static methods
+## Static methods
 
 <a name="concat"></a>
-#### Concat
+### Concat
 
 ```swift
 String.Concat(values...)
@@ -361,7 +361,7 @@ String.Concat("x", '\s', "is", '\s', 42)
 The code above evaluates to a string `"x is 42"`.
 
 <a name="join"></a>
-#### Join
+### Join
 
 ```swift
 String.Join(values..., separator = ",")
@@ -373,7 +373,7 @@ String.Join(1, 2, 3, separator: ";") //Evaluates to "1;2;3"
 ```
 
 <a name="repeat"></a>
-#### Repeat
+### Repeat
 
 ```swift
 String.Repeat(value, count)
@@ -388,7 +388,7 @@ String.Repeat('*', 5) //Evaluates to "*****"
 This method accepts only values of type `Char` as `value` and values of type `Integer` as `count`.
 
 <a name="default"></a>
-#### Default
+### Default
 
 ```swift
 String.Default()
@@ -397,7 +397,7 @@ Returns an empty string.
 
 
 <a name="sformat"></a>
-#### Format
+### Format
 
 ```swift
 String.Format(template, values...)
@@ -406,10 +406,10 @@ String.Format(template, values...)
 Similar to the instance [Format](#Format) method but in a form of a static function.
 
 <a name="cons"></a>
-### Constructors
+## Constructors
 
 <a name="String"></a>
-#### String
+### String
 
 ```swift
 String(value) //or String.String(value)

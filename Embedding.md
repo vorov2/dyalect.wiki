@@ -1,7 +1,7 @@
 * [Overview](#overview)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Dyalect can be easily embedded into .NET application. Dyalect core is a single library with no dependencies - `Dyalect.dll`.
 

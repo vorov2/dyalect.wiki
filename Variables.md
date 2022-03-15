@@ -1,9 +1,10 @@
 * [Variables and constants](#variables_and_constants)
 * [Lexical scoping](#lexical_scoping)
 * [Variables and automatic release of resources](#autos)
+* [Lazy variables](#lazy)
 
 <a name="variables_and_constants"></a> 
-## Variables and constants
+# Variables and constants
 
 Variables in Dy are declared using `var` keyword. Constants - with `let` keyword.
 
@@ -47,7 +48,7 @@ let Foo = 42
 Unless you have a type `Foo` declared this code won't even compile. It is interpreted by Dyalect in the following way: take a value `42` and test if this value is of type `Foo`.
 
 <a name="lexical_scoping"></a>
-## Lexical scoping
+# Lexical scoping
 
 Variables in Dyalect use lexical scoping. To put it simple - each block with curly brackets opens a new lexical scope, a new "set" of names. You can access variables declared in parent scopes but you can also shadow this variables:
 
@@ -79,7 +80,7 @@ func foo() {
 ```
 
 <a name="autos"></a>
-## Variables and automatic release of resources
+# Variables and automatic release of resources
 
 A variable can be initialized with an object that needs to be disposed sometime later in the program (e.g. to close file system handles, terminate connections, etc.). The direct approach to this is not reliable and error prone:
 
@@ -124,7 +125,7 @@ This approach works with `return`, `yield`, `break` and `continue`. If an object
 All variables declared using `auto` are constants - you cannot modify their value at run-time.
 
 <a name="lazy"></a>
-## Lazy variables
+# Lazy variables
 
 Dyalect has a concept of _lazy variables_. Lazy variables (or to be more precise - lazy constants) are variables with deferred execution
 of the initialization block. A regular variable binding is executed immediately. The following code:

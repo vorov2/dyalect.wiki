@@ -6,17 +6,17 @@
     * [GetType](#getType) 
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 There are several methods that are universally supported by all data types in Dyalect. It means that any Dyalect type, including user types, automatically provides a default implementation of such a method. Most of these methods can be overriden by specific types, but some of them (e.g. `Has` and `GetType`) has a universal generic implementation and can't be overriden.
 
 This article contains a short discussion of these methods.
 
 <a name="methods"></a>
-## Methods
+# Methods
 
 <a name="toString"></a>
-### ToString
+## ToString
 
 ```swift
 ToString()
@@ -27,7 +27,7 @@ This method doesn't accept any arguments and returns a string representation of 
 This method doesn't convert an object to a string, but returns a string representation instead. For example, a string representation of a char `A` would be `'A'` (quotes included). The same stays true for strings themselves.
 
 <a name="clone"></a>
-### Clone
+## Clone
 
 ```swift
 Clone()
@@ -38,7 +38,7 @@ Clone()
 Immutable types (such as `Integer`, `Float`, `String` and `Char`) return themselves. Other built-in types (e.g. `Array`, `Tuple`, etc.) return a shallow copy.
 
 <a name="has"></a>
-### Has
+## Has
 
 ```swift
 Has(member)
@@ -60,7 +60,7 @@ You can also use this method to check if an object supports one of the standard 
 This method has a generic implementation for all data types and cannot be overriden.
 
 <a name="getType"></a>
-### GetType
+## GetType
 
 ```swift
 GetType()

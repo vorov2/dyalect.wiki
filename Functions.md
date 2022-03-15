@@ -22,7 +22,7 @@
     * [Static methods](#static_methods)
 
 <a name="basic_syntax"></a>
-## Basic syntax
+# Basic syntax
 
 You can declare a function using the following syntax (very similar to Swift):
 
@@ -47,7 +47,7 @@ func action() { }
 Empty body is also allowed (but is pretty pointless).
 
 <a name="anno"></a>
-## Type Annotations
+# Type Annotations
 
 Dyalect allows to provide optional type annotations for function arguments, e.g.:
 
@@ -89,7 +89,7 @@ func doubleMe(Integer|Natural|Float|Decimal x) {
 ```
 
 <a name="returning_from_functions"></a>
-## Returning from functions
+# Returning from functions
 
 A `return` keyword is supported but not required:
 
@@ -123,7 +123,7 @@ func div(x, y) {
 In this example we use `return` to escape from a function without executing the rest of the code. 
 
 <a name="private_functions"></a>
-## Private functions
+# Private functions
 
 Global functions are by default included in the module export list - it means that you can reference and invoke such a function from a different module, e.g.:
 
@@ -151,7 +151,7 @@ private {
 `private` blocks can contain multiple functions and/or variables.
 
 <a name="functions_as_first_class_values"></a>
-## Functions as first class values
+# Functions as first class values
 
 Functions in Dy are first class values which means that you can assign them to variables, pass to other functions and so on:
 
@@ -173,7 +173,7 @@ var result = findBy([1,2,3,4,5,6], isEven)
 ```
 
 <a name="rec"></a>
-## Mutual recursion
+# Mutual recursion
 
 We have learned that functions in Dyalect are regular values and as a result they always act as such. It means that you can't reference a function before it is declared, e.g. the following code would produce a compilation error:
 
@@ -227,7 +227,7 @@ You can notice that a declaration `g` function starts directly with `and` keywor
 Remember however that methods can't be declared as mutually recursive (and in fact there is no need for that).
 
 <a name="lambdas"></a>
-## Lambdas
+# Lambdas
 
 Dyalect also supports anonymous functions (so called lambdas) with syntax similar to the one used in C# language. We can rewrite the code sample above using the lambda syntax:
 
@@ -262,7 +262,7 @@ print(fn()) //prints: 4
 ```
 
 <a name="closures"></a>
-## Closures
+# Closures
 
 All functions in Dy are closures - it means that they capture variables declared in the parent scope:
 
@@ -310,7 +310,7 @@ sum2(4) //Evaluates to 6
 ```
 
 <a name="nested_functions"></a>
-## Nested functions
+# Nested functions
 
 Functions in Dy can be nested - it mean that you can declare a function inside another function:
 
@@ -357,7 +357,7 @@ print(res) //prints "x and x"
 ```
 
 <a name="variadic_functions"></a>
-## Variadic functions
+# Variadic functions
 
 Functions in Dy can accepts unlimited number of arguments. Such functions are called _variadic_. In order to declare a variadic function you should append three dots to the name of one of its parameters:
 
@@ -394,7 +394,7 @@ takeArgs([1,2,3]) //Returns 1
 ```
 
 <a name="named_arguments"></a>
-## Named arguments
+# Named arguments
 
 A typical way to pass arguments to a function is to place them in order, e.g.:
 
@@ -418,7 +418,7 @@ triple(y: 2, x: 1, 3) //evaluates to (x: 1, y: 2, z: 3)
 ```
 
 <a name="optional_parameters"></a>
-## Optional parameters
+# Optional parameters
 
 Dy also supports optional parameters with default values - if a value is not passed than a default value is used:
 
@@ -452,7 +452,7 @@ print(1, 2, 3, terminator: ".") //terminator is ".", separator - default
 ```
 
 <a name="methods"></a>
-## Methods
+# Methods
 
 Methods are functions that extend the behavior of types. This concept is pretty similar to methods in such languages as C#. The only real difference is that unlike C# methods in Dy can be declared "outside" of their type - even in a different module. As a result you can define new methods even for primitive types:
 
@@ -481,7 +481,7 @@ func moduleName.TypeName.SomeAction(someArg) { }
 ```
 
 <a name="callable"></a>
-## Callable objects
+# Callable objects
 
 Every object in Dy can be treated like a functor - in other words, you can invoke an objects (even one of the built-ins) exactly like a function. All you need to do is to implement special `Call` method like so:
 
@@ -527,7 +527,7 @@ func Integer as Float {
 ```
 
 <a name="static_methods"></a>
-## Static methods
+# Static methods
 
 Methods can also be static - such methods are declared using `static` keyword:
 
@@ -557,7 +557,7 @@ var y = Foo(2) //The same as above
 This trick works only for static methods and is usually used to implement type constructors (see [Custom types](Custom-types) for more details).
 
 <a name="properties"></a>
-## Properties
+# Properties
 
 Properties are special methods declared with either `get` or `set` accessors. They allow to emulate behavior of regular fields using functions. Let's create a simple property for a standard type to emulate it:
 
@@ -584,7 +584,7 @@ print(xs.First) //Prints: 11
 It is possible to define only `get` accessor for read-only properties and even only `set` accessor for write-only properties. However the latter is not recommended.
 
 <a name="indexers"></a>
-## Indexers
+# Indexers
 
 Dy also allows you to define (or redefine) an indexer method. A indexer is a method that is typically used by collections to get or set an element, e.g.:
 
@@ -626,10 +626,10 @@ func set Foo[index, value] {
 A getter should always a single `index` argument. Also it is an error to define getter and setter as static functions.
 
 <a name="members"></a>
-## Function as a data type
+# Function as a data type
 
 <a name="operators"></a>
-### Supported operators
+## Supported operators
 
 Functions support the following standard operators:
 * `==` (equals)
@@ -637,10 +637,10 @@ Functions support the following standard operators:
 * `!` (not): always returns `false`
 
 <a name="mmethods"></a>
-### Methods and properties
+## Methods and properties
 
 <a name="name"></a>
-#### Name
+### Name
 
 ```swift
 Name
@@ -649,7 +649,7 @@ Name
 Returns a name of function.
 
 <a name="parameters"></a>
-#### Parameters
+### Parameters
 
 ```swift
 Parameters
@@ -674,7 +674,7 @@ Outputs:
 ```
 
 <a name="compose"></a>
-#### Compose
+### Compose
 
 ```swift
 Compose(with)
@@ -693,10 +693,10 @@ fun(13, 14) //Evaluates to "result: 27"
 ```
 
 <a name="static_methods"></a>
-### Static methods
+## Static methods
 
 <a name="scompose"></a>
-#### Compose
+### Compose
 
 ```swift
 Function.Compose(first, second)

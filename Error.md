@@ -5,7 +5,7 @@
     * [Constructors](#cons)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 `Error` is a special Dyalect type that is used to represent errors. It provides a convinient and structured way to handle exceptions. It is recommended to always throw instances of `Error` type when you generate exceptions, e.g.:
 
@@ -31,28 +31,28 @@ try {
 
 
 <a name="members"></a>
-## Type members
+# Type members
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
 
 <a name="props"></a>
-### Fields
+## Fields
 
-#### code
+### code
 
 
 Returns an exception code. All standard exceptions have unique codes, however all custom exceptions share the same code `601`.
 
-#### detail
+### detail
 
 Returns a detailed description of an error.
 
-#### items
+### items
 
 Returns a tuple with all data items from this error object:
 
@@ -66,7 +66,7 @@ try {
 ```
 
 <a name="cons"></a>
-### Constructors
+## Constructors
 
 As it was already mentioned the `Error` type can autogenerate constructors for you. However you can also generate standard exception. Here is a list of all constructors that would generate standard exception:
 

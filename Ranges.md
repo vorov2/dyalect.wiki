@@ -3,7 +3,7 @@
 * [Slicing](#slicing)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Dy has a built-in for generating ranges of values. Ranges in Dy are [iterators](Iterators) and as a result are executed in a non-strict manner. At the very core ranges are close to `IEnumerable<>` in .NET.
 
@@ -52,7 +52,7 @@ As I already mentioned ranges are [iterators](Iterators), so everything that hol
 
 
 <a name="cons"></a>
-## Constructing other types
+# Constructing other types
 
 Ranges can be used to construct other types. Of course, you can do it through regular iterator methods such as `ToArray` and `ToTuple`, however there is another, more elegant way.
 
@@ -72,7 +72,7 @@ In the case of tuples do not forget a trailing comma! Otherwise parens would be 
 
 
 <a name="slicing"></a>
-## Slicing
+# Slicing
 
 Range syntax can be used for slicing - e.g. to obtain a part of a given sequence (such as an [array](Array)) with the specified bounds. Slicing in Dy is supported through the `Slice` method:
 

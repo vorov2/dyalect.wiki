@@ -8,14 +8,14 @@
     * [Methods](#methods)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Any file with code (or an object file) is called a _module_. A name of this module is therefore the same as the name of a file (excluding an extension). A module is used to separate blocks of functionality. Every program can import a module and gain an access to its public members.
 
 Modules in Dyalect is a main vehicle for code reuse and component oriented programming. 
 
 <a name="importing_modules"></a>
-## Importing modules
+# Importing modules
 
 You can import a module in your program using `import` directive like so:
 
@@ -55,7 +55,7 @@ bar.doubleMe(21)
 ```
 
 <a name="export"></a>
-## Module export list
+# Module export list
 
 Export list is a list of functions and constants that are exported by a module and are available for other modules to use. By default all global functions and all global constants are included in export list, e.g.:
 
@@ -85,7 +85,7 @@ private {
 As you can see from the example above `private` block works for both functions and variables.
 
 <a name="lookup"></a>
-## Module lookup
+# Module lookup
 
 Dyalect looks for referenced modules in the following directories:
 
@@ -119,7 +119,7 @@ import "$directory"/"$module"
 ```
 
 <a name="foreign_modules"></a>
-## Foreign modules
+# Foreign modules
 
 Dy can consume modules written in any .NET language and compiled into a DLL. In order to import such a module you have to specify a name of a DLL (always with a ".dll" part) in a module path, e.g.:
 
@@ -146,7 +146,7 @@ import math
 If you reference a module directly by it's name without specifying a DLL or a local folder Dyalect will try to look for this module in the standard library.
 
 <a name="modules_as_first_class_values"></a>
-## Modules as first class values
+# Modules as first class values
 
 Modules in Dyalect are first class values - it means that you can treat them like any other values, pass to functions and so on.
 
@@ -183,10 +183,10 @@ match foo {
 ```
 
 <a name="members"></a>
-## Module as a data type
+# Module as a data type
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 * `==` (equals): returns `false` for all arguments except `nil`
 * `!=` (not equals): returns `true` for all arguments except `nil`
@@ -194,9 +194,8 @@ match foo {
 * `[]` (get and set): used to implement indexing and support for field access (`:`) operator
 
 <a name="methods"></a>
-### Methods
-
-#### Length
+## Methods
+### Length
 
 ```swift
 Length()

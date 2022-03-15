@@ -6,7 +6,7 @@
     * [Constructors](#cons)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 64-bit signed integer number. Data type name is `Integer`. Hexadecimal notation is also supported:
 
@@ -21,10 +21,10 @@ dy>0x20
 The maximum value for integer is `9,223,372,036,854,775,807`. The minimum value is `-9,223,372,036,854,775,808`.
 
 <a name="members"></a>
-## Type members
+# Type members
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 Integer supports the following standard operators:
 
@@ -44,10 +44,10 @@ Integer supports the following standard operators:
 * `<=` (lesser or equals)
 
 <a name="methods"></a>
-### Methods
+## Methods
 
 <a name="lit"></a>
-#### ToLiteral
+### ToLiteral
 
 ```swift
 ToLiteral()
@@ -57,7 +57,7 @@ Converts a given integer to a string literal, this method has the same effect as
 
 
 <a name="isMultiple"></a>
-#### IsMultiple
+### IsMultiple
 
 ```swift
 IsMultiple(of)
@@ -69,10 +69,10 @@ Tests if this integer is a multiple of a given value:
 ```
 
 <a name="static_methods"></a>
-### Static methods
+## Static methods
 
 <a name="parse"></a>
-#### Parse
+### Parse
 ```swift
 Integer.Parse(value)
 ```
@@ -80,14 +80,14 @@ Integer.Parse(value)
 Parse a provided string or char and returns an integer. If a given value cannot be translated into integer, a `nil` value is returned.
 
 <a name="min"></a>
-#### Min
+### Min
 
 ```swift
 Integer.Min()
 ```
 Returns the smallest possible value of an integer.
 <a name="max"></a>
-#### Max
+### Max
 
 ```swift
 Integer.Max()
@@ -95,7 +95,7 @@ Integer.Max()
 Returns the largest possible value of an integer.
 
 <a name="default"></a>
-#### Default
+### Default
 
 ```swift
 Integer.Default()
@@ -103,10 +103,10 @@ Integer.Default()
 Returns `0`.
 
 <a name="cons"></a>
-### Constructors
+## Constructors
 
 <a name="Integer"></a>
-#### Integer
+### Integer
 
 ```swift
 Integer(value) //or Integer.Integer(value)

@@ -3,7 +3,7 @@
 * [Pattern matching](#pattern_matching)
 
 <a name="overview"></a>
-## Overview
+# Overview
 Dy supports structured exception handling which is adopted by multiple programming languages including such languages as C#. Dy even uses a similar syntax:
 
 ```swift
@@ -43,7 +43,7 @@ See a `_` symbol instead of a variable name after the `catch` keyword? You can u
 `try/catch` constructs can be nested. Also it is possible to generate exceptions from a `catch` block.
 
 <a name="throw"></a>
-## Generating exceptions
+# Generating exceptions
 
 In order to generate exceptions you should use a `throw` statement, e.g.:
 
@@ -110,7 +110,7 @@ Stack trace:
 As you can see Dyalect have preserved the stack trace of an original exception.
 
 <a name="pattern_matching"></a>
-## Pattern matching
+# Pattern matching
 
 As it was mentioned above Dy supports pattern matching inside `catch` block. The syntax is similar to the [match expression](Pattern-matching):
 

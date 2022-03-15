@@ -6,7 +6,7 @@
     * [Constructors](#cons)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Set represents a collection of uniquie values. You can create set using a constructor like so:
 
@@ -34,10 +34,10 @@ print( xs.Add(1) ) //Prints: false
 ```
 
 <a name="members"></a>
-## Type members
+# Type members
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 Sets support the following standard operators:
 * `==` (equals)
@@ -53,10 +53,10 @@ xs == ys //evaluates to true
 ```
 
 <a name="methods"></a>
-### Methods
+## Methods
 
 <a name="len"></a>
-#### Length
+### Length
 
 ```swift
 Length()
@@ -64,7 +64,7 @@ Length()
 Calculates the number of elements in the set.
 
 <a name="add"></a>
-#### Add
+### Add
 
 ```swift
 Add(value)
@@ -73,7 +73,7 @@ Add(value)
 Adds a given `value` to a set. Returns `true` if a `value` was successfully added, `false` if is already present.
 
 <a name="remove"></a>
-#### Remove
+### Remove
 
 ```swift
 Remove(value)
@@ -82,63 +82,63 @@ Remove(value)
 Removes a given `value` to a set. Returns `true` if a `value` was successfully removed, `false` if is not present in a set.
 
 <a name="clear"></a>
-#### Clear
+### Clear
 ```swift
 Clear()
 ```
 Removes all elements from a set.
 
 <a name="contains"></a>
-#### Contains
+### Contains
 ```swift
 Contains(value)
 ```
 Return `true` if a set contains a `value`, otherwise - `false`.
 
 <a name="except"></a>
-#### ExceptOf
+### ExceptOf
 ```swift
 ExceptOf(other)
 ```
 Removes all elements from the specified sequence (any type convertible to an iterator) from the current set.
 
 <a name="intersect"></a>
-#### IntersectWith
+### IntersectWith
 ```swift
 IntersectWith(other)
 ```
 Modifies the current set to contain only elements that are present in itself and in the specified sequence (any type convertible to an iterator).
 
 <a name="union"></a>
-#### UnionWith
+### UnionWith
 ```swift
 UnionWith(other)
 ```
 Modifies the current set to contain all elements that are present in itself, the specified sequence (any type convertible to an iterator), or both.
 
 <a name="overlaps"></a>
-#### OverlapsWith
+### OverlapsWith
 ```swift
 OverlapsWith(other)
 ```
 Determines whether the current set and a specified sequence (any type convertible to an iterator) share common elements. Returns `true` of `false`.
 
 <a name="isSubset"></a>
-#### IsSubsetOf
+### IsSubsetOf
 ```swift
 IsSubsetOf(other)
 ```
 Determines whether the current set is a subset of the specified sequence (any type convertible to an iterator). Returns `true` of `false`.
 
 <a name="isSuperset"></a>
-#### IsSupersetOf
+### IsSupersetOf
 ```swift
 IsSupersetOf(other)
 ```
 Determines whether the current set is a superset of the specified sequence (any type convertible to an iterator). Returns `true` of `false`.
 
 <a name="iter"></a>
-#### Iterate
+### Iterate
 
 ```swift
 Iterate()
@@ -153,17 +153,17 @@ ToTuple()
 Converts a set to a tuple.
 
 <a name="toArray"></a>
-#### ToArray
+### ToArray
 ```swift
 ToArray()
 ```
 Converts a set to an array.
 
 <a name="cons"></a>
-### Constructors
+## Constructors
 
 <a name="Set"></a>
-#### Set
+### Set
 
 ```swift
 Set(values...) //or Set.Set(values...)

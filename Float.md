@@ -6,7 +6,7 @@
     * [Constructors](#cons)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 64-but singled floating point number. Data type name is `Float`. Supports scientific notation:
 
@@ -31,10 +31,10 @@ dy>1
 The maximum value is `1,7976931348623157E+308`. The minimum is `-1,7976931348623157E+308`.
 
 <a name="members"></a>
-## Type members
+# Type members
 
 <a name="operators"></a>
-### Operators
+## Operators
 
 Float supports the following standard operators:
 
@@ -54,10 +54,10 @@ Float supports the following standard operators:
 * `<=` (lesser or equals)
 
 <a name="methods"></a>
-### Methods
+## Methods
 
 <a name="lit"></a>
-#### ToLiteral
+### ToLiteral
 
 ```swift
 ToLiteral()
@@ -67,7 +67,7 @@ Converts a given float to a string literal, this method has the same effect as `
 
 
 <a name="isNaN"></a>
-#### IsNaN
+### IsNaN
 
 ```swift
 IsNaN()
@@ -75,10 +75,10 @@ IsNaN()
 Returns `true` if a value is not a number, otherwise - `false`.
 
 <a name="static_methods"></a>
-### Static methods
+## Static methods
 
 <a name="parse"></a>
-#### Parse
+### Parse
 ```swift
 Float.Parse(value)
 ```
@@ -86,20 +86,20 @@ Float.Parse(value)
 Parse a provided string or char and returns a float. If a given value cannot be translated into float, a nil value is returned.
 
 <a name="min"></a>
-#### Min
+### Min
 ```swift
 Float.Min()
 ```
 Returns the smallest possible value of a float.
 <a name="max"></a>
-#### Max
+### Max
 
 ```swift
 Float.Max()
 ```
 Returns the largest possible value of a float.
 <a name="inf"></a>
-#### Inf
+### Inf
 
 ```swift
 Float.Inf()
@@ -107,7 +107,7 @@ Float.Inf()
 Returns positive infinity.
 
 <a name="default"></a>
-#### Default
+### Default
 
 ```swift
 Float.Default()
@@ -115,10 +115,10 @@ Float.Default()
 Returns `0.0`.
 
 <a name="cons"></a>
-### Constructors
+## Constructors
 
 <a name="Float"></a>
-#### Float
+### Float
 
 ```swift
 Float(value) //or Float.Float(value)

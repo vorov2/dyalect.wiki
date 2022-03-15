@@ -4,7 +4,7 @@
     * [#optimizer](#optimizer)
 
 <a name="overview"></a>
-## Overview
+# Overview
 
 Compiler directives in Dy is a concept that is close to preprocessor
 directives in other languages. The major difference is that compiler
@@ -27,7 +27,7 @@ The statement is always terminated by a new line character (or by
 an end of file).
 
 <a name="directives"></a>
-## Directives
+# Directives
 
 <a name="warning"></a>
 ## #warning
@@ -42,7 +42,7 @@ generate a custom warning. Here is a list of all warnings with codes:
 |302   | Match entry is unreachable
 |303   | Match pattern never match
 
-### Disable warnings
+To disable a warning:
 
 ```swift
 #warning disable <warning number>
@@ -57,7 +57,7 @@ Example:
 #warning disable 301
 ```
 
-### Enable warnings
+To enable a warning:
 
 ```swift
 #warning enable <warning number>
@@ -72,7 +72,7 @@ Example:
 #warning enable 301
 ```
 
-### Report warning
+## Report warning
 
 ```swift
 #warning report <warning_text>
@@ -87,7 +87,7 @@ Generates a warning with specific text. Example:
 //(1,1): Warning Dy300: My warning text.
 ```
 
-## Optimizer
+## #optimizer
 
 Disables or enables Dy optimizer. This directive can override `-nopt` (no optimization) switch.
 
