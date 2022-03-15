@@ -7,7 +7,7 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [Dyalect console](Dyalect-console) - how to use Dyalect command line interface
     * [Embedding](Embedding) - embedding Dyalect into a .NET application
 * ## Basics
-    * [Language overview](Language-overview) - a brief overview of basic language concepts and a good place to start
+    * **[Language overview](Language-overview)** - a brief overview of basic language concepts and a good place to start
     * [Compiler directives](Compiler-directives) - control compilation process through compiler directives
     * [Variables](Variables) - everything about variables including a discussion on laziness
     * [Control flow](Control-flow) - all control flow constructs such as cycles, conditional operators, etc.
