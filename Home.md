@@ -1,39 +1,39 @@
-![](https://img.shields.io/badge/version-152-blue.svg)
+![](https://img.shields.io/badge/version-153-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
 # Language reference
-* **Tools**
-    * [Dyalect console](Dyalect-console)
-    * [Embedding](Embedding)
-* **Basics**
-    * [Language overview](Language-overview)
-    * [Compiler directives](Compiler-directives)
-    * [Variables](Variables)
-    * [Control flow](Control-flow)
-    * [Standard operators](Standard-operators)
-    * [Standard functions](Standard-functions)
-    * [Standard methods](Standard-methods)
-* **Primitive types**
-    * [Nil](Nil)
-    * [Bool](Bool)
-    * [Integer](Integer)
-    * [Float](Float)
-    * [String](String)
-    * [Char](Char)
-    * [TypeInfo](TypeInfo)
-* **Complex types**
-    * [Tuple](Tuple)
-    * [Array](Array)
-    * [Dictionary](Dictionary)
-    * [Set](Set)
-    * [Function](Functions)
-    * [Iterator](Iterators)
-    * [Error](Error)
-* **Advanced concepts**
-    * [Ranges](Ranges)
-    * [Pattern matching](Pattern-matching)
-    * [Exception handling](Exception-handling)
-    * [Modules](Modules)
-    * [Custom types](Custom-types)
+* ## Tools
+    * [Dyalect console](Dyalect-console) - how to use Dyalect command line interface
+    * [Embedding](Embedding) - embedding Dyalect into a .NET application
+* ## Basics
+    * [Language overview](Language-overview) - a brief overview of basic language concepts and a good place to start
+    * [Compiler directives](Compiler-directives) - control compilation process through compiler directives
+    * [Variables](Variables) - everything about variables including a discussion on laziness
+    * [Control flow](Control-flow) - all control flow constructs such as cycles, conditional operators, etc.
+    * [Standard operators](Standard-operators) - standard operators that can be overloaded
+    * [Standard functions](Standard-functions) - built-in functions that do not require you to import any modules
+    * [Standard methods](Standard-methods) - method that are universally supported by all Dyalect types
+* ## Basic types
+    * [Nil](Nil) - a `nil` (`null` replacement) data type
+    * [Bool](Bool) - booleans (`true` or `false`)
+    * [Integer](Integer) - 64-bit integers
+    * [Float](Float) - 64-bit floating point numbers
+    * [String](String) - immutable unicode strings
+    * [Char](Char) - unicode characters
+    * [TypeInfo](TypeInfo) - a data type to represent type information
+* ## More complex types
+    * [Tuple](Tuple) - fixed size arrays with immutability
+    * [Array](Array) - dynamic arrays
+    * [Dictionary](Dictionary) - a collection of key and value pairs
+    * [Set](Set) - a collection of unique values
+    * [Function](Functions) - a complete discussion of functions, including lambdas, methods and properties
+    * [Iterator](Iterators) - a discussion on iterators (also called generators)
+    * [Error](Error) - a data type to represent errors
+* ## Advanced concepts
+    * [Ranges](Ranges) - a discussion on ranges which can be used to generate iterators
+    * [Pattern matching](Pattern-matching) - a complete discussion on pattern matching with a list of all supported patterns
+    * [Exception handling](Exception-handling) - exception handling and generation constructs and strategies
+    * [Modules](Modules) - modules as a translation unit and as a data type
+    * [Custom types](Custom-types) - how to create and extend types in Dyalect
 
