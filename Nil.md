@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Type members](#members) 
     * [Operators](#operators)
+    * [Methods](#methods)
     * [Static methods](#static_methods)
     * [Constructors](#cons)
 
@@ -35,6 +36,19 @@ The data type for `nil` is called `Nil` (with a capital letter), while the only 
 * `==` (equals): returns `false` for all arguments except `nil`
 * `!=` (not equals): returns `true` for all arguments except `nil`
 * `!` (not): always returns `true`
+
+<a name="methods"></a>
+### Methods
+
+<a name="lit"></a>
+#### ToLiteral
+
+```swift
+ToLiteral()
+```
+
+Converts nil to a string literal, this method has the same effect as `ToString`.
+
 
 <a name="static_methods"></a>
 ### Static methods

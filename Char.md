@@ -50,6 +50,21 @@ Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates
 <a name="methods"></a>
 ### Methods
 
+<a name="lit"></a>
+#### ToLiteral
+
+```swift
+ToLiteral()
+```
+
+Converts a given char to a string literal. This method is similar to `ToString` method but appends quotes to the resulting string:
+
+```swift
+let c = 'A'
+print(c.ToLiteral()) //Outputs: 'A'
+```
+
+
 <a name="range"></a>
 #### Range
 

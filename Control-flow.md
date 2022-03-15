@@ -120,17 +120,9 @@ func safeDiv(x, y) {
 }
 ```
 
-Or even shorter (by using an optional `else` clause):
-
-```swift
-func safeDiv(x, y) {
-    0 when y == 0 else x / y
-}
-```
-
 Guards make the code more declarative and reduce the number of `{ }` blocks.
 
-Basically, a statement guard is a regular statement which is immediately followed by `when` keyword and a condition (with or without an else `clause`). E.g.:
+Basically a statement guard is a regular statement which is immediately followed by `when` keyword and a condition, e.g.:
 
 ```swift
 var x = 0

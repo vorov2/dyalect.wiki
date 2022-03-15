@@ -1,7 +1,8 @@
 * [Overview](#overview)
 * [Type members](#members)
     * [Operators](#operators) 
-    * [Static megthods](#cons)
+    * [Methods](#methods)
+    * [Static methods](#cons)
 
 <a name="overview"></a>
 ## Overview
@@ -35,6 +36,18 @@ Booleans support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): translates `true` to `false` and vice versa.
+
+<a name="methods"></a>
+### Methods
+
+<a name="lit"></a>
+#### ToLiteral
+
+```swift
+ToLiteral()
+```
+
+Converts a given boolean to a string literal, this method has the same effect as `ToString`.
 
 <a name="cons"></a>
 ### Static methods

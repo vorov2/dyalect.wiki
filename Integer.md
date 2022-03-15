@@ -46,6 +46,16 @@ Integer supports the following standard operators:
 <a name="methods"></a>
 ### Methods
 
+<a name="lit"></a>
+#### ToLiteral
+
+```swift
+ToLiteral()
+```
+
+Converts a given integer to a string literal, this method has the same effect as `ToString`.
+
+
 <a name="isMultiple"></a>
 #### IsMultiple
 
