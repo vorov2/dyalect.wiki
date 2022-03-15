@@ -72,6 +72,33 @@ func sum(numeric.ComplexNumber x, numeric.ComplexNumber y) {
 
 Prefixes are not required but can be useful if you want to avoid name clashes.
 
+It is possible to specify several type names in a type annotation like so:
+
+```swift
+func sum(Integer|Float x, Integer|Float y) {
+    //your code here
+}
+```
+
+You can use any number of types for a single annotation:
+
+```swift
+func doubleMe(Integer|Natural|Float|Decimal x) {
+    //your code here
+}
+```
+
+Normally you don't have to specify a double annotation for `Integer` and `Float` - the `Float` annotation also allows
+`Integer` as soon as `Integer` is always implicitly converted to `Float`:
+
+```swift
+func sum(Float x, Float y) {
+    x + y
+}
+
+sum(2, 2.12) //Outputs: 4.12
+```
+
 <a name="returning_from_functions"></a>
 ## Returning from functions
 
