@@ -281,3 +281,19 @@ func nestedLoop() {
     }
 }
 ```
+
+Of course it is possible to return a value with a `return` statement like so:
+
+```swift
+func sum(x, y) {
+    return x + y
+}
+```
+
+However in the code sample above using a `return` statement is not required - function would automatically return the value of the last expression. So the `sum` function above is equivalent to the following:
+
+```swift
+func sum(x, y) {
+    x + y
+}
+```
