@@ -200,8 +200,11 @@ Constructs a new dictionary from a given tuple. If you pass an instance of anoth
 ### Dictionary
 
 ```swift
-Dictionary(values = null) //or Dictionary.Dictionary(values = null)
+Dictionary(values...) //or Dictionary.Dictionary(values...)
 ```
 
-A default constructor, creates a new dictionary. If you pass a tuple as an optional
-`values` argument, a dictionary is constructed from this tuple.
+A default constructor, creates a new dictionary. If you pass a tuple, a dictionary is constructed from this tuple. It is also possible to use a shortcut syntax in this case and to avoid double parens:
+
+```swift
+Dictionary (x: 1, y: 2, "long key name": 33)
+```
