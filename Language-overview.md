@@ -6,6 +6,8 @@
 * [Functions](#functions)
 * [Methods](#methods)
 * [Custom types](#custom-types)
+* [Indexers and properties](#indexers)
+* [Modules](#modules)
 
 
 <a name="basic_principles"></a>
@@ -233,7 +235,37 @@ Dyalect comes with a broad set of built-in data types:
 * [types](TypeInfo) for representing type information which can be manupulated as a regular value;
 * and, of course, [functions](Functions).
 
-You can read about all these data types in separate articles.
+You can read about all these data types in separate articles. But I will give a short overview of the most basic types here:
+
+Nil has a single value of `nil` - use when there is nothing else you can use. All variables are initialized by `nil` if don't explicitly initialize them. All functions return `nil` if they don't explicitly return anything.
+
+Boolean has two values - `true` and `false`. All values in Dyalect can be converted to booleans. Everything except `nil` and `0` becomes `true`, but those two are converted to `false`.
+
+Strings are written in `"double quotes"` and chars in single quotes like so: `'c'`. String is an immutable sequence of characters. If you sum several chars like so: `'a' + 'b' + 'c'` they would turn into a string. Indexer of a string returns a character: `"string"[0]` returns `'s'`.
+
+Arrays and tuples are two most commonly used collection types. Arrays are created like so: `[1, 2, 3]` and tuples like so: `(1, 2, 3)`. You can add and remove elements to arrays using `Add`, `Remove` and `Insert` methods. You can't modify tuples in-place - they are of fixed length and immutable by default. Tuples however allows you attach labels to elements and access these elements using labels:
+
+```swift
+let pt = (x: 1, y: 2) //Also a tuple
+print(pt.x) //Prints: 1
+print(pt.y) //Prints: 2
+```
+
+Iterator is an abstraction that allows you to treat all collections in the same way. All collections can be converted to iterator using a `Iterate` method. In fact `for` cycle does it for your automatically:
+
+```swift
+//Iterate array
+for x in [1, 2, 3] { }
+
+//Iterate tuple
+for x in (1, 2, 3) { }
+```
+
+All types in Dyalect support `GetType` method which obtains type information. Type information if itself a separate type `TypeInfo`. You can reference it directly by a type name or using `GetType` method:
+
+```swift
+42.GetType() == Integer //Evaluates to true
+```
 
 <a name="functions"></a>
 # Functions
@@ -381,3 +413,104 @@ match v {
     None() = > print("We've got nothing.")
 }
 ```
+
+<a href="indexers"></a>
+# Indexers and properties
+
+Properties are special functions that are invoked like field references. A single property is a pair of two function - a getter (declared using `get` keyword) and a setter (declared using `set` keyword). You can declare either or both of them:
+
+```swift
+func get Integer.IsEven() {
+    return this % 2 == 0
+}
+
+let x = 42
+print(x.IsEven) //Invoked like a regular field
+```
+
+Another example:
+
+```swift
+func get Array.FirstElement() {
+    throw Error.IndexOutOfRange() when this.Length() == 0
+    return this[0]
+}
+
+func set Array.FirstElement(value) {
+    throw Error.IndexOutOfRange() when this.Length() == 0
+    this[0] = value
+}
+
+let xs = [1, 2, 3]
+print(xs.FirstElement) //Outputs: 1
+xs.FirstElement = 101
+print(xs.FirstElement) //Outputs: 101
+```
+
+Indexers are a little bit different story. Indexers are normally used by collections to provide an access to their elements based on index or key. Here is an example of an indexer is Dyalect:
+
+```swift
+let xs = [1, 2, 3] //An array
+print(xs[1]) //Prints second element of an array
+xs[1] = 22 //Change second element of an array
+```
+
+Indexers can provide read, write and read-write access to elements. Most of Dyalect collections including strings, dictionaries, sets, arrays and tuples provide a support for indexers. However it is also possible to implement indexers by yourself!
+
+```swift
+func Foo(x, y, z)
+
+func get Foo[index] {
+    match index {
+        0 => this.x,
+        1 => this.y,
+        2 => this.z,
+        _ => Error.IndexOutOfRange(index)
+    }
+}
+
+func set Foo[index, value] {
+    match index {
+        0 => this.x = value,
+        1 => this.y = value,
+        2 => this.z = value,
+        _ => Error.IndexOutOfRange(index)
+    }
+}
+```
+
+Indexers are special properties which are declared using `get` or `set` keywords. A getter should have a single index argument, and a setter - a pair of index and value arguments. You can declare only a setter, a getter or both. It is possible to declare indexers for built-in and custom types.
+
+<a name="modules"></a>
+# Modules
+
+Every file in Dyalect is a module. A module has several useful properties - it can be used to group related functionality, provides encapsulation and is used by compiler as a translation unit. It means that you can compile modules into object files separately.
+
+Modules can declare functions, constants and types. In order to import module you should use an `import` directive like so:
+
+```swift
+import foo
+```
+
+The code above tries to import module `foo.dy` which is either located in the same directory as currently executing file or in shared directories. You can read more about module path resolution in an article about [modules](Modules).
+
+It is also possible to specify local path for a module like so:
+
+```swift
+import lib/misc/foo
+```
+
+Let's say that currently executing file is located at `/home/code/main.dy`. Now Dyalect will try to load module `foo` from a directory `/home/code/lib/misc`.
+
+You can refer to a loaded module through it's name - modules in Dyalect are first class values, you can pass them to functions and so on, you can also fully qualify functions and types from modules for name disambiguation. It is also possible to give aliases to modules - in such a case you would have to reference an imported module by it's alias:
+
+```swift
+import bar = lib/misc/foo
+
+//Call function "helloWorld" from module "bar"
+//The prefix "bar" is not required, but can be used 
+//for namespacing and disambiguation 
+bar.helloWorld()
+```
+
+As long as modules in Dyalect are first class values you can treat them as tuples - you can pattern match them as tuples or dynamically obtain a module member using indexer syntax: `bar["helloWorld"]()` is equivalent to `bar.helloWorld()` or just to `helloWorld()` (if there are not other conflicting names in the scope).
