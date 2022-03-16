@@ -393,6 +393,19 @@ takeArgs(args: [1,2,3]) //Also works, returns 3 as well
 takeArgs([1,2,3]) //Returns 1
 ```
 
+If a function has a single variadic parameter you can add labels to the parameters and it would result in a tuple with named elements:
+
+```swift
+func takeArgs(args...) {
+    print(args) //Outputs: "(x: 1, y: 2)"
+}
+
+takeArgs(x: 1, y: 2)
+//the same as:
+//takeArgs(args: (x: 1, y: 2))
+```
+Here we use syntax similar to the _named arguments_ and it only works for the functions with a single variadic parameter.
+
 <a name="named_arguments"></a>
 # Named arguments
 
