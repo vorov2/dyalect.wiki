@@ -71,7 +71,7 @@ let slice3 = xs[..2] //{'a', 'b'}
 let slice4 = xs[-2..] //{'e', 'f'}
 ```
 
-All elements in tuples are read-only by default. If you try to redefine an element of a tuple, a `FieldReadOnly` exception would be generates:
+All elements in tuples are read-only by default. If you try to redefine an element of a tuple, a `IndexReadOnly` exception would be generates:
 
 ```swift
 let xs = (x: 12, y: 24)
@@ -97,6 +97,8 @@ Tuples support the following standard operators:
 * `+` (add): concatenates two tuples (or a tuple and any enumerable sequence)
 * `==` (equals)
 * `!=` (not equals)
+* `>` (greater)
+* `<` (lesser)
 * `!` (not): always return `false`
 
 A `+` operator can be used to concatenate tuples as well as tuples with other enumerables, e.g.:
@@ -114,6 +116,16 @@ Unlike arrays tuples support structural equality. It means that instances of tup
 let t1 = (1, 2, 3)
 let t2 = (1, 2, 3)
 t1 == t2 //evaluates to true
+```
+
+When comparing tuples the comparison would walk through the elements of both tuples until one of them would run out of elements. In other words, comparison of tuples `(1, 2)` and `(3, 4, 5)` would have the same result as comparison of tuples `(1, 2)` and `(3, 4)`.
+
+Tuples are compared until at least one element meets the condition (beign lesser or greater than other element):
+
+```swift
+(0, 1) < (1, 0) //true
+(1, 2, 3, 99) > (1, 2, 3, 98, 1024) //true
+(1, 2, 2, 1024) > (1, 2, 3, 1) //false
 ```
 
 <a name="methods"></a>
