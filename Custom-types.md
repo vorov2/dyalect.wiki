@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Type annotations and mutable fields](#anno)
-* [Encapsulation](#encap)
+* [Initialization blocks](#inits)
+* [Private constructors](#encap)
 * [Extending custom types](#methods)
 * [Properties](#properties)
 * [Types and modules](#modules) 
@@ -212,24 +213,79 @@ b.x = 42 //Works OK
 b.x = "123" //Raises an exception
 ```
 
-<a name="encap"></a>
-# Encapsulation
+<a name="inits"></a>
+# Initialization blocks
 
-You can use private type constructors for encapsulation purposes.
+Sometimes you might need to add some logic to the type constructors - for example to perform validation or data correction. You can do this using _initialization blocks_:
+
+```swift
+type Nat(Integer x) {
+    throw Error.InvalidValue(x) when x < 1
+}
+```
+
+The code above implements an natural which is created using a single public `Nat` constructor. This constructor accepts an integer. We have also added precondition through initialization block - if a provided integer is 0 or less we raise an appropriate exception.
+
+Initialization blocks also allows you to change the provided value:
+
+```swift
+type Nat(Integer x) {
+    throw Error.InvalidValue(x) when x == 0
+    x = -x when x < 0
+}
+```
+Now we will only fail in a case of `0`, in other cases we will convert a given integer to a positive number.
+
+Initialization blocks are not treated by the Dyalect compiler as functions - it is an error to use `return` and `yield` statements inside them.
+
+Of course it is possible to use initialization blocks in more complex types with several constructor - every constructor in a type may have its own initialization block:
+
+```swift
+type Number =
+    Even(x) {
+        throw Error.InvalidValue(x) when x % 2 != 0
+    } or
+    Odd(x) {
+        throw Error.InvalidValue(x) when x % 2 == 0
+    }
+```
+
+<a name="encap"></a>
+# Private constructors
+
+Type constructors can be marker as `private` in the following manner:
+
+```swift
+type Foo = Foo() or private Bar()
+```
+
+Here we have a `Foo` type with a public `Foo` constructor and a private `Bar` constructor. A private constructor can only be invoked inside a parent module, however you can pattern match against it in another module as well.
+
+Private constructors can be used to disallow instantiation of a type outside of a module and for encapsulation purposes. For example, you can define a natural number type which can only be created through type conversion:
+
+```swift
+type Nat = private Nat(Integer x) {
+    throw Error.InvalidValue(x) when x < 1
+}
+
+func Nat as Integer => Nat(this)
+```
+
+You can also hide complex type layout from use by making its actual constructor private and exposing construction functions instead:
 
 Let's create a `Lazy` type which takes a function but executes it only once and caches the result. This type can be used for deferred evaluation:
 
 ```swift
-type Lazy = private MakeLazy(var lambda, var cache)
+type Lazy = private Lazy(var lambda, var cache)
 ```
 
-The type declared above has a private constructor `MakeLazy` with two mutable fields - `lambda` and `cache`. This constructor can only be call inside parent module.
+The type declared above has a private constructor `Lazy` with two mutable fields - `lambda` and `cache`. This constructor can only be call inside parent module.
 
-Let's implement a static `Lazy` function that would be used as a public constructor:
+Let's implement a static function that would be used as a public constructor:
 
 ```swift
-static func Lazy.Lazy(fn) {
-    return Lazy.MakeLazy(fn, nil)
+static func defer(fn) {
+    return Lazy(fn, nil)
 }
 ```
 
@@ -251,7 +307,7 @@ Ok, all is done. This is how we can initialize our newly created type:
 
 ```swift
 //You can also fully qualify function name, e.g.: Lazy.Lazy
-let thunk = Lazy(() => {
+let thunk = defer(() => {
     print("Calculating...")
     2 + 2
 })
@@ -269,33 +325,6 @@ Calculating...
 ```
 
 As you can see the value is calculated only once.
-
-Another examples involves methods with more complex behavior. Let's implement a natural number:
-
-```swift
-type Nat = private MakeNat(num)
-
-static func Nat.Nat(x) {
-    throw Error.InvalidType(x.GetType()) when x is not Integer
-    Nat.MakeNat(x)
-}
-
-func Nat + (other) {
-    let res = match other {
-        Nat => this.num + other.num,
-        Integer => this.num + other,
-        _ => throw Error.InvalidType(other.GetType())
-    }
-    Nat(res) when res >= 0 else res
-}
-```
-
-The code above implements a natural number - if its value becomes less than zero it is transformed to an integer:
-
-```swift
-print(Nat(5) + 12) //Prints: Nat.MakeNat(num: 17)
-print(Nat(5) + -12) //Prints: -7
-```
 
 <a name="methods"></a>
 # Extending custom types
