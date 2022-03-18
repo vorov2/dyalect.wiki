@@ -1,8 +1,7 @@
 * [Overview](#overview)
-* [Type members](#members)
-    * [Operators](#operators)
-    * [Fields](#props)
-    * [Constructors](#cons) 
+* [Operators](#operators)
+* [Fields](#props)
+* [Constructors](#cons) 
 
 <a name="overview"></a>
 # Overview
@@ -20,20 +19,18 @@ You can also reference a type by its name, e.g.:
 let ti = Integer
 ti == 42.GetType() //Evaluates to true
 ```
-<a name="members"></a>
-# Type members
 
 <a name="operators"></a>
-## Operators
+# Operators
 
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
 
 <a name="props"></a>
-## Fields
+# Fields
 
-### code
+## code
 
 Returns a unique type ID:
 
@@ -43,7 +40,7 @@ t.code //Evaluates to 2
 Integer.code //Evaluates to 2
 ```
 
-### name
+## name
 
 Returns a type name (not neccessarily unique):
 
@@ -52,13 +49,15 @@ let t = 42.GetType()
 t.name //Evaluates to "Integer"
 Integer.name //Evaluates to "Integer"
 ```
+
 <a name="cons"></a>
-## Constructors
+# Constructors
 
 <a name="TypeInfo"></a>
-### TypeInfo
+## TypeInfo
 
 ```swift
 TypeInfo(value) //or TypeInfo.TypeInfo(value)
 ```
+
 A default constructor, returns type information for a given `value`.

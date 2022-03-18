@@ -1,8 +1,7 @@
 * [Overview](#overview) 
-* [Type members](#members)
-    * [Operators](#operators)
-    * [Fields](#props)
-    * [Constructors](#cons)
+* [Operators](#operators)
+* [Fields](#props)
+* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -29,22 +28,17 @@ try {
 }
 ```
 
-
-<a name="members"></a>
-# Type members
-
 <a name="operators"></a>
-## Operators
+# Operators
 
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
 
 <a name="props"></a>
-## Fields
+# Fields
 
 ### code
-
 
 Returns an exception code. All standard exceptions have unique codes, however all custom exceptions share the same code `601`.
 
@@ -66,7 +60,7 @@ try {
 ```
 
 <a name="cons"></a>
-## Constructors
+# Constructors
 
 As it was already mentioned the `Error` type can autogenerate constructors for you. However you can also generate standard exception. Here is a list of all constructors that would generate standard exception:
 

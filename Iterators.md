@@ -1,11 +1,10 @@
 * [Overview](#overview)
 * [Early exit](#return)
 * [Nested iterators](#nested)
-* [Type members](#members)
-    * [Operators](#operators)
-    * [Methods](#methods)
-    * [Static methods](#static_methods)
-    * [Constructors](#cons)
+* [Operators](#operators)
+* [Methods](#methods)
+* [Static methods](#static_methods)
+* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -171,11 +170,8 @@ foo().ToArray() //[1,2,3]
 
 it would generate a flat `[1,2,3]` array.
 
-<a name="members"></a>
-# Type members
-
 <a name="operators"></a>
-## Operators
+# Operators
 
 Iterators support the following standard operators:
 * `==` (equals)
@@ -183,10 +179,10 @@ Iterators support the following standard operators:
 * `!` (not): always return `false`
 
 <a name="methods"></a>
-## Methods
+# Methods
 
 <a name="len"></a>
-### Length
+## Length
 
 ```swift
 Length()
@@ -194,7 +190,8 @@ Length()
 Calculates a number of elements in an iterator. This method evaluates an iterator.
 
 <a name="count"></a>
-### Count
+## Count
+
 ```swift
 Count(predicate)
 ```
@@ -207,15 +204,17 @@ xs.Count(x => x % 2 == 0) //Returns: 3
 ```
 
 <a name="slice"></a>
-### Slice
+## Slice
 
 ```swift
 Slice(index = 0, endIndex = nil)
 ```
+
 Returns a new iterator with a slice of this iterator starting from an index `index` and ending with an index `endIndex`. If `endIndex` parameter is not provided the end index is calculated automatically as `[iterator].Length() - index`. You can also do slicing with the range syntax, like with other types, e.g. `xs[1..3]`. However, you should bear in mind that slicing might cause the whole iterator to be evaluated. For example, a slice `xs[-1..]` which returns the last element would evaluate the whole iterator.
 
 <a name="reduce"></a>
-### Reduce
+## Reduce
+
 ```swift
 Reduce(initial = 0, converter)
 ```
@@ -229,7 +228,8 @@ print(res) //Prints: 55
 ```
 
 <a name="take"></a>
-### Take
+## Take
+
 ```swift
 Take(count)
 ```
@@ -237,7 +237,8 @@ Take(count)
 Returns a specified number of elements from the start of a sequence. This function generates a new sequence.
 
 <a name="takeWhile"></a>
-### TakeWhile
+## TakeWhile
+
 ```swift
 TakeWhile(predicate)
 ```
@@ -245,7 +246,8 @@ TakeWhile(predicate)
 Take elements from a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Boolean`. Generates a new sequence.
 
 <a name="skip"></a>
-### Skip
+## Skip
+
 ```swift
 Skip(count)
 ```
@@ -253,7 +255,8 @@ Skip(count)
 Bypasses a specified number of elements and then returns a sequence with the remaining elements. This function generates a new sequence.
 
 <a name="skipWhile"></a>
-### SkipWhile
+## SkipWhile
+
 ```swift
 SkipWhile(predicate)
 ```
@@ -261,7 +264,8 @@ SkipWhile(predicate)
 Skips elements in a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Boolean`. Generates a new sequence.
 
 <a name="first"></a>
-### First
+## First
+
 ```swift
 First()
 ```
@@ -269,7 +273,8 @@ First()
 Returns a first element from a sequence.
 
 <a name="last"></a>
-### Last
+## Last
+
 ```swift
 Last()
 ```
@@ -277,7 +282,8 @@ Last()
 Returns a last element from a sequence.
 
 <a name="element"></a>
-### ElementAt
+## ElementAt
+
 ```swift
 ElementAt(index)
 ```
@@ -285,7 +291,8 @@ ElementAt(index)
 Returns an element at a given `index`.
 
 <a name="reverse"></a>
-### Reverse
+## Reverse
+
 ```swift
 Reverse()
 ```
@@ -293,7 +300,8 @@ Reverse()
 Reverses an iterator, so that a sequence `{1, 2, 3}` becomes `{3, 2, 1}`.
 
 <a name="sort"></a>
-### Sort
+## Sort
+
 ```swift
 Sort(comparer = nil)
 ```
@@ -307,7 +315,8 @@ seq = seq.Sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
 If `by` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
 <a name="shuffle"></a>
-### Shuffle
+## Shuffle
+
 ```swift
 Shuffle()
 ```
@@ -315,7 +324,8 @@ Shuffle()
 Returns a new sequence shuffled using a random number generator.
 
 <a name="map"></a>
-### Map
+## Map
+
 ```swift
 Map(converter)
 ```
@@ -323,7 +333,8 @@ Map(converter)
 Loops over a sequence an applies a `converter` function to every elements of this sequence. A `converter` lambda has the following signature: `Any => Any`, it takes a single value and returns any projected value. This function generates a new sequence.
 
 <a name="filter"></a>
-### Filter
+## Filter
+
 ```swift
 Filter(predicate)
 ```
@@ -331,7 +342,8 @@ Filter(predicate)
 Loop over a sequence and return only those elements that match a provided `predicate` condition. An `predicate` lambda has the following signature: `Any => Boolean`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
 
 <a name="any"></a>
-### Any
+## Any
+
 ```swift
 Any(predicate)
 ```
@@ -339,21 +351,23 @@ Any(predicate)
 Tests if at least one element of a sequence satisfies a given `predicate`.
 
 <a name="all"></a>
-### All
+## All
+
 ```swift
 All(predicate)
 ```
 Tests if all elements of a sequence satisfies a given `predicate`.
 
 <a name="contains"></a>
-### Contains
+## Contains
+
 ```swift
 Contains(value)
 ```
 Checks if a sequence contains a specified `value`, returns `true` or `false`.
 
 <a name="toArray"></a>
-### ToArray
+## ToArray
 
 ```swift
 ToArray()
@@ -361,7 +375,7 @@ ToArray()
 Converts an iterator to an array.
 
 <a name="toTuple"></a>
-### ToTuple
+## ToTuple
 
 ```swift
 ToTuple()
@@ -369,7 +383,7 @@ ToTuple()
 Converts an iterator to a tuple.
 
 <a name="toDictionary"></a>
-### ToDictionary
+## ToDictionary
 
 ```swift
 ToDictionary(keySelector, valueSelector = nil)
@@ -398,12 +412,12 @@ Outputs:
 ```
 
 <a name="static_methods"></a>
-## Static methods
+# Static methods
 
 Iterators support the following static methods:
 
 <a name="concat"></a>
-### Concat 
+## Concat 
 
 ```swift
 Iterator.Concat(values...)
@@ -416,7 +430,7 @@ it //Evaluates to {1,2,3,4,5,6}
 ```
 
 <a name="range"></a>
-### Range
+## Range
 ```swift
 Iterator.Range(start = 0, end = nil, step = 1, exclusive = false)
 ```
@@ -424,7 +438,7 @@ Iterator.Range(start = 0, end = nil, step = 1, exclusive = false)
 Creates a range of values. If you don't specify `to` an infinite range is created. For more details please refer to the article about [ranges](Ranges).
 
 <a name="empty"></a>
-### Empty
+## Empty
 ```swift
 Iterator.Empty()
 ```
@@ -432,7 +446,7 @@ Iterator.Empty()
 Creates an empty iterator.
 
 <a name="repeat"></a>
-### Repeat
+## Repeat
 ```swift
 Iterator.Repeat(value)
 ```
@@ -440,10 +454,10 @@ Iterator.Repeat(value)
 Creates an infinite iterator by repeating a given `value`. If this value is a function than it gets evaluated for every element of a resulting sequence.
 
 <a name="cons"></a>
-## Constructors
+# Constructors
 
 <a name="Iterator"></a>
-### Iterator
+## Iterator
 
 ```swift
 Iterator(values...) //or Iterator.Iterator(values...)

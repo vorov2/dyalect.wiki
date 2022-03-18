@@ -1,12 +1,10 @@
 * [Overview](#overview)
-* [Type members](#members)
-    * [Operators](#operators) 
-    * [Methods](#methods)
-    * [Static methods](#static)
-    * [Constructors](#cons)
+* [Operators](#operators) 
+* [Methods](#methods)
+* [Static methods](#static)
+* [Constructors](#cons)
 
 <a name="overview"></a>
-
 # Overview
 
 Boolean is a simple data type with only two values - `true` and `false`. The name of the data type is `Bool`.
@@ -27,13 +25,8 @@ if x {
 
 The code above would output `"x is true!"`.
 
-<a name="members"></a>
-
-# Type members
-
 <a name="operators"></a>
-
-## Operators
+# Operators
 
 Booleans support the following standard operators:
 
@@ -42,12 +35,10 @@ Booleans support the following standard operators:
 * `!` (not): translates `true` to `false` and vice versa.
 
 <a name="methods"></a>
-
-## Methods
+# Methods
 
 <a name="lit"></a>
-
-### ToLiteral
+## ToLiteral
 
 ```swift
 ToLiteral()
@@ -56,11 +47,10 @@ ToLiteral()
 Converts a given boolean to a string literal, this method has the same effect as `ToString`.
 
 <a name="cons"></a>
-
-## Static methods
+# Static methods
 
 <a name="default"></a>
-### Default
+## Default
 
 ```swift
 Bool.Default()
@@ -68,10 +58,10 @@ Bool.Default()
 Returns `false`.
 
 <a name="static"></a>
-## Constructors
+# Constructors
 
 <a name="Bool"></a>
-### Bool
+## Bool
 
 ```swift
 Bool(value) //or Bool.Bool(value)

@@ -1,9 +1,8 @@
 * [Overview](#overview)
-* [Type members](#members)
-    * [Operators](#operators)
-    * [Methods](#methods)
-    * [Static methods](#static_methods)
-    * [Constructors](#cons)
+* [Operators](#operators)
+* [Methods](#methods)
+* [Static methods](#static_methods)
+* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -38,11 +37,8 @@ match map {
 }
 ```
 
-<a name="members"></a>
-# Type members
-
 <a name="operators"></a>
-## Operators
+# Operators
 
 Dictionaries support the following standard operators:
 * `==` (equals)
@@ -58,10 +54,10 @@ xs == ys //evaluates to false
 ```
 
 <a name="methods"></a>
-## Methods
+# Methods
 
 <a name="len"></a>
-### Length
+## Length
 
 ```swift
 Length()
@@ -69,7 +65,7 @@ Length()
 Calculates the number of elements in the dictionary.
 
 <a name="add"></a>
-### Add
+## Add
 
 ```swift
 Add(key, value)
@@ -78,7 +74,7 @@ Add(key, value)
 Adds an element with the specified key and value into the dictionary.
 
 <a name="tryAdd"></a>
-### TryAdd
+## TryAdd
 
 ```swift
 TryAdd(key, value)
@@ -87,7 +83,7 @@ Makes an attempt to add an element with the specified key and value into the
 dictionary and returns `true` if an element was added or `false` if it wasn't.
 
 <a name="tryGet"></a>
-### TryGet
+## TryGet
 
 ```swift
 TryGet(key)
@@ -104,7 +100,7 @@ print( map.TryGet("zoo") ) //Outputs nil
 ```
 
 <a name="remove"></a>
-### Remove
+## Remove
 
 ```swift
 Remove(key)
@@ -114,7 +110,8 @@ Removes an element with the specified key from a dictionary, returns `true`
 if an element was found, otherwise - `false`.
 
 <a name="contains"></a>
-### Contains
+## Contains
+
 ```swift
 Contains(key)
 ```
@@ -122,7 +119,7 @@ Contains(key)
 Checks if a dictionary contains a specified `key`.
 
 <a name="containsValue"></a>
-### ContainsValue
+## ContainsValue
 ```swift
 ContainsValue(value)
 ```
@@ -130,7 +127,7 @@ ContainsValue(value)
 Checks if a dictionary contains a given `value`.
 
 <a name="compact"></a>
-### Compact
+## Compact
 ```swift
 Compact(predicate = nil)
 ```
@@ -138,14 +135,14 @@ Compact(predicate = nil)
 Compacts a dictionary. If `predicate` is not provided than all entries with `nil` values are removed from dictionary. If `predicate` is provided it is applied to each value in a dictionary; if is returns `true` than the entry with this value is removed. The dictionary is modified in-place.
 
 <a name="Clear"></a>
-### Clear
+## Clear
 ```swift
 Clear()
 ```
 Removes all elements from a dictionary.
 
 <a name="iter"></a>
-### Iterate
+## Iterate
 
 ```swift
 Iterate()
@@ -166,15 +163,18 @@ outputs:
 (key: "x", value: 1)
 (key: "y", value: 2)
 ```
+
 <a name="toTuple"></a>
-### ToTuple
+## ToTuple
+
 ```swift
 ToTuple()
 ```
 Converts dictionary to a tuple.
 
 <a name="getAndRemove"></a>
-### GetAndRemove
+## GetAndRemove
+
 ```swift
 GetAndRemove(key)
 ```
@@ -182,10 +182,10 @@ GetAndRemove(key)
 Obtains an element with the specified `key` from a dictionary and removes it by performing a single search of this element. Returns a found element or `nil` if nothing was found.
 
 <a name="static_methods"></a>
-## Static methods
+# Static methods
 
 <a name="fromTuple"></a>
-### FromTuple
+## FromTuple
 
 ```swift
 Dictionary.FromTuple(values)
@@ -194,10 +194,10 @@ Dictionary.FromTuple(values)
 Constructs a new dictionary from a given tuple. If you pass an instance of another type the method would fail.
 
 <a name="cons"></a>
-## Constructors
+# Constructors
 
 <a name="Dictionary"></a>
-### Dictionary
+## Dictionary
 
 ```swift
 Dictionary(values...) //or Dictionary.Dictionary(values...)

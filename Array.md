@@ -1,9 +1,8 @@
 * [Overview](#overview)
-* [Type members](#members)
-    * [Operators](#operators)
-    * [Methods](#methods)
-    * [Static methods](#static_methods)
-    * [Constructors](#cons)
+* [Operators](#operators)
+* [Methods](#methods)
+* [Static methods](#static_methods)
+* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -55,11 +54,8 @@ let slice3 = xs[..2] //{'a', 'b'}
 let slice4 = xs[-2..] //{'e', 'f'}
 ```
 
-<a name="members"></a>
-# Type members
-
 <a name="operators"></a>
-## Operators
+# Operators
 
 Arrays support the following standard operators:
 * `+` (add): concatenates two arrays (or an array and any enumerable sequence)
@@ -85,10 +81,10 @@ xs == ys //evaluates to false
 ```
 
 <a name="methods"></a>
-## Methods
+# Methods
 
 <a name="lit"></a>
-### ToLiteral
+## ToLiteral
 
 ```swift
 ToLiteral()
@@ -104,7 +100,7 @@ print(xs.ToLiteral())
 
 <a name="len"></a>
 
-### Length
+## Length
 
 ```swift
 Length()
@@ -113,7 +109,7 @@ Calculates the length of an array.
 
 <a name="add"></a>
 
-### Add
+## Add
 
 ```swift
 Add(value)
@@ -122,7 +118,7 @@ Adds an element to an array.
 
 <a name="insert"></a>
 
-### Insert
+## Insert
 
 ```swift
 Insert(index, value)
@@ -131,7 +127,7 @@ Inserts an element at a given `index`, throws an `IndexOutOfRange` exception if 
 
 <a name="addRange"></a>
 
-### AddRange
+## AddRange
 ```swift
 AddRange(values)
 ```
@@ -140,7 +136,7 @@ Adds a range of elements, this method accepts either an `Iterator` or an object 
 
 <a name="insertRange"></a>
 
-### InsertRange
+## InsertRange
 ```swift
 InsertRange(index, values)
 ```
@@ -149,7 +145,7 @@ Inserts elements at the specified index. This methods accepts either an `Iterato
 
 <a name="remove"></a>
 
-### Remove
+## Remove
 
 ```swift
 Remove(value)
@@ -159,7 +155,7 @@ Removes an element from an array, returns `true` if an element was found, otherw
 
 <a name="removeAt"></a>
 
-### RemoveAt
+## RemoveAt
 ```swift
 RemoveAt(index)
 ```
@@ -167,7 +163,7 @@ Removes an element at a given index, throws an "index out of range" exception if
 
 <a name="removeRange"></a>
 
-### RemoveRange
+## RemoveRange
 ```swift
 RemoveRange(values)
 ```
@@ -185,8 +181,7 @@ xs.RemoveRange(filter())
 ```
 
 <a name="removeRangeAt"></a>
-
-### RemoveRangeAt
+## RemoveRangeAt
 ```swift
 RemoveRangeAt(index, count = nil)
 ```
@@ -200,7 +195,7 @@ xs.RemoveRangeAt(3)
 
 <a name="removeAll"></a>
 
-### RemoveAll
+## RemoveAll
 ```swift
 RemoveAll(predicate)
 ```
@@ -214,7 +209,7 @@ xs.RemoveAll(x => x % 2 == 0)
 
 <a name="clear"></a>
 
-### Clear
+## Clear
 ```swift
 Clear()
 ```
@@ -222,7 +217,7 @@ Removes all elements from an array.
 
 <a name="indexOf"></a>
 
-### IndexOf
+## IndexOf
 ```swift
 IndexOf(value)
 ```
@@ -230,7 +225,7 @@ Returns an index of the first occurence of a given item or `-1` if an item wasn'
 
 <a name="lastIndexOf"></a>
 
-### LastIndexOf
+## LastIndexOf
 ```swift
 LastIndexOf(value)
 ```
@@ -238,7 +233,7 @@ Returns an index of the last occurence of a given item or `-1` if an item wasn't
 
 <a name="contains"></a>
 
-### Contains
+## Contains
 ```swift
 Contains(value)
 ```
@@ -246,7 +241,7 @@ Checks if an array contains a specified `value`, returns `true` or `false`.
 
 <a name="iter"></a>
 
-### Iterate
+## Iterate
 
 ```swift
 Iterate()
@@ -255,7 +250,7 @@ Returns an instance of an `Iterator` that can be used to loop through the elemen
 
 <a name="indices"></a>
 
-### Indices
+## Indices
 
 ```swift
 Indices()
@@ -271,7 +266,7 @@ outputs `0 1 2 3 4`.
 
 <a name="sort"></a>
 
-### Sort
+## Sort
 ```swift
 Sort(comparer = nil)
 ```
@@ -284,7 +279,7 @@ If `comparer` is not provided, a default sorting algorithm is used (it assumes t
 
 <a name="slice"></a>
 
-### Slice
+## Slice
 
 ```swift
 Slice(index = 0, count = nil)
@@ -293,7 +288,7 @@ Returns an iterator with a slice of an array starting from a given `index` with 
 
 <a name="compact"></a>
 
-### Compact
+## Compact
 ```swift
 Compact(predicate = nil)
 ```
@@ -310,7 +305,7 @@ print(xs) //Outputs: "(1, 2, 3)"
 
 <a name="reverse"></a>
 
-### Reverse
+## Reverse
 
 ```swift
 Reverse()
@@ -332,12 +327,10 @@ print(xs) //Outputs: [1,3,2]
 ```
 
 <a name="static_methods"></a>
-
-## Static methods
+# Static methods
 
 <a name="ssort"></a>
-
-### Sort
+## Sort
 ```swift
 Array.Sort(values, comparer = nil)
 ```
@@ -345,8 +338,7 @@ Array.Sort(values, comparer = nil)
 A static equivalent of an instance [Sort](#sort) method.
 
 <a name="empty"></a>
-
-### Empty
+## Empty
 
 ```swift
 Array.Empty(count, default = nil)
@@ -365,8 +357,7 @@ Array.Empty(10, defaultValue())
 evaluates to `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.
 
 <a name="concat"></a>
-
-### Concat
+## Concat
 ```swift
 Array.Concat(values...)
 ```
@@ -377,8 +368,7 @@ Array.Concat([1,2,3], "abc")
 ```
 
 <a name="copy"></a>
-
-### Copy
+## Copy
 ```swift
 Array.Copy(source, index = 0, destination = nil, toIndex = 0, count = nil)
 ```
@@ -400,12 +390,10 @@ let ys = Array.Copy(xs, count: 3) //Evaluates to [1, 2, 3]
 ```
 
 <a name="cons"></a>
-
-## Constructors
+# Constructors
 
 <a name="Array"></a>
-
-### Array
+## Array
 
 ```swift
 Array(values...) //or Array.Array(values...)

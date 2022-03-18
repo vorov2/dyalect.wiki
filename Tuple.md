@@ -1,9 +1,8 @@
 * [Overview](#overview)
-* [Type members](#members)
-    * [Operators](#operators)
-    * [Methods](#methods) 
-    * [Static methods](#static_methods)
-    * [Constructors](#cons)
+* [Operators](#operators)
+* [Methods](#methods) 
+* [Static methods](#static_methods)
+* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -87,11 +86,8 @@ xs.x = 6 //Works fine
 xs.y = 12 //throws FieldReadOnly
 ```
 
-<a name="members"></a>
-# Type members
-
 <a name="operators"></a>
-## Operators
+# Operators
 
 Tuples support the following standard operators:
 * `+` (add): concatenates two tuples (or a tuple and any enumerable sequence)
@@ -129,10 +125,10 @@ Tuples are compared until at least one element meets the condition (beign lesser
 ```
 
 <a name="methods"></a>
-## Methods
+# Methods 
 
 <a name="lit"></a>
-### ToLiteral
+## ToLiteral
 
 ```swift
 ToLiteral()
@@ -155,7 +151,7 @@ Length()
 Calculates the length of a tuple.
 
 <a name="add"></a>
-### Add
+## Add
 
 ```swift
 Add(value)
@@ -172,7 +168,7 @@ xs //equals to (1,2,3,4)
 ```
 
 <a name="remove"></a>
-### Remove
+## Remove
 
 ```swift
 Remove(value)
@@ -189,7 +185,7 @@ xs //equals to (1,3)
 ```
 
 <a name="removeAt"></a>
-### RemoveAt
+## RemoveAt
 
 ```swift
 RemoveAt(index)
@@ -206,7 +202,7 @@ xs //equals to (1,3)
 ```
 
 <a name="slice"></a>
-### Slice
+## Slice
 
 ```swift
 Slice(index = 0, count = nil)
@@ -214,7 +210,7 @@ Slice(index = 0, count = nil)
 Returns an iterator with a slice of a tuple starting from a given `index` with a length specified by `count`. If a `count` parameter is not provided the length is calculated automatically as `[tuple].Length() - index`.
 
 <a name="keys"></a>
-### Keys
+## Keys
 
 ```swift
 Keys()
@@ -229,7 +225,7 @@ for x in point.Keys() {
 outputs: `x z`.
 
 <a name="sort"></a>
-### Sort
+## Sort
 
 ```swift
 Sort(comparer = nil)
@@ -252,7 +248,7 @@ var ys = xs.Sort((x,y) => x - y) //ys is (x: 1, y: 2)
 ```
 
 <a name="contains"></a>
-### Contains
+## Contains
 ```swift
 Contains(key)
 ```
@@ -260,7 +256,7 @@ Contains(key)
 Checks if a tuple contains an item with a specified label.
 
 <a name="iter"></a>
-### Iterate
+## Iterate
 
 ```swift
 Iterate()
@@ -268,7 +264,7 @@ Iterate()
 Returns an instance of an `Iterator`, that can be used to loop through the elements of a tuple.
 
 <a name="indices"></a>
-### Indices
+## Indices
 
 ```swift
 Indices()
@@ -286,7 +282,7 @@ for x in pair.Indices() {
 outputs `0 1`.
 
 <a name="fst"></a>
-### First
+## First
 
 ```swift
 First()
@@ -295,7 +291,7 @@ First()
 Returns a first element of a tuple.
 
 <a name="snd"></a>
-### Second
+## Second
 
 ```swift
 Second()
@@ -304,7 +300,7 @@ Second()
 Returns a second element of a tuple.
 
 <a name="compact"></a>
-### Compact
+## Compact
 ```swift
 Compact(predicate = nil)
 ```
@@ -321,7 +317,7 @@ print(ys) //Outputs: "(1, 2, 3)"
 ```
 
 <a name="toArray"></a>
-### ToArray
+## ToArray
 ```swift
 ToArray()
 ```
@@ -329,17 +325,17 @@ Converts a given tuple to an array.
 
 
 <a name="toDictionary"></a>
-### ToDictionary
+## ToDictionary
 ```swift
 ToDictionary()
 ```
 Converts a given tuple to a dictionary.
 
 <a name="static_methods"></a>
-## Static methods
+# Static methods
 
 <a name="pair"></a>
-### Pair
+## Pair
 
 ```swift
 Tuple.Pair(first, second)
@@ -348,7 +344,7 @@ Tuple.Pair(first, second)
 Creates a tuple with two elements.
 
 <a name="triple"></a>
-### Triple
+## Triple
 
 ```swift
 Tuple.Triple(first, second, third)
@@ -357,7 +353,7 @@ Tuple.Triple(first, second, third)
 Creates a tuple with three elements.
 
 <a name="ssort"></a>
-### Sort
+## Sort
 ```swift
 Tuple.Sort(tuple, comparer = nil)
 ```
@@ -365,7 +361,7 @@ Tuple.Sort(tuple, comparer = nil)
 A static equivalent of an instance [Sort](#sort) method.
 
 <a name="concat"></a>
-### Concat
+## Concat
 
 ```swift
 Tuple.Concat(values...)
@@ -378,10 +374,10 @@ Tuple.Concat((1,2,3), "abc") //evaluates to (1, 2, 3, 'a', 'b', 'c')
 ```
 
 <a name="cons"></a>
-## Constructors
+# Constructors
 
 <a name="Tuple"></a>
-### Tuple
+## Tuple
 
 ```swift
 Tuple(values...) //or Tuple.Tuple(values...)
