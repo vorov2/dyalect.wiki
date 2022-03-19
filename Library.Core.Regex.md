@@ -47,7 +47,7 @@ This method returns a [tuple](Tuple) with [Match](#match) objects.
 ## Replace
 
 ```swift
-Replace(value, replacement)
+Replace(input, replacement)
 ```
 
 In a specified input string, replaces all strings that match a regular expression pattern with a specified replacement string. Returns an instance of a new string.
@@ -56,7 +56,7 @@ In a specified input string, replaces all strings that match a regular expressio
 ## Split
 
 ```swift
-Split(value, count = nil, index = 0, removeEmptyEntries = false)
+Split(input, count = nil, index = 0, removeEmptyEntries = false)
 ```
 
 Splits an `input` string a specified maximum number of times into an array of substrings, at the positions defined by a regular expression. `count` specifies the maximum amount of times the string can occur, `index` - the character position where the search will begin. If `count` is not specified there will be no limit, `index` equals `0` by default. You can also specify whether or not to remove empty entries.
@@ -81,7 +81,7 @@ A static version of the [Replace](#replace) method. You can specify the followin
 ## Split
 
 ```swift
-Regex.Split(value, ignoreCase = false, removeEmptyEntries = false)
+Regex.Split(value, count = nil, index = 0, ignoreCase = false, removeEmptyEntries = false)
 ```
 
 A static version of an instance [Split](#split) method. You can specify the following options:
