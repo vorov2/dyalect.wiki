@@ -44,6 +44,7 @@ Dictionaries support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
+* `[]` (indexing): indexing operator can be used to both obtain and set individual elements
 
 Bear in mind that dictionaries are always compared by reference, e.g.:
 

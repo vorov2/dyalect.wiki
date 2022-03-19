@@ -39,6 +39,7 @@ Sets support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
+* `[]` (indexing): indexing operator can be used to both obtain and set individual elements
 
 Sets are always compared by value, e.g.:
 

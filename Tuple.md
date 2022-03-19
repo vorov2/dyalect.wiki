@@ -96,6 +96,7 @@ Tuples support the following standard operators:
 * `>` (greater)
 * `<` (lesser)
 * `!` (not): always return `false`
+* `[]` (indexing): indexing operator can be used to both obtain and set individual elements
 
 A `+` operator can be used to concatenate tuples as well as tuples with other enumerables, e.g.:
 

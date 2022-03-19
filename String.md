@@ -106,6 +106,7 @@ String supports the following standard operators:
 * `<` (lesser)
 * `>=` (greater or equals)
 * `<=` (lesser or equals)
+* `[]` (indexing): indexing operator can be used to get individual characters by their index
 
 <a name="methods"></a>
 # Methods
