@@ -52,17 +52,42 @@ Replace(value, replacement)
 
 In a specified input string, replaces all strings that match a regular expression pattern with a specified replacement string. Returns an instance of a new string.
 
+<a name="split"></a>
+## Split
+
+```swift
+Split(value, count = nil, index = 0, removeEmptyEntries = false)
+```
+
+Splits an `input` string a specified maximum number of times into an array of substrings, at the positions defined by a regular expression. `count` specifies the maximum amount of times the string can occur, `index` - the character position where the search will begin. If `count` is not specified there will be no limit, `index` equals `0` by default. You can also specify whether or not to remove empty entries.
+
+This method returns a tuple with strings.
+
 <a name="statics"></a>
 # Static methods
 
-<a name="replace"></a>
+<a name="sreplace"></a>
 ## Replace
 
 ```swift
-Regex.Replace(pattern, value, replacement)
+Regex.Replace(value, pattern, replacement, ignoreCase = false)
 ```
 
-A static version of the [Replace](#replace) method.
+A static version of the [Replace](#replace) method. You can specify the following options:
+
+* `ignoreCase`: ignore case in pattern
+
+<a name="ssplit"></a>
+## Split
+
+```swift
+Regex.Split(value, ignoreCase = false, removeEmptyEntries = false)
+```
+
+A static version of an instance [Split](#split) method. You can specify the following options:
+
+* `ignoreCase`: ignore case in pattern
+* `removeEmptyEntries`: remove empty entries in the resulting tuple
 
 <a name="cons"></a>
 # Constructors
@@ -76,7 +101,7 @@ Regex(pattern, ignoreCase = false)
 
 Constructs an instance of a type with a specified regular expression pattern. You can also specify options:
 
-* `ignoreCase`: ignore case in patterns
+* `ignoreCase`: ignore case in pattern
 
 <a name="types"></a>
 # Utility objects
