@@ -89,6 +89,20 @@ A static version of an instance [Split](#split) method. You can specify the foll
 * `ignoreCase`: ignore case in pattern
 * `removeEmptyEntries`: remove empty entries in the resulting tuple
 
+<a name="sismatch"></a>
+## IsMatch
+
+```swift
+Regex.IsMatch(input, pattern, ignoreCase = false, singleline = false, multiline = false)
+```
+
+Indicates whether the specified regular expression finds a match in the specified 
+input string, using the specified matching options. You can also specify options:
+
+* `ignoreCase`: ignore case in pattern
+* `singleline`: changes the meaning of the dot `.` so it matches every character (instead of every character except `\n`)
+* `multiline`: changes the meaning of `^` and `$` so they match at the beginning and end, respectively, of any line, and not just the beginning and end of the entire string
+
 <a name="cons"></a>
 # Constructors
 
