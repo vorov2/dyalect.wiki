@@ -96,12 +96,14 @@ A static version of an instance [Split](#split) method. You can specify the foll
 ## Regex
 
 ```swift
-Regex(pattern, ignoreCase = false)
+Regex(pattern, ignoreCase = false, singleline = false, multiline = false)
 ```
 
 Constructs an instance of a type with a specified regular expression pattern. You can also specify options:
 
 * `ignoreCase`: ignore case in pattern
+* `singleline`: changes the meaning of the dot `.` so it matches every character (instead of every character except `\n`)
+* `multiline`: changes the meaning of `^` and `$` so they match at the beginning and end, respectively, of any line, and not just the beginning and end of the entire string
 
 <a name="types"></a>
 # Utility objects
