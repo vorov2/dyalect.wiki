@@ -47,7 +47,7 @@ This method returns a [tuple](Tuple) with [Match](#match) objects.
 ## Replace
 
 ```swift
-Replace(value, other)
+Replace(value, replacement)
 ```
 
 In a specified input string, replaces all strings that match a regular expression pattern with a specified replacement string. Returns an instance of a new string.
@@ -59,7 +59,7 @@ In a specified input string, replaces all strings that match a regular expressio
 ## Replace
 
 ```swift
-Regex.Replace(pattern, value, other)
+Regex.Replace(pattern, value, replacement)
 ```
 
 A static version of the [Replace](#replace) method.
@@ -71,10 +71,12 @@ A static version of the [Replace](#replace) method.
 ## Regex
 
 ```swift
-Regex(pattern)
+Regex(pattern, ignoreCase = false)
 ```
 
-Constructs an instance of a type with a specified regular expression pattern.
+Constructs an instance of a type with a specified regular expression pattern. You can also specify options:
+
+* `ignoreCase`: ignore case in patterns
 
 <a name="types"></a>
 # Utility objects
