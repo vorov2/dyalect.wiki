@@ -70,7 +70,7 @@ This method returns a tuple with strings.
 ## Replace
 
 ```swift
-Regex.Replace(value, pattern, replacement, ignoreCase = false)
+Regex.Replace(input, pattern, replacement, ignoreCase = false)
 ```
 
 A static version of the [Replace](#replace) method. You can specify the following options:
@@ -81,7 +81,7 @@ A static version of the [Replace](#replace) method. You can specify the followin
 ## Split
 
 ```swift
-Regex.Split(value, count = nil, index = 0, ignoreCase = false, removeEmptyEntries = false)
+Regex.Split(input, pattern, count = nil, index = 0, ignoreCase = false, removeEmptyEntries = false)
 ```
 
 A static version of an instance [Split](#split) method. You can specify the following options:
