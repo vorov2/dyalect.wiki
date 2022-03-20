@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-164-blue.svg)
+![](https://img.shields.io/badge/version-165-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
@@ -41,8 +41,8 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
 
 * ## Module `core`
     * [Overview](Library.Core)
-    * [Guid type](Library.Core.Guid) - a 128-bit global unique identifier
-    * [Result type](Library.Core.Result) - a type that can be used to return values from functions when a result of an execution can be either a success or a failure
-    * [ByteArray type](Library.Core.ByteArray) - a representation of a sequence of bytes
-    * [StringBuilder type](Library.Core.StringBuilder) type - a type for effecient string manipulation
-    * [Regex type](Library.Core.Regex) - a type that adds a support for regular expressions
+    * [Guid](Library.Core.Guid) - a 128-bit global unique identifier
+    * [Result](Library.Core.Result) - a type that can be used to return values from functions when a result of an execution can be either a success or a failure
+    * [ByteArray](Library.Core.ByteArray) - a representation of a sequence of bytes
+    * [StringBuilder](Library.Core.StringBuilder) - a type for effecient string manipulation
+    * [Regex](Library.Core.Regex) - a type that adds a support for regular expressions
