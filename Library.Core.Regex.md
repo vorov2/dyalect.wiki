@@ -32,6 +32,12 @@ Searches the `input` string for the first occurrence of a regular expression, be
 
 This method returns a [Match](#match) object.
 
+This method can raise the following exceptions:
+
+* `InvalidType`: when `input` is not `String`, `count` is not `Integer` or `Nil`, `index` is not `Integer`
+* `IndexOutOfRange`: when `index` is out of range
+* `RegexTimeout`: when a regular expression match times out
+
 <a name="matches"></a>
 ## Matches
 
@@ -43,6 +49,11 @@ Searches the specified input string for all occurrences of a regular expression,
 
 This method returns a [tuple](Tuple) with [Match](#match) objects.
 
+This method can raise the following exceptions:
+
+* `InvalidType`: when `input` is not `String`, `index` is not `Integer`
+* `IndexOutOfRange`: when `index` is out of range
+
 <a name="replace"></a>
 ## Replace
 
@@ -52,56 +63,27 @@ Replace(input, replacement)
 
 In a specified input string, replaces all strings that match a regular expression pattern with a specified replacement string. Returns an instance of a new string.
 
+This method can raise the following exceptions:
+
+* `InvalidType`: when `input` or `replacement` is not `String`
+* `RegexTimeout`: when a regular expression match times out
+
 <a name="split"></a>
 ## Split
 
 ```swift
-Split(input, count = nil, index = 0, removeEmptyEntries = false)
+Split(input, count = nil, index = 0)
 ```
 
-Splits an `input` string a specified maximum number of times into an array of substrings, at the positions defined by a regular expression. `count` specifies the maximum amount of times the string can occur, `index` - the character position where the search will begin. If `count` is not specified there will be no limit, `index` equals `0` by default. You can also specify whether or not to remove empty entries.
+Splits an `input` string a specified maximum number of times into an array of substrings, at the positions defined by a regular expression. `count` specifies the maximum amount of times the string can occur, `index` - the character position where the search will begin. If `count` is not specified there will be no limit, `index` equals `0` by default.
 
 This method returns a tuple with strings.
 
-<a name="statics"></a>
-# Static methods
+This method can raise the following exceptions:
 
-<a name="sreplace"></a>
-## Replace
-
-```swift
-Regex.Replace(input, pattern, replacement, ignoreCase = false)
-```
-
-A static version of the [Replace](#replace) method. You can specify the following options:
-
-* `ignoreCase`: ignore case in pattern
-
-<a name="ssplit"></a>
-## Split
-
-```swift
-Regex.Split(input, pattern, count = nil, index = 0, ignoreCase = false, removeEmptyEntries = false)
-```
-
-A static version of an instance [Split](#split) method. You can specify the following options:
-
-* `ignoreCase`: ignore case in pattern
-* `removeEmptyEntries`: remove empty entries in the resulting tuple
-
-<a name="sismatch"></a>
-## IsMatch
-
-```swift
-Regex.IsMatch(input, pattern, ignoreCase = false, singleline = false, multiline = false)
-```
-
-Indicates whether the specified regular expression finds a match in the specified 
-input string, using the specified matching options. You can also specify options:
-
-* `ignoreCase`: ignore case in pattern
-* `singleline`: changes the meaning of the dot `.` so it matches every character (instead of every character except `\n`)
-* `multiline`: changes the meaning of `^` and `$` so they match at the beginning and end, respectively, of any line, and not just the beginning and end of the entire string
+* `InvalidType`: when `input` is not `String`, `count` is not `Integer` or `Nil`, `index` is not `Integer`
+* `IndexOutOfRange`: when `index` is out of range
+* `RegexTimeout`: when a regular expression match times out
 
 <a name="cons"></a>
 # Constructors
@@ -110,7 +92,7 @@ input string, using the specified matching options. You can also specify options
 ## Regex
 
 ```swift
-Regex(pattern, ignoreCase = false, singleline = false, multiline = false)
+Regex(pattern, ignoreCase = false, singleline = false, multiline = false, removeEmptyEntries = false)
 ```
 
 Constructs an instance of a type with a specified regular expression pattern. You can also specify options:
@@ -118,6 +100,7 @@ Constructs an instance of a type with a specified regular expression pattern. Yo
 * `ignoreCase`: ignore case in pattern
 * `singleline`: changes the meaning of the dot `.` so it matches every character (instead of every character except `\n`)
 * `multiline`: changes the meaning of `^` and `$` so they match at the beginning and end, respectively, of any line, and not just the beginning and end of the entire string
+* `removeEntryEntries`: remove empty strings in such operations as [Split](#split)
 
 <a name="types"></a>
 # Utility objects
