@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
-* [Fields](#fields) 
 * [Methods](#methods) 
+* [Static methods](#statics) 
 * [Constructors](#cons)
 
 <a name="overview"></a>
