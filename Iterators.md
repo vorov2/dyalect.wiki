@@ -177,6 +177,7 @@ Iterators support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always return `false`
+* `as` (casting): Supports casting to `Array` and `Tuple` 
 
 <a name="methods"></a>
 # Methods

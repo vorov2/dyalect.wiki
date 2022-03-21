@@ -48,6 +48,7 @@ Float supports the following standard operators:
 * `<` (lesser)
 * `>=` (greater or equals)
 * `<=` (lesser or equals)
+* `as` (casting): Supports casting to `Integer`
 
 <a name="methods"></a>
 # Methods

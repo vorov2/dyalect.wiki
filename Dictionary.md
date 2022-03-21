@@ -45,6 +45,14 @@ Dictionaries support the following standard operators:
 * `!=` (not equals)
 * `!` (not): always returns `false`
 * `[]` (indexing): indexing operator can be used to both obtain and set individual elements
+* `as` (casting): Supports casting to `Tuple`
+
+During a type conversion to tuple a constructed tuple retains keys as element labels:
+
+```swift
+let xs = Dictionary.FromTuple (x: 1, y: 2)
+let ys = xs as Tuple //ys equals to: (x: 1, y: 2)
+```
 
 Bear in mind that dictionaries are always compared by reference, e.g.:
 
