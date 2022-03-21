@@ -38,6 +38,7 @@ Integer supports the following standard operators:
 * `<` (lesser)
 * `>=` (greater or equals)
 * `<=` (lesser or equals)
+* `as` (casting): Supports casting to `Float` 
 
 <a name="methods"></a>
 # Methods
