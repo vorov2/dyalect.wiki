@@ -15,6 +15,7 @@ import core
 <a name="types"></a>
 # Types
 
+* [Console](Library.Core.Console) - implements console related methods and properties
 * [Guid](Library.Core.Guid) - a 128-bit global unique identifier
 * [Result](Library.Core.Result) - a type that can be used to return values from functions when a result of an execution can be either a success or a failure
 * [ByteArray](Library.Core.ByteArray) - a representation of a sequence of bytes
