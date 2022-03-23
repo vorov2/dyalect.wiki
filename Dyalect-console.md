@@ -84,6 +84,7 @@ Command line mode support the following switches:
 |-time         | Measure execution time.
 |-test         | Run unit tests from a file (or files if a path to a directory is specified). Usage: `dya [path to a file or directory] -test`.
 |-onlyfailed   | Report only about failed tests.
+|-testresults  | Specifies a file to save test results. If file is not specified test results are only printed to console.
 |-i            | Stay in an interactive mode after executing a file.
 
 All command line switches can be specified via `config.json` file that sits
