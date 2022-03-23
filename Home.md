@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-167-blue.svg)
+![](https://img.shields.io/badge/version-168-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
@@ -41,6 +41,7 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
 
 * ## Module `core`
     * [Overview](Library.Core)
+    * [Console](Library.Core.Console) - implements console related methods and properties
     * [Guid](Library.Core.Guid) - a 128-bit global unique identifier
     * [Result](Library.Core.Result) - a type to represent a result of operation which can be a success or a failure
     * [ByteArray](Library.Core.ByteArray) - a representation of a sequence of bytes
