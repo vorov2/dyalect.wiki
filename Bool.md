@@ -14,7 +14,7 @@ let t = true
 let f = false
 ```
 
-Booleans are somewhat special because all other data types can be implicitly converted to booleans. In fact everything, except `0`, empty string and `nil` is treated like `true`:
+Booleans are somewhat special because all other data types can be implicitly converted to booleans. In fact everything, except `nil` and `false` is treated as `true`:
 
 ```swift
 let x = "string"
