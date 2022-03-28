@@ -89,7 +89,7 @@ if nil == true {
 }
 ```
 
-All data types in Dy support implicit conversion to booleans. To put it simple: `false`, empty string, zero and `nil` are converted to `false`, everything else - to `true`. You can use this trick to check if a value is present:
+All data types in Dy support implicit conversion to booleans. To put it simple: `false` and `nil` are treated as `false`, everything else - as `true`. You can use this trick to check if a value is present:
 
 ```swift
 var x //initialized with nil by default
