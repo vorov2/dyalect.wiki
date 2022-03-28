@@ -239,7 +239,7 @@ You can read about all these data types in separate articles. But I will give a 
 
 Nil has a single value of `nil` - use when there is nothing else you can use. All variables are initialized by `nil` if don't explicitly initialize them. All functions return `nil` if they don't explicitly return anything.
 
-Boolean has two values - `true` and `false`. All values in Dyalect can be converted to booleans. Everything except `nil` and `0` becomes `true`, but those two are converted to `false`.
+Boolean has two values - `true` and `false`. All values in Dyalect can be converted to booleans. Everything except `nil` and `false` becomes `true`, but those two are converted to `false`.
 
 Strings are written in `"double quotes"` and chars in single quotes like so: `'c'`. String is an immutable sequence of characters. If you sum several chars like so: `'a' + 'b' + 'c'` they would turn into a string. Indexer of a string returns a character: `"string"[0]` returns `'s'`.
 
