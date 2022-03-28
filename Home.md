@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-169-blue.svg)
+![](https://img.shields.io/badge/version-170-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 

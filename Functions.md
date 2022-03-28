@@ -261,6 +261,35 @@ let fn = () => 2 + 2
 print(fn()) //prints: 4
 ```
 
+If a lambda doesn't have any explicit parameters you can use a shortcut syntax like so:
+
+```swift
+let fn = \2 + 2
+```
+
+If a nullary lambda consists of a simple expression a compiler would try to infer its arguments like so:
+
+```swift
+let xs = yields { 1, 2, 3, 4, 5, 6 }
+xs.Filter(\x % 2 == 0) //Evaluates to {2, 4, 6}
+
+//The code above is equivalent to:
+xs.Filter(x => x % 2 == 0)
+```
+
+However it is recommended to use the implicit parameters feature only for one or two parameters.
+
+Another example:
+
+```swift
+let xs = yields { 1, 2, 3, 4, 5, 6 }
+
+xs.Reduce(\x + y) //Evaluates to 21
+
+//The code above is equivalent to:
+xs.Redice((x, y) => x + y)
+```
+
 <a name="closures"></a>
 # Closures
 

@@ -217,14 +217,14 @@ Returns a new iterator with a slice of this iterator starting from an index `ind
 ## Reduce
 
 ```swift
-Reduce(initial = 0, converter)
+Reduce(converter, initial = 0)
 ```
 
 Reduces a sequence into a single value by applying a `converter` lambda to all of its elements. An `initial` parameter is used as an initial accumulating value. A `converter` value has the following signature: `(Any, Any) => Any`. It takes two values and reduces them to one. E.g. this is how `sum` can be implemented using `Reduce`:
 
 ```swift
 let xs = yields { 1..10 }
-let res = xs.Reduce(init: 0, by: (x, y) => x + y)
+let res = xs.Reduce(converter: (x, y) => x + y)
 print(res) //Prints: 55
 ```
 
