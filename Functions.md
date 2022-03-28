@@ -18,7 +18,8 @@
 * [Indexers](#indexers)
 * [Function as a data type](#members)
     * [Operators](#operators)
-    * [Methods and properties](#mmethods)
+    * [Properties](#mproperties)
+    * [Methods](#mmethods)
     * [Static methods](#static_methods)
 
 <a name="basic_syntax"></a>
@@ -678,8 +679,8 @@ Functions support the following standard operators:
 * `!=` (not equals)
 * `!` (not): always returns `false`
 
-<a name="mmethods"></a>
-## Methods and properties
+<a name="mproperties"></a>
+## Properties
 
 <a name="name"></a>
 ### Name
@@ -713,6 +714,29 @@ Outputs:
 (name: x, hasDefault: false, default: nil, varArg: false)
 (name: y, hasDefault: true, default: 3, varArg: false)
 (name: zs, hasDefault: false, default: nil, varArg: true)
+```
+
+<a name="mmethods"></a>
+## Methods
+
+<a name="apply"></a>
+### Apply
+
+```swift
+Apply(parameters)
+```
+
+Partially applies a given function used a list of _named parameters_. This function creates a new functions and fills defaults for this function with the given values:
+
+```swift
+func sum(x, y, z) => x + y + z
+
+//fn has defaults for "x" and "z"
+let fn = sum.Apply(x: 12, z: 3)
+print(fn(1)) //Outputs: 16
+
+//This call is still possible
+print(fn(1, 2, 3)) //Outputs: 3
 ```
 
 <a name="compose"></a>
