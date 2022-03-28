@@ -143,7 +143,7 @@ The name of the capturing group represented by the current instance.
 success
 ```
 
-A value indicating whether the match is successful. This value is used when performing conversions of this type to a boolean, e.g. if `success == true` than the result is `true`, otherwise the result is `false`.
+A value indicating whether the match is successful.
 
 ```swift
 captures
