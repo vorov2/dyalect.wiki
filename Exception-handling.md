@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Generating exceptions](#throw)
 * [Pattern matching](#pattern_matching)
+* [Standard exceptions](#exc)
 
 <a name="overview"></a>
 # Overview
@@ -56,23 +57,23 @@ func div(x, y) {
 }
 ```
 
-It is possible to use any data type as an exception object, e.g. you can throw compound values such as tuples, array, and so on.
+It is possible to use any data type as an exception object, e.g. you can throw compound values such as tuples, array, and so on. However such approach is not recommended.
 
-Dy uses a special `Error` data type to represent all exceptions. This type uses multiple constructors to represent different types of errors. By default an `UnexpectedError` constructor is used, e.g. the following code outputs `"Error!"`:
+Dy uses a special [Variant](Variant) data type to represent all exceptions. This type uses multiple constructors to represent different types of errors.
 
 ```swift
 try {
-    throw "Error!"
+    throw @Error()
 } catch {
     UnexpectedError(x) => print(x)
 }
 ```
 
-Constructors for type `Error` can be dynamically generated. You can use `Error` to generate both standard (such as `InvalidType` or `IndexOutOfRange`) and custom exceptions. The following code outputs `"OperationName: 32"`
+Constructors for type `Variant` are dynamically generated. You can use variants to generate both standard (such as `InvalidType` or `IndexOutOfRange`) and custom exceptions. The following code outputs `"OperationName: 32"`
 
 ```swift
 try {
-    throw Error.InvalidOperation("OperationName", 32)
+    throw @InvalidOperation("OperationName", 32)
 } catch {
     InvalidOperation(opName, arg) => print(opName + ": " + arg)
 }
@@ -85,7 +86,7 @@ You can also use a `throw` statement without an expression inside a `catch` bloc
 ```swift
 [01]    func failMe() {
 [02]        print("Something is going to happen...")
-[03]        throw "Exception!"
+[03]        throw @Exception()
 [04]    }
 [05]    
 [06]    try {
@@ -100,8 +101,8 @@ This code would have the following result:
 
 ```
 Something is going to happen...
-We have caught an exception: Exception!
-Unhandled exception. Runtime exception Dy601: "Exception!"
+We have caught an exception: Variant.Exception()
+Unhandled exception. Runtime exception Dy601: "Exception"
 Stack trace:
         at failMe() in <...>, line 3, column 5
         at <global> in <...>, line 7, column 5
@@ -118,9 +119,9 @@ As it was mentioned above Dy supports pattern matching inside `catch` block. The
 try {
    foo() //A method that might throw an exception
 } catch {
-   DivisionByZero() => "Divizion by zero.",
-   IndexOutOfRange() => "Index out of range.",
-   InvalidOperand(x) => "Operand \(x) is invalid."
+   @DivisionByZero => "Divizion by zero.",
+   @IndexOutOfRange => "Index out of range.",
+   @InvalidOperand(x) => "Operand \(x) is invalid."
 }
 ```
 
@@ -140,9 +141,41 @@ The one with pattern matching would automatically rethrow an exception if none o
 try {
    foo() //A method that might throw an exception
 } catch {
-   DivisionByZero() => "Divizion by zero.",
-   IndexOutOfRange() => "Index out of range.",
-   InvalidOperand(x) => "Operand \(x) is invalid.",
+   @DivisionByZero => "Divizion by zero.",
+   @IndexOutOfRange => "Index out of range.",
+   @InvalidOperand(x) => "Operand \(x) is invalid.",
    ex => "Unknown exception: \(ex)"
 }
 ```
+
+<a name="exc"></a>
+# Standard exceptions
+
+As it was already mentioned Dyalect uses [variants](Variant) to represent exceptions. Here is a list of all variant constructors that are used to represent standard exceptions:
+
+| Constructor            | Number of arguments             
+|------------------------|-------------------
+|ArgumentNotFound        | 0 or 2
+|AssertFailed            | 0 or 1
+|CollectionModified      | 0
+|DivideByZero            | 0
+|ExternalFunctionFailure | 0 or 2
+|FormatException         | 0 or 1
+|IndexOutOfRange         | 0 or 1
+|IndexReadOnly           | 0 or 1
+|InvalidType             | 0 or 1
+|InvalidValue            | 0 or 1 or 2
+|KeyAlreadyPresent       | 0 or 1
+|KeyNotFound             | 0 or 1
+|MatchFailed             | 0
+|MultipleValuesForArgument| 0 or 2
+|OperationNotSupported   | 0 or 2
+|PrivateAccess           | 0
+|PrivateNameAccess       | 0 or 1
+|RequiredArgumentMissing | 0 or 2
+|StackCorrupted          | 0
+|StackOverflow           | 0
+|TooManyArguments        | 0 or 3
+|InvalidCast             | 0 or 2
+|Timeout                 | 0
+|ParsingFailed           | 0
