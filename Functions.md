@@ -540,7 +540,7 @@ Now integers can be called like functions! The code above would print to console
 A `Call` method can accept any number of arguments. You can implement `Call` for both standard and custom data types.
 
 <a name="operators"></a>
-## Operators
+# Operators
 
 Most of standard Dyalect operators are implemented like methods. It means that you can support these operators for your own custom types and even override standard operators - for example, provide your own version of integer addition:
 
