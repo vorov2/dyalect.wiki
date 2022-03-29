@@ -432,12 +432,12 @@ Another example:
 
 ```swift
 func get Array.FirstElement() {
-    throw Error.IndexOutOfRange() when this.Length() == 0
+    throw @IndexOutOfRange(value) when this.Length() == 0
     return this[0]
 }
 
 func set Array.FirstElement(value) {
-    throw Error.IndexOutOfRange() when this.Length() == 0
+    throw @IndexOutOfRange(value) when this.Length() == 0
     this[0] = value
 }
 
@@ -465,7 +465,7 @@ func get Foo[index] {
         0 => this.x,
         1 => this.y,
         2 => this.z,
-        _ => Error.IndexOutOfRange(index)
+        _ => @IndexOutOfRange(index)
     }
 }
 
@@ -474,7 +474,7 @@ func set Foo[index, value] {
         0 => this.x = value,
         1 => this.y = value,
         2 => this.z = value,
-        _ => Error.IndexOutOfRange(index)
+        _ => @IndexOutOfRange(index)
     }
 }
 ```

@@ -68,7 +68,7 @@ It shares it syntax with other C-style languages like C#. Ternary operators can 
 ```swift
 var res = x > 0 
    ? x : x < 0 
-   ? -x : throw Error.ArgumentError("x")
+   ? -x : throw @ArgumentError("x")
 ```
 <a name="coalesce"></a>
 ## ??
@@ -145,7 +145,7 @@ would output `0`.
 Is is convinient to use guards in conjuction with `throw` statement like so:
 
 ```swift
-throw Error.ArgumentNil() when arg is nil
+throw @ArgumentNil when arg is nil
 ```
 
 <a name="match"></a>
