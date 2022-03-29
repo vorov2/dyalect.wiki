@@ -101,7 +101,7 @@ String supports the following standard operators:
 * `+` (add): concatenates two strings (or a string and another value)
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): returns `true` if `IsEmpty()` method returns `true`, otherwise - `false`.
+* `!` (not): always returns `false`
 * `>` (greater)
 * `<` (lesser)
 * `>=` (greater or equals)
