@@ -4,6 +4,7 @@
 * [Assignment](#assignment)
 * [Compound assignment](#compound_assignment)
 * [Method and field access](#access) 
+* [Application operators](#apps)
 * [Operator as](#as)
 * [Operator nameof](#nameof)
 * [Operator in](#in)
@@ -114,6 +115,65 @@ Field access operator is a shortcut for an indexer, which can be used in cases w
 ```swift
 let xs = (name: "John", surname: "Doe")
 xs.name //the same as xs["name"]
+```
+
+<a name="apps"></a>
+# Application operators
+
+Dyalect has two function application operators `>>` and `<<` which can be used in addition to regular function calls using parenthesis. 
+
+The right application operator `>>` assumes that its left operand is an argument and its right operand is a function:
+
+```swift
+func double(x) => x + x
+
+print(12 >> double) //Outputs: 24
+
+//The same as
+print(double(12))
+```
+
+If a right operand is a function call expression than left operand is added to the argument list as the very first argument:
+
+```swift
+func map(xs, fn) {
+    for x in xs {
+        yield fn(x)
+    }
+}
+
+func toArray(xs) {
+    let ys = []
+    ys.AddRange(xs)
+    ys
+}
+
+let xs = [1, 2, 3]
+xs >> map(\x + x) >> toArray //Evaluates to [2, 4, 6]
+
+//The same as above
+toArray(map(xs, \x + x))
+```
+
+The left application operator `<<` assumes that its left operand is a function and its right operand is a functon argument:
+
+```swift
+func double(x) => x + x
+
+print(double << 12) //Outputs: 24
+```
+
+If a left operand is a function call  than right operand is append to the argument list:
+
+```swift
+func map(xs, fn) {
+    for x in xs {
+        yield fn(x)
+    }
+}
+
+let xs = [1, 2, 3]
+map(xs) << (\x + x)
 ```
 
 <a name="as"></a>
