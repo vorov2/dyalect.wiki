@@ -1,6 +1,8 @@
 * [print](#print)
 * [setOut](#setOut)
 * [readLine](#readLine)
+* [rawget](#rawget)
+* [rawset](#rawset)
 * [assert](#assert)
 * [parse](#parse)
 * [rnd](#rnd)
@@ -55,6 +57,35 @@ readLine()
 ```
 
 `readLine` function is used to read the input from the user.
+
+<a name="rawget"></a>
+# rawget
+
+```swift
+rawget(values, index)
+```
+
+Invokes an indexer on a object directly, ignores all overloads. This function supports `values` of type `Tuple` and `Array`:
+
+```swift
+let xs = (1, 2, 3)
+print << rawget(xs, 1) //Outputs: 2
+```
+
+<a name="rawset"></a>
+# rawset
+
+```swift
+rawset(values, index, value)
+```
+
+Invokes a setter on a object directly, ignores all overloads. This function supports `values` of type `Tuple` and `Array`:
+
+```swift
+let xs = (x: 1, var y: 2, z: 3)
+rawset(xs, 1, 22)
+print << rawget(xs, 1) //Outputs: 22
+```
 
 <a name="assert"></a>
 # assert
