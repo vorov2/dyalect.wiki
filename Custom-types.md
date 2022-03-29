@@ -347,7 +347,7 @@ func Foo.ToString() {
 }
 ```
 
-All instance method has a special `this` variable that is reference to a type itself. Instance method also provides another special variable `ini` that is a reference to a tuple with initial set of data used to instantiate your type. It can be useful in some cases:
+All instance methods has a special `this` variable that is reference to a type itself. Instance method also provides another special variable `ini` that is a reference to a tuple with initial set of data used to instantiate your type. It can be useful in some cases:
 
 ```swift
 type Point(x, y)

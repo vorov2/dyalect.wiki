@@ -458,7 +458,7 @@ xs[1] = 22 //Change second element of an array
 Indexers can provide read, write and read-write access to elements. Most of Dyalect collections including strings, dictionaries, sets, arrays and tuples provide a support for indexers. However it is also possible to implement indexers by yourself!
 
 ```swift
-type Foo(x, y, z)
+type Foo(var x, var y, var z)
 
 func get Foo[index] {
     match index {
