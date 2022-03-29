@@ -458,26 +458,28 @@ xs[1] = 22 //Change second element of an array
 Indexers can provide read, write and read-write access to elements. Most of Dyalect collections including strings, dictionaries, sets, arrays and tuples provide a support for indexers. However it is also possible to implement indexers by yourself!
 
 ```swift
-func Foo(x, y, z)
+type Foo(x, y, z)
 
 func get Foo[index] {
     match index {
-        0 => this.x,
-        1 => this.y,
-        2 => this.z,
+        0 => ini.x,
+        1 => ini.y,
+        2 => ini.z,
         _ => @IndexOutOfRange(index)
     }
 }
 
 func set Foo[index, value] {
     match index {
-        0 => this.x = value,
-        1 => this.y = value,
-        2 => this.z = value,
+        0 => ini.x = value,
+        1 => ini.y = value,
+        2 => ini.z = value,
         _ => @IndexOutOfRange(index)
     }
 }
 ```
+
+A keyword `ini` is a special variable similar to `this`, but unlike `this` it returns an initial value that was used to construct an instance of our type - in the example above a tuple with three elements.
 
 Indexers are special properties which are declared using `get` or `set` keywords. A getter should have a single index argument, and a setter - a pair of index and value arguments. You can declare only a setter, a getter or both. It is possible to declare indexers for built-in and custom types.
 
