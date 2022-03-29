@@ -144,10 +144,11 @@ lazy x = {
 }
 ```
 
-would run silently, with no console output, because code on the right hand of the `x` assignment is not yet executed. It will only get executed if you need it's value or explicitly invoke built-in `force` function:
+would run silently, with no console output, because code on the right hand of the `x` assignment is not yet executed. It will get executed when you reference it first time:
 
 ```swift
-force(x) //Outputs: "Hello, world!"
+//Assignment to another variable is also a reference
+let y = x //Outputs: "Hello, world!"
 ```
 
 Let's take another example:
@@ -172,4 +173,4 @@ Lazy is executed
 8
 ```
 
-As you can noticed `"Lazy is executed"` is printed only once - this is because lazy variables cache their value and evaluate it only once.
+As you have noticed `"Lazy is executed"` is printed only once - lazy initialization blocks are always executed a single time. This is normally done during the first lazy variable reference - however if your lazy variable is global and is included in the module export it will always get evaluated before module terminates.
