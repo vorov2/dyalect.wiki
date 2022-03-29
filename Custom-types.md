@@ -141,9 +141,9 @@ static func Point.Sum(fst, snd) {
     if fst is Point(x, y) && snd is Point(xx, yy) {
         return new Point(x + xx, y + yy)
     } else if fst is Point {
-        throw Error.InvalidType(snd.GetType())
+        throw @InvalidType(snd.GetType())
     } else {
-        throw Error.InvalidType(fst.GetType())
+        throw @InvalidType(fst.GetType())
     }
 }
 
@@ -220,7 +220,7 @@ Sometimes you might need to add some logic to the type constructors - for exampl
 
 ```swift
 type Nat(Integer x) {
-    throw Error.InvalidValue(x) when x < 1
+    throw @InvalidValue(x) when x < 1
 }
 ```
 
@@ -230,7 +230,7 @@ Initialization blocks also allows you to change the provided value:
 
 ```swift
 type Nat(Integer x) {
-    throw Error.InvalidValue(x) when x == 0
+    throw @InvalidValue(x) when x == 0
     x = -x when x < 0
 }
 ```
@@ -243,10 +243,10 @@ Of course it is possible to use initialization blocks in more complex types with
 ```swift
 type Number =
     Even(x) {
-        throw Error.InvalidValue(x) when x % 2 != 0
+        throw @InvalidValue(x) when x % 2 != 0
     } or
     Odd(x) {
-        throw Error.InvalidValue(x) when x % 2 == 0
+        throw @InvalidValue(x) when x % 2 == 0
     }
 ```
 
@@ -265,7 +265,7 @@ Private constructors can be used to disallow instantiation of a type outside of 
 
 ```swift
 type Nat = private Nat(Integer x) {
-    throw Error.InvalidValue(x) when x < 1
+    throw @InvalidValue(x) when x < 1
 }
 
 func Nat as Integer => Nat(this)
@@ -344,6 +344,25 @@ func Foo.ToInteger() {
 
 func Foo.ToString() {
     "Foo(" + this.value + ")"
+}
+```
+
+All instance method has a special `this` variable that is reference to a type itself. Instance method also provides another special variable `ini` that is a reference to a tuple with initial set of data used to instantiate your type. It can be useful in some cases:
+
+```swift
+type Point(x, y)
+
+//Custom indexer
+func get Point[index] {
+    if index == 0 {
+        //using this.x would hang a program with
+        //permantent recursion
+        ini.x 
+    } else if index == 1 {
+        ini.y
+    } else {
+        throw @IndexOutOfRange(index)
+    }
 }
 ```
 

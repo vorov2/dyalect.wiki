@@ -54,25 +54,12 @@ Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates
 ToLiteral()
 ```
 
-Converts a given char to a string literal. This method is similar to `ToString` method but appends quotes to the resulting string:
+Converts a given char to a string literal. This method is similar to `ToString` but appends quotes to the resulting string:
 
 ```swift
 let c = 'A'
 print(c.ToLiteral()) //Outputs: 'A'
 ```
-
-<a name="range"></a>
-## Range
-
-```swift
-Range(to = nil, step = 1)
-```
-Returns an iterator to the specified value:
-```swift
-var xs = 'a'.Range(to: 'd') //returns an iterator: 'a', 'b', 'c', 'd'
-var ys = 'a'.Range(to: 'f', step: 2) //returns an iterator: 'a', 'c', 'e'
-```
-This method is used to implement ranges, e.g. `'a'..'d'` is completely equivalent to `'a'.Range('d')`. Also this method supports infinite ranges, if you don't specify a `to` parameter, than an infinite range is generated.
 
 <a name="isControl"></a>
 ## IsControl

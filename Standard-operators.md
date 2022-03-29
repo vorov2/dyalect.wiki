@@ -240,14 +240,16 @@ print("z" in xs) //Prints: false
 An operator `??` returns its first operand if it equals `true`. Otherwise a second operand is returned:
 
 ```swift
-nil ?? 42 //evaluates to 42
+let x = nil
+x ?? 42 //evaluates to 42
 ```
 
 The code above is equivalent to:
 
 ```swift
-if nil == true {
-    nil
+let x = nil
+if x != nil {
+    x
 } else {
     42
 }

@@ -45,7 +45,7 @@ Booleans support the following standard operators:
 ToLiteral()
 ```
 
-Converts a given boolean to a string literal, this method has the same effect as `ToString`.
+Converts a given boolean to a string literal, this method has the same implementation as `ToString`.
 
 <a name="cons"></a>
 # Static methods

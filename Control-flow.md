@@ -1,7 +1,7 @@
 * [Conditions](#conditions)
-    * [if](#if)
+    * [Conditional operator](#if)
     * [Ternary operator](#ternary)
-    * [??](#coalesce)
+    * [Null coalescing operator](#coalesce)
     * [Guards](#guards)
     * [Pattern matching](#match)
 * [Loops](#loops)
@@ -17,7 +17,7 @@
 # Conditions
 
 <a name="if"></a>
-## if
+## Conditional operator
 
 In Dy `if` can be used as both expression and statement. Statement usage:
 
@@ -71,7 +71,7 @@ var res = x > 0
    ? -x : throw @ArgumentError("x")
 ```
 <a name="coalesce"></a>
-## ??
+## Null coalescing operator
 
 An operator `??` returns its first operand if it equals `true`. Otherwise a second operand is returned:
 
@@ -85,7 +85,7 @@ The code above is equivalent to:
 ```swift
 let x = nil
 if x != nil {
-    nil
+    x
 } else {
     42
 }

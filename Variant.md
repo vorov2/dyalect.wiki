@@ -69,6 +69,15 @@ match x {
 }
 ```
 
+All variants are immutable by default, however it is possible to create mutable variants in the same way as tuples:
+
+```swift
+let p = Point(var x: 12, var y: 34)
+//Without "var" those would raise an IndexReadOnly exception
+p.x = 120
+p.y = 240
+```
+
 <a name="operators"></a>
 # Operators
 

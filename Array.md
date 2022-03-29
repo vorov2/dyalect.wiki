@@ -96,6 +96,7 @@ Converts a given array to a string literal:
 
 ```swift
 let xs = [1, "true", 'c', false]
+
 //Outputs: [1, "true", 'c', false]
 print(xs.ToLiteral())
 ```
