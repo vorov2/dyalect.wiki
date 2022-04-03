@@ -33,7 +33,7 @@ Booleans support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): translates `true` to `false` and vice versa
-* `as` (casting): Supports casting to `Integer` (`0` if `false` and `1` if `true`)
+* `as` (casting): supports casting to `Integer` (`0` if `false` and `1` if `true`)
 
 <a name="methods"></a>
 # Methods

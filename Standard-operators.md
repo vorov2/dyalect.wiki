@@ -222,7 +222,7 @@ is a complete equivalent to:
 [1,2,3].Contains(2)
 ```
 
-This operator supports regular collections such as [arrays](Array) and [tuples](Tuple), [dictionaries](Dictionary) and [sets](Set). For tuples and dictionaries you can use `in` to check if a certain key exists in collection:
+This operator supports regular collections such as [arrays](Array) and [tuples](Tuple), [dictionaries](Dictionary), [strings](String) and [sets](Set). For tuples and dictionaries you can use `in` to check if a certain key exists in collection:
 
 ```swift
 let dict = Dictionary()

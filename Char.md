@@ -40,7 +40,7 @@ Chars support the following standard operators:
 * `<` (lesser)
 * `>=` (greater or equals)
 * `<=` (lesser or equals)
-* `as` (casting): Supports casting to `String`, `Integer` and `Float` 
+* `as` (casting): supports casting to `String`, `Integer` and `Float` 
 
 Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates to `true`. An expression `"cc" > 'c'` is valid as well and also evaluates to `true`.
 

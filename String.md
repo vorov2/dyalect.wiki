@@ -107,7 +107,8 @@ String supports the following standard operators:
 * `>=` (greater or equals)
 * `<=` (lesser or equals)
 * `[]` (indexing): indexing operator can be used to get individual characters by their index
-* `as` (casting): Supports casting to `Char` (takes the first character of a string)
+* `as` (casting): supports casting to `Char` (takes the first character of a string)
+* `in` (contains): checks whether a given character or a string is contained within this string
 
 <a name="methods"></a>
 # Methods
