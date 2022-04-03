@@ -7,6 +7,7 @@
 * [parse](#parse)
 * [rnd](#rnd)
 * [round](#round) 
+* [abs](#abs)
 * [min](#min)
 * [max](#max)
 * [sign](#sign)
@@ -144,6 +145,14 @@ round(42.12345) //Evaluates to 42.12
 
 round(42.12345, 4) //Evaluates to 42.1234
 ```
+
+<a name="abs"></a>
+# abs
+```swift
+abs(value)
+```
+
+Returns an absolute value of a number.
 
 <a name="min"></a>
 # min

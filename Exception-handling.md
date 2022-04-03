@@ -160,7 +160,6 @@ As it was already mentioned Dyalect uses [variants](Variant) to represent except
 |CollectionModified      | 0
 |DivideByZero            | 0
 |ExternalFunctionFailure | 0 or 2
-|FormatException         | 0 or 1
 |IndexOutOfRange         | 0 or 1
 |IndexReadOnly           | 0 or 1
 |InvalidType             | 0 or 1
@@ -178,4 +177,4 @@ As it was already mentioned Dyalect uses [variants](Variant) to represent except
 |TooManyArguments        | 0 or 3
 |InvalidCast             | 0 or 2
 |Timeout                 | 0
-|ParsingFailed           | 0
+|ParsingFailed           | 0 or 1
