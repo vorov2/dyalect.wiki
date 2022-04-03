@@ -515,4 +515,4 @@ import bar = lib/misc/foo
 bar.helloWorld()
 ```
 
-As long as modules in Dyalect are first class values you can treat them as tuples - you can pattern match them as tuples or dynamically obtain a module member using indexer syntax: `bar["helloWorld"]()` is equivalent to `bar.helloWorld()` or just to `helloWorld()` (if there are not other conflicting names in the scope).
+As long as modules in Dyalect are first class values you can treat them as tuples - you can pattern match them as tuples or dynamically obtain a module member using indexer syntax: `bar["helloWorld"]()` is equivalent to `bar.helloWorld()` or just to `helloWorld()` (if there are no other conflicting names in scope).

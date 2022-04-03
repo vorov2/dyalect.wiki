@@ -45,7 +45,8 @@ Dictionaries support the following standard operators:
 * `!=` (not equals)
 * `!` (not): always returns `false`
 * `[]` (indexing): indexing operator can be used to both obtain and set individual elements
-* `as` (casting): Supports casting to `Tuple`
+* `as` (casting): supports casting to `Tuple`
+* `in` (contains): check if a key is present in dictionary
 
 During a type conversion to tuple a constructed tuple retains keys as element labels:
 

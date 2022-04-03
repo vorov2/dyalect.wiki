@@ -40,7 +40,8 @@ Sets support the following standard operators:
 * `!=` (not equals)
 * `!` (not): always returns `false`
 * `[]` (indexing): indexing operator can be used to both obtain and set individual elements
-* `as` (casting): Supports casting to `Array` and `Tuple`
+* `as` (casting): supports casting to `Array` and `Tuple`
+* `in` (contains): check if an element is present in set
 
 Sets are always compared by value, e.g.:
 
