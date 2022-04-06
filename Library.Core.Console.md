@@ -36,6 +36,27 @@ Console.Read()
 
 Reads a character from a console stream.
 
+<a name="readKey"></a>
+## ReadKey
+
+```swift
+Console.ReadKey(intercept = false)
+```
+
+Obtains the next character or function key pressed by the user. The `intercept` parameter determines whether to display the pressed key in the console window: `true` to not display the pressed key, otherwise, `false`.
+
+Method returns a tuple with the following fields:
+
+* `key`: a string with the pressed key, one of the values: `"Backspace"`, `"Tab"`, `"Clear"`, `"Enter"`, `"Pause"`, `"Escape"`, `"Spacebar"`, `"PageUp"`, `"PageDown"`, `"End"`, `"Home"`, `"LeftArrow"`, `"UpArrow"`, `"RightArrow"`, `"DownArrow"`, `"Select"`, `"Print"`, `"Execute"`, `"PrintScreen"`, `"Insert"`, `"Delete"`, `"Help"`, `"D0"`, `"D1"`, `"D2"`, `"D3"`, `"D4"`, `"D5"`, `"D6"`, `"D7"`, `"D8"`, `"D9"`, `"A"`, `"B"`, `"C"`, `"D"`, `"E"`, `"F"`, `"G"`, `"H"`, `"I"`, `"J"`, `"K"`, `"L"`, `"M"`, `"N"`, `"O"`, `"P"`, `"Q"`, `"R"`, `"S"`, `"T"`, `"U"`, `"V"`, `"W"`, `"X"`, `"Y"`, `"Z"`, `"LeftWindows"`, `"RightWindows"`, `"Applications"`, `"Sleep"`, `"NumPad0"`, `"NumPad1"`, `"NumPad2"`, `"NumPad3"`, `"NumPad4"`, `"NumPad5"`, `"NumPad6"`, `"NumPad7"`, `"NumPad8"`, `"NumPad9"`, `"Multiply"`, `"Add"`, `"Separator"`, `"Subtract"`, `"Decimal"`, `"Divide"`, `"F1"`, `"F2"`, `"F3"`, `"F4"`, `"F5"`, `"F6"`, `"F7"`, `"F8"`, `"F9"`, `"F10"`, `"F11"`, `"F12"`, `"F13"`, `"F14"`, `"F15"`, `"F16"`, `"F17"`, `"F18"`, `"F19"`, `"F20"`, `"F21"`, `"F22"`, `"F23"`, `"F24"`, `"BrowserBack"`, `"BrowserForward"`, `"BrowserRefresh"`, `"BrowserStop"`, `"BrowserSearch"`, `"BrowserFavorites"`, `"BrowserHome"`, `"VolumeMute"`, `"VolumeDown"`, `"VolumeUp"`, `"MediaNext"`, `"MediaPrevious"`, `"MediaStop"`, `"MediaPlay"`, `"LaunchMail"`, `"LaunchMediaSelect"`, `"LaunchApp1"`, `"LaunchApp2"`, `"Oem1"`, `"OemPlus"`, `"OemComma"`, `"OemMinus"`, `"OemPeriod"`, `"Oem2"`, `"Oem3"`, `"Oem4"`, `"Oem5"`, `"Oem6"`, `"Oem7"`, `"Oem8"`, `"Oem102"`, `"Process"`, `"Packet"`, `"Attention"`, `"CrSel"`, `"ExSel"`, `"EraseEndOfFile"`, `"Play"`, `"Zoom"`, `"NoName"`, `"Pa1"`, `"OemClear"`
+* `keyChar`: unicode character
+* `alt`: `true` if an `Alt` key was pressed
+* `ctrl`: `true` if a `Ctrl` key was pressed
+* `shift`: `true` if a `Shift` key was pressed
+
+This method raises `@InvalidOperationException` if standard input is redirected.
+
+
+
 <a name="readLine"></a>
 ## ReadLine
 
