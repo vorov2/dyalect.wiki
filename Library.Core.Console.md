@@ -82,7 +82,7 @@ Clears console output.
 Console.SetCursorPosition(left, top)
 ```
 
-Set cursor position to `left` and `top` values. This method can raise `InvalidType` exception of `left` or `top` are not of type `Integer`.
+Set cursor position to `left` and `top` values. This method can raise `@InvalidType` exception of `left` or `top` are not of type `Integer`.
 
 <a name="getCursorPosition"></a>
 ## GetCursorPosition
@@ -129,7 +129,7 @@ Resets both background and foreground colors to their initial values.
 Console.SetTitle(value)
 ```
 
-Sets a console title. Raises `InvalidType` exception if `value` is not of type `String`.
+Sets a console title. Raises `@InvalidType` exception if `value` is not of type `String`.
 
 <a name="setOutput"></a>
 ## SetOutput
@@ -138,7 +138,7 @@ Sets a console title. Raises `InvalidType` exception if `value` is not of type `
 Console.SetOutput(write = nil, writeLine = nil)
 ```
 
-Sets an output to user provided `write` and `writeLine` functions. If both parameters are `nil` than output resets to its initial value. Raises `InvalidType` if `write` or `writeLine` parameters are of invalid type.
+Sets an output to user provided `write` and `writeLine` functions. If both parameters are `nil` than output resets to its initial value. Raises `@InvalidType` if `write` or `writeLine` parameters are of invalid type.
 
 <a name="setInput"></a>
 ## SetInput
@@ -147,4 +147,4 @@ Sets an output to user provided `write` and `writeLine` functions. If both param
 Console.SetInput(read = nil, readLine = nil)
 ```
 
-Sets an input to user provided `read` and `readLine` functions. If both parameters are `nil` input resets to its initial value. Raises `InvalidType` if `read` or `readLine` parameters are of invalid type.
+Sets an input to user provided `read` and `readLine` functions. If both parameters are `nil` input resets to its initial value. Raises `@InvalidType` if `read` or `readLine` parameters are of invalid type.
