@@ -1,0 +1,232 @@
+* [Overview](#overview)
+* [Format specifiers](#formatSpec)
+* [Operators](#operators)
+* [Properties](#properties) 
+* [Methods](#methods) 
+* [Static methods](#static)
+
+<a name="overview"></a>
+# Overview
+
+`DateTime` data type is used to represent date and time. It is similar to `DateTime` data type from .NET and is built on the top of it.
+
+<a name="formatSpec"></a>
+# Format specifiers
+
+`DateTime` supports formatting to a string (using a [ToString](toString) method) and can be deserialized from a string representation (using [Parse](parse) method). The following format specifiers are used by both of these methods:
+
+|Format specifier|Description|
+|----------------|-----------|
+|`"d"`|The day of the month, from 1 through 31.
+|`"dd"`|The day of the month, from 01 through 31.
+|`"ddd"`|The abbreviated name of the day of the week.
+|`"dddd"`|The full name of the day of the week.
+|`"f"`|The tenths of a second in a date and time value.
+|`"ff"`|The hundredths of a second in a date and time value.
+|`"fff"`|The milliseconds in a date and time value.
+|`"ffff"`|The ten thousandths of a second in a date and time value.
+|`"fffff"`|The hundred thousandths of a second in a date and time value.
+|`"ffffff"`|The millionths of a second in a date and time value.
+|`"fffffff"`|The ten millionths of a second in a date and time value.
+|`"F"`|If non-zero, the tenths of a second in a date and time value.
+|`"FF"`|If non-zero, the hundredths of a second in a date and time value.
+|`"FFF"`|If non-zero, the milliseconds in a date and time value.
+|`"FFFF"`|If non-zero, the ten thousandths of a second in a date and time value.
+|`"FFFFF"`|If non-zero, the hundred thousandths of a second in a date and time value.
+|`"FFFFFF"`|If non-zero, the millionths of a second in a date and time value.
+|`"FFFFFFF"`|If non-zero, the ten millionths of a second in a date and time value.
+|`"g"`|The period or era.
+|`"h"`|The hour, using a 12-hour clock from 1 to 12.
+|`"hh"`|The hour, using a 12-hour clock from 01 to 12.
+|`"H"`|The hour, using a 24-hour clock from 0 to 23.
+|`"HH"`|The hour, using a 24-hour clock from 00 to 23.
+|`"K"`|Time zone information.
+|`"m"`|The minute, from 0 through 59.
+|`"mm"`|The minute, from 00 through 59.
+|`"M"`|The month, from 1 through 12.
+|`"MM"`|The month, from 01 through 12.
+|`"MMM"`|The abbreviated name of the month.
+|`"MMMM"`|The full name of the month.
+|`"s"`|The second, from 0 through 59.
+|`"ss"`|The second, from 00 through 59.
+|`"t"`|The first character of the AM/PM designator.
+|`"tt"`|The AM/PM designator.
+|`"y"`|The year, from 0 to 99.
+|`"yy"`|The year, from 00 to 99.
+|`"yyy"`|The year, with a minimum of three digits.
+|`"yyyy"`|The year as a four-digit number.
+|`"yyyyy"`|The year as a five-digit number.
+|`"z"`|Hours offset from UTC, with no leading zeros.
+|`"zz"`|Hours offset from UTC, with a leading zero for a single-digit value.
+|`"zzz"`|Hours and minutes offset from UTC.
+|`'string'`|Literal string delimiter.
+
+<a name="operators"></a>
+# Operators
+
+`Result` support the following standard operators:
+* `+` (add): adds an instance of `TimeDelta` to the current instance of `DateTime`, the result is a new instance of `DateTime`; this operator can raise `@InvalidValue` and `@InvalidType` exceptions
+* `-` (subtract): subtracts either an instance of `TimeDelta` or `DateTime` from the current instance of `DateTime`, the result is a new instance of `TimeDelta` or `DateTime`; this operator can raise `@InvalidValue` and `@InvalidType` exceptions
+* `==` (equals): performs structural comparison
+* `!=` (not equals): performs structural comparison
+* `>` (greater): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
+* `>=` (greater or equals): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
+* `<` (lesser): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
+* `<=` (lesser or equals): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
+* `!` (not): always returns `true`
+* `as` (casting): supports casting to `Integer`, returns a number of ticks that represent the value of the current instance
+
+
+<a name="#properties"></a>
+# Properties
+
+<a name="ticks"></a>
+## Ticks
+
+```swift
+Ticks
+```
+Gets the number of ticks that represent the date and time of this instance.
+
+<a name="millisecond"></a>
+## Millisecond
+
+```swift
+Millisecond
+```
+
+Get the millisecond component represented by this instance.
+
+<a name="second"></a>
+## Second
+
+```swift
+Second
+```
+
+Get the second component represented by this instance.
+
+<a name="minute"></a>
+## Minute
+
+```swift
+Minute
+```
+
+Get the minute component represented by this instance.
+
+<a name="hour"></a>
+## Hour
+
+```swift
+Hour
+```
+
+Get the hour component represented by this instance.
+
+<a name="day"></a>
+## Day
+
+```swift
+Day
+```
+
+Get the day component represented by this instance.
+
+<a name="month"></a>
+## Month
+
+```swift
+Month
+```
+
+Get the month component represented by this instance.
+
+<a name="year"></a>
+## Year
+
+```swift
+Year
+```
+
+Get the year component represented by this instance.
+
+<a name="dayOfWeek"></a>
+## DayOfWeek
+
+```swift
+DayOfWeek
+```
+
+A string representing a day of week for this instance of `DateTime`. One of the standard values such as `"Sunday"`, `"Monday"`, etc.
+
+<a name="#methods"></a>
+# Methods
+
+<a name="toString"></a>
+## ToString
+
+```swift
+ToString(format = nil)
+```
+
+Formats an instance of `DateTime` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter.
+
+<a name="add"></a>
+## Add
+
+```swift
+Add(ticks = 0, milliseconds = 0, seconds = 0,
+    minutes = 0, hours = 0, days = 0, months = 0 years = 0)
+```
+
+Returns a new `DateTime` that adds the specified value to the    value of this instance.
+
+```swift
+let dt = DateTime.Now()
+dt.Add(days: 12)
+```
+
+<a name="static"></a>
+# Static methods
+
+<a name="dateTime"></a>
+## DateTime
+
+```swift
+DateTime(year = 0, month = 0, day = 0, hour = 0,
+    minute = 0, second = 0, millisecond = 0)
+```
+
+Initializes a new instance of `DateTime` using specified values, e.g.:
+
+```swift
+let dt = DateTime(year: 1998, month: 2, day: 28)
+```
+
+<a name="now"></a>
+## Now
+
+```swift
+DateTime.Now()
+```
+
+Returns current date and time.
+
+<a name="fromTicks"></a>
+## FromTicks
+
+```swift
+DateTime.FromTicks(value)
+```
+
+Creates a new instance of `DateTime` using a specified number of ticks.
+
+<a name="parse"></a>
+## Parse
+
+```swift
+DateTime.Parse(value, format = nil)
+```
+
+Parses a given string (`value`) into a new instance of `DateTime` using a specified `format`. For more information about optional `format` parameter please read about [format specifiers](#formatSpec).
