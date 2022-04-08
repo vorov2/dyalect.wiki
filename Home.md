@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-183-blue.svg)
+![](https://img.shields.io/badge/version-184-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
@@ -15,7 +15,7 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [Standard functions](Standard-functions) - built-in functions that do not require you to import any modules
     * [Standard methods](Standard-methods) - method that are universally supported by all Dyalect types
 * ## Basic types
-    * [Nil](Nil) - a `nil` (`null` replacement) data type
+    * [Nil](Nil) - a `nil` (null replacement) data type
     * [Bool](Bool) - booleans (`true` or `false`)
     * [Integer](Integer) - 64-bit integers
     * [Float](Float) - 64-bit floating point numbers
@@ -47,4 +47,9 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [ByteArray](Library.Core.ByteArray) - a representation of a sequence of bytes
     * [StringBuilder](Library.Core.StringBuilder) - a type for effecient string manipulation
     * [Regex](Library.Core.Regex) - a type that adds a support for regular expressions
+    * [DateTime](Library.Core.DateTime) - a representation of a date and time information
     * [TimeDelta](Library.Core.TimeDelta) - a representation of a time interval
+* ## Moduile `io`
+    * [Overview](Library.IO)
+    * [File](Library.IO.File) - implements basic file input and output
+    * [Path](Library.IO.Path) - implements file system related operations
