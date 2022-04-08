@@ -161,7 +161,7 @@ Returns the maximum value of `TimeDelta`.
 Default()
 ```
 
-Returns the default value of `TimeDelta`, the results is the same as with `Min` method.
+Returns the default value of `TimeDelta`.
 
 <a name="parse"></a>
 ## Parse
