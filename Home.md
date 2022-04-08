@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-182-blue.svg)
+![](https://img.shields.io/badge/version-183-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
@@ -47,3 +47,4 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [ByteArray](Library.Core.ByteArray) - a representation of a sequence of bytes
     * [StringBuilder](Library.Core.StringBuilder) - a type for effecient string manipulation
     * [Regex](Library.Core.Regex) - a type that adds a support for regular expressions
+    * [TimeDelta](Library.Core.TimeDelta) - a representation of a time interval

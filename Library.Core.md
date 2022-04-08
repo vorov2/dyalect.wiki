@@ -21,3 +21,4 @@ import core
 * [ByteArray](Library.Core.ByteArray) - a representation of a sequence of bytes
 * [StringBuilder](Library.Core.StringBuilder) - a type for effecient string manipulation
 * [Regex](Library.Core.Regex) - a type that adds a support for regular expressions
+* [TimeDelta](Library.Core.TimeDelta) - a representation of a time interval
