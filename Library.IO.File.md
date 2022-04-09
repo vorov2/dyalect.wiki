@@ -14,7 +14,7 @@
 ## ReadText
 
 ```swift
-ReadText(path, encoding = nil)
+File.ReadText(path, encoding = nil)
 ```
 
 Reads all text from a file using a specified encoding (an integer code page is expected). If encoding is not specified `UTF-8` is used.
@@ -25,7 +25,7 @@ This method can raise `@InvalidType` exception (if `path` parameter is not strin
 ## ReadLines
 
 ```swift
-ReadLines(path, encoding = nil)
+File.ReadLines(path, encoding = nil)
 ```
 
 Reads all text lines from a file using a specified encoding (an integer code page is expected). If encoding is not specified `UTF-8` is used. This method returns an array of lines.
@@ -36,7 +36,7 @@ This method can raise `@InvalidType` exception (if `path` parameter is not strin
 ## WriteText
 
 ```swift
-WriteText(path, value, encoding = nil)
+File.WriteText(path, value, encoding = nil)
 ```
 
 Writes all text (`value` parameter) to a file using a specified encoding (an integer code page is expected). If encoding is not specified `UTF-8` is used.
@@ -47,7 +47,7 @@ This method can raise `@InvalidType` exception (if `path` parameter is not strin
 ## WriteLines
 
 ```swift
-WriteLines(path, value, encoding = nil)
+File.WriteLines(path, value, encoding = nil)
 ```
 
 Takes an iteratable collection of lines as a `value` parameter (tuple, array, iterator, etc.) and writes all lines from this collection in order to a file located at the given `path` using a specified `encoding` (an integer code page is expected). If encoding is not specified `UTF-8` is used.
@@ -58,7 +58,7 @@ This method can raise `@InvalidType` exception (if `path` parameter is not strin
 ## ReadBytes
 
 ```swift
-ReadBytes(path)
+File.ReadBytes(path)
 ```
 
 Reads all bytes from a specified file into a [ByteArray](Library.Core.ByteArray.md).
@@ -69,10 +69,29 @@ This method can raise `@InvalidType` exception (if `path` parameter is not strin
 ## WriteBytes
 
 ```swift
-WriteBytes(path, value)
+File.WriteBytes(path, value)
 ```
 
 Write all bytes from a [ByteArray](Library.Core.ByteArray.md) (`value` parameter) to a specified file.
 
 This method can raise `@InvalidType` exception (if `path` parameter is not string) and `@IOFailed` parameter if something failed during an IO operation.
 [ByteArray](Library.Core.ByteArray.md)
+
+<a name="pathExists"></a>
+## Exists
+
+```swift
+File.Exists(path)
+```
+
+Returns `true` if a given path references an existing file. This method can raise `@InvalidValue` exception
+if `path` operand contains illegal characters for the path.
+
+<a name="create"></a>
+## Create
+
+```swift
+File.Create(path)
+```
+
+Creates a new file. Can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.

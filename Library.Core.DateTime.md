@@ -204,6 +204,33 @@ Initializes a new instance of `DateTime` using specified values, e.g.:
 let dt = DateTime(year: 1998, month: 2, day: 28)
 ```
 
+<a name="min"></a>
+## Min
+
+```swift
+DateTime.Min()
+```
+
+Returns a minimum value for `DateTime`.
+
+<a name="min"></a>
+## Max
+
+```swift
+DateTime.Max()
+```
+
+Returns a maximum value for `DateTime`.
+
+<a name="default"></a>
+## Default
+
+```swift
+DateTime.Default()
+```
+
+Returns a default value of `DateTime`, the same value as `DateTime.Min`.
+
 <a name="now"></a>
 ## Now
 
@@ -226,7 +253,7 @@ Creates a new instance of `DateTime` using a specified number of ticks.
 ## Parse
 
 ```swift
-DateTime.Parse(value, format = nil)
+DateTime.Parse(value, format)
 ```
 
-Parses a given string (`value`) into a new instance of `DateTime` using a specified `format`. For more information about optional `format` parameter please read about [format specifiers](#formatSpec).
+Parses a given string (`value`) into a new instance of `DateTime` using a specified `format`. For more information about `format` parameter please read about [format specifiers](#formatSpec).
