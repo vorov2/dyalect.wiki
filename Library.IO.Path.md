@@ -89,7 +89,7 @@ if one of the operands contains illegal characters for the path.
 Path.Exists(path)
 ```
 
-Returns `true` if a given path references an existing directory. This method can raise `@InvalidValue` exception
+Returns `true` if a given path references an existing directory or file. This method can raise `@InvalidValue` exception
 if `path` operand contains illegal characters for the path.
 
 <a name="enumerateFiles"></a>

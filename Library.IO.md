@@ -17,3 +17,4 @@ import io
 
 * [File](Library.IO.File) - implements basic file input and output
 * [Path](Library.IO.Path) - implements file system related operations
+* [Directory](Library.IO.Directory) - contains methods that can be used for directory related tasks
