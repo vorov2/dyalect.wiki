@@ -23,3 +23,4 @@ import core
 * [Regex](Library.Core.Regex) - a type that adds a support for regular expressions
 * [DateTime](Library.Core.DateTime) - a representation of a date and time information
 * [TimeDelta](Library.Core.TimeDelta) - a representation of a time interval
+* [TimeZone](Library.Core.TimeZone) - extract information from `DateTime` related to specified time zone

@@ -10,6 +10,8 @@
 
 `DateTime` data type is used to represent date and time. It is similar to `DateTime` data type from .NET and is built on the top of it.
 
+However unlike .NET implementation `DateTime` always stores UTC date and time, which can be converted to local using [TimeZone](Library.Core.TimeZone) data type.
+
 <a name="formatSpec"></a>
 # Format specifiers
 
@@ -56,9 +58,6 @@
 |`"yyy"`|The year, with a minimum of three digits.
 |`"yyyy"`|The year as a four-digit number.
 |`"yyyyy"`|The year as a five-digit number.
-|`"z"`|Hours offset from UTC, with no leading zeros.
-|`"zz"`|Hours offset from UTC, with a leading zero for a single-digit value.
-|`"zzz"`|Hours and minutes offset from UTC.
 |`'string'`|Literal string delimiter.
 
 <a name="operators"></a>
@@ -204,6 +203,8 @@ Initializes a new instance of `DateTime` using specified values, e.g.:
 let dt = DateTime(year: 1998, month: 2, day: 28)
 ```
 
+`DateTime` is always created in UTC.
+
 <a name="min"></a>
 ## Min
 
@@ -238,7 +239,7 @@ Returns a default value of `DateTime`, the same value as `DateTime.Min`.
 DateTime.Now()
 ```
 
-Returns current date and time.
+Returns current date and time in UTC (similar to `UtcNow` from .NET).
 
 <a name="fromTicks"></a>
 ## FromTicks

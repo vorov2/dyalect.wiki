@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-187-blue.svg)
+![](https://img.shields.io/badge/version-188-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
@@ -49,6 +49,7 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [Regex](Library.Core.Regex) - a type that adds a support for regular expressions
     * [DateTime](Library.Core.DateTime) - a representation of a date and time information
     * [TimeDelta](Library.Core.TimeDelta) - a representation of a time interval
+    * [TimeZone](Library.Core.TimeZone) - extract information from `DateTime` related to specified time zone
 * ## Moduile `io`
     * [Overview](Library.IO)
     * [File](Library.IO.File) - implements basic file input and output
