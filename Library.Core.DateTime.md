@@ -63,7 +63,7 @@ However unlike .NET implementation `DateTime` always stores UTC date and time, w
 <a name="operators"></a>
 # Operators
 
-`Result` support the following standard operators:
+`DateTime` support the following standard operators:
 * `+` (add): adds an instance of `TimeDelta` to the current instance of `DateTime`, the result is a new instance of `DateTime`; this operator can raise `@InvalidValue` and `@InvalidType` exceptions
 * `-` (subtract): subtracts either an instance of `TimeDelta` or `DateTime` from the current instance of `DateTime`, the result is a new instance of `TimeDelta` or `DateTime`; this operator can raise `@InvalidValue` and `@InvalidType` exceptions
 * `==` (equals): performs structural comparison
@@ -169,7 +169,7 @@ A string representing a day of week for this instance of `DateTime`. One of the 
 ToString(format = nil)
 ```
 
-Formats an instance of `DateTime` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter.
+Formats an instance to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter.
 
 <a name="add"></a>
 ## Add
@@ -179,10 +179,10 @@ Add(ticks = 0, milliseconds = 0, seconds = 0,
     minutes = 0, hours = 0, days = 0, months = 0 years = 0)
 ```
 
-Returns a new `DateTime` that adds the specified value to the    value of this instance.
+Returns a new instance that adds the specified value to the    value of this instance.
 
 ```swift
-let dt = DateTime.Now()
+let dt = GetDateTime()
 dt.Add(days: 12)
 ```
 
