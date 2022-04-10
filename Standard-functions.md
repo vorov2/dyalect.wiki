@@ -238,3 +238,19 @@ print(z)
 ```
 
 The code above outputs `5`.
+
+<a name="constructorName"></a>
+# constructorName
+
+```swift
+constructorName(value)
+```
+
+Returns a name of an object constructor or `nil` if no explicit constructor was used during initialization.
+
+```swift
+type Foo()
+print << costructorName(Foo()) //Outputs: "Foo"
+print << costructorName(@Bar) //Outputs: "Bar"
+print << costructorName(42) //Outputs: nil
+```
