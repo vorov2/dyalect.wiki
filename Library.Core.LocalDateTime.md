@@ -140,6 +140,15 @@ DateTime.Now()
 
 Returns current date and time with a local time zone offset.
 
+<a name="today"></a>
+## Today
+
+```swift
+DateTime.Today()
+```
+
+Returns current date without time with a local time zone offset.
+
 <a name="fromTicks"></a>
 ## FromTicks
 

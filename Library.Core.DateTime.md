@@ -247,6 +247,15 @@ DateTime.Now()
 
 Returns current date and time in UTC (similar to `UtcNow` from .NET).
 
+<a name="today"></a>
+## Today
+
+```swift
+DateTime.Today()
+```
+
+Returns current date without time in UTC (similar to `UtcNow.Date` from .NET).
+
 <a name="fromTicks"></a>
 ## FromTicks
 
