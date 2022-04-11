@@ -30,15 +30,6 @@ ti == 42.GetType() //Evaluates to true
 <a name="props"></a>
 # Fields
 
-## code
-
-Returns a unique type ID:
-
-```swift
-let t = 42.GetType()
-t.code //Evaluates to 2
-Integer.code //Evaluates to 2
-```
 
 ## name
 
