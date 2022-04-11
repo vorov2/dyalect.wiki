@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-189-blue.svg)
+![](https://img.shields.io/badge/version-190-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
@@ -50,6 +50,7 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [DateTime](Library.Core.DateTime) - a representation of a date and time information
     * [LocalDateTime](Library.Core.LocalDateTime) - date and time information with time zone offset
     * [TimeDelta](Library.Core.TimeDelta) - a representation of a time interval
+    * [Calendar](Library.Core.Calendar) - useful routines to query information about dates
 * ## Moduile `io`
     * [Overview](Library.IO)
     * [File](Library.IO.File) - implements basic file input and output

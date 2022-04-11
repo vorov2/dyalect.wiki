@@ -3,6 +3,7 @@
 * [Operators](#operators)
 * [Properties](#properties) 
 * [Methods](#methods) 
+* [Static properties](#static_prop)
 * [Static methods](#static)
 
 <a name="overview"></a>
@@ -32,10 +33,10 @@
 `LocalDateTime` supports all the [same properties](Library.Core.DateTime#properties) as regular `DateTime` with the same behavior plus additional properties:
 
 <a name="offset"></a>
-## LocalOffset
+## Offset
 
 ```swift
-LocalOffset
+Offset
 ```
 Returns time zone offset for this instance of `LocalDateTime` as an instance of `TimeDelta`.
 
@@ -72,6 +73,18 @@ let dt = GetDateTime()
 dt.Add(days: 12)
 ```
 
+<a name="static_prop"></a>
+# Static properties
+
+<a name="localOffset"></a>
+## LocalOffset
+
+```swift
+DateTime.LocalOffset
+```
+
+Returns a local time zone offset as an instance of `TimeDelta`.
+
 <a name="static"></a>
 # Static methods
 
@@ -89,7 +102,7 @@ Initializes a new instance of `DateTime` using specified values, e.g.:
 let dt = LocalDateTime(year: 1998, month: 2, day: 28, offset: TimeDelta(hours: 3))
 ```
 
-If `offset` is not specified a [local time zone offset](#LocalOffset) is used.
+If `offset` is not specified a [local time zone offset](#Offset) is used.
 
 <a name="min"></a>
 ## Min
