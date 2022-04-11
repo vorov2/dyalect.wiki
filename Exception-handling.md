@@ -179,3 +179,4 @@ As it was already mentioned Dyalect uses [variants](Variant) to represent except
 |Timeout                 | 0
 |ParsingFailed           | 0 or 1
 |InvalidOperation        | 0
+|TypeClosed              | 0 or 1
