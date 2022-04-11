@@ -8,9 +8,9 @@
 <a name="overview"></a>
 # Overview
 
-`DateTime` data type is used to represent date and time. It is similar to `DateTime` data type from .NET and is built on the top of it.
+`DateTime` data type is used to represent date and time. It is similar to `DateTime` data type from .NET and is built on the top of it but has some important differences.
 
-However unlike .NET implementation `DateTime` always stores UTC date and time, which can be converted to local using [TimeZone](Library.Core.TimeZone) data type.
+`DateTime` in Dyalect always stores date and time in UTC format. There is another data type, [LocalDateTime](Library.Core.LocalDateTime), that can be used to store data and in time with a specified time zone offset. Therefore all parsing of a `DateTime` to string is always performed with an explicit format specifier, while serialization to string uses by default ISO format `"yyyy-MM-ddTHH\\:mm\\:ss.fffffff"`.
 
 <a name="formatSpec"></a>
 # Format specifiers
@@ -169,7 +169,13 @@ A string representing a day of week for this instance of `DateTime`. One of the 
 ToString(format = nil)
 ```
 
-Formats an instance to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter.
+Formats an instance to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified an ISO format `"yyyy-MM-ddTHH\\:mm\\:ss.fffffff"` is used:
+
+```swift
+let dt = DateTime(year: 2012, month: 3, day: 21,
+    hour: 15, minute: 33, second: 59)
+dt.ToString() //Evaluates to: "2012-03-21T15:33:59.0000000"
+```
 
 <a name="add"></a>
 ## Add
@@ -240,6 +246,15 @@ DateTime.Now()
 ```
 
 Returns current date and time in UTC (similar to `UtcNow` from .NET).
+
+<a name="today"></a>
+## Today
+
+```swift
+DateTime.Today()
+```
+
+Returns current date without time in UTC (similar to `UtcNow.Date` from .NET).
 
 <a name="fromTicks"></a>
 ## FromTicks

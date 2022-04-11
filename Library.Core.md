@@ -22,5 +22,6 @@ import core
 * [StringBuilder](Library.Core.StringBuilder) - a type for effecient string manipulation
 * [Regex](Library.Core.Regex) - a type that adds a support for regular expressions
 * [DateTime](Library.Core.DateTime) - a representation of a date and time information
+* [LocalDateTime](Library.Core.LocalDateTime) - date and time information with time zone offset
 * [TimeDelta](Library.Core.TimeDelta) - a representation of a time interval
-* [TimeZone](Library.Core.TimeZone) - extract information from `DateTime` related to specified time zone
+* [Calendar](Library.Core.Calendar) - useful routines to query information about dates

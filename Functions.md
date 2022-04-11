@@ -743,7 +743,7 @@ print(fn(1, 2, 3)) //Outputs: 3
 ### Compose
 
 ```swift
-Compose(with)
+Compose(other)
 ```
 Takes a function and returns a function composition:
 
@@ -754,7 +754,7 @@ func sum(x, y) {
 func fmt(res) {
     "result: \(res)"
 }
-let fun = sum.Compose(with: fmt)
+let fun = sum.Compose(fmt)
 fun(13, 14) //Evaluates to "result: 27"
 ```
 
