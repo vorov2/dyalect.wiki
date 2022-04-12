@@ -211,7 +211,7 @@ Returns a reference to a caller function if any or `nil`.
 
 ```swift
 func foo() {
-    print("\(current().name()) is called by \(caller().name())")
+    print("\(current().Name) is called by \(caller().Name)")
 }
 
 func bar() {
@@ -233,7 +233,7 @@ eval(source, args)
 Evaluates a given expression using a tuple `args` with arguments.
 
 ```swift
-let z = eval("x + y", (x: 2, y: 3) )
+let z = eval("x + y", (x: 2, y: 3))
 print(z)
 ```
 
