@@ -122,3 +122,25 @@ File.Move(source, destination)
 ```
 
 Move a `source` file to a `destination` folder. Can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.
+
+<a name="getAttributes"></a>
+## GetAttributes
+
+```swift
+File.GetAttributes(path)
+```
+
+Returns file attributes of the file at the specified `path`. This method returns a tuple with the following boolean fields: `readOnly`, `hidden`, `system`, `directory`, `archive`, `device`, `normal`, `temporary`, `sparseFile`, `reparsePoint`, `compressed`, `offline`, `notContentIndexed`, `encrypted`, `integrityStream`, `noScrubData`. Method can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.
+
+<a name="getAttributes"></a>
+## SetAttributes
+
+```swift
+File.SetAttributes(path, values...)
+```
+
+Set file attributes to file at the specified `path`. Accepts a variable number of attribures, presented as strings. The following strings are accepted: `readOnly`, `hidden`, `system`, `directory`, `archive`, `device`, `normal`, `temporary`, `sparseFile`, `reparsePoint`, `compressed`, `offline`, `notContentIndexed`, `encrypted`, `integrityStream`, `noScrubData`. Method can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.
+
+```swift
+"/home/file.txt" |> File.SetAttributes("readOnly", "hidden")
+```
