@@ -134,7 +134,7 @@ func Point + (other) {
 print(Point(1, 2) + Point(3, 4)) //prints: Point(x: 4, y: 6)
 ```
 
-Of course, `this` is not available in static methods (except of constructors). This is how a static method can be defined for a type:
+Of course, `this` is not available in static methods. This is how a static method can be defined for a type:
 
 ```swift
 static func Point.Sum(fst, snd) {
