@@ -10,7 +10,7 @@
 
 There are several methods that are universally supported by all data types in Dyalect. It means that any Dyalect type, including user types, automatically provides a default implementation of such a method. Most of these methods can be overriden by specific types, but some of them (e.g. `Has` and `GetType`) has a universal generic implementation and can't be overriden.
 
-This article contains a short discussion of these methods.
+All these methods are attached to Dyalect types (including [custom types](Custom-types)) through an `Object` [mixin](Mixins). This article contains a short discussion of these methods.
 
 <a name="methods"></a>
 # Methods
