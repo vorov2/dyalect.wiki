@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-193-blue.svg)
+![](https://img.shields.io/badge/version-194-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
@@ -57,3 +57,4 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [File](Library.IO.File) - implements basic file input and output
     * [Path](Library.IO.Path) - implements file system related operations
     * [Directory](Library.IO.Directory) - contains methods that can be used for directory related tasks
+    * [Drive](Library.IO.Drive) - provides access to information on a drive

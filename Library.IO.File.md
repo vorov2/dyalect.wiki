@@ -132,7 +132,7 @@ File.GetAttributes(path)
 
 Returns file attributes of the file at the specified `path`. This method returns a tuple with the following boolean fields: `readOnly`, `hidden`, `system`, `directory`, `archive`, `device`, `normal`, `temporary`, `sparseFile`, `reparsePoint`, `compressed`, `offline`, `notContentIndexed`, `encrypted`, `integrityStream`, `noScrubData`. Method can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.
 
-<a name="getAttributes"></a>
+<a name="setAttributes"></a>
 ## SetAttributes
 
 ```swift
@@ -144,3 +144,57 @@ Set file attributes to file at the specified `path`. Accepts a variable number o
 ```swift
 "/home/file.txt" |> File.SetAttributes("readOnly", "hidden")
 ```
+
+<a name="getCreationTime"></a>
+## GetCreationTime
+
+```swift
+File.GetCreationTime(path)
+```
+
+Gets `DateTime` in UTC format when a file was created.
+
+<a name="getLastWriteTime"></a>
+## GetLastWriteTime
+
+```swift
+File.GetLastWriteTime(path)
+```
+
+Gets `DateTime` in UTC format when a file was last written to.
+
+<a name="getLastAccessTime"></a>
+## GetLastAccessTime
+
+```swift
+File.GetLastAccessTime(path)
+```
+
+Gets `DateTime` in UTC format when a file was last accessed.
+
+<a name="SetCreationTime"></a>
+## SetCreationTime
+
+```swift
+File.SetCreationTime(path, value)
+```
+
+Sets `DateTime` (`value` parameter) in UTC format when file was created.
+
+<a name="SetLastWriteTime"></a>
+## SetLastWriteTime
+
+```swift
+File.SetLastWriteTime(path, value)
+```
+
+Sets `DateTime` (`value` parameter) in UTC format when file was last written to.
+
+<a name="SetLastAccessTime"></a>
+## SetLastAccessTime
+
+```swift
+File.SetLastAccessTime(path, value)
+```
+
+Sets `DateTime` (`value` parameter) in UTC format when file was last accessed.
