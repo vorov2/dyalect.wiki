@@ -95,3 +95,30 @@ File.Create(path)
 ```
 
 Creates a new file. Can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.
+
+<a name="delete"></a>
+## Delete
+
+```swift
+File.Delete(path)
+```
+
+Deletes an existing file. Can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.
+
+<a name="copy"></a>
+## Copy
+
+```swift
+File.Copy(source, destination)
+```
+
+Copies a `source` file to a `destination` folder. Can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.
+
+<a name="move"></a>
+## Move
+
+```swift
+File.Move(source, destination)
+```
+
+Move a `source` file to a `destination` folder. Can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exception.
