@@ -52,7 +52,7 @@ ToString(format = nil)
 Formats an instance to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified an ISO format `"yyyy-MM-ddTHH\\:mm\\:ss.fffffffzzz"` is used:
 
 ```swift
-let dt = DateTime(offset: TimeDelta(hours: -3),
+let dt = LocalDateTime(offset: TimeDelta(hours: -3),
     year: 2012, month: 3, day: 21, hour: 15, minute: 33, second: 59)
 dt.ToString() //Evaluates to: "2012-03-21T15:33:59.0000000-03:00"
 ```
@@ -68,7 +68,7 @@ Add(ticks = 0, milliseconds = 0, seconds = 0,
 Returns a new instance that adds the specified value to the    value of this instance.
 
 ```swift
-let dt = GetDateTime()
+let dt = LocalDateTime.Now()
 dt.Add(days: 12)
 ```
 
@@ -79,7 +79,7 @@ dt.Add(days: 12)
 ## LocalOffset
 
 ```swift
-DateTime.LocalOffset
+LocalDateTime.LocalOffset
 ```
 
 Returns a local time zone offset as an instance of `TimeDelta`.
@@ -107,7 +107,7 @@ If `offset` is not specified a [local time zone offset](#Offset) is used.
 ## Min
 
 ```swift
-DateTime.Min()
+LocalDateTime.Min()
 ```
 
 Returns a minimum value for `DateTime` with a local time zone offset.
@@ -116,7 +116,7 @@ Returns a minimum value for `DateTime` with a local time zone offset.
 ## Max
 
 ```swift
-DateTime.Max()
+LocalDateTime.Max()
 ```
 
 Returns a maximum value for `DateTime` with a local time zone offset.
@@ -125,7 +125,7 @@ Returns a maximum value for `DateTime` with a local time zone offset.
 ## Default
 
 ```swift
-DateTime.Default()
+LocalDateTime.Default()
 ```
 
 Returns a default value of `DateTime`, the same value as `DateTime.Min`.
@@ -134,7 +134,7 @@ Returns a default value of `DateTime`, the same value as `DateTime.Min`.
 ## Now
 
 ```swift
-DateTime.Now()
+LocalDateTime.Now()
 ```
 
 Returns current date and time with a local time zone offset.
@@ -143,7 +143,7 @@ Returns current date and time with a local time zone offset.
 ## Today
 
 ```swift
-DateTime.Today()
+LocalDateTime.Today()
 ```
 
 Returns current date without time with a local time zone offset.
@@ -152,7 +152,7 @@ Returns current date without time with a local time zone offset.
 ## FromTicks
 
 ```swift
-DateTime.FromTicks(value, offset = nil)
+LocalDateTime.FromTicks(value, offset = nil)
 ```
 
 Creates a new instance of `DateTime` using a specified number of ticks. If `offset` is not specified (`TimeDelta` expected) than a local time zone offset is used.
@@ -161,7 +161,7 @@ Creates a new instance of `DateTime` using a specified number of ticks. If `offs
 ## Parse
 
 ```swift
-DateTime.Parse(value, format)
+LocalDateTime.Parse(value, format)
 ```
 
 Parses a given string (`value`) into a new instance of `DateTime` using a specified `format`. For more information about `format` parameter please read about [format specifiers](#formatSpec). If a `value` doesn't include a time zone offset a local time zone offset is used.
