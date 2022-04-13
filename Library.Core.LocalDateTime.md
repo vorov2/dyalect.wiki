@@ -20,7 +20,6 @@
 |`"z"`|Hours offset from UTC, with no leading zeros.
 |`"zz"`|Hours offset from UTC, with a leading zero for a single-digit value.
 |`"zzz"`|Hours and minutes offset from UTC.
-|`'string'`|Literal string delimiter.
 
 <a name="operators"></a>
 # Operators
