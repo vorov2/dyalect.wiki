@@ -42,7 +42,6 @@
 |`"hh"`|The hour, using a 12-hour clock from 01 to 12.
 |`"H"`|The hour, using a 24-hour clock from 0 to 23.
 |`"HH"`|The hour, using a 24-hour clock from 00 to 23.
-|`"K"`|Time zone information.
 |`"m"`|The minute, from 0 through 59.
 |`"mm"`|The minute, from 00 through 59.
 |`"M"`|The month, from 1 through 12.
@@ -199,7 +198,7 @@ dt.Add(days: 12)
 ## DateTime
 
 ```swift
-DateTime(year, month, day, hour = 0, minute = 0, second = 0, millisecond = 0)
+DateTime(year, month, day, hour = 0,     minute = 0, second = 0, millisecond = 0)
 ```
 
 Initializes a new instance of `DateTime` using specified values, e.g.:
