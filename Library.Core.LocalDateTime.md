@@ -91,8 +91,7 @@ Returns a local time zone offset as an instance of `TimeDelta`.
 ## LocalDateTime
 
 ```swift
-LocalDateTime(year = 0, month = 0, day = 0, hour = 0,
-    minute = 0, second = 0, millisecond = 0, offset = nil)
+LocalDateTime(year, month, day, hour = 0, minute = 0, second = 0, millisecond = 0, offset = nil)
 ```
 
 Initializes a new instance of `DateTime` using specified values, e.g.:
