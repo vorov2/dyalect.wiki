@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/version-194-blue.svg)
+![](https://img.shields.io/badge/version-195-blue.svg)
 
 Welcome to the Dyalect wiki! This wiki contains Dy programming language and standard library reference.
 
@@ -37,6 +37,7 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [Modules](Modules) - modules as a translation unit and as a data type
     * [Custom types](Custom-types) - how to create and extend types in Dyalect
     * [Mixins](Mixins) - a concept that allows to attach an existing implementation to custom types
+    * [.NET Interoperability](Interop) - interop between Dyalect and .NET
 
 # Standard library reference
 
