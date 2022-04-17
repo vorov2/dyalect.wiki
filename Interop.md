@@ -132,7 +132,7 @@ var mi = Interop.GetMethod(_Foobar, "DoSomeMagic", 0, nil, nil, nil)
 var mi = Interop.GetMethod(_Foobar, "DoSomeMagic", 0, Interop.Int32, nil, Interop.String)
 ```
 
-After you have obtain a reference to the method you can specialize it by calling `MakeGenericMethod` or invoke by calling `Invoke`.
+After you have obtained a reference to the method you can specialize it by calling `MakeGenericMethod` or invoke by calling `Invoke`.
 
 <a name="createArray"></a>
 ## CreateArray
@@ -140,7 +140,7 @@ After you have obtain a reference to the method you can specialize it by calling
 Interop.CreateArray(type, size)
 ```
 
-Creates a typed .NET array of the specified `size`, with the specified element `type`:
+Creates a typed .NET array of the specified `size`, with the specified `type` of elements:
 
 ```swift
 let arr = Interop.CreateArray(Interop.Int32, 3)
