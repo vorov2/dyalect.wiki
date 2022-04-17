@@ -1,5 +1,7 @@
 * [Overview](#overview)
 * [Interactive mode](#imode)
+    * [Commands](#commands)
+    * [Multiple line mode](#multiline)
 * [Command line mode](#switches)
 
 <a name="overview"></a>
@@ -43,6 +45,9 @@ dy>x * z
 <a name="imode"></a>
 # Interactive mode
 
+<a name="commands"></a>
+## Commands
+
 Interactive mode supports the following commands:
 
 |Command            | Description |
@@ -56,6 +61,34 @@ Interactive mode supports the following commands:
 |#dump              | Dumps globals variables and prints them to console.
 |#eval              | Evaluates a given file in a current interactive session.
 
+<a name="multiline"></a>
+## Multiple line mode
+Dyalect console allows you enter code in multiple lines in interactive mode:
+
+```
+dy>func fib(n) {
+-->    n < 2 ? n : fib(n - 1) + fib(n - 2)
+-->}
+fib(n) :: Function
+```
+
+The logic is as follows: it consumes your input line by line expecting a syntactically correct program. If a program is correct Dya assumes that the input is not yet complete. It will switch to multiline mode indicated by `-->` prompt and continue to construct program source from input line until it is able to parse the whole input correctly or an empty line is met.
+
+For example here we have a typo in a function declaration:
+
+```
+dy>fun fib(n) {
+-->
+```
+
+Dya will continue to stay in multiline mode until you hit enter submitting an empty input:
+
+```
+dy>fun fib(n) {
+-->
+<stdio>(1,5): Error D002: Expected token ";".
+```
+
 
 <a name="switches"></a>
 # Command line mode
@@ -67,7 +100,7 @@ file. For example:
 dya "c:\myfiles\source.dy"
 ```
 
-Command line mode support the following switches:
+Command line mode supports the following switches:
 
 |Switch        | Description |
 |--------------|--------------|
@@ -83,8 +116,9 @@ Command line mode support the following switches:
 |-nologo       | Do not show logo.
 |-time         | Measure execution time.
 |-test         | Run unit tests from a file (or files if a path to a directory is specified). Usage: `dya [path to a file or directory] -test`.
-|-onlyfailed   | Report only about failed tests.
-|-testresults  | Specifies a file to save test results. If file is not specified test results are only printed to console.
+|-onlyfailed   | Report only about failed tests (the default behavior is to report about all executed tests).
+|-testresults  | Specifies a file to save test results. If file is not specified test results are only printed to console. Test results are always generated in a full mode even if `-onlyfailed` switch is set to `true`.
+|-useMarkdown  | Generate test results in Markdown format. This setting is only applied when test results are save to a file specified by `-testresults` settings. 
 |-i            | Stay in an interactive mode after executing a file.
 
 All command line switches can be specified via `config.json` file that sits
@@ -103,4 +137,4 @@ You can create the following `config.json` file:
 }
 ```
 
-and simply lunch Dya without any arguments.
+and simply lunch Dya without any arguments. Dya processed both `config.json` and command line arguments, command line arguments override the settings from `config.json`.
