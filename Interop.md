@@ -47,9 +47,9 @@ print(uri.Host) //Also works
 
 Dyalect tries to resolve overloaded methods dynamically, based on the type of arguments, however it might not be able to do so in all the cases. You can specify which method you need manually using [`Interop.GetMethod`](#getMethod) static method.
 
-Default values for parameters are not currently processed and vararg parameters are treated as regular arrays. Dyalect tries to convert return values automatically but only does so for primitive types, e.g. it would perform automatic conversions from types `System.Int32` and `System.Int64` (to `Integer`), `System.Single` and `System.Double` (to `Double`), `System.String` (to Dyalect `String`), `System.Char` (to Dyalect `Char`), `System.Boolean` (to Dyalect `Bool`) and `null` reference to Dyalect `nil`. All other .NET types are converted automatically and are presented as instances of `Interop` type. You can manually convert them by invoking [`Interop.ConvertFrom`](#convertFrom) method.
+Default values for parameters are not currently processed and vararg parameters are treated as regular arrays. Dyalect tries to convert return values automatically but only does so for primitive types, e.g. it would perform automatic conversions from types `System.Int32` and `System.Int64` (to `Integer`), `System.Single` and `System.Double` (to `Double`), `System.String` (to Dyalect `String`), `System.Char` (to Dyalect `Char`), `System.Boolean` (to Dyalect `Bool`) and `null` reference to Dyalect `nil`. All other .NET types are not converted automatically but wrapped instead in the instance of `Interop`. You can manually convert them by invoking [`Interop.ConvertFrom`](#convertFrom) method.
 
-`Interop` type is different from all other Dyalect types because its instances do not support any of standard Dyalect methods, including `ToString`, `Clone`, `Has`, etc. All member call are directly translated to the underlying .NET object.
+`Interop` type is different from all other Dyalect types because its instances do not support any of standard Dyalect methods, including `ToString`, `Clone`, `Has`, etc. All member calls are processed by the underlying .NET object.
 
 <a name="static_properties"></a>
 # Static properties
