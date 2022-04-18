@@ -113,6 +113,7 @@ Command line mode supports the following switches:
 |-nowarnlinker | Do not generate warnings by linker.
 |-nolang       | Do not import `lang` module that includes basic primitives and operations.
 |-path         | A path where linker would look for referenced modules. You can specify this switch multiple times.
+|-linklog      | Specifies a file where linker would log information loading of modules and assemblies. If a file is not specified logging is not performed. This settings seriously affects performance.
 |-nologo       | Do not show logo.
 |-time         | Measure execution time.
 |-test         | Run unit tests from a file (or files if a path to a directory is specified). Usage: `dya [path to a file or directory] -test`.

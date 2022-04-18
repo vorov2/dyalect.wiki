@@ -180,3 +180,4 @@ As it was already mentioned Dyalect uses [variants](Variant) to represent except
 |ParsingFailed           | 0 or 1
 |InvalidOperation        | 0
 |TypeClosed              | 0 or 1
+|ConstructorFailed       | 0 or 3
