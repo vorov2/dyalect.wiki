@@ -192,6 +192,7 @@ match foo {
 * `!=` (not equals): returns `true` for all arguments except `nil`
 * `!` (not): always returns `true`
 * `[]` (get and set): used to implement indexing and support for field access (`:`) operator
+* `in` (contains)
 
 <a name="methods"></a>
 ## Methods
@@ -202,3 +203,22 @@ Length()
 ```
 
 Returns a number of public members in a module.
+
+### ToString
+```swift
+ToString()
+```
+Returns a string representation of an instance.
+
+### Iterate
+```swift
+Iterate()
+```
+Creates an iterator that can be used to iterate through public module members including types.
+
+### Contains
+```swift
+Contains(value)
+```
+
+Check if a given name is exported by a module.

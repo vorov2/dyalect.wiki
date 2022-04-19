@@ -198,7 +198,8 @@ dt.Add(days: 12)
 ## DateTime
 
 ```swift
-DateTime(year, month, day, hour = 0,     minute = 0, second = 0, millisecond = 0)
+DateTime(year, month, day, hour = 0, minute = 0, second = 0, millisecond = 0)
+//or DateTime.DateTime(...)
 ```
 
 Initializes a new instance of `DateTime` using specified values, e.g.:

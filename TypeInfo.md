@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
 * [Fields](#props)
-* [Constructors](#cons) 
+* [Static methods](#statics) 
 
 <a name="overview"></a>
 # Overview
@@ -41,8 +41,8 @@ t.name //Evaluates to "Integer"
 Integer.name //Evaluates to "Integer"
 ```
 
-<a name="cons"></a>
-# Constructors
+<a name="statics"></a>
+# Static methods
 
 <a name="TypeInfo"></a>
 ## TypeInfo

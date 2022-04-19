@@ -2,7 +2,6 @@
 * [Operators](#operators)
 * [Methods](#methods)
 * [Static methods](#static_methods)
-* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -47,16 +46,6 @@ Converts nil to a string literal, this method has the same effect as `ToString`.
 
 <a name="static_methods"></a>
 # Static methods
-<a name="default"></a>
-## Default
-
-```swift
-Nil.Default()
-```
-Returns an instance of `Nil`.
-
-<a name="cons"></a>
-# Constructors
 
 <a name="Nil"></a>
 ## Nil
@@ -65,3 +54,11 @@ Returns an instance of `Nil`.
 Nil() //or Nil.Nil()
 ```
 A default constructor, returns an instance of `nil`. Calling this constructor is the same as using a `nil` literal.
+
+<a name="default"></a>
+## Default
+
+```swift
+Nil.Default()
+```
+Returns an instance of `Nil`.

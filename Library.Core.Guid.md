@@ -1,8 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
 * [Methods](#methods) 
-* [Static methods](#statics) 
-* [Constructors](#cons)
+* [Static methods](#statics)
 
 <a name="overview"></a>
 # Overview
@@ -31,6 +30,15 @@ Converts an instance of `Guid` to a [ByteArray](Library.Core.ByteArray).
 
 <a name="statics"></a>
 # Static methods
+
+<a name="guid"></a>
+## Guid
+
+```swift
+Guid() //or Guid.Guid()
+```
+
+Generates a new unique identifier.
 
 <a name="empty"></a>
 ## Empty
@@ -67,15 +75,3 @@ Guid.FromByteArray(value)
 ```
 
 Create a `Guid` from an instance of [ByteArray][Library.Core.ByteArray].
-
-<a name="cons"></a>
-# Constructors
-
-<a name="guid"></a>
-## Guid
-
-```swift
-Guid() //or Guid.Guid()
-```
-
-Generates a new unique identifier.

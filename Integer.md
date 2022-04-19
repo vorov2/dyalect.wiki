@@ -2,7 +2,6 @@
 * [Operators](#operators) 
 * [Methods](#methods)
 * [Static methods](#static_methods)
-* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -67,6 +66,14 @@ Tests if this integer is a multiple of a given value:
 <a name="static_methods"></a>
 # Static methods
 
+<a name="Integer"></a>
+## Integer
+
+```swift
+Integer(value) //or Integer.Integer(value)
+```
+A default constructor, creates a new instance of an integer. A `value` parameter can be a `Float` or a `Char`.
+
 <a name="parse"></a>
 ## Parse
 ```swift
@@ -98,14 +105,4 @@ Integer.Default()
 ```
 Returns `0`.
 
-<a name="cons"></a>
-# Constructors
-
-<a name="Integer"></a>
-## Integer
-
-```swift
-Integer(value) //or Integer.Integer(value)
-```
-A default constructor, creates a new instance of an integer. A `value` parameter can be a `Float` or a `Char`.
 

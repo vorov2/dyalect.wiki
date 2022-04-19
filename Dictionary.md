@@ -2,7 +2,6 @@
 * [Operators](#operators)
 * [Methods](#methods)
 * [Static methods](#static_methods)
-* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -194,18 +193,6 @@ Obtains an element with the specified `key` from a dictionary and removes it by 
 <a name="static_methods"></a>
 # Static methods
 
-<a name="fromTuple"></a>
-## FromTuple
-
-```swift
-Dictionary.FromTuple(values)
-```
-
-Constructs a new dictionary from a given tuple. If you pass an instance of another type the method would fail.
-
-<a name="cons"></a>
-# Constructors
-
 <a name="Dictionary"></a>
 ## Dictionary
 
@@ -218,3 +205,13 @@ A default constructor, creates a new dictionary. If you pass a tuple, a dictiona
 ```swift
 Dictionary (x: 1, y: 2, "long key name": 33)
 ```
+
+<a name="fromTuple"></a>
+## FromTuple
+
+```swift
+Dictionary.FromTuple(values)
+```
+
+Constructs a new dictionary from a given tuple. If you pass an instance of another type the method would fail.
+

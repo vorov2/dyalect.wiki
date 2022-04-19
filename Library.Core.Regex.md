@@ -2,7 +2,6 @@
 * [Operators](#operators)
 * [Methods](#methods) 
 * [Static methods](#statics)
-* [Constructors](#cons)
 * [Utility objects](#types)
 
 <a name="overview"></a>
@@ -85,14 +84,15 @@ This method can raise the following exceptions:
 * `IndexOutOfRange`: when `index` is out of range
 * `RegexTimeout`: when a regular expression match times out
 
-<a name="cons"></a>
-# Constructors
+<a name="statics"></a>
+# Static methods
 
 <a name="regex"></a>
 ## Regex
 
 ```swift
 Regex(pattern, ignoreCase = false, singleline = false, multiline = false, removeEmptyEntries = false)
+//or Regex.Regex(...)
 ```
 
 Constructs an instance of a type with a specified regular expression pattern. You can also specify options:
@@ -101,6 +101,7 @@ Constructs an instance of a type with a specified regular expression pattern. Yo
 * `singleline`: changes the meaning of the dot `.` so it matches every character (instead of every character except `\n`)
 * `multiline`: changes the meaning of `^` and `$` so they match at the beginning and end, respectively, of any line, and not just the beginning and end of the entire string
 * `removeEntryEntries`: remove empty strings in such operations as [Split](#split)
+
 
 <a name="types"></a>
 # Utility objects

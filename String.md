@@ -3,8 +3,7 @@
 * [Multiline strings](#multiline) 
 * [Operators](#operators)
 * [Methods](#methods)
-* [Static methods](#static_methods)
-* [Constructors](#cons)
+* [Static methods](#statics)
 
 <a name="overview"></a>
 # Overview
@@ -359,8 +358,16 @@ let newStr = String(values: xs)
 print(newStr) //Outputs: "Helo,wrd!"
 ```
 
-<a name="static_methods"></a>
+<a name="statics"></a>
 ## Static methods
+
+<a name="String"></a>
+## String
+
+```swift
+String(value) //or String.String(value)
+```
+A default constructor, creates a new instance of a string. This constructor is equivalent to a static `Concat` method.
 
 <a name="concat"></a>
 ## Concat
@@ -418,16 +425,3 @@ String.Format(template, values...)
 ```
 
 Similar to the instance [Format](#Format) method but in a form of a static function.
-
-<a name="cons"></a>
-# Constructors
-
-<a name="String"></a>
-## String
-
-```swift
-String(value) //or String.String(value)
-```
-A default constructor, creates a new instance of a string. This constructor is equivalent to a static `Concat` method.
-
-

@@ -1,8 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
 * [Methods](#methods)
-* [Static methods](#static_methods)
-* [Constructors](#cons)
+* [Static methods](#statics)
 
 <a name="overview"></a>
 # Overview
@@ -176,8 +175,9 @@ ToArray()
 
 Converts a set to an array.
 
-<a name="cons"></a>
-# Constructors
+<a name="statics"></a>
+# Static methods
+
 
 <a name="Set"></a>
 ## Set

@@ -1,8 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
 * [Methods](#methods) 
-* [Static methods](#static_methods)
-* [Constructors](#cons)
+* [Static methods](#statics)
 
 <a name="overview"></a>
 # Overview
@@ -357,8 +356,21 @@ ToSet()
 
 Converts a tuple to [`Set`](Set).
 
-<a name="static_methods"></a>
+<a name="statics"></a>
 # Static methods
+
+<a name="Tuple"></a>
+## Tuple
+
+```swift
+Tuple(values...) //or Tuple.Tuple(values...)
+```
+
+A default constructor, creates a tuple with any number of elements, e.g.:
+
+```swift
+Tuple(1, 2, 3, "foo", "bar", 4, 5, 6)
+```
 
 <a name="pair"></a>
 ## Pair
@@ -397,20 +409,4 @@ Concatenates several tuples (or enumerables of other type) into a single tuple:
 
 ```swift
 Tuple.Concat((1,2,3), "abc") //evaluates to (1, 2, 3, 'a', 'b', 'c')
-```
-
-<a name="cons"></a>
-# Constructors
-
-<a name="Tuple"></a>
-## Tuple
-
-```swift
-Tuple(values...) //or Tuple.Tuple(values...)
-```
-
-A default constructor, creates a tuple with any number of elements, e.g.:
-
-```swift
-Tuple(1, 2, 3, "foo", "bar", 4, 5, 6)
 ```

@@ -73,18 +73,6 @@ Resets a current position within the byte array to `0`.
 <a name="statics"></a>
 # Static methods
 
-<a name="concat"></a>
-## Concat
-
-```swift
-ByteArray.Concat(first, second)
-```
-
-Concatenates two byte arrays (`first` and `second`) into a single byte array. Raises `InvalidType` if a type of either `first` or `second` parameter is not `ByteArray`.
-
-<a name="cons"></a>
-# Constructors
-
 <a name="byteArray"></a>
 ## ByteArray
 
@@ -93,3 +81,12 @@ ByteArray() //or ByteArray.ByteArray()
 ```
 
 Creates a new instance of byte array.
+
+<a name="concat"></a>
+## Concat
+
+```swift
+ByteArray.Concat(first, second)
+```
+
+Concatenates two byte arrays (`first` and `second`) into a single byte array. Raises `InvalidType` if a type of either `first` or `second` parameter is not `ByteArray`.

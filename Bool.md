@@ -2,7 +2,6 @@
 * [Operators](#operators) 
 * [Methods](#methods)
 * [Static methods](#static)
-* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -50,6 +49,14 @@ Converts a given boolean to a string literal, this method has the same implement
 <a name="cons"></a>
 # Static methods
 
+<a name="Bool"></a>
+## Bool
+
+```swift
+Bool(value) //or Bool.Bool(value)
+```
+A default constructor, converts a given `value` to a boolean.
+
 <a name="default"></a>
 ## Default
 
@@ -58,13 +65,3 @@ Bool.Default()
 ```
 Returns `false`.
 
-<a name="static"></a>
-# Constructors
-
-<a name="Bool"></a>
-## Bool
-
-```swift
-Bool(value) //or Bool.Bool(value)
-```
-A default constructor, converts a given `value` to a boolean.

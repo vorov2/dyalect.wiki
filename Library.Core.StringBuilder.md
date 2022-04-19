@@ -1,7 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
 * [Methods](#methods) 
-* [Constructors](#cons)
+* [Static methods](#statics)
 
 <a name="overview"></a>
 
@@ -65,11 +65,11 @@ Insert(value, index)
 
 Converts a given `value` to a string and inserts it at a given `index`. Returns the same instance of `StringBuilder` that was used to invoke this method.
 
-<a name="cons"></a>
-# Construction
+<a name="statics"></a>
+# Static methods
 
 ```swift
-StringBuilder(values...)
+StringBuilder(values...) //or StringBuilder.StringBuilder(values...)
 ```
 
 Constructs an instance of a type with a sequence of `values` (values are converted to strings and concatenated to a solid string):
