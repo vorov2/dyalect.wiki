@@ -223,7 +223,7 @@ and g(x) {
 }
 ```
 
-You can notice that a declaration `g` function starts directly with `and` keyword, omitting `func` - it makes both functions mutually recursive. You can declarate any number of functions as mutually recursive by chaining them using `and` keyword.
+You can notice that a declaration of a `g` function starts directly with `and` keyword - it makes both functions mutually recursive. You can declare any number of functions as mutually recursive by chaining them using `and` keyword.
 
 Remember however that methods can't be declared as mutually recursive (and in fact there is no need for that).
 
