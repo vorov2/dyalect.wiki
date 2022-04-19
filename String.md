@@ -344,6 +344,21 @@ let s = "{0} and {1} and {3}".Format(1, 2, 3)
 print(s) //Outputs: "1 and 2 and 3"
 ```
 
+<a name="toSet"></a>
+## ToSet
+```swift
+ToSet()
+```
+
+Converts a string to [`Set`](Set):
+
+```swift
+let str = "Hello,world!"
+let xs = str.ToSet()
+let newStr = String(values: xs)
+print(newStr) //Outputs: "Helo,wrd!"
+```
+
 <a name="static_methods"></a>
 ## Static methods
 

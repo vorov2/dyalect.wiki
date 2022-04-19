@@ -412,6 +412,14 @@ Outputs:
 3=Zoo
 ```
 
+<a name="toSet"></a>
+## ToSet
+```swift
+ToSet()
+```
+
+Converts an iterator to [`Set`](Set). As long as `Set` is a strict data type an iterator gets evaluated. As a result a program can fall into a non-termination loop if you have an infinite iterator.
+
 <a name="static_methods"></a>
 # Static methods
 

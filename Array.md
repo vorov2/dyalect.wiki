@@ -330,6 +330,14 @@ xs.Swap(1, 3)
 print(xs) //Outputs: [1,3,2]
 ```
 
+<a name="toSet"></a>
+## ToSet
+```swift
+ToSet()
+```
+
+Converts an array to [`Set`](Set).
+
 <a name="static_methods"></a>
 # Static methods
 

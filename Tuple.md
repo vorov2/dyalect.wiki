@@ -319,6 +319,21 @@ print(xs) //Outputs: "(1, 2, nil, 3)"
 print(ys) //Outputs: "(1, 2, 3)"
 ```
 
+<a name="alter"></a>
+## Alter
+```swift
+Alter(values...)
+```
+Constructs a new tuple based on the current instance. All tuple fields are inherited unless you explicitly override them in a new tuple. If an element in a new tuple is a positional element it is always added to the end of the newly constructed tuple.
+
+Normally this method would be used to change or add fields to an immutable tuple:
+
+```swift
+let xs = (x: 1, y: 2)
+let ys = xs.Alter(y: 22, z: 3) //or xs.Alter(values: (y: 22, z: 3))
+print(ys) //Outputs: (x: 1, y: 22, z: 3)
+```
+
 <a name="toArray"></a>
 ## ToArray
 ```swift
@@ -333,6 +348,14 @@ Converts a given tuple to an array.
 ToDictionary()
 ```
 Converts a given tuple to a dictionary.
+
+<a name="toSet"></a>
+## ToSet
+```swift
+ToSet()
+```
+
+Converts a tuple to [`Set`](Set).
 
 <a name="static_methods"></a>
 # Static methods
