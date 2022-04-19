@@ -230,7 +230,7 @@ Remember however that methods can't be declared as mutually recursive (and in fa
 <a name="lambdas"></a>
 # Lambdas
 
-Dyalect also supports anonymous functions (so called lambdas) with syntax similar to the one used in C# language. We can rewrite the code sample above using the lambda syntax:
+Dyalect also supports anonymous functions (so called lambdas) with syntax similar to the one used in C# language. We can rewrite one of the previous code samples using lambda syntax:
 
 ```swift
 func findBy(xs, predicate) {
@@ -253,16 +253,16 @@ func fold(xs, fn) {
 fold([1,2,3,4,5,6], (acc,x) => acc + x)
 ```
 
-The example above sums all elements in array. 
+The example above sums all elements in an array. 
 
-You can think of lambda syntax as of an operator `=>` that is applied to an argument list and a function body. If a lambda doesn't accept any arguments just leave the empty parens (like with regular function):
+You can think of lambda syntax in the following way: there is a `=>` operator that is applied to an argument list and a function body. If a lambda doesn't accept any arguments just leave the empty parens (like with regular function):
 
 ```swift
 let fn = () => 2 + 2
 print(fn()) //prints: 4
 ```
 
-If a lambda doesn't have any explicit parameters you can use a shortcut syntax like so:
+There is also an alternative syntax for parameterless lambdas:
 
 ```swift
 let fn = \2 + 2
@@ -278,7 +278,9 @@ xs.Filter(\x % 2 == 0) //Evaluates to {2, 4, 6}
 xs.Filter(x => x % 2 == 0)
 ```
 
-However it is recommended to use the implicit parameters feature only for one or two parameters.
+In such a case compiler would treat all name references in a lambda as parameters - as a result a lambda wouldn't be able to act as a [closure](#closures).
+
+It is recommended to use the implicit parameters feature only for one or two parameters.
 
 Another example:
 
@@ -288,13 +290,13 @@ let xs = yields { 1, 2, 3, 4, 5, 6 }
 xs.Reduce(\x + y) //Evaluates to 21
 
 //The code above is equivalent to:
-xs.Redice((x, y) => x + y)
+xs.Reduce((x, y) => x + y)
 ```
 
 <a name="closures"></a>
 # Closures
 
-All functions in Dy are closures - it means that they capture variables declared in the parent scope:
+Functions in Dy are closures - it means that they capture variables declared in the parent scope:
 
 ```swift
 {    
@@ -314,7 +316,7 @@ func sum(x, y) {
 }
 ```
 
-But what if we want to create a new function that accepts just a single argument and adds a constant number to it? One solution is to write it like so:
+But what if we want to create a new function that accepts just a single argument and adds a constant number to it? One solution is to implement it like so:
 
 ```swift
 //This function adds a number 2 to its argument
@@ -333,11 +335,13 @@ func apply(fun, x) {
 var sum2 = apply(sum, 2)
 ```
 
-A function `apply` defined in the code sample above takes a function with its first argument and returns a new function in response. Thanks to the fact that Dyalect functions are closures, the returned function captures `x` from its parent. Now you can call it like so:
+A function `apply` defined in the code sample above takes a function and its first argument and returns a new function in response. Thanks to the fact that Dyalect functions are closures, the returned function captures `x` from its parent. Now you can call it like so:
 
 ```swift
 sum2(4) //Evaluates to 6
 ```
+
+In fact you don't have to implement `apply` manually - there is already the [standard method](#apply) that can do the job.
 
 <a name="nested_functions"></a>
 # Nested functions
@@ -348,7 +352,7 @@ Functions in Dy can be nested - it mean that you can declare a function inside a
 func grandParent() {
     func parent() {
         func child() {
-            "Hey, I'm from child!"
+            "Hello from from child!"
         }
         child()
     }
@@ -368,6 +372,7 @@ func parent(x) {
     }
     x + " and " + child()
 }
+
 var res = parent("x") 
 print(res) //prints "x and another x"
 ```
@@ -382,6 +387,7 @@ func parent(x) {
     }
     x + " and " + child()
 }
+
 var res = parent("x") 
 print(res) //prints "x and x"
 ```
@@ -396,7 +402,7 @@ func format(str, args...) {
     //do some string formatting
 }
 
-//All these calls are valid:
+//All these calls are now valid:
 format("X and Y haven't come")
 format("X = {0}", 12)
 format("X = {0} and Y = {1}", 12, 14)
@@ -411,7 +417,7 @@ var y = if args.len() > 1 { args[1] }
 
 Remember - only one parameter with three dots is allowed.
 
-It is also possible to pass a single tuple (or array) instead of a comma separated list of arguments, however in order to do that you should reference a parameter by its name, e.g.:
+It is also possible to pass a single tuple (or array) instead of a comma separated list of arguments, however in order to do so you should reference a parameter by its name, e.g.:
 
 ```swift
 func takeArgs(args...) { 
@@ -420,10 +426,10 @@ func takeArgs(args...) {
 
 takeArgs(1, 2, 3) //A typical call, returns 3
 takeArgs(args: [1,2,3]) //Also works, returns 3 as well
-takeArgs([1,2,3]) //Returns 1
+takeArgs([1,2,3]) //Returns 1, an array is treated as a single argument
 ```
 
-If a function has a single variadic parameter you can add labels to the parameters and it would result in a tuple with named elements:
+If a function has a single variadic parameter you can use labels in it's argument and it would result in a tuple with named elements:
 
 ```swift
 func takeArgs(args...) {
@@ -434,7 +440,7 @@ takeArgs(x: 1, y: 2)
 //the same as:
 //takeArgs(args: (x: 1, y: 2))
 ```
-Here we use syntax similar to the _named arguments_ and it only works for the functions with a single variadic parameter.
+Here we use syntax similar to the _named arguments_ and it only works with the functions with a single variadic parameter.
 
 <a name="named_arguments"></a>
 # Named arguments
@@ -475,10 +481,10 @@ func makeArray(size, element = 0) {
 }
 ```
 
-A function above creates an empty array filled with some values. By default it creates an array filled with zeros, e.g. a
+A function above creates an array filled with some values. By default it creates an array filled with zeros, e.g.
 `makeArray(3)` would result in an array `[0, 0, 0]`, but `makeArray(3, 42)` would return `[42, 42, 42]`.
 
-Default parameter values must of a primitive type - only values of types `Integer`, `Float`, `Char`, `String`, `Bool` and `Nil` are supported.
+Default parameter values must be of a primitive type - only values of types `Integer`, `Float`, `Char`, `String`, `Bool` and `Nil` are supported.
 
 It is also possible to use parameters with default values in variadic functions. Even functions like this are supported:
 
@@ -487,7 +493,7 @@ func print(values..., separator = ",", terminator = "\n") {
 }
 ```
 
-In this case, when optional parameters are placed after three dots, they would only accept values if these values are passed by name:
+In this case when optional parameters are placed after three dots, they would only accept values if these values are passed by name:
 
 ```swift
 print(1, 2, 3) //separator and terminator have their default values
@@ -509,7 +515,7 @@ func Integer.Double() {
 
 Have you noticed `this` keyword? It is also pretty similar to the C# style languages. `this` returns a reference to the instance of a type which is tied to our method.
 
-Another important thing is that names of methods _should always start with a capital letter_. This is a naming guideline which is built in the Dyalect compiler - for example if we name the above method `double` instead of `Double` that would cause a compilation error.
+Another important thing is that names of methods _should always start with a capital letter_. This is a naming guideline which is built into the Dyalect compiler - for example if we name the above method `double` instead of `Double` that would result in a compilation error.
 
 In order to define a method you should use regular function declaration syntax with an additional type specification, e.g.:
 
@@ -526,7 +532,7 @@ func moduleName.TypeName.SomeAction(someArg) { }
 <a name="callable"></a>
 # Callable objects
 
-Every object in Dy can be treated like a functor - in other words, you can invoke an objects (even one of the built-ins) exactly like a function. All you need to do is to implement special `Call` method like so:
+Every object in Dy can be treated like a functor - in other words you can invoke an object (even one of the built-ins) exactly like a function. All you need to do is to implement special `Call` method like so:
 
 ```swift
 func Integer.Call() {
@@ -578,7 +584,7 @@ Methods can also be static - such methods are declared using `static` keyword:
 static func Array.Empty(size, default = nil) { }
 ```
 
-Static methods are called against a type and not an instance. As a result static methods do not have `this` available.
+Static methods are called against a type and not an instance. As a result static methods do not have `this` variable available.
 
 Static methods are useful for construction of object instances. For example, this is how you can create an empty array using a static method:
 
@@ -652,7 +658,7 @@ func set Foo[index, value] {
 }
 ```
 
-An idexer is represented by a pair of functions - a getter function and a setter function. You can think of an indexer as of a _default_ property of an object.
+An indexer is represented by a pair of functions - a getter function and a setter function. You can think of an indexer as of a _default_ property of an object.
 
 You can define only a getter, only a setter or both. A setter should have two arguments (an index that comes first and a value):
 
@@ -666,7 +672,7 @@ func set Foo[index, value] {
 }
 ```
 
-A getter should always a single `index` argument. Also it is an error to define getter and setter as static functions.
+A getter should always have a single `index` argument. Also it is an error to define getter and setter as static functions.
 
 <a name="members"></a>
 # Function as a data type
@@ -698,7 +704,7 @@ Returns a name of function.
 Parameters
 ```
 
-Returns an array with function parameters, each parameter is represented as a tuple with the fields `name`, `hasDefault`, `default`, `varArg`:
+Returns an array with function parameters, each parameter is represented by a tuple with the fields `name`, `hasDefault`, `default`, `varArg`:
 
 ```swift
 func fn(x, y = 3, zs...) {}
@@ -726,13 +732,13 @@ Outputs:
 Apply(parameters)
 ```
 
-Partially applies a given function used a list of _named parameters_. This function creates a new functions and fills defaults for this function with the given values:
+Partially applies a given function using a list of _named parameters_. This function creates a new functions and fills defaults for this function with the given values:
 
 ```swift
 func sum(x, y, z) => x + y + z
 
-//fn has defaults for "x" and "z"
-let fn = sum.Apply(x: 12, z: 3)
+//fn has defaults for "y" and "z"
+let fn = sum.Apply(y: 12, z: 3)
 print(fn(1)) //Outputs: 16
 
 //This call is still possible
