@@ -33,7 +33,7 @@ func sum(x, y) {
 }
 ```
 
-Functions start with a `func` keyword, followed by a function name and a list of arguments. A function body is enclosed in curly brackets. If a function body consists of a single expression you can an alternative syntax like so:
+Functions start with a `func` keyword, followed by a function name and a list of arguments. A function body is enclosed in curly brackets. If a function body consists of a single expression you can use an alternative syntax like so:
 
 ```swift
 func sum(x, y) => x + y
