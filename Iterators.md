@@ -194,7 +194,7 @@ Calculates a number of elements in an iterator. This method evaluates an iterato
 ## Count
 
 ```swift
-Count(predicate)
+Count(predicate = nil)
 ```
 
 Counts all elements in the sequence that satisfies the given `predicate`:
@@ -203,6 +203,8 @@ Counts all elements in the sequence that satisfies the given `predicate`:
 let xs = yields {3,5,1,6,2,4}
 xs.Count(x => x % 2 == 0) //Returns: 3
 ```
+
+If a `predicate` is not specified, simply performs a total count of elements.
 
 <a name="slice"></a>
 ## Slice
@@ -390,6 +392,23 @@ Outputs:
 Contains(value)
 ```
 Checks if a sequence contains a specified `value`, returns `true` or `false`.
+
+<a name="distinct"></a>
+## Distinct
+```swift
+Distinct(selector = nil)
+```
+
+Select only unique entries from an iterator. A `selector` functor can be used to retrieve a desired value for comparison:
+
+```swift
+let xs = yields {
+        (id: 1, stub: "F"),
+        (id: 2, stub: "R"),
+        (id: 2, stub: "Z")
+    }
+let ys = xs.Distinct(x => x.id)
+```
 
 <a name="toArray"></a>
 ## ToArray
