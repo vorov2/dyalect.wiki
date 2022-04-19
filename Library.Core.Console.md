@@ -1,5 +1,7 @@
 * [Overview](#overview)
 * [Static methods](#statics) 
+* [Colors](#colors)
+* [Keys](#keys)
 
 <a name="overview"></a>
 # Overview
