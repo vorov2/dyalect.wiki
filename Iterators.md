@@ -4,7 +4,6 @@
 * [Operators](#operators)
 * [Methods](#methods)
 * [Static methods](#static_methods)
-* [Constructors](#cons)
 
 <a name="overview"></a>
 # Overview
@@ -371,7 +370,7 @@ ForEach(action)
 Takes a function as an `action` and applies it to all elements of an iterator. The whole iterator is evaluated:
 
 ```swift
-let xs = yields { 1..5 }
+let xs = yields { 1..3 }
 xs.ForEach(print)
 ```
 
@@ -381,8 +380,6 @@ Outputs:
 1
 2
 3
-4
-5
 ```
 
 <a name="contains"></a>
@@ -466,6 +463,14 @@ Converts an iterator to [`Set`](Set). As long as `Set` is a strict data type an 
 <a name="static_methods"></a>
 # Static methods
 
+<a name="Iterator"></a>
+## Iterator
+
+```swift
+Iterator(values...) //or Iterator.Iterator(values...)
+```
+A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `concat` method.
+
 Iterators support the following static methods:
 
 <a name="concat"></a>
@@ -504,15 +509,4 @@ Iterator.Repeat(value)
 ```
 
 Creates an infinite iterator by repeating a given `value`. If this value is a function than it gets evaluated for every element of a resulting sequence.
-
-<a name="cons"></a>
-# Constructors
-
-<a name="Iterator"></a>
-## Iterator
-
-```swift
-Iterator(values...) //or Iterator.Iterator(values...)
-```
-A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `concat` method.
 
