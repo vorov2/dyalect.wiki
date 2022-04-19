@@ -359,6 +359,30 @@ All(predicate)
 ```
 Tests if all elements of a sequence satisfies a given `predicate`.
 
+<a name="forEach"></a>
+## ForEach
+
+```swift
+ForEach(action)
+```
+
+Takes a function as an `action` and applies it to all elements of an iterator. The whole iterator is evaluated:
+
+```swift
+let xs = yields { 1..5 }
+xs.ForEach(print)
+```
+
+Outputs:
+
+```
+1
+2
+3
+4
+5
+```
+
 <a name="contains"></a>
 ## Contains
 
