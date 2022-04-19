@@ -212,7 +212,7 @@ static func FG.G(x) {
 }
 ```
 
-It would work however you had to introduce a new type `FG` without a need. There is another, a more elegant solution to a problem - you can declare these functions as _mutually recursive_ using `add` keyword:
+It would work however you had to introduce a new type `FG` without a need. There is another, a more elegant solution to a problem - you can declare these functions as _mutually recursive_ using `and` keyword:
 
 ```swift
 func f(x) {
