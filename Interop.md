@@ -116,23 +116,33 @@ Wraps a given value into `Interop` type in order to pass to the external functio
 <a name="getMethod"></a>
 ## GetMethod
 ```swift
-Interop.GetMethod(type, name, count, types...)
+Interop.GetMethod(type, name, parameterTypes = nil, typeArguments = 0)
 ```
 
-Obtains a reference to the method (`System.Reflection.MethodInfo`). The method is identified by its name, number of generic arguments (`count`, should be 0 for non generic methods) and types of method parameters. If types are not specified than the number and types of parameters are ignored and `GetMethod` yields the first successful match. If you pass `nil` instead of an actual parameter type than the type of the parameter is also ignored, however Dyalect would take into account the total number of parameters:
+Obtains a reference to the method (`System.Reflection.MethodInfo`). The method is identified by its name, parameter types and number of type arguments (`typeArguments`, should be 0 for non generic methods). If `parameterTypes` is nil than the number and types of parameters are ignored and `GetMethod` yields the first successful match. If you pass `nil` instead of an actual parameter type than the type of the parameter is also ignored, however Dyalect would take into account the total number of parameters:
 
 ```swift
 let _Foobar = Interop("Library.Foobar, MyLibrary")
 
 //A non-generic method "DoSomeMagic" with three parameters of any type
-var mi = Interop.GetMethod(_Foobar, "DoSomeMagic", 0, nil, nil, nil)
+var mi = Interop.GetMethod(_Foobar, "DoSomeMagic", 
+    parameterTypes: [nil, nil, nil])
 
 //A non-generic method "DoSomeMagic" with three parameters: an integer,
-//than of any type, than a string
-var mi = Interop.GetMethod(_Foobar, "DoSomeMagic", 0, Interop.Int32, nil, Interop.String)
+//any type and a string
+var mi = Interop.GetMethod(_Foobar, "DoSomeMagic",
+    parameterTypes: [Interop.Int32, nil, Interop.String])
 ```
 
 After you have obtained a reference to the method you can specialize it by calling `MakeGenericMethod` or invoke by calling `Invoke`.
+
+<a name="getField"></a>
+## GetField
+```swift
+Interop.GetField(type, name)
+```
+
+Returns a reference to a field (`System.Reflection.FieldInfo`) with a specified `name` of the specified `type`. You can than interact with this field using `GetValue` and `SetValue` methods.
 
 <a name="createArray"></a>
 ## CreateArray

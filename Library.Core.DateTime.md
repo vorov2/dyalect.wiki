@@ -84,7 +84,7 @@
 ```swift
 Ticks
 ```
-Gets the number of ticks that represent the date and time of this instance.
+Gets the number of ticks that represent the date and time of the instance.
 
 <a name="millisecond"></a>
 ## Millisecond
@@ -93,7 +93,7 @@ Gets the number of ticks that represent the date and time of this instance.
 Millisecond
 ```
 
-Get the millisecond component represented by this instance.
+Get the millisecond component represented by the instance.
 
 <a name="second"></a>
 ## Second
@@ -102,7 +102,7 @@ Get the millisecond component represented by this instance.
 Second
 ```
 
-Get the second component represented by this instance.
+Get the second component represented by the instance.
 
 <a name="minute"></a>
 ## Minute
@@ -111,7 +111,7 @@ Get the second component represented by this instance.
 Minute
 ```
 
-Get the minute component represented by this instance.
+Get the minute component represented by the instance.
 
 <a name="hour"></a>
 ## Hour
@@ -120,7 +120,7 @@ Get the minute component represented by this instance.
 Hour
 ```
 
-Get the hour component represented by this instance.
+Get the hour component represented by the instance.
 
 <a name="day"></a>
 ## Day
@@ -129,7 +129,7 @@ Get the hour component represented by this instance.
 Day
 ```
 
-Get the day component represented by this instance.
+Get the day component represented by the instance.
 
 <a name="month"></a>
 ## Month
@@ -138,7 +138,7 @@ Get the day component represented by this instance.
 Month
 ```
 
-Get the month component represented by this instance.
+Get the month component represented by the instance.
 
 <a name="year"></a>
 ## Year
@@ -147,7 +147,7 @@ Get the month component represented by this instance.
 Year
 ```
 
-Get the year component represented by this instance.
+Get the year component represented by the instance.
 
 <a name="dayOfWeek"></a>
 ## DayOfWeek
@@ -157,6 +157,20 @@ DayOfWeek
 ```
 
 A string representing a day of week for this instance of `DateTime`. One of the standard values such as `"Sunday"`, `"Monday"`, etc.
+
+<a name="date"></a>
+## Date
+```swift
+Date
+```
+Returns the date of component of the instance.
+
+<a name="time"></a>
+## Time
+```swift
+Time
+```
+Returns the time of component of the instance.
 
 <a name="#methods"></a>
 # Methods
