@@ -8,7 +8,9 @@
 <a name="overview"></a>
 # Overview
 
-`TimeDelta` data type is used to represent time interval in ticks, milliseconds, seconds, minutes, hours or days. It is similar to `TimeSpan` data type from .NET and is built on the top of it.
+`TimeDelta` data type is used to represent time interval in ticks, milliseconds, seconds, minutes, hours or days. It is similar to `TimeSpan` data type from .NET, but it is not built on the top of it and is different in some aspects. For example, `TimeDelta` doesn't accepts negative values as constructor arguments, e.g. negative hours, minutes, etc., however you can negate the whole instance of `TimeDelta`. [Formatting](#formatSpec) to a string is also different.
+
+`TimeDelta` implements standard `Comparable` mixin.
 
 <a name="formatSpec"></a>
 # Format specifiers
@@ -17,6 +19,7 @@
 
 |Format specifier|Description|
 |----------------|-----------|
+|`"+"`|A sign of the time interval, either `"+"` or `"-"`.
 |`"d"`|The number of whole days in the time interval.
 |`"dd"`|The number of whole days in the time interval, padded with leading zeros as needed.
 |`"h"`|The number of whole hours in the time interval that aren't counted as part of days. Single-digit hours don't have a leading zero.
@@ -31,15 +34,17 @@
 |`"ffff"`|The ten-thousandths of a second in a time interval.
 |`"fffff"`|The hundred-thousandths of a second in a time interval.
 |`"ffffff"`|The millionths of a second in a time interval.
-|`"fffffff"`|The ten-millionths of a second (or the fractional _ticks_) in a time interval.
-|`"F"`|The tenths of a second in a time interval. Nothing is displayed if the digit is zero.
-|`"FF"`|The hundredths of a second in a time interval. Any fractional trailing zeros or two zero digits aren't included.
-|`"FFF"`|The milliseconds in a time interval. Any fractional trailing zeros aren't included.
-|`"FFFF"`|The ten-thousandths of a second in a time interval. Any fractional trailing zeros aren't included.
-|`"FFFFF"`|The hundred-thousandths of a second in a time interval. Any fractional trailing zeros aren't included.
-|`"FFFFFF"`|The millionths of a second in a time interval. Any fractional trailing zeros aren't displayed.
-|`"FFFFFFF"`|The ten-millions of a second in a time interval. Any fractional trailing zeros or seven zeros aren't displayed.
+|`"fffffff"`|The ten-millionths of a second in a time interval.
 |`'string'`|Literal string delimiter.
+|`\`|Escape character.
+
+Examples:
+
+For a value of `TimeDelta(days: 0, hours: 12, minutes: 23, seconds: 0)` the following values are produces based on different format strings:
+
+* `hh:mm:ss`: `"12:23:00"`
+* `+d.hh:mm:ss.fffffff` `"+0.12:23:00.0"`
+* `hh\+mm\+ss`: `"12+23+00"`
 
 <a name="operators"></a>
 # Operators
@@ -47,6 +52,7 @@
 `Result` support the following standard operators:
 * `+` (add): adds two instances of `TimeDelta`, the result is a new instance of `TimeDelta`
 * `-` (subtract): subtracts two instances of `TimeDelta`, the result is a new instance of `TimeDelta`; this operator can raise `@Overflow` exception if the result is less than zero
+* `-` (negate): negates an insance of `TimeDelta` by changing its sign to an opposite. Negation is an idiomatic way to present negative time intervals, e.g. `-TimeDelta(hours: 3, minutes: 30)`.
 * `==` (equals): performs structural comparison
 * `!=` (not equals): performs structural comparison
 * `>` (greater): performs structural comparison
@@ -107,6 +113,15 @@ Ticks
 ```
 
 Returns the whole number of ticks.
+
+<a name="totalTicks"></a>
+## TotalTicks
+```swift
+TotalTicks
+```
+
+Returns the total number of ticks that represent this instance.
+
 <a name="#methods"></a>
 # Methods
 
@@ -117,7 +132,7 @@ Returns the whole number of ticks.
 ToString(format = nil)
 ```
 
-Formats an instance of `TimeDelta` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter.
+Formats an instance of `TimeDelta` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified a default format `+d.hh:mm:ss.fffffff` is used.
 
 <a name="static"></a>
 # Static methods
@@ -126,16 +141,23 @@ Formats an instance of `TimeDelta` to a string. An optional `format` parameter i
 ## TimeDelta
 
 ```swift
-TimeDelta(days = 0, hours = 0, minutes = 0,
-    seconds = 0, milliseconds = 0, ticks = 0)
+TimeDelta(days = 0, hours = 0, minutes = 0, seconds = 0, milliseconds = 0)
 //or TimeDelta.TimeDelta(...)
 ```
 
 Creates a new instance of `TimeDelta` type, e.g.:
 
 ```swift
-let td = TimeDelta(ticks: 124)
+let td = TimeDelta(days: 124)
 ```
+
+<a name="fromTicks"></a>
+## FromTicks
+```swift
+TimeDelta.FromTicks(value)
+```
+
+Creates an instance of `TimeDelta` from the total number of ticks.
 
 <a name="min"></a>
 ## Min
