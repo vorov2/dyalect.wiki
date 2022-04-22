@@ -15,7 +15,7 @@
 <a name="formatSpec"></a>
 # Format specifiers
 
-`TimeDelta` supports formatting to a string (using a [ToString](toString) method) and can be deserialized from a string representation (using [Parse](parse) method). The following format specifiers are used by both of these methods:
+`TimeDelta` supports formatting to a string (using a [ToString](#toString) method) and can be deserialized from a string representation (using [Parse](#parse) method). The following format specifiers are used by both of these methods:
 
 |Format specifier|Description|
 |----------------|-----------|
