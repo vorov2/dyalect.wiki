@@ -25,3 +25,4 @@ import core
 * [LocalDateTime](Library.Core.LocalDateTime) - date and time information with time zone offset
 * [TimeDelta](Library.Core.TimeDelta) - a representation of a time interval
 * [Calendar](Library.Core.Calendar) - useful routines to query information about dates
+* [Time](Library.Core.Time) - a representation of time information

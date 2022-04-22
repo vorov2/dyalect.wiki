@@ -49,7 +49,7 @@ For a value of `TimeDelta(days: 0, hours: 12, minutes: 23, seconds: 0)` the foll
 <a name="operators"></a>
 # Operators
 
-`Result` support the following standard operators:
+`TimeDelta` supports the following standard operators:
 * `+` (add): adds two instances of `TimeDelta`, the result is a new instance of `TimeDelta`
 * `-` (subtract): subtracts two instances of `TimeDelta`, the result is a new instance of `TimeDelta`; this operator can raise `@Overflow` exception if the result is less than zero
 * `-` (negate): negates an insance of `TimeDelta` by changing its sign to an opposite. Negation is an idiomatic way to present negative time intervals, e.g. `-TimeDelta(hours: 3, minutes: 30)`.
