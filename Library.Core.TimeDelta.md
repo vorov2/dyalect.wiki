@@ -134,6 +134,14 @@ ToString(format = nil)
 
 Formats an instance of `TimeDelta` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified a default format `+d.hh:mm:ss.fffffff` is used.
 
+<a name="negate"></a>
+## Negate
+```swift
+Negate()
+```
+
+Negates an instance of `TimeDelta` and returns a new instance. This method is similar to negate negation operator, e.g. `-[TimeDelta]` is an equivalent of `[TimeDelta].Negate()`.
+
 <a name="static"></a>
 # Static methods
 
