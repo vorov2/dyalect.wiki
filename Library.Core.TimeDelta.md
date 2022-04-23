@@ -61,7 +61,7 @@ For a value of `TimeDelta(days: 0, hours: 13, minutes: 23, seconds: 0)` the foll
 * `>=` (greater or equals): performs structural comparison
 * `<` (lesser): performs structural comparison
 * `<=` (lesser or equals): performs structural comparison
-* `!` (not): always returns `true`
+* `!` (not): always returns `false`
 * `as` (casting): supports casting to `Integer`, returns a number of ticks that represent the value of the current instance
 
 <a name="#properties"></a>
