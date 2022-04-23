@@ -81,7 +81,7 @@ Tries to return a value, provided to [Success](#success) constructor. This metho
 ## Success
 
 ```swift
-Success(value)
+Success(value = nil)
 ```
 
 Creates a "successful" instance of this type.
@@ -90,7 +90,7 @@ Creates a "successful" instance of this type.
 ## Failure
 
 ```swift
-Failure(detail)
+Failure(detail = nil)
 ```
 
 Create a "failure". A `detail` parameter should normally include failure explanation.
