@@ -6,7 +6,7 @@
 <a name="overview"></a>
 # Overview
 
-Arrays in Dyalect are dynamic indexed arrays. You can remove and add elements. Data type for an array is called `Array`.
+Arrays in Dyalect are dynamic indexed arrays. You can remove and add elements to a dynamic array. Data type for an array is called `Array`.
 
 Arrays can be created using a special literal form:
 
@@ -20,14 +20,14 @@ An empty array is created like so:
 let arr = []
 ```
 
-An array initialized with some default value can be created like so:
+An array initialized with default values can be created using a static [`Empty`](#empty) method:
 
 ```swift
-let xs = Array.Empty(5, 0) //evaluates to [0, 0, 0, 0, 0]
+let xs = Array.Empty(3, 0) //evaluates to [0, 0, 0]
 let nils = Array.Empty(3) //evaluates to [nil, nil, nil]
 ```
 
-Arrays as well as tuples support indexing, however only indices of type `Integer` are allowed:
+Arrays as well as tuples support indexing, however only indices of type [`Integer`](Integer) are allowed:
 
 ```swift
 let arr = ['a'..'d'] //evaluates to ['a', 'b', 'c', 'd']
@@ -40,10 +40,10 @@ Arrays support negative indices, e.g.:
 
 ```swift
 let xs = [1,2,3]
-let[-1] //returns last element of an array
-let[-3] //returns first element of an array
+xs[-1] //returns last element of an array
+xs[-3] //returns first element of an array
 ```
-It is also possible to obtain a slice of an array (see [Slice](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with specified bounds. You can convert these iterators to arrays using `ToArray` method.
+It is also possible to obtain a slice of an array (see [`Slice`](#slice) method) using range syntax. Slices do not create copies of data but instead return iterators with the specified bounds. You can convert an interator to an array using built-in [`ToArray`](#toArray).
 
 ```swift
 let xs = ['a', 'b', 'c', 'd', 'e', 'f']
@@ -51,6 +51,7 @@ let slice1 = xs[1..3] //{'b', 'c'}
 let slice2 = xs[3..] //{'d', 'e', 'f'}
 let slice3 = xs[..2] //{'a', 'b'}
 let slice4 = xs[-2..] //{'e', 'f'}
+let ys = slice4.ToArray() //evaluated to an array
 ```
 
 <a name="operators"></a>
@@ -62,7 +63,7 @@ Arrays support the following standard operators:
 * `!=` (not equals)
 * `!` (not): always returns `false`
 * `[]` (indexing): indexing operator can be used to both obtain and set individual elements
-* `as` (casting): supports casting to `Tuple` and `Iterator` 
+* `as` (casting): supports casting to `Tuple`, `Iterator` as `Set`. 
 * `in` (contains): check if an element is present in an array
 
 A `+` operator can be used to concatenate arrays as well as arrays with other enumerables, e.g.:
@@ -85,9 +86,29 @@ xs == ys //evaluates to false
 <a name="methods"></a>
 # Methods
 
-<a name="lit"></a>
-## ToLiteral
+<a name="getType"></a>
+## GetType()
+```swift
+GetType()
+```
+Returns an instance of `TypeInfo` with type information.
 
+<a name="toString"></a>
+## ToString()
+```swift
+ToString()
+```
+Returns a string representation of an array.
+
+<a name="clone"></a>
+## Clone()
+```swift
+Clone()
+```
+Creates a new array with the same set of elements.
+
+<a name="toLiteral"></a>
+## ToLiteral
 ```swift
 ToLiteral()
 ```
@@ -102,43 +123,35 @@ print(xs.ToLiteral())
 ```
 
 <a name="len"></a>
-
 ## Length
-
 ```swift
 Length()
 ```
 Calculates the length of an array.
 
 <a name="add"></a>
-
 ## Add
-
 ```swift
 Add(value)
 ```
 Adds an element to an array.
 
 <a name="insert"></a>
-
 ## Insert
-
 ```swift
 Insert(index, value)
 ```
-Inserts an element at a given `index`, throws an `IndexOutOfRange` exception if an index is out of range.
+Inserts an element at a given `index`, throws an `@IndexOutOfRange` exception if an index is out of range.
 
 <a name="addRange"></a>
-
 ## AddRange
 ```swift
 AddRange(values)
 ```
 
-Adds a range of elements, this method accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings and arrays are welcome here).
+Adds a range of elements to an array. This method accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings and arrays are welcome here).
 
 <a name="insertRange"></a>
-
 ## InsertRange
 ```swift
 InsertRange(index, values)
@@ -147,7 +160,6 @@ InsertRange(index, values)
 Inserts elements at the specified index. This methods accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings, arrays, etc.).
 
 <a name="remove"></a>
-
 ## Remove
 
 ```swift
@@ -157,20 +169,18 @@ Remove(value)
 Removes an element from an array, returns `true` if an element was found, otherwise - `false`.
 
 <a name="removeAt"></a>
-
 ## RemoveAt
 ```swift
 RemoveAt(index)
 ```
-Removes an element at a given index, throws an "index out of range" exception if an index is out of range.
+Removes an element at a given index, throws an `@IndexOutOfRange` exception if an index is out of range.
 
 <a name="removeRange"></a>
-
 ## RemoveRange
 ```swift
 RemoveRange(values)
 ```
-Removes a given range of `values` from an array. `values` argument can be of any type that is convertible to an interator, e.g.:
+Removes a given range of `values` from an array. Argument `values` can be of any type that is convertible to an interator, e.g.:
 
 ```swift
 let xs = [1..10]
@@ -179,6 +189,7 @@ func filter() {
         yield x
     }
 }
+
 xs.RemoveRange(filter())
 //Now xs == [1,3,5,7,9]
 ```
@@ -188,7 +199,7 @@ xs.RemoveRange(filter())
 ```swift
 RemoveRangeAt(index, count = nil)
 ```
-Removes a range of elements from the given array starting from index `index`. A number of elements is controller by a `count` argument; if this argument is not provided than length is calculated automatically using formula: `[array].Length() - index`.
+Removes a range of elements from the given array starting from a given `index`. A number of elements is controlled by a `count` argument. If this argument is not provided than length is calculated automatically using formula: `[array].Length() - index`.
 
 ```swift
 let xs = [1..10]
@@ -197,12 +208,11 @@ xs.RemoveRangeAt(3)
 ```
 
 <a name="removeAll"></a>
-
 ## RemoveAll
 ```swift
 RemoveAll(predicate)
 ```
-Removes all the elements that match the conditions defined by the specified predicate.
+Removes all the elements that match the condition defined by the specified `predicate`.
 
 ```swift
 let xs = [1..10]
@@ -211,7 +221,6 @@ xs.RemoveAll(x => x % 2 == 0)
 ```
 
 <a name="clear"></a>
-
 ## Clear
 ```swift
 Clear()
@@ -219,7 +228,6 @@ Clear()
 Removes all elements from an array.
 
 <a name="indexOf"></a>
-
 ## IndexOf
 ```swift
 IndexOf(value)
@@ -227,7 +235,6 @@ IndexOf(value)
 Returns an index of the first occurence of a given item or `-1` if an item wasn't found.
 
 <a name="lastIndexOf"></a>
-
 ## LastIndexOf
 ```swift
 LastIndexOf(value)
@@ -235,7 +242,6 @@ LastIndexOf(value)
 Returns an index of the last occurence of a given item or `-1` if an item wasn't found.
 
 <a name="contains"></a>
-
 ## Contains
 ```swift
 Contains(value)
@@ -243,18 +249,14 @@ Contains(value)
 Checks if an array contains a specified `value`, returns `true` or `false`.
 
 <a name="iter"></a>
-
 ## Iterate
-
 ```swift
 Iterate()
 ```
 Returns an instance of an `Iterator` that can be used to loop through the elements of an array.
 
 <a name="indices"></a>
-
 ## Indices
-
 ```swift
 Indices()
 ```
@@ -268,12 +270,11 @@ for x in xs.Indices() {
 outputs `0 1 2 3 4`.
 
 <a name="sort"></a>
-
 ## Sort
 ```swift
 Sort(comparer = nil)
 ```
-Sorts an array in place. A `comparer` is a function that accepts two elements and returns an integer, e.g.:
+Sorts an array in-place. A `comparer` is a function that accepts two elements and returns an integer, e.g.:
 ```swift
 let arr = [4,6,1,3,2,5]
 arr.Sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
@@ -281,16 +282,13 @@ arr.Sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
 If `comparer` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
 <a name="slice"></a>
-
 ## Slice
-
 ```swift
 Slice(index = 0, count = nil)
 ```
 Returns an iterator with a slice of an array starting from a given `index` with a length specified by `count`. If a `count` parameter is not provided the length is calculated automatically as `[array].Length() - index`.
 
 <a name="compact"></a>
-
 ## Compact
 ```swift
 Compact(predicate = nil)
@@ -307,21 +305,19 @@ print(xs) //Outputs: "(1, 2, 3)"
 ```
 
 <a name="reverse"></a>
-
 ## Reverse
-
 ```swift
 Reverse()
 ```
-Reverses the sequence of elements. An array is modified in-place.
+Reverses an array. An array is modified in-place.
 
 <a name="swap"></a>
 ### Swap
 ```swift
-Swap(value, other)
+Swap(index, other)
 ```
 Swaps values of two elements in an array. Elements are identified by
-their indices (`value` and `other` respectively):
+their indices:
 
 ```swift
 let xs = [1,2,3]
@@ -335,35 +331,32 @@ print(xs) //Outputs: [1,3,2]
 ToSet()
 ```
 
-Converts an array to [`Set`](Set).
+Converts an array to a [`Set`](Set).
 
 <a name="static_methods"></a>
 # Static methods
 
 <a name="Array"></a>
 ## Array
-
 ```swift
 Array(values...) //or Array.Array(values...)
 ```
 
-A default constructor, creates a new array. The call to this constructor is generated by a compiler when it processes an array literal, e.g. `Array(1, 2, 3)` is an absolute equivalent to `[1, 2, 3]`.
+A default constructor, creates a new array. The call to this constructor is generated by a compiler when it processes an array literal, e.g. `Array(1, 2, 3)` is an equivalent of `[1, 2, 3]`.
 
 <a name="ssort"></a>
 ## Sort
 ```swift
 Array.Sort(values, comparer = nil)
 ```
-
 A static equivalent of an instance [Sort](#sort) method.
 
 <a name="empty"></a>
 ## Empty
-
 ```swift
 Array.Empty(count, default = nil)
 ```
-Creates an array of the specified `count` filled with default values. If a `default` value is a function than this function gets evaluated for every element in the array, e.g.:
+Creates an array of the specified size filled with default values. If a `default` value is a function than this function gets evaluated for every element in the array, e.g.:
 ```swift
 func defaultValue() {
     var i = 0
@@ -381,7 +374,7 @@ evaluates to `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.
 ```swift
 Array.Concat(values...)
 ```
-Concatenates several arrays (or sequences of other type) into a single array:
+Concatenates several arrays (or other iteratable sequences) into a single array:
 ```swift
 //evaluates to [1, 2, 3, 'a', 'b', 'c']
 Array.Concat([1,2,3], "abc") 
@@ -392,7 +385,7 @@ Array.Concat([1,2,3], "abc")
 ```swift
 Array.Copy(source, index = 0, destination = nil, toIndex = 0, count = nil)
 ```
-Copies elements from the `source` array to the `destination` array. `index` (by default `0`) determines from where the copying starts. `destinationIndex` (by default `0`) determines the start index in the destination array. `count` determines the total number of elements. If `count` is not provided it is assumed to be of the length of the `source` array:
+Copies elements from the `source` array to the `destination` array. An `index` (by default `0`) determines from where the copying starts and a `destinationIndex` (by default `0`) determines the start index in the destination array. The `count` parameter determines the total number of elements. If `count` is not provided it is assumed to be of the length of the `source` array:
 
 ```swift
 let xs = [1, 2, 3]

@@ -8,9 +8,9 @@
 <a name="overview"></a>
 # Overview
 
-There are several methods that are universally supported by all data types in Dyalect. It means that any Dyalect type, including user types, automatically provides a default implementation of such a method. Most of these methods can be overriden by specific types, but some of them (e.g. `Has` and `GetType`) has a universal generic implementation and can't be overriden.
+There are several methods that are universally supported by all data types in Dyalect (except of [`Interop`](Interop) which translates all calls to the underlying .NET objects). Dyalect built-in and user created types automatically provide default implementations of standard methods. Most of these methods can be overriden by specific types and might have different behavior. However methods [`Has`](#has) and [`GetType`](#getType) has a universal generic implementation and can't be overriden.
 
-All these methods are attached to Dyalect types (including [custom types](Custom-types)) through an `Object` [mixin](Mixins). This article contains a short discussion of these methods.
+All standard methods are attached to Dyalect types (including [custom types](Custom-types)) through an `Object` [mixin](Mixins). This article contains a short discussion of these methods.
 
 <a name="methods"></a>
 # Methods
@@ -19,12 +19,12 @@ All these methods are attached to Dyalect types (including [custom types](Custom
 ## ToString
 
 ```swift
-ToString()
+ToString(format = nil)
 ```
 
-This method doesn't accept any arguments and returns a string representation of an object. Normally a string representation is the same as an object literal, e.g. a string representation of an array `[1, 2, 3]` would be `"[1, 2, 3]"`. 
+This method returns a string representation of an object. There way how an object is serialized to a string is completely controlled by the specific type. `ToString` method accepts an optional `format` argument which can be used to control serialization. Some types however may completely ignore it. 
 
-This method doesn't convert an object to a string, but returns a string representation instead. For example, a string representation of a char `A` would be `'A'` (quotes included). The same stays true for strings themselves.
+This method might produce a result which is close to an object literal but that is not the purpose of `ToString` method. Some types support special `ToLiteral` method that can be used to translate an object back to its literal form.
 
 <a name="clone"></a>
 ## Clone
