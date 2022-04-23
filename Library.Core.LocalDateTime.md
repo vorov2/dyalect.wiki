@@ -3,7 +3,8 @@
 * [Operators](#operators)
 * [Properties](#properties) 
 * [Methods](#methods) 
-* [Static methods](#static)
+* [Static properties](#sta)
+* [Static methods](#static_prop)
 
 <a name="overview"></a>
 # Overviewview
