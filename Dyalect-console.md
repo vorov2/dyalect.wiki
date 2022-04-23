@@ -72,7 +72,7 @@ dy>func fib(n) {
 fib(n) :: Function
 ```
 
-The logic is as follows: it consumes your input line by line expecting a syntactically correct program. If a program is correct Dya assumes that the input is not yet complete. It will switch to multiline mode indicated by `-->` prompt and continue to construct program source from input line until it is able to parse the whole input correctly or an empty line is met.
+The logic is as follows: it consumes your input line by line expecting a syntactically correct program. If a program is incorrect Dya assumes that the input is not yet complete. It will switch to multiline mode indicated by `-->` prompt and continue to build source code from input lines until it is able to parse the whole input correctly or until an empty line is met.
 
 For example here we have a typo in a function declaration:
 
@@ -81,14 +81,13 @@ dy>fun fib(n) {
 -->
 ```
 
-Dya will continue to stay in multiline mode until you hit enter submitting an empty input:
+Dya will to stay in multiline mode until you submit an empty input:
 
 ```
 dy>fun fib(n) {
 -->
 <stdio>(1,5): Error D002: Expected token ";".
 ```
-
 
 <a name="switches"></a>
 # Command line mode
