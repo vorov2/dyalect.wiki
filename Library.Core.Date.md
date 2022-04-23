@@ -53,7 +53,7 @@ For a value of `Date(year: 2012, month: 12, day: 31)` the following values are p
 * `>=` (greater or equals): performs structural comparison
 * `<` (lesser): performs structural comparison
 * `<=` (lesser or equals): performs structural comparison
-* `!` (not): always returns `true`
+* `!` (not): always returns `false`
 * `as` (casting): supports casting to `Integer`, returns a number of days that represent the value of the current instance
 
 <a name="#properties"></a>
