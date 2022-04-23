@@ -22,8 +22,10 @@
 |`"+"`|A sign of the time interval, either `"+"` or `"-"`.
 |`"d"`|The number of whole days in the time interval.
 |`"dd"`|The number of whole days in the time interval, padded with leading zeros as needed.
-|`"h"`|The number of whole hours in the time interval that aren't counted as part of days. Single-digit hours don't have a leading zero.
-|`"hh"`|The number of whole hours in the time interval that aren't counted as part of days. Single-digit hours have a leading zero.
+|`"h"`|The hour, using a 12-hour clock from 0 to 11.
+|`"hh"`|The hour, using a 12-hour clock from 00 to 11.
+|`"H"`|The hour, using a 24-hour clock from 0 to 23.
+|`"HH"`|The hour, using a 24-hour clock from 00 to 23.
 |`"m"`|The number of whole minutes in the time interval that aren't included as part of hours or days. Single-digit minutes don't have a leading zero.
 |`"mm"`|The number of whole minutes in the time interval that aren't included as part of hours or days. Single-digit minutes have a leading zero.
 |`"s"`|The number of whole seconds in the time interval that aren't included as part of hours, days, or minutes. Single-digit seconds don't have a leading zero.
@@ -40,11 +42,11 @@
 
 Examples:
 
-For a value of `TimeDelta(days: 0, hours: 12, minutes: 23, seconds: 0)` the following values are produces based on different format strings:
+For a value of `TimeDelta(days: 0, hours: 13, minutes: 23, seconds: 0)` the following values are produces based on different format strings:
 
-* `hh:mm:ss`: `"12:23:00"`
-* `+d.hh:mm:ss.fffffff` `"+0.12:23:00.0"`
-* `hh\+mm\+ss`: `"12+23+00"`
+* `hh:mm:ss`: `"13:23:00"`
+* `+d.hh:mm:ss.fffffff` `"+0.13:23:00.0"`
+* `hh\+mm\+ss`: `"13+23+00"`
 
 <a name="operators"></a>
 # Operators
@@ -72,7 +74,7 @@ For a value of `TimeDelta(days: 0, hours: 12, minutes: 23, seconds: 0)` the foll
 Days
 ```
 
-Returns the whole number of days.
+Returns the number of days.
 <a name="hours"></a>
 ## Hours
 
@@ -80,7 +82,7 @@ Returns the whole number of days.
 Hours
 ```
 
-Returns the whole number of hours.
+Returns the number of hours.
 <a name="minutes"></a>
 ## Minutes
 
@@ -88,7 +90,7 @@ Returns the whole number of hours.
 Minutes
 ```
 
-Returns the whole number of minutes.
+Returns the number of minutes.
 <a name="seconds"></a>
 ## Seconds
 
@@ -96,7 +98,7 @@ Returns the whole number of minutes.
 Seconds
 ```
 
-Returns the whole number of seconds.
+Returns the number of seconds.
 <a name="milliseconds"></a>
 ## Milliseconds
 
@@ -104,7 +106,7 @@ Returns the whole number of seconds.
 Milliseconds
 ```
 
-Returns the whole number of milliseconds.
+Returns the number of milliseconds.
 <a name="ticks"></a>
 ## Ticks
 
@@ -112,7 +114,7 @@ Returns the whole number of milliseconds.
 Ticks
 ```
 
-Returns the whole number of ticks.
+Returns the number of ticks.
 
 <a name="totalTicks"></a>
 ## TotalTicks
@@ -132,7 +134,7 @@ Returns the total number of ticks that represent this instance.
 ToString(format = nil)
 ```
 
-Formats an instance of `TimeDelta` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified a default format `+d.hh:mm:ss.fffffff` is used.
+Formats an instance of `TimeDelta` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified a default format `+d.HH:mm:ss.fffffff` is used.
 
 <a name="negate"></a>
 ## Negate
@@ -149,7 +151,8 @@ Negates an instance of `TimeDelta` and returns a new instance. This method is si
 ## TimeDelta
 
 ```swift
-TimeDelta(days = 0, hours = 0, minutes = 0, seconds = 0, milliseconds = 0)
+TimeDelta(days = 0, hours = 0, minutes = 0, seconds = 0,
+    milliseconds = 0, ticks = 0)
 //or TimeDelta.TimeDelta(...)
 ```
 

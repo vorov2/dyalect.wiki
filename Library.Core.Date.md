@@ -114,26 +114,19 @@ ToString(format = nil)
 
 Formats an instance of `Date` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified a default format `yyyy-MM-dd` is used.
 
-<a name="addDays"></a>
-## AddDays
-```swift
-AddDays(value)
-```
-Adds an integral number of days to this instance, returns a new instance of `Date` type.
+<a name="add"></a>
+## Add
 
-<a name="addMonths"></a>
-## AddMonths
 ```swift
-AddMonths(value)
+Add(years = 0, months = 0, days = 0)
 ```
-Adds an integral number of months to this instance, returns a new instance of `Date` type.
 
-<a name="addMonths"></a>
-## AddYears
+Returns a new instance that adds the specified value to the value of this instance.
+
 ```swift
-AddYears(value)
+let dt = Date(year: 2034, month: 12, day: 31)
+dt.Add(days: 12)
 ```
-Adds an integral number of years to this instance, returns a new instance of `Date` type.
 
 <a name="static"></a>
 # Static methods
