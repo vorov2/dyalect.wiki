@@ -62,7 +62,7 @@
 * `>=` (greater or equals): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
 * `<` (lesser): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
 * `<=` (lesser or equals): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
-* `!` (not): always returns `true`
+* `!` (not): always returns `false`
 * `as` (casting): supports casting to `Integer` (returns a number of ticks that represent the value of the current instance), to [`Date`](Library.Core.Date) and to [`Time`](Library.Core.Time).
 
 
