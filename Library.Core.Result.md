@@ -35,7 +35,7 @@ if safeDiv(12, 0) is (x,) {
 `Result` support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): always returns `true`
+* `!` (not): always returns `false`
 * `[]` (indexing): indexing operator can be used obtain a value of `value` field which always have index `0`, if an instance of a type is a [Failure](#failure) indexing would result in a `IndexOutOfRange` exception
 
 <a name="#fields"></a>
