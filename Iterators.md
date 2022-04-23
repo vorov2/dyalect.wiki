@@ -32,7 +32,7 @@ for x in seq {
 }
 ```
 
-In the example above `x` will be equal to `1`, `y` to `2` and `z` to `3`. In fact a literal form of an iterator is no more than a syntax sugar for the following definition:
+A literal form of an iterator is no more than a syntax sugar for the following definition:
 
 ```swift
 func createSeq() {
