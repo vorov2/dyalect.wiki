@@ -63,9 +63,9 @@ func myIterator(x, y, z) {
 
 let it = myIterator(7, 13, 42)
 
-let x = it.Element(at: 0) //Outputs "Preparing x" and returns 7
-let y = it.Element(at: 1) //Outputs "Now let's take a look at y" and returns 13
-let z = it.Element(at: 2) //Outputs "Last but not least - z" and returns 42
+let x = it.ElementAt(0) //Outputs "Preparing x" and returns 7
+let y = it.ElementAt(1) //Outputs "Now let's take a look at y" and returns 13
+let z = it.ElementAt(2) //Outputs "Last but not least - z" and returns 42
 ```
 
 We called iterator three times, it memorized where it left and resumed execution. Function state (changes to local variables) is also preserved:
@@ -81,9 +81,9 @@ func myIterator(x, y, z) {
 }
 
 let it = myIterator(7, 13, 42)
-let x = it.Element(at: 0) //Returns (x: 20, y: 13, z: 42)
-let y = it.Element(at: 1) //Returns (x: 20, y: -29, z: 42)
-let z = it.Element(at: 2) //Returns (x: 20, y: -29, z: 840)
+let x = it.ElementAt(0) //Returns (x: 20, y: 13, z: 42)
+let y = it.ElementAt(1) //Returns (x: 20, y: -29, z: 42)
+let z = it.ElementAt(2) //Returns (x: 20, y: -29, z: 840)
 ```
 
 Of course it is not always convenient to invoke iterators like regular functions. In most cases you can use `for` loop for that:
