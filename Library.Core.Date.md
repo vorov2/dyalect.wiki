@@ -32,6 +32,7 @@
 |`"dd"`|The day of the month, from 01 through 31.
 |`"ddd"`|The abbreviated name of the day of the week.
 |`"dddd"`|The full name of the day of the week.
+|`'string'`|Literal string delimiter.
 |`\`|Escape character.
 
 Examples:
