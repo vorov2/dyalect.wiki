@@ -13,7 +13,7 @@ Welcome to the Dyalect wiki! This wiki contains Dy programming language and stan
     * [Standard functions](Standard-functions) - built-in functions that do not require you to import any modules
   ## Basic types
     * [Object](Object) - a root for all Dyalect types
-*   * [Nil](Nil) - a `nil` (null replacement) data type
+    * [Nil](Nil) - a `nil` (null replacement) data type
     * [Bool](Bool) - booleans (`true` or `false`)
     * [Integer](Integer) - 64-bit integers
     * [Float](Float) - 64-bit floating point numbers
