@@ -135,3 +135,13 @@ Members:
 * `[]`  (indexer, getter only)
 
 These are the two operations that are required to deconstruct an instance using so called "tuple pattern", e.g. `(x, y, z)`. 
+
+<a name="bounded"></a>
+## Bounded
+
+This is implemented by `Bool`, `Integer`, `Float` and `Char`.
+
+Members:
+
+* `Max` (returns a maximum value for a type)
+* `Min` (returns a minimum value for a type)
