@@ -407,7 +407,7 @@ Creates an array of the specified size filled with default values. If a `default
 
 ```swift
 Array.Empty(5, rnd)
-//Evaluates to:
+//Evaluates to (possible outcome):
 //[443394308, 933795901, 66951982, 1636539683, 1058643737]
 ```
 
