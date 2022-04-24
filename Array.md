@@ -59,8 +59,8 @@ let ys = slice4.ToArray() //evaluated to an array
 
 Arrays support the following standard operators:
 * `+` (add): concatenates two arrays (or an array and any enumerable sequence)
-* `==` (equals)
-* `!=` (not equals)
+* `==` (equals): uses reference comparison
+* `!=` (not equals): uses reference comparison
 * `!` (not): always returns `false`
 * `[]` (indexing): indexing operator can be used to both obtain and set individual elements
 * `as` (casting): supports casting to `Tuple`, `Iterator` as `Set`. 
@@ -70,18 +70,39 @@ A `+` operator can be used to concatenate arrays as well as arrays with other en
 
 ```swift
 let xs = [1,2,3]
-xs + [4,5,6] //equals [1,2,3,4,5,6]
-xs + (1,2,3) //equals [1,2,3,1,2,3]
-xs + "abc"   //equals [1,2,3,'a','b','c']
+xs + [4,5,6] //[1,2,3,4,5,6]
+xs + (1,2,3) //1,2,3,1,2,3]
+xs + "abc"   //[1,2,3,'a','b','c']
 ```
 
-Bear in mind that arrays are always compared by reference, e.g.:
+If a right operand is not an array, but another iteratable entity (e.g. a tuple, a string, a set), it gets automatically converted to an array:
+
+```swift
+let xs = ['f', 'o', 'o'] + "bar"
+xs //evaluates to ['f', 'o', 'o', 'b', 'a', 'r']
+```
+
+Also bear in mind that arrays are always compared by reference, e.g.:
 
 ```swift
 let xs = [1,2,3]
 let ys = [1,2,3]
-xs == ys //evaluates to false
+xs == ys //false
 ```
+
+If you need a structural comparison you can consider using [tuples](Tuple). You can also use [pattern matching](Pattern-matching) to inspect elements of an array instead of an equals operator:
+
+```swift
+let xs = [1,2,3]
+
+if (xs == [1,2,3]) { //false because reference comparison
+    print("xs == [1,2,3]")
+} else if xs is [1,2,3] { //true because pattern matching
+	print("xs is [1,2,3]")
+}
+```
+
+The program above would output `"xs is [1,2,3]"`.
 
 <a name="methods"></a>
 # Methods
@@ -98,7 +119,14 @@ Returns an instance of `TypeInfo` with type information.
 ```swift
 ToString()
 ```
-Returns a string representation of an array.
+Returns a string representation of an array:
+
+```swift
+let xs = [1, "true", 'c', false]
+
+print(xs.ToString())
+//Outputs: [1, true, c, false]
+```
 
 <a name="clone"></a>
 ## Clone()
@@ -106,6 +134,12 @@ Returns a string representation of an array.
 Clone()
 ```
 Creates a new array with the same set of elements.
+
+```swift
+let xs = [1,2,3]
+print(xs == xs) //true
+print(xs == xs.Clone()) //false
+```
 
 <a name="toLiteral"></a>
 ## ToLiteral
@@ -118,8 +152,8 @@ Converts a given array to a string literal:
 ```swift
 let xs = [1, "true", 'c', false]
 
-//Outputs: [1, "true", 'c', false]
 print(xs.ToLiteral())
+//Outputs: [1, "true", 'c', false]
 ```
 
 <a name="len"></a>
@@ -141,7 +175,7 @@ Adds an element to an array.
 ```swift
 Insert(index, value)
 ```
-Inserts an element at a given `index`, throws an `@IndexOutOfRange` exception if an index is out of range.
+Inserts an element at a given `index`, throws `@IndexOutOfRange` exception if an index is out of range.
 
 <a name="addRange"></a>
 ## AddRange
@@ -149,7 +183,7 @@ Inserts an element at a given `index`, throws an `@IndexOutOfRange` exception if
 AddRange(values)
 ```
 
-Adds a range of elements to an array. This method accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings and arrays are welcome here).
+Adds a range of elements to an array. This method accepts any iteratable objects (e.g. tuples, strings and arrays are welcome here).
 
 <a name="insertRange"></a>
 ## InsertRange
@@ -157,7 +191,7 @@ Adds a range of elements to an array. This method accepts either an `Iterator` o
 InsertRange(index, values)
 ```
 
-Inserts elements at the specified index. This methods accepts either an `Iterator` or an object that can be transformed into an iterator (e.g. tuples, strings, arrays, etc.).
+Inserts elements at the specified index. This method accepts any iteratable objects (e.g. tuples, strings and arrays are welcome here).
 
 <a name="remove"></a>
 ## Remove
@@ -173,7 +207,7 @@ Removes an element from an array, returns `true` if an element was found, otherw
 ```swift
 RemoveAt(index)
 ```
-Removes an element at a given index, throws an `@IndexOutOfRange` exception if an index is out of range.
+Removes an element at a given index, throws `@IndexOutOfRange` exception if an index is out of range.
 
 <a name="removeRange"></a>
 ## RemoveRange
@@ -191,7 +225,7 @@ func filter() {
 }
 
 xs.RemoveRange(filter())
-//Now xs == [1,3,5,7,9]
+//xs is [1,3,5,7,9]
 ```
 
 <a name="removeRangeAt"></a>
@@ -199,12 +233,12 @@ xs.RemoveRange(filter())
 ```swift
 RemoveRangeAt(index, count = nil)
 ```
-Removes a range of elements from the given array starting from a given `index`. A number of elements is controlled by a `count` argument. If this argument is not provided than length is calculated automatically using formula: `[array].Length() - index`.
+Removes a range of elements from the given array starting from a given `index`. A number of elements is controlled by a `count` argument. If this argument is not provided than length is calculated automatically as `[array].Length() - index`.
 
 ```swift
 let xs = [1..10]
 xs.RemoveRangeAt(3)
-//Now xs == [1,2,3]
+//xs is [1,2,3]
 ```
 
 <a name="removeAll"></a>
@@ -217,7 +251,7 @@ Removes all the elements that match the condition defined by the specified `pred
 ```swift
 let xs = [1..10]
 xs.RemoveAll(x => x % 2 == 0)
-//Now xs == [1,3,5,7,9]
+//xs is [1,3,5,7,9]
 ```
 
 <a name="clear"></a>
@@ -246,7 +280,7 @@ Returns an index of the last occurence of a given item or `-1` if an item wasn't
 ```swift
 Contains(value)
 ```
-Checks if an array contains a specified `value`, returns `true` or `false`.
+Checks if an array contains a specified `value`, returns `true` or `false`. This method is called when you use `in` operator.
 
 <a name="iter"></a>
 ## Iterate
@@ -281,6 +315,8 @@ arr.Sort((x,y) => x - y) //arr is [1,2,3,4,5,6]
 ```
 If `comparer` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
+This method returns `nil`, an array is always modified in-place.
+
 <a name="slice"></a>
 ## Slice
 ```swift
@@ -296,7 +332,7 @@ Compact(predicate = nil)
 
 Compacts an array. If `predicate` is not provided than all `nil` values are removed from an array. If `predicate` is provided it is applied to each value in an array; if is returns `true` than this value is removed.
 
-The array is modified in-place:
+The array is modified in-place, and this method always `nil`:
 
 ```swift
 let xs = [1, 2, nil, 3]
@@ -309,10 +345,10 @@ print(xs) //Outputs: "(1, 2, 3)"
 ```swift
 Reverse()
 ```
-Reverses an array. An array is modified in-place.
+Reverses an array. This method returns `nil`, an array is always modified in-place.
 
 <a name="swap"></a>
-### Swap
+## Swap
 ```swift
 Swap(index, other)
 ```
@@ -342,14 +378,25 @@ Converts an array to a [`Set`](Set).
 Array(values...) //or Array.Array(values...)
 ```
 
-A default constructor, creates a new array. The call to this constructor is generated by a compiler when it processes an array literal, e.g. `Array(1, 2, 3)` is an equivalent of `[1, 2, 3]`.
+A default constructor, creates a new array. The call to this method is generated by a compiler when it processes an array literal, e.g. `Array(1, 2, 3)` is an equivalent of `[1, 2, 3]`.
 
 <a name="ssort"></a>
 ## Sort
 ```swift
 Array.Sort(values, comparer = nil)
 ```
-A static equivalent of an instance [Sort](#sort) method.
+This method is similar to [Sort](#sort) method, but unlike instance method (which always yields `nil`) it returns a sorted array. Threre is another difference in behavior: if `values` parameter is not an array it tries to convert it to array before sorting. As a result a new instance of an array can be created:
+
+```swift
+let xs = [3,2,1]
+var res = Array.Sort(xs) == xs 
+//res is true, no new instances are created
+
+let ys = (3,2,1)
+res = Array.Sort(ys) == ys
+//res is false, the result of Array.Sort is not a tuple
+//but a new instance of an array
+```
 
 <a name="empty"></a>
 ## Empty
@@ -357,6 +404,15 @@ A static equivalent of an instance [Sort](#sort) method.
 Array.Empty(count, default = nil)
 ```
 Creates an array of the specified size filled with default values. If a `default` value is a function than this function gets evaluated for every element in the array, e.g.:
+
+```swift
+Array.Empty(5, rnd)
+//Evaluates to:
+//[443394308, 933795901, 66951982, 1636539683, 1058643737]
+```
+
+Another example with an [iterator](Iterators):
+
 ```swift
 func defaultValue() {
     var i = 0
@@ -365,9 +421,16 @@ func defaultValue() {
         i += 1
     }
 }
-Array.Empty(10, defaultValue())
+
+//Iterator is also treated like a function by Array.Empty
+var iter = defaultValue()
+Array.Empty(10, iter)
+//Evaluates to:
+//[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
-evaluates to `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`.
+
+
+**Tip**: If you need to generate a range of values it is recommended to use built-in [ranges](Ranges) for better performance and wider set of features.
 
 <a name="concat"></a>
 ## Concat
@@ -378,6 +441,20 @@ Concatenates several arrays (or other iteratable sequences) into a single array:
 ```swift
 //evaluates to [1, 2, 3, 'a', 'b', 'c']
 Array.Concat([1,2,3], "abc") 
+```
+
+This is similar to the `+` operator, however when using a `+` operator a type of a result is determined by a type of a left argument:
+
+```swift
+[1, 2, 3] + (4, 5, 6) //The result is an array
+(1, 2, 3) + [4, 5, 6] //The result is a tuple
+```
+
+When you use `Concat` method the result is always an array:
+
+```swift
+Array.Concat([1, 2, 3], (4, 5, 6)) //The result is an array
+Array.Concat((1, 2, 3), [4, 5, 6]) //The result is also an array
 ```
 
 <a name="copy"></a>
