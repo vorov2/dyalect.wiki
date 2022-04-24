@@ -176,7 +176,24 @@ Iterators support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always return `false`
-* `as` (casting): supports casting to `Array`, `Tuple` and `Set`
+* `as` (casting): supports casting to `Array`, `Tuple`, `Set` and `Function`
+
+Casting of iterator to a function creates a stateful function that can be used to invoke an iterator:
+
+```swift
+func iter() {
+    yield 1
+    yield 2
+    yield 3
+}
+
+let fn = iter() as Function
+print(fn()) //Outputs 1
+print(fn()) //Outputs 2
+print(fn()) //Outputs 3
+```
+
+Calls of this function do not alter the state of the original iterator.
 
 <a name="methods"></a>
 # Methods

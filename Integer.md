@@ -42,7 +42,7 @@ Integer supports the following standard operators:
 <a name="methods"></a>
 # Methods
 
-<a name="lit"></a>
+<a name="toLiteral"></a>
 ## ToLiteral
 
 ```swift
@@ -51,16 +51,16 @@ ToLiteral()
 
 Converts a given integer to a string literal, this method has the same effect as `ToString`.
 
-<a name="isMultiple"></a>
-## IsMultiple
+<a name="isMultipleOf"></a>
+## IsMultipleOf
 
 ```swift
-IsMultiple(of)
+IsMultipleOf(value)
 ```
 Tests if this integer is a multiple of a given value:
 
 ```swift
-12.IsMultiple(of: 2) //Returns: true
+12.IsMultipleOf(2) //Returns: true
 ```
 
 <a name="static_methods"></a>
