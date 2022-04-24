@@ -8,9 +8,10 @@
 <a name="overview"></a>
 # Overview
 
-There are several methods that are universally supported by all data types in Dyalect (except of [`Interop`](Interop) which translates all calls to the underlying .NET objects). Dyalect built-in and user created types automatically provide default implementations of standard methods. Most of these methods can be overriden by specific types and might have different behavior. However methods [`Has`](#has) and [`GetType`](#getType) has a universal generic implementation and can't be overriden.
+`Object` is a [mixin](Mixins) that is implemented by all Dyalect types - or to put it simple it is a root of all other Dyalect objects. It means that a type check in the form `(x is Object)` would evaluate to `true` for any `x`.
 
-All standard methods are attached to Dyalect types (including [custom types](Custom-types)) through an `Object` [mixin](Mixins). This article contains a short discussion of these methods.
+`Object` defines several methods that are supported by all Dyalect types (except of [`Interop`](Interop) type which translates all calls to the underlying .NET object). Dyalect built-in and user created types automatically provide default implementations of these methods. Methods `ToString` and `Clone` can be overriden by specific types and might have different behavior. Methods [`Has`](#has) and [`GetType`](#getType) has a universal generic implementation and can't be overriden.
+
 
 <a name="methods"></a>
 # Methods
