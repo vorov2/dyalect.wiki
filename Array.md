@@ -63,7 +63,7 @@ Arrays support the following standard operators:
 * `!=` (not equals)
 * `!` (not): always returns `false`
 * `[]` (indexing): indexing operator can be used to both obtain and set individual elements
-* `as` (casting): supports casting to `Tuple`, `Iterator` as `Set`. 
+* `as` (casting): supports casting to `Tuple`, `Iterator` and `Set`. 
 * `in` (contains): check if an element is present in an array
 
 A `+` operator can be used to concatenate arrays as well as arrays with other enumerables, e.g.:
