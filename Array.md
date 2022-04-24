@@ -66,7 +66,7 @@ Arrays support the following standard operators:
 * `as` (casting): supports casting to `Tuple`, `Iterator` and `Set`. 
 * `in` (contains): check if an element is present in an array
 
-A `+` operator can be used to concatenate arrays as well as arrays with other enumerables, e.g.:
+A `+` operator can be used to concatenate arrays, e.g.:
 
 ```swift
 let xs = [1,2,3]
