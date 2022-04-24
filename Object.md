@@ -12,6 +12,7 @@
 
 `Object` defines several methods that are supported by all Dyalect types (except of [`Interop`](Interop) type which translates all calls to the underlying .NET object). Dyalect built-in and user created types automatically provide default implementations of these methods. Methods `ToString` and `Clone` can be overriden by specific types and might have different behavior. Methods [`Has`](#has) and [`GetType`](#getType) has a universal generic implementation and can't be overriden.
 
+You can create instances of `Object` directly in Dyalect code and all custom types automatically implement `Object` mixin.
 
 <a name="methods"></a>
 # Methods
