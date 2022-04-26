@@ -89,7 +89,7 @@ if one of the operands contains illegal characters for the path.
 Path.Exists(path)
 ```
 
-Returns `true` if a given path references an existing directory or file. This method can raise `@InvalidValue` exception
+Returns `true` if a given `path` points to an existing directory or file. This method can raise `@InvalidValue` exception
 if `path` operand contains illegal characters for the path.
 
 <a name="enumerateFiles"></a>
@@ -100,7 +100,7 @@ Path.EnumerateFiles(path, mask = nil)
 ```
 
 Enumerates files in a given directory, can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exceptions.
-An optional `mask` parameter can be used to specify a mask, e.g. `""*.txt"`. Returns an iterator.
+An optional `mask` parameter can be used to specify a mask, e.g. `"*.txt"`. Returns an iterator.
 
 <a name="enumerateDirectories"></a>
 ## EnumerateDirectories
@@ -110,4 +110,4 @@ Path.EnumerateDirectories(path, mask = nil)
 ```
 
 Enumerates directories in a given directory, can raise `@InvalidType`, `@InvalidValue` or `@IOFailed` exceptions.
-An optional `mask` parameter can be used to specify a mask, e.g. `""*.txt"`. Returns an iterator.
+An optional `mask` parameter can be used to specify a mask, e.g. `"*.txt"`. Returns an iterator.

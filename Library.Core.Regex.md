@@ -15,7 +15,7 @@
 `Regex` support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
-* `!` (not): always returns `true`
+* `!` (not): always returns `false`
 
 <a name="#methods"></a>
 # Methods

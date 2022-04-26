@@ -86,18 +86,62 @@ func sum(Number x, Number y) {
 }
 ```
 
+<a name="object"></a>
 ## Object
 
-This mixin is implemented by default by all Dyalect types including custom types. It includes operators `!` (negation), `==` (equals), `!=` (not equals) and methods `Has`, `Clone` and `ToString`.
+This mixin is implemented by default by all Dyalect types including custom types. 
 
+Members:
+* `!` (negation)
+* `==` (equals)
+* `!=` (not equals)
+* [`Has`](Standard-methods#has)
+* [`Clone`](Standard-methods#clone)
+* [`ToString`](Standard-methods#toString)
+
+<a name="number"></a>
 ## Number
 
-This mixin defines operators `+` (addition), `-` (subtraction), `*` (multiplication), `\` (division), `-` (unary minus) and `+` (unary plus). It is implemented by types `Integer` and `Number`.
+This is a common mixin for numbers and is implemented by types `Integer` and `Number`.
 
+Members:
+
+* `+` (addition)
+* `-` (subtraction)
+* `*` (multiplication)
+* `\` (division)
+* `-` (unary minus)
+* `+` (unary plus)
+
+<a name="comparable"></a>
 ## Comparable
 
-This mixin defines operators `>` (greater), `<` (lesser), `>=` (greater or equals) and `<=` (lesser or equals). It is implemented by `Integer`, `Float`, `String`, `Char` and `Tuple`.
+This mixin defines operators `>` (greater), `<` (lesser), `>=` (greater or equals) and `<=` (lesser or equals). This mixin is implemented by `Integer`, `Float`, `String`, `Char` and `Tuple`.
 
+Members:
+* `>` (greater)
+* `<` (lesser)
+* `>=` (greater or equals)
+* `<=` (lesser or equals)
+
+<a name="collection"></a>
 ## Collection
 
-This mixin defines an indexer (getter only) and a `Length` method. These are two operations that are required to deconstruct an instance using so called "tuple pattern", e.g. `(x, y, z)`. The mixin is implemented by `Tuple`, `Array`, `Dictionary`, `Set` and `String`. All [Variant](Variant) types also automatically implement this mixin as well.
+This mixin is implemented by `Tuple`, `Array`, `Dictionary`, `Set` and `String`. All [Variant](Variant) types also automatically implement this mixin as well.
+
+Members:
+
+* `Length` (returns a number of elements in collection)
+* `[]`  (indexer, getter only)
+
+These are the two operations that are required to deconstruct an instance using so called "tuple pattern", e.g. `(x, y, z)`. 
+
+<a name="bounded"></a>
+## Bounded
+
+This is implemented by `Bool`, `Integer`, `Float` and `Char`.
+
+Members:
+
+* `Max` (returns a maximum value for a type)
+* `Min` (returns a minimum value for a type)

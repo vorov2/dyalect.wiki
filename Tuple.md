@@ -96,7 +96,7 @@ Tuples support the following standard operators:
 * `<` (lesser)
 * `!` (not): always return `false`
 * `[]` (indexing): indexing operator can be used to both obtain and set individual elements
-* `as` (casting): supports casting to `Array` and `Tuple`
+* `as` (casting): supports casting to `Array`, `Set` and `Iterator`
 * `in` (contains): check if a key is present in tuple, only accepts strings
 
 A `+` operator can be used to concatenate tuples as well as tuples with other enumerables, e.g.:

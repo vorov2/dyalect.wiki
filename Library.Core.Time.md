@@ -21,8 +21,10 @@ This type type is pretty similar to `TimeDelta` and share with it a lot of commo
 
 |Format specifier|Description|
 |----------------|-----------|
-|`"h"`|The number of whole hours in the time interval that aren't counted as part of days. Single-digit hours don't have a leading zero.
-|`"hh"`|The number of whole hours in the time interval that aren't counted as part of days. Single-digit hours have a leading zero.
+|`"h"`|The hour, using a 12-hour clock from 0 to 11.
+|`"hh"`|The hour, using a 12-hour clock from 00 to 11.
+|`"H"`|The hour, using a 24-hour clock from 0 to 23.
+|`"HH"`|The hour, using a 24-hour clock from 00 to 23.
 |`"m"`|The number of whole minutes in the time interval that aren't included as part of hours or days. Single-digit minutes don't have a leading zero.
 |`"mm"`|The number of whole minutes in the time interval that aren't included as part of hours or days. Single-digit minutes have a leading zero.
 |`"s"`|The number of whole seconds in the time interval that aren't included as part of hours, days, or minutes. Single-digit seconds don't have a leading zero.
@@ -39,11 +41,11 @@ This type type is pretty similar to `TimeDelta` and share with it a lot of commo
 
 Examples:
 
-For a value of `Time(hours: 12, minutes: 23, seconds: 0)` the following values are produces based on different format strings:
+For a value of `Time(hours: 13, minutes: 23, seconds: 0)` the following values are produces based on different format strings:
 
-* `hh:mm:ss`: `"12:23:00"`
-* `+d.hh:mm:ss.fffffff` `"12:23:00.0"`
-* `hh\+mm\+ss`: `"12+23+00"`
+* `HH:mm:ss`: `"13:23:00"`
+* `+d.HH:mm:ss.fffffff` `"13:23:00.0"`
+* `HH\+mm\+ss`: `"13+23+00"`
 
 <a name="operators"></a>
 # Operators
@@ -55,52 +57,52 @@ For a value of `Time(hours: 12, minutes: 23, seconds: 0)` the following values a
 * `>=` (greater or equals): performs structural comparison
 * `<` (lesser): performs structural comparison
 * `<=` (lesser or equals): performs structural comparison
-* `!` (not): always returns `true`
+* `!` (not): always returns `false`
 * `as` (casting): supports casting to `Integer`, returns a number of ticks that represent the value of the current instance
 
 <a name="#properties"></a>
 # Properties
 
 <a name="hours"></a>
-## Hours
+## Hour
 
 ```swift
-Hours
+Hour
 ```
 
-Returns the whole number of hours.
+Returns the number of hours.
 <a name="minutes"></a>
-## Minutes
+## Minute
 
 ```swift
-Minutes
+Minute
 ```
 
-Returns the whole number of minutes.
+Returns the number of minutes.
 <a name="seconds"></a>
-## Seconds
+## Second
 
 ```swift
-Seconds
+Second
 ```
 
-Returns the whole number of seconds.
+Returns the number of seconds.
 <a name="milliseconds"></a>
-## Milliseconds
+## Millisecond
 
 ```swift
-Milliseconds
+Millisecond
 ```
 
-Returns the whole number of milliseconds.
+Returns the  of milliseconds.
 <a name="ticks"></a>
-## Ticks
+## Tick
 
 ```swift
-Ticks
+Tick
 ```
 
-Returns the whole number of ticks.
+Returns the number of ticks.
 
 <a name="totalTicks"></a>
 ## TotalTicks
@@ -120,7 +122,7 @@ Returns the total number of ticks that represent this instance.
 ToString(format = nil)
 ```
 
-Formats an instance of `Time` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified a default format `hh:mm:ss.fffffff` is used.
+Formats an instance of `Time` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified a default format `HH:mm:ss.fffffff` is used.
 
 <a name="static"></a>
 # Static methods
@@ -129,14 +131,14 @@ Formats an instance of `Time` to a string. An optional `format` parameter is use
 ## Time
 
 ```swift
-Time(hours = 0, minutes = 0, seconds = 0, milliseconds = 0)
+Time(hour = 0, minute = 0, second = 0, millisecond = 0, tick = 0)
 //or Time.Time(...)
 ```
 
 Creates a new instance of `Time` type, e.g.:
 
 ```swift
-let t = Time(hours: 124)
+let t = Time(hour: 124)
 ```
 
 <a name="fromTicks"></a>

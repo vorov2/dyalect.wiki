@@ -23,7 +23,7 @@ print(bar.Position()) //Outputs: 8 because 8-byte integer was read
 `Result` support the following standard operators:
 * `==` (equals): all comparisons are performed by reference
 * `!=` (not equals)
-* `!` (not): always returns `true`
+* `!` (not): always returns `false`
 
 <a name="#methods"></a>
 # Methods

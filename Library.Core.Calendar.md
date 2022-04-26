@@ -9,6 +9,15 @@
 <a name="static"></a>
 # Static methods
 
+<a name="parseDateTime"></a>
+## ParseDateTime
+
+```swift
+Calendar.ParseDateTIme(input, format)
+```
+
+Takes an `input` string and parses it using a provided [format](Library.Core.LocalDateTime#formatSpec). If an input string (and format) contain time zone offset information this method returns an instance of [`LocalDateTime`](Library.Core.LocalDateTime), otherwise it returns regular [`DateTime`](Library.Core.DateTime).
+
 <a name="daysInMonth"></a>
 ## DaysInMonth
 

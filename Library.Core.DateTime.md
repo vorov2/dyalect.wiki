@@ -8,9 +8,9 @@
 <a name="overview"></a>
 # Overview
 
-`DateTime` data type is used to represent date and time. It is similar to `DateTime` data type from .NET and is built on the top of it but has some important differences.
+`DateTime` data type is used to represent date and time. It is similar to `DateTime` data type from .NET and but has some important differences.
 
-`DateTime` in Dyalect always stores date and time in UTC format. There is another data type, [LocalDateTime](Library.Core.LocalDateTime), that can be used to store data and in time with a specified time zone offset. Therefore all parsing of a `DateTime` to string is always performed with an explicit format specifier, while serialization to string uses by default ISO format `"yyyy-MM-ddTHH\\:mm\\:ss.fffffff"`.
+`DateTime` in Dyalect always stores date and time in UTC format. There is another data type, [LocalDateTime](Library.Core.LocalDateTime), that can be used to store date and time with a specified time zone offset. Therefore all parsing of a `DateTime` to string is always performed with an explicit format specifier, while serialization to string uses by default format `"yyyy-MM-dd HH\\:mm\\:ss.fffffff"`.
 
 <a name="formatSpec"></a>
 # Format specifiers
@@ -19,45 +19,36 @@
 
 |Format specifier|Description|
 |----------------|-----------|
+|`"y"`|The year, from 0 to 99.
+|`"yy"`|The year, from 00 to 99.
+|`"yyy"`|The year, with a minimum of three digits.
+|`"yyyy"`|The year as a four-digit number.
+|`"yyyyy"`|The year as a five-digit number.
+|`"M"`|The month, from 1 through 12.
+|`"MM"`|The month, from 01 through 12.
+|`"MMM"`|The abbreviated name of the month.
+|`"MMMM"`|The full name of the month.
 |`"d"`|The day of the month, from 1 through 31.
 |`"dd"`|The day of the month, from 01 through 31.
-|`"ddd"`|The abbreviated name of the day of the week.
-|`"dddd"`|The full name of the day of the week.
-|`"f"`|The tenths of a second in a date and time value.
-|`"ff"`|The hundredths of a second in a date and time value.
-|`"fff"`|The milliseconds in a date and time value.
-|`"ffff"`|The ten thousandths of a second in a date and time value.
-|`"fffff"`|The hundred thousandths of a second in a date and time value.
-|`"ffffff"`|The millionths of a second in a date and time value.
-|`"fffffff"`|The ten millionths of a second in a date and time value.
-|`"F"`|If non-zero, the tenths of a second in a date and time value.
-|`"FF"`|If non-zero, the hundredths of a second in a date and time value.
-|`"FFF"`|If non-zero, the milliseconds in a date and time value.
-|`"FFFF"`|If non-zero, the ten thousandths of a second in a date and time value.
-|`"FFFFF"`|If non-zero, the hundred thousandths of a second in a date and time value.
-|`"FFFFFF"`|If non-zero, the millionths of a second in a date and time value.
-|`"FFFFFFF"`|If non-zero, the ten millionths of a second in a date and time value.
-|`"g"`|The period or era.
 |`"h"`|The hour, using a 12-hour clock from 1 to 12.
 |`"hh"`|The hour, using a 12-hour clock from 01 to 12.
 |`"H"`|The hour, using a 24-hour clock from 0 to 23.
 |`"HH"`|The hour, using a 24-hour clock from 00 to 23.
 |`"m"`|The minute, from 0 through 59.
 |`"mm"`|The minute, from 00 through 59.
-|`"M"`|The month, from 1 through 12.
-|`"MM"`|The month, from 01 through 12.
-|`"MMM"`|The abbreviated name of the month.
-|`"MMMM"`|The full name of the month.
 |`"s"`|The second, from 0 through 59.
 |`"ss"`|The second, from 00 through 59.
+|`"f"`|The tenths of a second in a date and time value.
+|`"ff"`|The hundredths of a second in a date and time value.
 |`"t"`|The first character of the AM/PM designator.
 |`"tt"`|The AM/PM designator.
-|`"y"`|The year, from 0 to 99.
-|`"yy"`|The year, from 00 to 99.
-|`"yyy"`|The year, with a minimum of three digits.
-|`"yyyy"`|The year as a four-digit number.
-|`"yyyyy"`|The year as a five-digit number.
+|`"fff"`|The milliseconds in a date and time value.
+|`"ffff"`|The ten thousandths of a second in a date and time value.
+|`"fffff"`|The hundred thousandths of a second in a date and time value.
+|`"ffffff"`|The millionths of a second in a date and time value.
+|`"fffffff"`|The ten millionths of a second in a date and time value.
 |`'string'`|Literal string delimiter.
+|`"\"`|Escape character.
 
 <a name="operators"></a>
 # Operators
@@ -71,20 +62,27 @@
 * `>=` (greater or equals): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
 * `<` (lesser): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
 * `<=` (lesser or equals): performs structural comparison, can raise `@InvalidType` exception if any of operands is not `DateTime`
-* `!` (not): always returns `true`
-* `as` (casting): supports casting to `Integer`, returns a number of ticks that represent the value of the current instance
+* `!` (not): always returns `false`
+* `as` (casting): supports casting to `Integer` (returns a number of ticks that represent the value of the current instance), to [`Date`](Library.Core.Date) and to [`Time`](Library.Core.Time).
 
 
 <a name="#properties"></a>
 # Properties
 
-<a name="ticks"></a>
-## Ticks
+<a name="totalTicks"></a>
+## TotalTicks
 
 ```swift
-Ticks
+TotalTicks
 ```
 Gets the number of ticks that represent the date and time of the instance.
+
+<a name="tick"></a>
+## Tick
+```swift
+Tick
+```
+Get the tick component represented by the instance.
 
 <a name="millisecond"></a>
 ## Millisecond
@@ -158,19 +156,26 @@ DayOfWeek
 
 A string representing a day of week for this instance of `DateTime`. One of the standard values such as `"Sunday"`, `"Monday"`, etc.
 
+<a name="dayOfYear"></a>
+## DayOfYear
+```swift
+DayOfYear
+```
+Gets the day of the year represented by this instance.
+
 <a name="date"></a>
 ## Date
 ```swift
 Date
 ```
-Returns the date of component of the instance.
+Returns the date component (an instance of [`Date`](Library.Core.Date)) of the instance.
 
 <a name="time"></a>
 ## Time
 ```swift
 Time
 ```
-Returns the time of component of the instance.
+Returns the time component (an instance of [`Time`](Library.Core.Time)) of the instance.
 
 <a name="#methods"></a>
 # Methods
@@ -194,14 +199,14 @@ dt.ToString() //Evaluates to: "2012-03-21T15:33:59.0000000"
 ## Add
 
 ```swift
-Add(ticks = 0, milliseconds = 0, seconds = 0,
-    minutes = 0, hours = 0, days = 0, months = 0 years = 0)
+Add(years = 0, months = 0, days = 0, hours = 0, minutes = 0,
+    seconds = 0, milliseconds = 0, ticks = 0)
 ```
 
-Returns a new instance that adds the specified value to the    value of this instance.
+Returns a new instance that adds the specified value to the value of this instance.
 
 ```swift
-let dt = GetDateTime()
+let dt = DateTime.Now()
 dt.Add(days: 12)
 ```
 
@@ -212,7 +217,8 @@ dt.Add(days: 12)
 ## DateTime
 
 ```swift
-DateTime(year, month, day, hour = 0, minute = 0, second = 0, millisecond = 0)
+DateTime(year, month, day, hour = 0,
+    minute = 0, second = 0, millisecond = 0)
 //or DateTime.DateTime(...)
 ```
 
@@ -260,15 +266,6 @@ DateTime.Now()
 
 Returns current date and time in UTC (similar to `UtcNow` from .NET).
 
-<a name="today"></a>
-## Today
-
-```swift
-DateTime.Today()
-```
-
-Returns current date without time in UTC (similar to `UtcNow.Date` from .NET).
-
 <a name="fromTicks"></a>
 ## FromTicks
 
@@ -282,7 +279,7 @@ Creates a new instance of `DateTime` using a specified number of ticks.
 ## Parse
 
 ```swift
-DateTime.Parse(value, format)
+DateTime.Parse(input, format)
 ```
 
-Parses a given string (`value`) into a new instance of `DateTime` using a specified `format`. For more information about `format` parameter please read about [format specifiers](#formatSpec).
+Parses an `input` string into a new instance of `DateTime` using a specified `format`. For more information about `format` parameter please read about [format specifiers](#formatSpec).

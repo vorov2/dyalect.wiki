@@ -37,9 +37,22 @@ Booleans support the following standard operators:
 <a name="methods"></a>
 # Methods
 
-<a name="lit"></a>
-## ToLiteral
+<a name="getType"></a>
+## GetType()
+```swift
+GetType()
+```
+Returns an instance of `TypeInfo` with type information.
 
+<a name="toString"></a>
+## ToString()
+```swift
+ToString()
+```
+Returns a string representation of a boolean, a string `"true"` or `"false"`.
+
+<a name="toLiteral"></a>
+## ToLiteral
 ```swift
 ToLiteral()
 ```
@@ -55,7 +68,28 @@ Converts a given boolean to a string literal, this method has the same implement
 ```swift
 Bool(value) //or Bool.Bool(value)
 ```
-A default constructor, converts a given `value` to a boolean.
+Converts a given `value` to a boolean:
+
+```
+dy>Bool("Hello, world!")
+true :: Bool
+```
+
+<a name="min"></a>
+## Min
+
+```swift
+Bool.Min()
+```
+Always returns `false`.
+
+<a name="max"></a>
+## Max
+
+```swift
+Bool.Max()
+```
+Always returns `true`.
 
 <a name="default"></a>
 ## Default
@@ -63,5 +97,5 @@ A default constructor, converts a given `value` to a boolean.
 ```swift
 Bool.Default()
 ```
-Returns `false`.
+Always returns `false`.
 

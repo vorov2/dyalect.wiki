@@ -32,7 +32,7 @@ for x in seq {
 }
 ```
 
-In the example above `x` will be equal to `1`, `y` to `2` and `z` to `3`. In fact a literal form of an iterator is no more than a syntax sugar for the following definition:
+A literal form of an iterator is no more than a syntax sugar for the following definition:
 
 ```swift
 func createSeq() {
@@ -63,9 +63,9 @@ func myIterator(x, y, z) {
 
 let it = myIterator(7, 13, 42)
 
-let x = it.Element(at: 0) //Outputs "Preparing x" and returns 7
-let y = it.Element(at: 1) //Outputs "Now let's take a look at y" and returns 13
-let z = it.Element(at: 2) //Outputs "Last but not least - z" and returns 42
+let x = it.ElementAt(0) //Outputs "Preparing x" and returns 7
+let y = it.ElementAt(1) //Outputs "Now let's take a look at y" and returns 13
+let z = it.ElementAt(2) //Outputs "Last but not least - z" and returns 42
 ```
 
 We called iterator three times, it memorized where it left and resumed execution. Function state (changes to local variables) is also preserved:
@@ -81,9 +81,9 @@ func myIterator(x, y, z) {
 }
 
 let it = myIterator(7, 13, 42)
-let x = it.Element(at: 0) //Returns (x: 20, y: 13, z: 42)
-let y = it.Element(at: 1) //Returns (x: 20, y: -29, z: 42)
-let z = it.Element(at: 2) //Returns (x: 20, y: -29, z: 840)
+let x = it.ElementAt(0) //Returns (x: 20, y: 13, z: 42)
+let y = it.ElementAt(1) //Returns (x: 20, y: -29, z: 42)
+let z = it.ElementAt(2) //Returns (x: 20, y: -29, z: 840)
 ```
 
 Of course it is not always convenient to invoke iterators like regular functions. In most cases you can use `for` loop for that:
@@ -176,7 +176,24 @@ Iterators support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always return `false`
-* `as` (casting): supports casting to `Array`, `Tuple` and `Set`
+* `as` (casting): supports casting to `Array`, `Tuple`, `Set` and `Function`
+
+Casting of iterator to a function creates a stateful function that can be used to invoke an iterator:
+
+```swift
+func iter() {
+    yield 1
+    yield 2
+    yield 3
+}
+
+let fn = iter() as Function
+print(fn()) //Outputs 1
+print(fn()) //Outputs 2
+print(fn()) //Outputs 3
+```
+
+Calls of this function do not alter the state of the original iterator.
 
 <a name="methods"></a>
 # Methods
@@ -212,7 +229,7 @@ If a `predicate` is not specified, simply performs a total count of elements.
 Slice(index = 0, endIndex = nil)
 ```
 
-Returns a new iterator with a slice of this iterator starting from an index `index` and ending with an index `endIndex`. If `endIndex` parameter is not provided the end index is calculated automatically as `[iterator].Length() - index`. You can also do slicing with the range syntax, like with other types, e.g. `xs[1..3]`. However, you should bear in mind that slicing might cause the whole iterator to be evaluated. For example, a slice `xs[-1..]` which returns the last element would evaluate the whole iterator.
+Returns a new iterator with a slice of this iterator starting from an index `index` and ending with an index `endIndex`. If `endIndex` parameter is not provided the it is calculated automatically as `[iterator].Length() - index`. You can also do slicing with the range syntax like with other types, e.g. `xs[1..3]`. However, you should bear in mind that slicing might cause the whole iterator to be evaluated. For example, a slice `xs[-1..]` which returns the last element would evaluate the whole iterator.
 
 <a name="reduce"></a>
 ## Reduce
@@ -245,7 +262,7 @@ Returns a specified number of elements from the start of a sequence. This functi
 TakeWhile(predicate)
 ```
 
-Take elements from a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Boolean`. Generates a new sequence.
+Take elements from a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Bool`. Generates a new sequence.
 
 <a name="skip"></a>
 ## Skip
@@ -254,7 +271,7 @@ Take elements from a sequence while a condition `predicate` is met. A `predicate
 Skip(count)
 ```
 
-Bypasses a specified number of elements and then returns a sequence with the remaining elements. This function generates a new sequence.
+Bypasses a specified number of elements and returns a sequence with the remaining elements. This function generates a new sequence.
 
 <a name="skipWhile"></a>
 ## SkipWhile
@@ -263,7 +280,7 @@ Bypasses a specified number of elements and then returns a sequence with the rem
 SkipWhile(predicate)
 ```
 
-Skips elements in a sequence while a condition `predicate` is met. A `predicate` lambda has a signature `Any => Boolean`. Generates a new sequence.
+Skips elements in a sequence while a condition, presented by `predicate` is met. A `predicate` lambda has a signature `Any => Bool`. Generates a new sequence.
 
 <a name="first"></a>
 ## First
@@ -272,7 +289,7 @@ Skips elements in a sequence while a condition `predicate` is met. A `predicate`
 First()
 ```
 
-Returns a first element from a sequence.
+Returns a first element from a sequence. If sequence is empty, returns `nil`.
 
 <a name="last"></a>
 ## Last
@@ -281,7 +298,7 @@ Returns a first element from a sequence.
 Last()
 ```
 
-Returns a last element from a sequence.
+Returns a last element from a sequence. If sequence is empty, returns `nil`.
 
 <a name="element"></a>
 ## ElementAt
@@ -290,7 +307,7 @@ Returns a last element from a sequence.
 ElementAt(index)
 ```
 
-Returns an element at a given `index`.
+Returns an element at a given `index`, can throw `@IndexOutOfRange` exception.
 
 <a name="reverse"></a>
 ## Reverse
@@ -314,7 +331,7 @@ Returns a new sorted sequence. A `comparer` is a function that accepts two eleme
 var seq = yields { 4,6,1,3,2,5 }
 seq = seq.Sort((x,y) => x - y) //seq is {1,2,3,4,5,6}
 ```
-If `by` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
+If `comparer` is not provided, a default sorting algorithm is used (it assumes that values in array implement operators `==`, `!=`, `>` and `<`).
 
 <a name="shuffle"></a>
 ## Shuffle
@@ -332,7 +349,7 @@ Returns a new sequence shuffled using a random number generator.
 Map(converter)
 ```
 
-Loops over a sequence an applies a `converter` function to every elements of this sequence. A `converter` lambda has the following signature: `Any => Any`, it takes a single value and returns any projected value. This function generates a new sequence.
+Loops over a sequence an applies a `converter` function to every element of a sequence. A `converter` lambda has the following signature: `Any => Any`, it takes a single value and returns a projected value. This function generates a new sequence.
 
 <a name="filter"></a>
 ## Filter
@@ -341,7 +358,7 @@ Loops over a sequence an applies a `converter` function to every elements of thi
 Filter(predicate)
 ```
 
-Loop over a sequence and return only those elements that match a provided `predicate` condition. An `predicate` lambda has the following signature: `Any => Boolean`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
+Loop over a sequence and return only those elements that match a provided `predicate` condition. An `predicate` lambda has the following signature: `Any => Bool`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
 
 <a name="any"></a>
 ## Any
@@ -367,7 +384,7 @@ Tests if all elements of a sequence satisfies a given `predicate`.
 ForEach(action)
 ```
 
-Takes a function as an `action` and applies it to all elements of an iterator. The whole iterator is evaluated:
+Takes an `action` function (which return value is ignored) and applies it to all elements of an iterator. The whole iterator is evaluated:
 
 ```swift
 let xs = yields { 1..3 }
@@ -430,7 +447,7 @@ Converts an iterator to a tuple.
 ToDictionary(keySelector, valueSelector = nil)
 ```
 
-Converts an iterator to a [dictionary](#Dictionary), using provided key and value selectors. Both `key` and `value` have the following signature: `Any => Any`. They accept an element of a sequence and returns a part of this element which should be used either as a key or as a value. `value` is optional, if it is not provided than the whole element is used as a value.
+Converts an iterator to a [dictionary](#Dictionary), using provided key and value selectors. Both of these functions have the following signature: `Any => Any`. They accept an element of a sequence and returns a part of this element which would be used either as a key or as a value. `valueSelector` is optional, if it is not provided than the whole element is used as a value.
 
 ```swift
 let xs = yields {
@@ -458,7 +475,7 @@ Outputs:
 ToSet()
 ```
 
-Converts an iterator to [`Set`](Set). As long as `Set` is a strict data type an iterator gets evaluated. As a result a program can fall into a non-termination loop if you have an infinite iterator.
+Converts an iterator to a [`set`](Set). As long as `Set` is a strict data type an iterator gets evaluated. As a result a program can fall into a non-termination loop if you have an infinite iterator.
 
 <a name="static_methods"></a>
 # Static methods
@@ -469,7 +486,7 @@ Converts an iterator to [`Set`](Set). As long as `Set` is a strict data type an 
 ```swift
 Iterator(values...) //or Iterator.Iterator(values...)
 ```
-A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `concat` method.
+A default constructor, creates a new instance of an iterator. This constructor is equivalent to a static `Concat` method.
 
 Iterators support the following static methods:
 
