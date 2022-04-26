@@ -86,7 +86,7 @@ A default constructor, creates a new instance of a float. A `value` parameter ca
 Float.Parse(value)
 ```
 
-Parse a provided string or char and returns a float. If a given value cannot be translated into float, a `0` is returned.
+Parse a provided string or char and returns a float. If a given value cannot be translated into float, `nil` is returned.
 
 <a name="min"></a>
 ## Min
