@@ -78,7 +78,7 @@ Returns `true` if a value is not a number, otherwise - `false`.
 ```swift
 Float(value) //or Float.Float(value)
 ```
-A default constructor, creates a new instance of a float. A `value` parameter can be an `Integer` or a `Char`.
+A default constructor, creates a new instance of a float. A `value` parameter can be an `Integer`, a `Char` or a `String`.
 
 <a name="parse"></a>
 ## Parse
@@ -86,7 +86,7 @@ A default constructor, creates a new instance of a float. A `value` parameter ca
 Float.Parse(value)
 ```
 
-Parse a provided string or char and returns a float. If a given value cannot be translated into float, a nil value is returned.
+Parse a provided string or char and returns a float. If a given value cannot be translated into float, `nil` is returned.
 
 <a name="min"></a>
 ## Min
