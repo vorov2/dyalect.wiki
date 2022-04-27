@@ -42,19 +42,19 @@ The same as `Append`, but adds a new line character to the end of the constructe
 ## Remove
 
 ```swift
-Remove(index, len)
+Remove(index, count)
 ```
 
-Removes a given number of characters (`len`) starting from `index`. Returns the same instance of `StringBuilder` that was used to invoke this method.
+Removes a given number of characters (`count`) starting from `index`. Returns the same instance of `StringBuilder` that was used to invoke this method.
 
 <a name="replace"></a>
 ## Replace
 
 ```swift
-Replace(old, new)
+Replace(value, other)
 ```
 
-Replaces an `old` substring with a `new` one. Returns the same instance of `StringBuilder` that was used to invoke this method.
+Replaces a `value` substring with a new one. Returns the same instance of `StringBuilder` that was used to invoke this method.
 
 <a name="insert"></a>
 ## Insert
