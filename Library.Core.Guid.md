@@ -78,4 +78,4 @@ Parses `Guid` from a string.
 Guid.FromByteArray(value)
 ```
 
-Create a `Guid` from an instance of [ByteArray][Library.Core.ByteArray].
+Create a `Guid` from an instance of [ByteArray](Library.Core.ByteArray).
