@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators) 
 * [Methods](#methods)
+* [Static properties](#static_properties)
 * [Static methods](#static_methods)
 
 <a name="overview"></a>
@@ -63,6 +64,33 @@ Tests if this integer is a multiple of a given value:
 12.IsMultipleOf(2) //Returns: true
 ```
 
+<a name="static_properties"></a>
+# Static properties
+
+<a name="min"></a>
+## Min
+
+```swift
+Integer.Min
+```
+Returns the smallest possible value of an integer.
+<a name="max"></a>
+## Max
+
+```swift
+Integer.Max
+```
+Returns the largest possible value of an integer.
+
+<a name="default"></a>
+## Default
+
+```swift
+Integer.Default
+```
+Returns `0`.
+
+
 <a name="static_methods"></a>
 # Static methods
 
@@ -82,27 +110,5 @@ Integer.Parse(value)
 
 Parse a provided string or char and returns an integer. If a given value cannot be translated into integer, a `nil` value is returned.
 
-<a name="min"></a>
-## Min
-
-```swift
-Integer.Min()
-```
-Returns the smallest possible value of an integer.
-<a name="max"></a>
-## Max
-
-```swift
-Integer.Max()
-```
-Returns the largest possible value of an integer.
-
-<a name="default"></a>
-## Default
-
-```swift
-Integer.Default()
-```
-Returns `0`.
 
 

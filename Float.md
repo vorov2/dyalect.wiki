@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
 * [Methods](#methods)
+* [Static properties](#static_properties)
 * [Static methods](#static_methods)
 
 <a name="overview"></a>
@@ -69,6 +70,40 @@ IsNaN()
 ```
 Returns `true` if a value is not a number, otherwise - `false`.
 
+<a name="static_properties"></a>
+# Static properties
+
+<a name="min"></a>
+## Min
+```swift
+Float.Min
+```
+Returns the smallest possible value of a float.
+
+<a name="max"></a>
+## Max
+
+```swift
+Float.Max
+```
+Returns the largest possible value of a float.
+
+<a name="inf"></a>
+## Infinity
+
+```swift
+Float.Infinity
+```
+Returns positive infinity.
+
+<a name="default"></a>
+## Default
+
+```swift
+Float.Default
+```
+Returns `0.0`.
+
 <a name="static_methods"></a>
 # Static methods
 
@@ -88,32 +123,4 @@ Float.Parse(value)
 
 Parse a provided string or char and returns a float. If a given value cannot be translated into float, `nil` is returned.
 
-<a name="min"></a>
-## Min
-```swift
-Float.Min()
-```
-Returns the smallest possible value of a float.
-<a name="max"></a>
-## Max
 
-```swift
-Float.Max()
-```
-Returns the largest possible value of a float.
-
-<a name="inf"></a>
-## Inf
-
-```swift
-Float.Inf()
-```
-Returns positive infinity.
-
-<a name="default"></a>
-## Default
-
-```swift
-Float.Default()
-```
-Returns `0.0`.

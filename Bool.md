@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators) 
 * [Methods](#methods)
+* [Static properties](#static_properties)
 * [Static methods](#static)
 
 <a name="overview"></a>
@@ -59,6 +60,34 @@ ToLiteral()
 
 Converts a given boolean to a string literal, this method has the same implementation as `ToString`.
 
+<a name="static_properties"></a>
+# Static properties
+
+<a name="min"></a>
+## Min
+
+```swift
+Bool.Min
+```
+Always returns `false`.
+
+<a name="max"></a>
+
+## Max
+
+```swift
+Bool.Max
+```
+Always returns `true`.
+
+<a name="default"></a>
+## Default
+
+```swift
+Bool.Default
+```
+Always returns `false`.
+
 <a name="cons"></a>
 # Static methods
 
@@ -74,28 +103,4 @@ Converts a given `value` to a boolean:
 dy>Bool("Hello, world!")
 true :: Bool
 ```
-
-<a name="min"></a>
-## Min
-
-```swift
-Bool.Min()
-```
-Always returns `false`.
-
-<a name="max"></a>
-## Max
-
-```swift
-Bool.Max()
-```
-Always returns `true`.
-
-<a name="default"></a>
-## Default
-
-```swift
-Bool.Default()
-```
-Always returns `false`.
 

@@ -3,6 +3,7 @@
 * [Multiline strings](#multiline) 
 * [Operators](#operators)
 * [Methods](#methods)
+* [Static properties](#static_properties)
 * [Static methods](#statics)
 
 <a name="overview"></a>
@@ -358,6 +359,17 @@ let newStr = String(values: xs)
 print(newStr) //Outputs: "Helo,wrd!"
 ```
 
+<a name="static_properties"></a>
+# Static properties
+
+<a name="default"></a>
+## Default
+
+```swift
+String.Default
+```
+Returns an empty string.
+
 <a name="statics"></a>
 ## Static methods
 
@@ -407,15 +419,6 @@ String.Repeat('*', 5) //Evaluates to "*****"
 ```
 
 This method accepts only values of type `Char` as `value` and values of type `Integer` as `count`.
-
-<a name="default"></a>
-## Default
-
-```swift
-String.Default()
-```
-Returns an empty string.
-
 
 <a name="sformat"></a>
 ## Format

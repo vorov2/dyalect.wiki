@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
 * [Methods](#methods) 
+* [Static properties](#static_properties)
 * [Static methods](#static_methods)
 
 <a name="overview"></a>
@@ -141,6 +142,33 @@ Order()
 
 Returns a codepoint of the character.
 
+<a name="static_properties"></a>
+# Static properties
+
+<a name="min"></a>
+## Min
+
+```swift
+Char.Min
+```
+Returns the smallest possible value of a char.
+
+<a name="max"></a>
+## Max
+
+```swift
+Char.Max
+```
+Returns the largest possible value of a char.
+
+<a name="default"></a>
+## Default
+
+```swift
+Char.Default
+```
+Returns `'\0'` (the same value as `Char.Min`).
+
 <a name="static_methods"></a>
 # Static methods
 
@@ -152,26 +180,3 @@ Char(value) //or Char.Char(value)
 ```
 A default constructor, creates a new instance of a character. A `value` parameter can be an `Integer`, a `Float` or a `String` (a first character is taken).
 
-<a name="min"></a>
-## Min
-
-```swift
-Char.Min()
-```
-Returns the smallest possible value of a char.
-
-<a name="max"></a>
-## Max
-
-```swift
-Char.Max()
-```
-Returns the largest possible value of a char.
-
-<a name="default"></a>
-## Default
-
-```swift
-Char.Default()
-```
-Returns `'\0'` (the same value as `Char.Min`).
