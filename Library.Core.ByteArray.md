@@ -11,11 +11,12 @@
 `ByteArray` data type is used to represent an array bytes with a support for read and write operations. Write operation is performed using `Write` method - data is always appended to end of the `ByteArray`. Read operation works like a cursor - it starts from the beggining of an array and advanced a read position:
 
 ```swift
-let bar = ByteArray()
+let bar = ByteArray
 bar.Write(42)
 bar.Write("Foo")
+
 let x = bar.Read(Integer)
-print(bar.Position()) //Outputs: 8 because 8-byte integer was read
+print(bar.Position) //Outputs: 8 because 8-byte integer was read
 ```
 
 <a name="operators"></a>

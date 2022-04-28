@@ -109,6 +109,24 @@ The program above would output `"xs is [1,2,3]"`.
 <a name="methods"></a>
 # Methods
 
+<a name="clone"></a>
+## Clone
+
+```swift
+Clone()
+```
+
+Returns a shallow copy of an object. See article about [`Object`](Object#clone) for more details.
+
+<a name="has"></a>
+## Has
+
+```swift
+Has(member)
+```
+
+`Has` checks if a given object has a specified instance member - a method, property or an operator. See article about [`Object`](Object#has) for more details.
+
 <a name="getType"></a>
 ## GetType
 ```swift

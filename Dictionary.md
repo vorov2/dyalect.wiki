@@ -65,6 +65,37 @@ xs == ys //evaluates to false
 <a name="methods"></a>
 # Methods
 
+<a name="clone"></a>
+## Clone
+
+```swift
+Clone()
+```
+
+Returns a shallow copy of an object. See article about [`Object`](Object#clone) for more details.
+<a name="has"></a>
+## Has
+
+```swift
+Has(member)
+```
+
+`Has` checks if a given object has a specified instance member - a method, property or an operator. See article about [`Object`](Object#has) for more details.
+
+<a name="getType"></a>
+## GetType
+```swift
+GetType()
+```
+Returns an instance of `TypeInfo` with type information.
+
+<a name="toString"></a>
+## ToString
+```swift
+ToString()
+```
+Returns a string representation of this instance.
+
 <a name="len"></a>
 ## Length
 

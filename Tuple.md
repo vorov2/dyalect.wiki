@@ -129,6 +129,37 @@ Tuples are compared until at least one element meets the condition (beign lesser
 <a name="methods"></a>
 # Methods 
 
+<a name="clone"></a>
+## Clone
+
+```swift
+Clone()
+```
+
+For an immutable tuple works as an identity function - returns the same instance of a tuple. For a tuple with mutable fields returns a shallow copy. See article about [`Object`](Object#clone) for more details.
+<a name="has"></a>
+## Has
+
+```swift
+Has(member)
+```
+
+`Has` checks if a given object has a specified instance member - a method, property or an operator. See article about [`Object`](Object#has) for more details.
+
+<a name="getType"></a>
+## GetType
+```swift
+GetType()
+```
+Returns an instance of `TypeInfo` with type information.
+
+<a name="toString"></a>
+## ToString
+```swift
+ToString()
+```
+Returns a string representation of this instance.
+
 <a name="lit"></a>
 ## ToLiteral
 
