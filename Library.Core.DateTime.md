@@ -3,6 +3,7 @@
 * [Operators](#operators)
 * [Properties](#properties) 
 * [Methods](#methods) 
+* [Static properties](#static_properties)
 * [Static methods](#static)
 
 <a name="overview"></a>
@@ -210,6 +211,36 @@ let dt = DateTime.Now()
 dt.Add(days: 12)
 ```
 
+<a name="static_properties"></a>
+# Static properties
+
+<a name="min"></a>
+## Min
+
+```swift
+DateTime.Min
+```
+
+Returns a minimum value for `DateTime`.
+
+<a name="min"></a>
+## Max
+
+```swift
+DateTime.Max
+```
+
+Returns a maximum value for `DateTime`.
+
+<a name="default"></a>
+## Default
+
+```swift
+DateTime.Default
+```
+
+Returns a default value of `DateTime`, the same value as `DateTime.Min`.
+
 <a name="static"></a>
 # Static methods
 
@@ -229,33 +260,6 @@ let dt = DateTime(year: 1998, month: 2, day: 28)
 ```
 
 `DateTime` is always created in UTC.
-
-<a name="min"></a>
-## Min
-
-```swift
-DateTime.Min()
-```
-
-Returns a minimum value for `DateTime`.
-
-<a name="min"></a>
-## Max
-
-```swift
-DateTime.Max()
-```
-
-Returns a maximum value for `DateTime`.
-
-<a name="default"></a>
-## Default
-
-```swift
-DateTime.Default()
-```
-
-Returns a default value of `DateTime`, the same value as `DateTime.Min`.
 
 <a name="now"></a>
 ## Now

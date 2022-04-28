@@ -3,6 +3,7 @@
 * [Operators](#operators)
 * [Properties](#properties) 
 * [Methods](#methods) 
+* [Static properties](#static_properties)
 * [Static methods](#static)
 
 <a name="overview"></a>
@@ -144,6 +145,37 @@ Negate()
 
 Negates an instance of `TimeDelta` and returns a new instance. This method is similar to negate negation operator, e.g. `-[TimeDelta]` is an equivalent of `[TimeDelta].Negate()`.
 
+<a name="static_properties"></a>
+# Static properties
+
+
+<a name="min"></a>
+## Min
+
+```swift
+TimeDelta.Min
+```
+
+Returns the minumum value of `TimeDelta`.
+
+<a name="max"></a>
+## Min
+
+```swift
+TimeDelta.Max
+```
+
+Returns the maximum value of `TimeDelta`.
+
+<a name="default"></a>
+## Default
+
+```swift
+TimeDelta.Default
+```
+
+Returns the default value of `TimeDelta`.
+
 <a name="static"></a>
 # Static methods
 
@@ -169,33 +201,6 @@ TimeDelta.FromTicks(value)
 ```
 
 Creates an instance of `TimeDelta` from the total number of ticks.
-
-<a name="min"></a>
-## Min
-
-```swift
-Min()
-```
-
-Returns the minumum value of `TimeDelta`.
-
-<a name="max"></a>
-## Min
-
-```swift
-Max()
-```
-
-Returns the maximum value of `TimeDelta`.
-
-<a name="default"></a>
-## Default
-
-```swift
-Default()
-```
-
-Returns the default value of `TimeDelta`.
 
 <a name="parse"></a>
 ## Parse

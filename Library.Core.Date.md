@@ -3,6 +3,7 @@
 * [Operators](#operators)
 * [Properties](#properties) 
 * [Methods](#methods) 
+* [Static properties](#static_properties)
 * [Static methods](#static)
 
 <a name="overview"></a>
@@ -129,6 +130,36 @@ let dt = Date(year: 2034, month: 12, day: 31)
 dt.Add(days: 12)
 ```
 
+<a name="static_properties"></a>
+# Static properties
+
+<a name="min"></a>
+## Min
+
+```swift
+Min
+```
+
+Returns the minumum value of `Date`.
+
+<a name="max"></a>
+## Min
+
+```swift
+Max
+```
+
+Returns the maximum value of `Date`.
+
+<a name="default"></a>
+## Default
+
+```swift
+Default
+```
+
+Returns the default value of `Date`.
+
 <a name="static"></a>
 # Static methods
 
@@ -145,33 +176,6 @@ Creates a new instance of `Date` type, e.g.:
 ```swift
 let d = Date(year: 2012, month: 12, day: 31)
 ```
-
-<a name="min"></a>
-## Min
-
-```swift
-Min()
-```
-
-Returns the minumum value of `Date`.
-
-<a name="max"></a>
-## Min
-
-```swift
-Max()
-```
-
-Returns the maximum value of `Date`.
-
-<a name="default"></a>
-## Default
-
-```swift
-Default()
-```
-
-Returns the default value of `Date`.
 
 <a name="parse"></a>
 ## Parse

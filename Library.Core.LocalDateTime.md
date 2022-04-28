@@ -3,7 +3,7 @@
 * [Operators](#operators)
 * [Properties](#properties) 
 * [Methods](#methods) 
-* [Static properties](#sta)
+* [Static properties](#static_properties)
 * [Static methods](#static_prop)
 
 <a name="overview"></a>
@@ -220,8 +220,35 @@ let dt = LocalDateTime.Now()
 dt.Add(days: 12)
 ```
 
-<a name="static_prop"></a>
+<a name="static_properties"></a>
 # Static properties
+
+<a name="min"></a>
+## Min
+
+```swift
+LocalDateTime.Min
+```
+
+Returns a minimum value for `LocalDateTime`.
+
+<a name="min"></a>
+## Max
+
+```swift
+LocalDateTime.Max
+```
+
+Returns a maximum value for `LocalDateTime`.
+
+<a name="default"></a>
+## Default
+
+```swift
+LocalDateTime.Default
+```
+
+Returns a default value of `LocalDateTime`, the same value as `LocalDateTime.Min`.
 
 <a name="localOffset"></a>
 ## LocalOffset
@@ -251,33 +278,6 @@ let dt = LocalDateTime(year: 1998, month: 2, day: 28, offset: TimeDelta(hours: 3
 ```
 
 If `offset` is not specified a [local time zone offset](#Offset) is used.
-
-<a name="min"></a>
-## Min
-
-```swift
-LocalDateTime.Min()
-```
-
-Returns a minimum value for `LocalDateTime`.
-
-<a name="min"></a>
-## Max
-
-```swift
-LocalDateTime.Max()
-```
-
-Returns a maximum value for `LocalDateTime`.
-
-<a name="default"></a>
-## Default
-
-```swift
-LocalDateTime.Default()
-```
-
-Returns a default value of `LocalDateTime`, the same value as `LocalDateTime.Min`.
 
 <a name="now"></a>
 ## Now

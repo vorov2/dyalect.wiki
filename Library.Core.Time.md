@@ -3,6 +3,7 @@
 * [Operators](#operators)
 * [Properties](#properties) 
 * [Methods](#methods) 
+* [Static properties](#static_properties)
 * [Static methods](#static)
 
 <a name="overview"></a>
@@ -124,6 +125,37 @@ ToString(format = nil)
 
 Formats an instance of `Time` to a string. An optional `format` parameter is used to specify a specific format for the string representation. Please see [format specifiers](formatSpec) for more information about `format` parameter. If `format` is not specified a default format `HH:mm:ss.fffffff` is used.
 
+<a name="static_properties"></a>
+# Static properties
+
+
+<a name="min"></a>
+## Min
+
+```swift
+Time.Min
+```
+
+Returns the minumum value of `Time`.
+
+<a name="max"></a>
+## Min
+
+```swift
+Time.Max
+```
+
+Returns the maximum value of `Time`.
+
+<a name="default"></a>
+## Default
+
+```swift
+Time.Default
+```
+
+Returns the default value of `Time`.
+
 <a name="static"></a>
 # Static methods
 
@@ -149,38 +181,11 @@ Time.FromTicks(value)
 
 Creates an instance of `Time` from the total number of ticks.
 
-<a name="min"></a>
-## Min
-
-```swift
-Min()
-```
-
-Returns the minumum value of `Time`.
-
-<a name="max"></a>
-## Min
-
-```swift
-Max()
-```
-
-Returns the maximum value of `Time`.
-
-<a name="default"></a>
-## Default
-
-```swift
-Default()
-```
-
-Returns the default value of `Time`.
-
 <a name="parse"></a>
 ## Parse
 
 ```swift
-Parse(input, format = nil)
+Time.Parse(input, format = nil)
 ```
 
 Parses a given string into a new instance of `Time` type. For more information about optional `format` parameter please read about [format specifiers](#formatSpec).

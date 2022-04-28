@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [Operators](#operators)
 * [Methods](#methods) 
+* [Static properties](#static_properties)
 * [Static methods](#statics)
 
 <a name="overview"></a>
@@ -28,6 +29,27 @@ ToByteArray()
 
 Converts an instance of `Guid` to a [ByteArray](Library.Core.ByteArray).
 
+<a name="static_properties"></a>
+# Static properties
+
+<a name="empty"></a>
+## Empty
+
+```swift
+Guid.Empty
+```
+
+Returns an empty `Guid`.
+
+<a name="default"></a>
+## Default
+
+```swift
+Guid.Default
+```
+
+Same as [Empty](#empty).
+
 <a name="statics"></a>
 # Static methods
 
@@ -39,24 +61,6 @@ Guid() //or Guid.Guid()
 ```
 
 Generates a new unique identifier.
-
-<a name="empty"></a>
-## Empty
-
-```swift
-Guid.Empty()
-```
-
-Returns an empty `Guid`.
-
-<a name="default"></a>
-## Default
-
-```swift
-Guid.Default()
-```
-
-Same as [Empty](#empty).
 
 <a name="parse"></a>
 ## Parse
