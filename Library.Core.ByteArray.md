@@ -1,5 +1,6 @@
 * [Overview](#overview)
 * [Operators](#operators)
+* [Properties](#properties) 
 * [Methods](#methods) 
 * [Static methods](#statics) 
 * [Constructors](#cons)
@@ -24,6 +25,18 @@ print(bar.Position()) //Outputs: 8 because 8-byte integer was read
 * `==` (equals): all comparisons are performed by reference
 * `!=` (not equals)
 * `!` (not): always returns `false`
+
+<a name="properties"></a>
+# Properties
+
+<a name="position"></a>
+## Position
+
+```swift
+Position
+```
+
+Returns a current position within the byte array which is used by [Read](#read) method.
 
 <a name="#methods"></a>
 # Methods
@@ -51,15 +64,6 @@ let bar = ByteArray()
 bar.Write(42)
 print(bar.Read(Integer)) //Outputs: 42
 ```
-
-<a name="position"></a>
-## Position
-
-```swift
-Position()
-```
-
-Returns a current position within the byte array which is used by [Read](#read) method.
 
 <a name="reset"></a>
 ## Reset
