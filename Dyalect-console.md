@@ -56,7 +56,7 @@ Interactive mode supports the following commands:
 |#cls, #clear       | Clears the console window.
 |#reset             | Resets interactive session.
 |#help              | Displays a help screen.
-|#dir               | Prints current active directory.
+|#dir               | Shows (if invoked without argument) or sets current working directory.
 |#options           | Prints current Dya settings.
 |#dump              | Dumps globals variables and prints them to console.
 |#eval              | Evaluates a given file in a current interactive session.
