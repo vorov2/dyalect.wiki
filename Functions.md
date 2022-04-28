@@ -684,6 +684,9 @@ Functions support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
+* `+` (composition): performs function composition similar to [`Compose`](#compose) method
+
+You can use `+` operator instead of `Compose` function to get the similar result, e.g. `foo + bar` is an equivalent to `foo.Compose(bar)` (or `Function.Compose(foo, bar)`).
 
 <a name="mproperties"></a>
 ## Properties
@@ -720,6 +723,20 @@ Outputs:
 (name: x, hasDefault: false, default: nil, varArg: false)
 (name: y, hasDefault: true, default: 3, varArg: false)
 (name: zs, hasDefault: false, default: nil, varArg: true)
+```
+
+<a name="object"></a>
+### Object
+
+```swift
+Object
+```
+
+Returns an instance of a type if this function is an instance method or `nil` otherwise:
+
+```swift
+let fn = "Hello".ToString
+print(fn.Object) //Outputs: "Hello"
 ```
 
 <a name="mmethods"></a>
