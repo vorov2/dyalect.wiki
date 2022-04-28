@@ -134,13 +134,6 @@ Returns an instance of `TypeInfo` with type information.
 
 <a name="toString"></a>
 ## ToString
-```swift
-ToString()
-```
-Returns a string representation of this instance.
-
-<a name="toString"></a>
-## ToString
 
 ```swift
 ToString(format = nil)
