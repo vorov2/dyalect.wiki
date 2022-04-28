@@ -38,15 +38,33 @@ Booleans support the following standard operators:
 <a name="methods"></a>
 # Methods
 
+<a name="clone"></a>
+## Clone
+
+```swift
+Clone()
+```
+
+Works as an identity method because booleans are immutable. See article about [`Object`](Object#clone) for more details.
+
+<a name="has"></a>
+## Has
+
+```swift
+Has(member)
+```
+
+`Has` checks if a given object has a specified instance member - a method, property or an operator. See article about [`Object`](Object#has) for more details.
+
 <a name="getType"></a>
-## GetType()
+## GetType
 ```swift
 GetType()
 ```
 Returns an instance of `TypeInfo` with type information.
 
 <a name="toString"></a>
-## ToString()
+## ToString
 ```swift
 ToString()
 ```
@@ -65,16 +83,13 @@ Converts a given boolean to a string literal, this method has the same implement
 
 <a name="min"></a>
 ## Min
-
 ```swift
 Bool.Min
 ```
 Always returns `false`.
 
 <a name="max"></a>
-
 ## Max
-
 ```swift
 Bool.Max
 ```
@@ -82,7 +97,6 @@ Always returns `true`.
 
 <a name="default"></a>
 ## Default
-
 ```swift
 Bool.Default
 ```
@@ -93,7 +107,6 @@ Always returns `false`.
 
 <a name="Bool"></a>
 ## Bool
-
 ```swift
 Bool(value) //or Bool.Bool(value)
 ```

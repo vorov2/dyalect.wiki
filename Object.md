@@ -46,7 +46,7 @@ Immutable types (such as `Integer`, `Float`, `String` and `Char`) return themsel
 Has(member)
 ```
 
-`Has` checks if a given object has a specified member. A `member` parameter expects a string, a member name:
+`Has` checks if a given object has a specified instance member - a method, property or an operator. A `member` parameter expects a string, a member name:
 
 ```swift
 let x = 42
