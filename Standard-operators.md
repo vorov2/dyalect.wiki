@@ -176,6 +176,36 @@ let xs = [1, 2, 3]
 map(xs) << (\x + x)
 ```
 
+Application operators can dramatically decrease (or even nullify) the number of parenthesis. For example, we have a following set of functions:
+
+```swift
+func sum(x, y) => x + y
+func sub(x, y) => x - y
+func double(x) => x + x
+func toString(x) => "result is \(x)"
+```
+
+We want to invoke them in a row - first subtraction, then addition, then double the result and finally format it to a string. This is how we can do that in a traditional manner:
+
+```swift
+toString(double(sum(sub(12, 3), 10)))
+```
+
+The code above doesn't seem very readable. This is how you can rewrite it using right pipe `>>` operator:
+
+```swift
+12 >> sub(3) >> sum(10) >> double >> toString
+```
+
+And with a left pipe `<<` operator:
+
+```swift
+toString << double << sum(10) << sub(12) << 3
+```
+
+
+Bear in mind that these operators are not only different in associativity, but also in a way how they treat function calls: right pipe `>>` appends its left operand to the head of an argument list and left pipe `<<` - to the tail.
+
 <a name="as"></a>
 # Operator as
 
