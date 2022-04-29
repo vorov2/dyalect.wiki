@@ -100,7 +100,7 @@ let xs = [1,2,3]
 if (xs == [1,2,3]) { //false because reference comparison
     print("xs == [1,2,3]")
 } else if xs is [1,2,3] { //true because pattern matching
-	print("xs is [1,2,3]")
+    print("xs is [1,2,3]")
 }
 ```
 
