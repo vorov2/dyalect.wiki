@@ -332,6 +332,15 @@ Last()
 
 Returns a last element from a sequence. If sequence is empty, returns `nil`.
 
+<a name="single"></a>
+## Single
+
+```swift
+Single()
+```
+
+Returns the only element of a sequence if a sequence contains a single element, otherwise returns `nil`.
+
 <a name="element"></a>
 ## ElementAt
 

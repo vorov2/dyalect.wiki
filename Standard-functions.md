@@ -1,5 +1,6 @@
 * [Overview](#overview)
 * [Functions](#functions)
+    * [referenceEquals](#referenceEquals)
     * [print](#print)
     * [setOut](#setOut)
     * [readLine](#readLine)
@@ -28,6 +29,20 @@ All Dyalect standard functions are members of a special built-in `lang` module. 
 
 <a name="functions"></a>
 # Functions
+
+<a name="referenceEquals"></a>
+## referenceEquals
+```swift
+referenceEquals(value, other)
+```
+Checks two objects for referential equality:
+
+```swift
+let xs = (1,2,3)
+let ys = (1,2,3)
+print(xs == ys) //Outputs "true", structural equality
+print(referenceEquals(xs, ys)) //Outputs "false"
+```
 
 <a name="print"></a>
 ## print

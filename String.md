@@ -1,6 +1,7 @@
 * [Overview](#overview)
 * [String interpolation](#interpolation)
 * [Multiline strings](#multiline) 
+* [Concatenation](#concatenation)
 * [Operators](#operators)
 * [Methods](#methods)
 * [Static properties](#static_properties)
@@ -92,6 +93,52 @@ let xs = "foo"
 xs[-1] //returns last char
 xs[-3] //returns first char
 ```
+
+<a name="concatenation"></a>
+# Concatenation
+
+There multiple ways to concatenate strings. You can use addition operators `+` for simple cases, e.g.:
+
+```swift
+let str = "first" + "second" + "third"
+```
+
+Another option is [`Concat`](#concat) method:
+
+```swift
+let str = String.Concat("first", "second", "third")
+```
+
+Strings accumulated in an array can be transformed into a single string using [`Join`](#join) method like so:
+
+```swift
+let xs = ["first", "second", "third"]
+let str = String.Join(values: xs)
+```
+
+There is also a [`StringBuilder`](Library.Core.StringBuilder) class in standard library, which provides a lot of other useful routines besides concatenation:
+
+```swift
+let sb = new StringBuilder()
+sb.Append("first")
+sb.Append("second")
+sb.Append("third")
+let str = sb.ToString()
+```
+
+`StringBuilder` offers high performance string concatenation when you need to generate long strings.
+
+Last but not least you can concatenate strings using simple juxtaposition:
+
+```swift
+let str = 
+    "first"
+    "second"
+    "third"
+print(str) //Outputs: "firstsecondthird"
+```
+
+Strings can be place on the same line or on multiple lines. Interpolation is also supported when you use this kind of string construction.
 
 <a name="operators"></a>
 # Operators
