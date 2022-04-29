@@ -97,13 +97,13 @@ Length()
 Returns `1` if this instance is a [Success](#success), otherwise - `0`.
 
 <a name="value"></a>
-## Value
+## GetValue
 
 ```swift
-Value()
+GetValue()
 ```
 
-Tries to return a value, provided to [Success](#success) constructor. This method can raise an exception if an instance of this type is a [Failure](#failure).
+Tries to return a value, provided to [Success](#success) constructor. This method can raise a `@Failure` exception if an instance of this type is a [Failure](#failure).
 
 <a name="cons"></a>
 # Constructors
@@ -115,7 +115,7 @@ Tries to return a value, provided to [Success](#success) constructor. This metho
 Success(value = nil)
 ```
 
-Creates a "successful" instance of this type.
+Creates a successful result. A `value` parameter normally contains a result of an operation, but is not required.
 
 <a name="failure"></a>
 ## Failure
@@ -124,4 +124,4 @@ Creates a "successful" instance of this type.
 Failure(detail = nil)
 ```
 
-Create a "failure". A `detail` parameter should normally include failure explanation.
+Create a "failure". A `detail` parameter should normally include failure explanation, but is not required.

@@ -176,6 +176,7 @@ Iterators support the following standard operators:
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always return `false`
+* `+` (concatenation): performs concatenation of iterators, similar to a static [`Concat`](#concat) function.
 * `as` (casting): supports casting to `Array`, `Tuple`, `Set` and `Function`
 
 Casting of iterator to a function creates a stateful function that can be used to invoke an iterator:
@@ -274,7 +275,7 @@ Reduces a sequence into a single value by applying a `converter` lambda to all o
 ```swift
 let xs = yields { 1..10 }
 let res = xs.Reduce(converter: (x, y) => x + y)
-print(res) //Prints: 55
+print(res) //Outputs: 55
 ```
 
 <a name="take"></a>

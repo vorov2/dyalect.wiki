@@ -713,16 +713,16 @@ Returns an array with function parameters, each parameter is represented by a tu
 func fn(x, y = 3, zs...) {}
 
 for p in fn.Parameters {
-    print(p)
+    print(p.ToLiteral())
 }
 ```
 
 Outputs:
 
-```
-(name: x, hasDefault: false, default: nil, varArg: false)
-(name: y, hasDefault: true, default: 3, varArg: false)
-(name: zs, hasDefault: false, default: nil, varArg: true)
+```swift
+(name: "x", hasDefault: false, default: nil, varArg: false)
+(name: "y", hasDefault: true, default: 3, varArg: false)
+(name: "zs", hasDefault: false, default: nil, varArg: true)
 ```
 
 <a name="object"></a>
@@ -781,12 +781,12 @@ Returns a string representation of this instance.
 Apply(parameters)
 ```
 
-Partially applies a given function using a list of _named parameters_. This function creates a new functions and fills defaults for this function with the given values:
+Partially applies a given function using a list of _named parameters_. This method clones a function and fills defaults with the given values:
 
 ```swift
 func sum(x, y, z) => x + y + z
 
-//fn has defaults for "y" and "z"
+//Create defaults for "y" and "z"
 let fn = sum.Apply(y: 12, z: 3)
 print(fn(1)) //Outputs: 16
 

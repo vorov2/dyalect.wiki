@@ -344,11 +344,11 @@ Functions have a lot of other cool features, you can read about them in an artic
 <a href="methods"></a>
 # Methods
 
-A _method_ is a function that is a member of some data type. For example, an `Integer` data type has a member function (or a _method_) `IsMultiple`:
+A _method_ is a function that is a member of some data type. For example, an `Integer` data type has a member function (or a _method_) `IsMultipleOf`:
 
 ```swift
 let x = 42
-x.IsMultiple(2)
+x.IsMultipleOf(2)
 ```
 
 You can add a new method to an existing type such as integer like so:
@@ -364,13 +364,13 @@ An instance of a type is always accessible inside method through a special `this
 Dyalect also has a notion of _static methods_ - these are methods that can be invoked against a type itself, and not an instance. For example:
 
 ```swift
-Integer.Max() //Returns maximum value for an integer
+let x = Integer.Parse("2")
 ```
 
 This is how you can write your own static methods:
 
 ```swift
-func static Integer.IsPositive(n) {
+func static Integer.IsNatural(n) {
     return n > 0
 }
 ```
@@ -465,7 +465,7 @@ func get Foo[index] {
         0 => ini.x,
         1 => ini.y,
         2 => ini.z,
-        _ => @IndexOutOfRange(index)
+        _ => throw @IndexOutOfRange(index)
     }
 }
 
@@ -474,7 +474,7 @@ func set Foo[index, value] {
         0 => ini.x = value,
         1 => ini.y = value,
         2 => ini.z = value,
-        _ => @IndexOutOfRange(index)
+        _ => throw @IndexOutOfRange(index)
     }
 }
 ```
