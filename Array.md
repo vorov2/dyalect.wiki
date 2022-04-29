@@ -167,7 +167,7 @@ print(xs == xs.Clone()) //false
 ToLiteral()
 ```
 
-Converts a given array to a string literal:
+Converts a given array to its literal form:
 
 ```swift
 let xs = [1, "true", 'c', false]
