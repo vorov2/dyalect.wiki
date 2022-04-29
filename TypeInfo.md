@@ -27,22 +27,17 @@ ti == 42.GetType() //Evaluates to true
 * `!=` (not equals)
 * `!` (not): always returns `false`
 
-<a name="props"></a>
-# Fields
-
-
-## name
-
-Returns a type name (not neccessarily unique):
-
-```swift
-let t = 42.GetType()
-t.name //Evaluates to "Integer"
-Integer.name //Evaluates to "Integer"
-```
-
 <a name="statics"></a>
 # Static methods
+
+<a name="has"></a>
+## Has
+
+```swift
+Has(member)
+```
+
+Checks if a given type has a specified _static_ member - a method, property or an operator. See article about [`Object`](Object#has) for more details.
 
 <a name="TypeInfo"></a>
 ## TypeInfo

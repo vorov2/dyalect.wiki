@@ -18,6 +18,8 @@
     * [current](#current)
     * [caller](#caller)
     * [eval](#eval)
+    * [constructorName](#constructorName)
+    * [typeName](#typeName)
 
 <a name="overview"></a>
 # Overview
@@ -263,4 +265,18 @@ type Foo()
 print << costructorName(Foo()) //Outputs: "Foo"
 print << costructorName(@Bar) //Outputs: "Bar"
 print << costructorName(42) //Outputs: nil
+```
+
+<a name="typeName"></a>
+## typeName
+
+```swift
+typeName(value)
+```
+
+Returns a name of a type as a string. Accepts both an instance of the and it's type information. The result is the same:
+
+```swift
+print << typeName(42) //Outputs: "Integer"
+print << typeName(42.GetType()) //Outputs: "Integer"
 ```
