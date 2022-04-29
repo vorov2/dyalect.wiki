@@ -190,7 +190,7 @@ Returns an instance of `TypeInfo` with type information.
 ```swift
 ToString()
 ```
-Returns a string representation of this instance.
+Returns itself.
 
 <a name="lit"></a>
 ## ToLiteral
