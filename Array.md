@@ -100,7 +100,7 @@ let xs = [1,2,3]
 if (xs == [1,2,3]) { //false because reference comparison
     print("xs == [1,2,3]")
 } else if xs is [1,2,3] { //true because pattern matching
-	print("xs is [1,2,3]")
+    print("xs is [1,2,3]")
 }
 ```
 
@@ -167,7 +167,7 @@ print(xs == xs.Clone()) //false
 ToLiteral()
 ```
 
-Converts a given array to a string literal:
+Converts a given array to its literal form:
 
 ```swift
 let xs = [1, "true", 'c', false]
