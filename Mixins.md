@@ -72,10 +72,10 @@ print(f is Mixin2) //also true
 <a name="std"></a>
 # Standard mixins
 
-Dyalect comes with several standard mixins that are a part of it's type system. You use these mixins in your code however it is important to understand that all members in these mixins have no implementation, or to be more precise, are implemented like so:
+Dyalect comes with several standard mixins that are a part of it's type system. Most of these mixins can be used to provide automatic implementation of methods and operators. Some mixin however (such as `Disposable`, `Number` and `Functor`) do not provide an actual implementation but instead raise `@NotImplemented` exception, e.g:
 
 ```swift
-func Collection.Length() => throw @NotImplemented("Length")
+func Disposable.Dispose() => throw @NotImplemented("Dispose")
 ```
 
 However it is still possible to use these mixins as interfaces. For example, both [Integer](Integer) and [Float](Float) implement `Number` mixin and you can create generic functions that can accept both integers and floats, but nothing else:
@@ -92,12 +92,100 @@ func sum(Number x, Number y) {
 This mixin is implemented by default by all Dyalect types including custom types. 
 
 Members:
-* `!` (negation)
+* `!` (negation): a generic implementation for all types, not overridable
+* `==` (equals): default implementation, performs reference comparison
+* `!=` (not equals): default implementation, performs reference comparison
+* [`Has`](Standard-methods#has): a generic implementation for all types, not overridable
+* [`Clone`](Standard-methods#clone): a default implementation, creates a shallow copy
+* [`ToString`](Standard-methods#toString): a default implementation, returns a name of a type
+
+This mixin provides primitive default implementations for operations. Other built-in mixins (such as [`Identity`](#identity), [`Show`](#show) and [`Equality`](#equality)) can be used for alternate implementations for this operations.
+
+<a name="identity"></a>
+## Identity
+
+Defines an alternate implementation of `Clone` method.
+
+Members:
+* `Clone`: doesn't create a copy but instead returns the same instance of an object
+
+This mixin can be implemented by immutable types. This mixin contains an actual implementation of all its members.
+
+<a name="show"></a>
+## Show
+
+Defines an alternate implementation of `ToString` method.
+
+Members:
+* `ToString`
+
+By default `ToString` returns just a name of the type:
+
+```
+dy>type Foo(x, y)
+
+dy>let f = Foo(1, 2)
+
+dy>f.ToString()
+"[type:Foo]" :: String
+```
+
+This mixin can be used to generate a different implementation of `ToString`:
+
+```
+dy>type Foo(x, y) with Show
+
+dy>let f = Foo(1, 2)
+
+dy>f.ToString()
+"Foo(x: 1, y: 2)" :: String
+```
+
+This mixin contains an actual implementation of all its members.
+
+<a name="equality"></a>
+## Equality
+
+Defines an alternate implementation of equality operators `==` and `!=`:
+
+Members:
 * `==` (equals)
 * `!=` (not equals)
-* [`Has`](Standard-methods#has)
-* [`Clone`](Standard-methods#clone)
-* [`ToString`](Standard-methods#toString)
+
+Default implementation of these operators provides reference comparison, implementation from this mixin provides structural comparison. This mixin contains an actual implementation of all its members.
+
+<a name="functor"></a>
+## Functor
+
+Defines a `Call` method. This mixin is implemented by functions.
+
+Members:
+* `Call`: enables objects to be invoked like functions.
+
+This mixin doesn't provide an actual implementation of its members - if you try to invoke them you will get a `@NotImplemented` exception.
+
+<a name="disposable"></a>
+## Disposable
+
+Defines a `Disposable` method that can be used to release resources, this operation can be done automatically with the help of [`auto`](Variables#autos) variables.
+
+Members:
+* `Dispose`
+
+This mixin doesn't provide an actual implementation of its members - if you try to invoke them you will get a `@NotImplemented` exception.
+
+<a name="order"></a>
+## Order
+
+This mixin defines operators `>` (greater), `<` (lesser), `>=` (greater or equals) and `<=` (lesser or equals). This mixin is implemented by `Integer`, `Float`, `String`, `Char` and `Tuple`.
+
+Members:
+* `>` (greater)
+* `<` (lesser)
+* `>=` (greater or equals)
+* `<=` (lesser or equals)
+
+This mixin contains an actual implementation of all its members.
 
 <a name="number"></a>
 ## Number
@@ -113,32 +201,60 @@ Members:
 * `-` (unary minus)
 * `+` (unary plus)
 
-<a name="comparable"></a>
-## Comparable
+This mixin doesn't provide an actual implementation of its members - if you try to invoke them you will get a `@NotImplemented` exception.
 
-This mixin defines operators `>` (greater), `<` (lesser), `>=` (greater or equals) and `<=` (lesser or equals). This mixin is implemented by `Integer`, `Float`, `String`, `Char` and `Tuple`.
+<a name="sequence"></a>
+## Sequence
+
+This mixin contains an implementation of `Iterate` method that can be used to convert an instance of an object to an [iterator](#Iterators). It is implemented by `Tuple`, `Array`, `String`, `Set`, `Dictionary` and `Variant`.
 
 Members:
-* `>` (greater)
-* `<` (lesser)
-* `>=` (greater or equals)
-* `<=` (lesser or equals)
+* `Iterate`
 
-<a name="collection"></a>
-## Collection
+This is how it works with the custom types:
 
-This mixin is implemented by `Tuple`, `Array`, `Dictionary`, `Set` and `String`. All [Variant](Variant) types also automatically implement this mixin as well.
+```
+dy>type Triple(x, y, z) with Sequence
+
+dy>let x = Triple(1, 2, 3)
+
+dy>for y in x {
+-->print(y)
+-->}
+1
+2
+3
+```
+This mixin contains an actual implementation of all its members.
+
+<a name="container"></a>
+## Container
+
+This mixin provides an implementation of `in` operator. It is supported by `Tuple` and `Dictionary`.
+
+Members:
+* `in`: tests if a given key or field is contained within the instance
+
+This mixin contains an actual implementation of all its members.
+
+<a name="lookup"></a>
+## Lookup
+
+This mixin is implemented by `Tuple`, `Array`, `Dictionary`, `Set`, `Dictionary` and `String`. All [Variant](Variant) types also automatically implement this mixin as well.
 
 Members:
 
 * `Length` (returns a number of elements in collection)
 * `[]`  (indexer, getter only)
 
-These are the two operations that are required to deconstruct an instance using so called "tuple pattern", e.g. `(x, y, z)`. 
+These are the two operations that are required to deconstruct an instance using so called "tuple pattern", e.g. `(x, y, z)`.  This mixin contains an actual implementation of all its members.
 
+<a name="collection"></a>
+## Collection
 
-* `Any` 
-* `Ix` (len, get)
-* `Mutix` (set)
-* `Cont`
-* `Num`
+This mixin inherits `Lookup` and all its members and adds a setter. It is implemented by `Tuple`, `Array`, `Set` and `Dictionary`.
+
+Members:
+* `[]` (indexer, setter)
+
+This mixin contains an actual implementation of all its members.
