@@ -191,6 +191,24 @@ xs = xs.Add(4)
 xs //equals to (1,2,3,4)
 ```
 
+
+<a name="removeField"></a>
+## RemoveField
+
+```swift
+RemoveField(field)
+```
+
+Removes a given field from a tuple.
+
+_This method doesn't change a tuple in-place but instead creates a new tuple:_
+
+```swift
+let xs = (x: 1, y: 2, z: 3)
+xs = xs.RemoveField("y")
+xs //equals to (x: 1, z: 3)
+```
+
 <a name="remove"></a>
 ## Remove
 
