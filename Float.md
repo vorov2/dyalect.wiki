@@ -85,15 +85,6 @@ ToString()
 ```
 Returns a string representation of this instance.
 
-<a name="lit"></a>
-## ToLiteral
-
-```swift
-ToLiteral()
-```
-
-Converts a given float to a string literal, this method has the same effect as `ToString`.
-
 <a name="isNaN"></a>
 ## IsNaN
 
