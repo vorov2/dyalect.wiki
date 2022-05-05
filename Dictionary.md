@@ -12,7 +12,13 @@ Dictionaries can be created using a constructor, e.g.
 
 ```swift
 let m1 = Dictionary() //An empty dictionary
-let m2 = Dictionary.FromTuple( (x: 1, y: 2 ) ) //Initialized from a tuple
+let m2 = Dictionary(x: 1, y: 2) //Initialized from a tuple
+```
+
+There is also a dictionary literal:
+
+```swift
+let xs = [x: 1, y: 2, "long key": 42]
 ```
 
 Keys in dictionaries can be of any type including [custom types](Custom-types).
@@ -50,15 +56,15 @@ Dictionaries support the following standard operators:
 During a type conversion to tuple a constructed tuple retains keys as element labels:
 
 ```swift
-let xs = Dictionary.FromTuple (x: 1, y: 2)
+let xs = [x: 1, y: 2]
 let ys = xs as Tuple //ys equals to: (x: 1, y: 2)
 ```
 
 Bear in mind that dictionaries are always compared by reference, e.g.:
 
 ```swift
-let xs = Dictionary.FromTuple((x = 1, y = 2))
-let ys = Dictionary.FromTuple((x = 1, y = 2))
+let xs = [x: 1, y: 2]
+let ys = [x: 1, y: 2]
 xs == ys //evaluates to false
 ```
 
@@ -190,7 +196,7 @@ Iterate()
 Returns an instance of an `Iterator` that can be used to loop through the elements of a dictionary. Each element is represented by a tuple with two values labeled as `"key"` and `"value"`. For example, the following code:
 
 ```swift
-let map = Dictionary.FromTuple( (x = 1, y = 2) )
+let map = [x = 1, y = 2]
 
 for x in map {
     print(x)
@@ -244,5 +250,5 @@ Dictionary (x: 1, y: 2, "long key name": 33)
 Dictionary.FromTuple(values)
 ```
 
-Constructs a new dictionary from a given tuple. If you pass an instance of another type the method would fail.
+Constructs a new dictionary from a given tuple. If you pass an instance of another type the method would fail. This method is equivalent to a type constructor.
 

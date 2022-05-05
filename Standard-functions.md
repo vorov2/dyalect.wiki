@@ -30,6 +30,20 @@ All Dyalect standard functions are members of a special built-in `lang` module. 
 <a name="functions"></a>
 # Functions
 
+<a name="toString"></a>
+## toString
+```swift
+toString(value)
+```
+
+Converts a value to a string using a default behavior. This function ignores all possible overrides of `ToString` method:
+
+```swift
+func Integer.ToString() => "Nothing here!"
+print(12.ToString()) //Outputs: "Nothing here!"
+print(toString(12)) //Outputs: "12"
+```
+
 <a name="referenceEquals"></a>
 ## referenceEquals
 ```swift
