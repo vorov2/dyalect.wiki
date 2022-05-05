@@ -160,21 +160,6 @@ print(xs == xs) //true
 print(xs == xs.Clone()) //false
 ```
 
-<a name="toLiteral"></a>
-## ToLiteral
-```swift
-ToLiteral()
-```
-
-Converts a given array to its literal form:
-
-```swift
-let xs = [1, "true", 'c', false]
-
-print(xs.ToLiteral())
-//Outputs: [1, "true", 'c', false]
-```
-
 <a name="len"></a>
 ## Length
 ```swift

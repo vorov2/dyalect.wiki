@@ -24,9 +24,7 @@ You can create instances of `Object` directly in Dyalect code and all custom typ
 ToString(format = nil)
 ```
 
-This method returns a string representation of an object. There way how an object is serialized to a string is completely controlled by the specific type. `ToString` method accepts an optional `format` argument which can be used to control serialization. Some types however may completely ignore it. 
-
-This method might produce a result which is close to an object literal but that is not the purpose of `ToString` method. Some types support special `ToLiteral` method that can be used to translate an object back to its literal form.
+This method returns a string representation of an object. There way how an object is serialized to a string is completely controlled by the specific type. `ToString` method accepts an optional `format` argument which can be used to control serialization. Some types however may completely ignore it.
 
 <a name="clone"></a>
 ## Clone

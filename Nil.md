@@ -68,15 +68,6 @@ ToString()
 ```
 Returns a string representation of this instance.
 
-<a name="lit"></a>
-## ToLiteral
-
-```swift
-ToLiteral()
-```
-
-Converts nil to a string literal, this method has the same effect as `ToString`.
-
 <a name="static_properties"></a>
 # Static properties
 

@@ -70,13 +70,6 @@ ToString()
 ```
 Returns a string representation of a boolean, a string `"true"` or `"false"`.
 
-<a name="toLiteral"></a>
-## ToLiteral
-```swift
-ToLiteral()
-```
-
-Converts a given boolean to a string literal, this method has the same implementation as `ToString`.
 
 <a name="static_properties"></a>
 # Static properties

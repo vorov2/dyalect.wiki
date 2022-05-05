@@ -75,15 +75,6 @@ ToString()
 ```
 Returns a string representation of this instance.
 
-<a name="toLiteral"></a>
-## ToLiteral
-
-```swift
-ToLiteral()
-```
-
-Converts a given integer to a string literal, this method has the same effect as `ToString`.
-
 <a name="isMultipleOf"></a>
 ## IsMultipleOf
 

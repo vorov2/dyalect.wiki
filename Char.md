@@ -79,20 +79,6 @@ ToString()
 ```
 Returns a string representation of a char.
 
-<a name="lit"></a>
-## ToLiteral
-
-```swift
-ToLiteral()
-```
-
-Converts a given char to a string literal. This method is similar to `ToString` but appends quotes to the resulting string:
-
-```swift
-let c = 'A'
-print(c.ToLiteral()) //Outputs: 'A'
-```
-
 <a name="isControl"></a>
 ## IsControl
 

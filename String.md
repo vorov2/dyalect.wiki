@@ -191,20 +191,6 @@ ToString()
 ```
 Returns itself.
 
-<a name="lit"></a>
-## ToLiteral
-
-```swift
-ToLiteral()
-```
-
-Converts a given string to a literal. This method is similar to `ToString` method but appends quotes to the resulting string:
-
-```swift
-let str = "Foo"
-print(str.ToLiteral()) //Outputs: "Foo"
-```
-
 <a name="len"></a>
 ## Length
 

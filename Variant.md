@@ -123,22 +123,6 @@ ToString()
 ```
 Returns a string representation of this instance.
 
-<a name="toLiteral"></a>
-## ToLiteral
-
-```swift
-ToLiteral()
-```
-
-Returns a literal form a variant as a string, e.g.:
-
-```swift
-let x = @Person(name: "John", gender: 'M')
-
-print(x.ToString()) //Outputs: "Variant.Person(name: John, gender: M)
-print(x.ToLiteral()) //Outputs: "@Person(name: "John", gender: 'M')
-```
-
 <a name="len"></a>
 ## Length
 

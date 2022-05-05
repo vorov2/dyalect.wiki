@@ -160,19 +160,10 @@ ToString()
 ```
 Returns a string representation of this instance.
 
-<a name="lit"></a>
-## ToLiteral
-
-```swift
-ToLiteral()
-```
-
-Converts a given tuple to a string literal.
-
 ```swift
 let xs = (1, "true", 'c', false)
 //Outputs: (1, "true", 'c', false)
-print(xs.ToLiteral())
+print(xs.ToString())
 ```
 
 <a name="len"></a>

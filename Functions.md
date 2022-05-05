@@ -713,7 +713,7 @@ Returns an array with function parameters, each parameter is represented by a tu
 func fn(x, y = 3, zs...) {}
 
 for p in fn.Parameters {
-    print(p.ToLiteral())
+    print(p.ToString())
 }
 ```
 
