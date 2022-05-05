@@ -1,8 +1,10 @@
 * [Overview](#overview)
+* [Mixins](#mixins)
+* [Constructors](#constructors)
 * [Type annotations and mutable fields](#anno)
 * [Initialization blocks](#inits)
-* [Private constructors](#encap)
 * [Extending custom types](#methods)
+* [Private constructors](#encap)
 * [Properties](#properties)
 * [Types and modules](#modules) 
 
@@ -18,42 +20,68 @@ type Point(x, y)
 The code above defines a type `Point` with a single *constructor* of the same name. You can reference this type by a name and create its instance using a constructor:
 
 ```swift
-let typeInfo = Point
-print(typeInfo.name) //prints: Point
-print(typeInfo.code) //prints unique type ID
-
 let p = Point(10, 12) //create an instance of a type
 ```
 
-You can access fields by names (`x` and `y`) or by positional indices:
+All custom types automatically support conversions to `Dictionary`, `Tuple` and `Array` using standard `as` operator:
 
 ```swift
-print(p.x) //prints: 10
-print(p.y) //prints: 12
-print(p[0]) //prints: 10
-print(p[1]) //prints: 12
+let p = Point(10, 12)
+let dict = p as Dictionary
+let arr = p as Array
+let xs = p as Tuple
 ```
 
-Dyalect generates implementations of indexers so that code above can work without any additional programming. It also generates implementations of `Length` (length measurement) and equality operators. As a result you can pattern match your types like so:
+Types can implement any number of standard and custom operations, including operators, conversion routines, etc. By default a type (like the one defined above) comes with default implementations of `Clone`, `Has`, `GetType` and `ToString` methods:
 
 ```swift
+print(p.ToString()) //Outputs: "[type:Point]"
+```
+
+You can provide your own implementations by hand or implement one of the standard [mixins](Mixins). 
+
+<a name="mixins"></a>
+# Mixins
+
+When you use mixins the required implementations can be generated for your automatically:
+
+```swift
+type Point(x, y) with Show
+let p = Point(10, 12)
+print(p.ToString()) //Outputs: "Point(x: 10, y: 12)"
+```
+
+In order to pattern match your types you have to implement two operations - `Length` (that returns a total number of elements) and an indexer. It can be done manually like so:
+
+```swift
+func Point.Length() => 2 //We have a fixed number of elements
+
+func get Point[index] {
+    if index == 0 {
+        this.x
+    } else if index == 1 {
+        this.y
+    } else {
+        throw @IndexOutOfRange
+    }
+}
+```
+
+However it is possible to implement these members automatically be inheriting a [`Lookup`](Mixins#lookup) mixin:
+
+```swift
+type Point(x, y) with Show, Lookup
+
+let p = Point(10, 12)
 match p {
     Point(x, y) => print(x + y) //Prints: 22
 }
 ```
 
-Bear in mind that by default all fields in constructors are read-only, so you won't be able to change their values, e.g. the following code would raise an exception:
+You can read more about mixins in the [separate article](Mixins).
 
-```swift
-let p = Point(x: 1, y: 2)
-p.x = 10
-```
-
-Last but not least Dyalect also provides an implementation of `ToString` method:
-
-```swift
-print(p.ToString()) //Prints: "Point(x: 10, y: 12)"
-```
+<a name="constructors"></a>
+# Constructors
 
 Types in Dyalect can define multiple constructors. Type `Point` from our examples has a single constructor of the same name as the type itself. The definition in the form `Point(x, y)` is in fact a shortcut. This is how a full definition looks like:
 
@@ -63,21 +91,12 @@ type Point = Point(x, y)
 
 This definition is completely equivalent to the former. Type names should always start with an uppercase letter, doing otherwise would cause a compilation error. The same works for constructors - only uppercase letters are allowed.
 
-You can define both public (a default behavior) and _private constructors_. Private constructors can only be invoked withing the parent module. You can use a `private` modifier to declare a private constructor.
-
-```swift
-type Foo = Foo(x) //Public constructors
-
-type Bar = private Bar(x) //Private constructor
-```
-
-As we have already mentioned types can have multiple constructors:
+This is how you can define several constructors for a single type:
 
 ```swift
 type Option = Some(x) or None()
+    with Lookup
 ```
-
-You can also mix public and private constructors inside a single type declaration.
 
 When a constructor has a different name that its containting type you should prefix it with a type name when creating instances:
 
@@ -95,7 +114,7 @@ match some {
 }
 ```
 
-Bear in mind that the match above would match any constructors with the names `Some` and `None`. If you want to limit those entries to instances of the type `Option` you should write like so:
+Bear in mind that the match above would match all constructors with names `Some` and `None`. If you want to limit those entries to instances of the type `Option` you should prefix them with the name of the type:
 
 ```swift
 match some {
@@ -110,49 +129,6 @@ As I already mentioned both `some` and `none` are instances of the same type:
 if some is Option && none is Option {
     print("We've got an Option!")
 }
-```
-
-You can define any number of constructors for the same type. You can also extend the behavior of your types with methods and operators.
-
-You can reference a current instance of a type in methods and operators through a special `this` constant:
-
-```swift
-func Option.ExtractValue() {
-    if this is Some(x) {
-        x
-    }
-}
-
-print(some.ExtractValue()) //prints: 42
-
-func Point + (other) {
-    if other is Point(x, y) {
-        Point(x + this.x, y + this.y)
-    }
-}
-
-print(Point(1, 2) + Point(3, 4)) //prints: Point(x: 4, y: 6)
-```
-
-Of course, `this` is not available in static methods. This is how a static method can be defined for a type:
-
-```swift
-static func Point.Sum(fst, snd) {
-    if fst is Point(x, y) && snd is Point(xx, yy) {
-        return new Point(x + xx, y + yy)
-    } else if fst is Point {
-        throw @InvalidType(snd.GetType())
-    } else {
-        throw @InvalidType(fst.GetType())
-    }
-}
-
-//You can invoke a static method directly through a type name:
-Point.Sum(Point(1,2), Point(3,4))
-
-//However, it is an error to call a static method through an instance:
-let p = Point(1, 2)
-p.Sum(Point(1,2), Point(3,4)) //Generates an exception
 ```
 
 <a name="anno"></a>
@@ -188,7 +164,7 @@ type Rectangle(mylib.Point x, mylib.Point y)
 As I already mentioned above all fields in autogenerated constructors are read-only by default. You can however override this behavior by explicit modifier like so:
 
 ```swift
-type Foo(var x, y)
+type Foo(var x, y) with Collection
 ```
 
 Now a field `x` is mutable and allows you to change its value at run-time, and field `y` remains immutable:
@@ -203,6 +179,7 @@ Of course you can mix type annotations and mutability modifier:
 
 ```swift
 type Bar(var Integer x, Float y, var tag)
+    with Collection
 ```
 
 In this case you won't be able to assign to mutable fields values of a different type than the one specified in constructor:
@@ -250,10 +227,96 @@ type Number =
     }
 ```
 
+<a name="methods"></a>
+# Extending custom types
+
+You can implement operators, instance and static functions for your types:
+
+```swift
+type Foo(value) with Lookup
+
+static func Foo.FromInteger(Integer x) {
+    Foo(x)
+}
+
+func Foo.ToInteger() {
+    this.value
+}
+
+func Foo.ToString() {
+    "Foo(" + this.value + ")"
+}
+```
+
+All instance methods has a special `this` variable that is reference to a type itself:
+
+```swift
+type Option = Some(x) or None()
+    with Lookup
+
+func Option.ExtractValue() {
+    if this is Some(x) {
+        x
+    }
+}
+
+print(some.ExtractValue()) //prints: 42
+```
+
+The same approach works for operators:
+
+```swift
+type Point(x, y) with Lookup
+
+func Point + (other) {
+    if other is Point(x, y) {
+        Point(x + this.x, y + this.y)
+    }
+}
+
+print(Point(1, 2) + Point(3, 4)) //prints: Point(x: 4, y: 6)
+```
+
+
+Of course, `this` is not available in static methods. This is how a static method can be defined for a type:
+
+```swift
+static func Point.Sum(fst, snd) {
+    if fst is Point(x, y) && snd is Point(xx, yy) {
+        return Point(x + xx, y + yy)
+    } else if fst is Point {
+        throw @InvalidType(snd.GetType())
+    } else {
+        throw @InvalidType(fst.GetType())
+    }
+}
+
+//You can invoke a static method directly through a type name:
+Point.Sum(Point(1,2), Point(3,4))
+
+//However, it is an error to call a static method through an instance:
+let p = Point(1, 2)
+p.Sum(Point(1,2), Point(3,4)) //Generates an exception
+```
+
+Also you can add an ability to invoke your types like functions by adding a special `Call` method:
+
+```swift
+func Foo.Call(x, y) {
+    Foo(x + y)
+}
+
+//usage:
+var f = Foo(1)
+f = f(2, 3)
+print(f) //Outputs: "Foo(5)"
+```
+
+
 <a name="encap"></a>
 # Private constructors
 
-Type constructors can be marker as `private` in the following manner:
+Type constructors can be marked as `private` in the following manner:
 
 ```swift
 type Foo = Foo() or private Bar()
@@ -284,24 +347,25 @@ The type declared above has a private constructor `Lazy` with two mutable fields
 Let's implement a static function that would be used as a public constructor:
 
 ```swift
-static func defer(fn) {
+func defer(fn) {
     return Lazy(fn, nil)
 }
 ```
 
 This function allows us to create an instance of this type outside of its declaring module.
 
-Now we only need a `Value` function that can be implemented like so:
+As we already know instance methods provide `this` constant - a reference to the instance of a type. They also have another special constant - `ini`. This is a reference to a tuple with initial set of data used to instantiate your type. With the help of `ini` you can access initialization data without the need to implement indexing operators:
 
 ```swift
 func Lazy.Value() {
-    if this.lambda {
-        this.cache = this.lambda()
-        this.lambda = nil //We no longer need it
+    if ini.lambda {
+        ini.cache = ini.lambda()
+        ini.lambda = nil //We no longer need it
     }
-    return this.cache
+    return ini.cache
 }
 ```
+
 
 Ok, all is done. This is how we can initialize our newly created type:
 
@@ -326,59 +390,6 @@ Calculating...
 
 As you can see the value is calculated only once.
 
-<a name="methods"></a>
-# Extending custom types
-
-You can implement operators, instance and static functions for your types:
-
-```swift
-type Foo(value)
-
-static func Foo.FromInteger(Integer x) {
-    Foo(x)
-}
-
-func Foo.ToInteger() {
-    this.value
-}
-
-func Foo.ToString() {
-    "Foo(" + this.value + ")"
-}
-```
-
-All instance methods has a special `this` variable that is reference to a type itself. Instance method also provides another special variable `ini` that is a reference to a tuple with initial set of data used to instantiate your type. It can be useful in some cases:
-
-```swift
-type Point(x, y)
-
-//Custom indexer
-func get Point[index] {
-    if index == 0 {
-        //using this.x would hang a program with
-        //permantent recursion
-        ini.x 
-    } else if index == 1 {
-        ini.y
-    } else {
-        throw @IndexOutOfRange(index)
-    }
-}
-```
-
-Also you can add an ability to invoke your types like functions by adding a special `Call` method:
-
-```swift
-func Foo.Call(x, y) {
-    Foo(x + y)
-}
-
-//usage:
-var f = Foo(1)
-f = f(2, 3)
-print(f) //Outputs: "Foo(5)"
-```
-
 <a name="properties"></a>
 # Properties
 
@@ -392,11 +403,11 @@ static func Box.Box() {
 }
 
 func get Box.Value() {
-    this.value
+    ini.value
 }
 
 func set Box.Value(val) {
-    this.value = val
+    ini.value = val
 }
 ```
 
