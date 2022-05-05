@@ -228,9 +228,7 @@ ToString()
 ```
 Returns a string representation of this instance.
 
-
 ### Length
-
 ```swift
 Length()
 ```
@@ -248,10 +246,3 @@ Returns a string representation of an instance.
 Iterate()
 ```
 Creates an iterator that can be used to iterate through public module members including types.
-
-### Contains
-```swift
-Contains(value)
-```
-
-Check if a given name is exported by a module.

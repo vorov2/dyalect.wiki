@@ -155,7 +155,6 @@ String supports the following standard operators:
 * `<=` (lesser or equals)
 * `[]` (indexing): indexing operator can be used to get individual characters by their index
 * `as` (casting): supports casting to `Char` (takes the first character of a string), `Integer` (attempts to convert to integer and yields `0` if conversion is unsuccessful), `Float` (attempts to convert to float and yields `0` if conversion if unsuccessful), `Tuple`, `Array`, `Iterator` and `Set`
-* `in` (contains): checks whether a given character or a string is contained within this string
 
 <a name="methods"></a>
 # Methods

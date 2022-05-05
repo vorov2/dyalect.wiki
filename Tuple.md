@@ -176,7 +176,7 @@ print(xs.ToLiteral())
 ```
 
 <a name="len"></a>
-### Length
+## Length
 
 ```swift
 Length()
@@ -281,12 +281,12 @@ var ys = xs.Sort((x,y) => x - y) //ys is (x: 1, y: 2)
 ```
 
 <a name="contains"></a>
-## Contains
+## ContainsField
 ```swift
-Contains(key)
+ContainsField(key)
 ```
 
-Checks if a tuple contains an item with a specified label.
+Checks if a tuple contains a specified `field`. Similar to `in` operator.
 
 <a name="iter"></a>
 ## Iterate
