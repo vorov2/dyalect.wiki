@@ -135,3 +135,10 @@ Members:
 * `[]`  (indexer, getter only)
 
 These are the two operations that are required to deconstruct an instance using so called "tuple pattern", e.g. `(x, y, z)`. 
+
+
+* `Any` 
+* `Ix` (len, get)
+* `Mutix` (set)
+* `Cont`
+* `Num`
