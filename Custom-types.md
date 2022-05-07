@@ -3,7 +3,11 @@
 * [Extending types](#extending)
 * [Mixins](#mixins)
 * [Initialization blocks](#inits)
-* [Properties](#properties)
+* [Properties and indexers](#properties)
+* [Static members](#static-members)
+* [Functors](#functors)
+* [Missing method](#missing)
+* [Operators](#operators)
 * [Types and modules](#modules) 
 
 <a name="overview"></a>
@@ -250,23 +254,19 @@ func Int as Integer() => this.x
 ```
 
 <a name="properties"></a>
-# Properties
+# Properties and indexers
 
-Properties are special functions declared with either `get` or `set` modifier which you can use like regular fields. Let's create a simple type to illustrate them:
+Properties are special functions declared with either `get` or `set` modifier. You can invoke a property as if it is a regular field. Let's create a simple type to illustrate them:
 
 ```swift
-type Box = private MakeBox(var value)
-
-static func Box.Box() {
-    Box.MakeBox(nil) //No initial value
-}
+type Box(var value)
 
 func get Box.Value() {
-    ini.value
+    this!value
 }
 
 func set Box.Value(val) {
-    ini.value = val
+    this!value = val
 }
 ```
 
@@ -280,6 +280,87 @@ print(box.Value) //Invoke "get Box.Value" function, outputs "42"
 ```
 
 The code above outputs `42`. `get` and `set` functions are called `accessors`. It is possible to define only `get` accessor for read-only properties and even only `set` accessor for write-only properties. However the latter is not recommended.
+
+Dyalect also allows to define indexers - the syntax is similar:
+
+```swift
+type Triple(x, y, z)
+
+func get Triple[index] {
+    match index {
+        0 => x,
+        1 => y,
+        2 => z,
+        _ => throw @IndexOutOfRange(index)
+    }
+}
+
+func set Triple[index, value] {
+    match index {
+        0 => this!x = value,
+        1 => this!y = value,
+        2 => this!z = value,
+        _ => throw @IndexOutOfRange(index)
+    }
+}
+
+let t = Triple(1, 2, 3)
+t[0] += t[1]
+print(t[0]) //Outputs 3
+```
+
+<a name="statics"></a>
+# Static members
+
+Static members are methods or properties that do not require an instance of a type. They are often used as additional type constructors. For example, type `Array` defines method `Empty` that can be used to create an array filled with some default values.
+
+In order to declare a static member you should use a `static` modifier:
+
+```swift
+static func Triple.FromTuple(xs) {
+    match xs {
+        (x, y, z) => Triple(x, y, z),
+        _ => throw @InvalidValue(xs)
+    }
+}
+
+let xs = (1, 2, 3)
+let t = Triple.FromTuple(xs)
+```
+
+<a name="functors"></a>
+# Functors
+
+Functor is an object that can act like a function. If Dyalect sees that you try to invoke a regular object like a function it checks if an object implements a special `Call` method - and if it does invokes it.
+
+```swift
+func Triple.Call(index) {
+    this[index]
+}
+
+let xs = Truple(1, 2, 3)
+print(xs(0)) //Outputs 1
+```
+
+Dyalect has a standard mixin [`Functor`](Mixins#functor). This mixin however doesn't provide an actual implementation for `Call` method (it throws `@NotImplemented` exception) but can be used as a contract - to specify that a type is a functor. Implementing this mixin is recommended but technically not required.
+
+<a name="missing"></a>
+# Missing method
+
+What happens when you try to invoke a method that doesn't exist? The default behavior is an exception. However if you implement a special `MissingMethod` method all calls of non-existing methods would end up there:
+
+```swift
+type Foo()
+
+func Foo.MissingMethod(methodName, args) {
+    print(methodName, args)
+}
+
+let f = Foo()
+print << f.Bar(10, 20) //prints "Bar,(10, 20)"
+```
+
+`MissingMethod` should accept two arguments - the first is a name of a missing method and a second is a tuple with arguments.
 
 <a name="operators"></a>
 # Operators
