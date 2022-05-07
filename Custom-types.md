@@ -362,6 +362,8 @@ print << f.Bar(10, 20) //prints "Bar,(10, 20)"
 
 `MissingMethod` should accept two arguments - the first is a name of a missing method and a second is a tuple with arguments.
 
+An instance `MissingMethod` would capture all invocations of non-existent instance methods, a static `MissingMethod` would do the same for missing static methods. 
+
 <a name="operators"></a>
 # Operators
 You can define operators for your custom type. Dy allows to overload all comparison operators (`==` `!=` `>` `>=` `<=`), all arithmetic operators (`+` `-` `*` `\` `%`) including unary negation, indexing operators (so called getters, setters), unary plus, an inversion operator `!` and type conversion operator `as`.
