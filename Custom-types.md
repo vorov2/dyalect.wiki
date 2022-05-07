@@ -1,10 +1,8 @@
 * [Overview](#overview)
-* [Mixins](#mixins)
 * [Constructors](#constructors)
-* [Type annotations and mutable fields](#anno)
+* [Extending types](#extending)
+* [Mixins](#mixins)
 * [Initialization blocks](#inits)
-* [Extending custom types](#methods)
-* [Private constructors](#encap)
 * [Properties](#properties)
 * [Types and modules](#modules) 
 
@@ -17,201 +15,189 @@ Dyalect allows to define custom types. The syntax is as simple as it can be:
 type Point(x, y)
 ```
 
-The code above defines a type `Point` with a single *constructor* of the same name. You can reference this type by a name and create its instance using a constructor:
+The code above defines a type `Point` with a single *constructor* of the same name. You can reference this type by a name and create its instances using a constructor:
 
 ```swift
 let p = Point(10, 12) //create an instance of a type
 ```
 
-All custom types automatically support conversions to `Dictionary`, `Tuple` and `Array` using standard `as` operator:
+You can declare any number of parameters or even go with no parameters at all. A simplest (while not necessarily very useful) type definition looks something like this:
 
 ```swift
-let p = Point(10, 12)
-let dict = p as Dictionary
-let arr = p as Array
-let xs = p as Tuple
+type Void()
 ```
 
-Types can implement any number of standard and custom operations, including operators, conversion routines, etc. By default a type (like the one defined above) comes with default implementations of `Clone`, `Has`, `GetType` and `ToString` methods:
+A constructor is basically a function with a body that is generated for you by a compiler. Because of that it shares typical function features such as type anotations, named parameters, default parameter values and so on.
 
 ```swift
-print(p.ToString()) //Outputs: "[type:Point]"
+//A variadic constructor with an optional argument
+let Palette(colors..., String name = "Default")
+
+let p1 = Palette("green", "blue", "red")
+let p2 = Palette("yellow", "purple", "brown", name: "Favorite colors")
 ```
 
-You can provide your own implementations by hand or implement one of the standard [mixins](Mixins). 
-
-<a name="mixins"></a>
-# Mixins
-
-When you use mixins the required implementations can be generated for your automatically:
+By default all custom types are immutable like tuples. You can change this however by appending a `var` modifier to the name of parameter:
 
 ```swift
-type Point(x, y) with Show
-let p = Point(10, 12)
-print(p.ToString()) //Outputs: "Point(x: 10, y: 12)"
+type Point(var x, var y)
 ```
 
-In order to pattern match your types you have to implement two operations - `Length` (that returns a total number of elements) and an indexer. It can be done manually like so:
+>That is not enough to make your type mutable - you would have to implement indexing operations if you want to access or change values. But we will talk about it later.
 
-```swift
-func Point.Length() => 2 //We have a fixed number of elements
-
-func get Point[index] {
-    if index == 0 {
-        this.x
-    } else if index == 1 {
-        this.y
-    } else {
-        throw @IndexOutOfRange
-    }
-}
-```
-
-However it is possible to implement these members automatically be inheriting a [`Lookup`](Mixins#lookup) mixin:
-
-```swift
-type Point(x, y) with Show, Lookup
-
-let p = Point(10, 12)
-match p {
-    Point(x, y) => print(x + y) //Prints: 22
-}
-```
-
-You can read more about mixins in the [separate article](Mixins).
+For now custom type seems pretty similar to a tuple, however it already provides a number of handy advantages - you can use type constraint, set default values and so on. Also the actual type is different and you have full control over the set of operations that your type supports.
 
 <a name="constructors"></a>
 # Constructors
 
-Types in Dyalect can define multiple constructors. Type `Point` from our examples has a single constructor of the same name as the type itself. The definition in the form `Point(x, y)` is in fact a shortcut. This is how a full definition looks like:
+Types in Dyalect can define multiple constructors. Types `Point`, `Void` and `Palette` from our examples above all have a single constructor of the same name as the type itself. The definition in the form `Point(x, y)` is in fact a shortcut. This is how a full definition looks like:
 
 ```swift
 type Point = Point(x, y)
 ```
 
-This definition is completely equivalent to the former. Type names should always start with an uppercase letter, doing otherwise would cause a compilation error. The same works for constructors - only uppercase letters are allowed.
+>Remember, type names should always start with an uppercase letter, doing otherwise would cause a compilation error. The same works for constructors - only uppercase letters are allowed.
 
 This is how you can define several constructors for a single type:
 
 ```swift
-type Option = Some(x) or None()
-    with Lookup
+type Maybe = Some(x) or None()
 ```
 
-When a constructor has a different name that its containting type you should prefix it with a type name when creating instances:
+The number of constructors is not limited however you might consider redesigning your type if it appears to have more than a hundered of those.
+
+When a constructor has a different name that its containting type you should prefix it with a type name when creating instances, otherwise runtime environment won't be able to recognize which specific type you want to instantiate:
 
 ```swift
-let some = Option.Some(42)
-let none = Option.None()
+let some = Maybe.Some(42)
+let none = Maybe.None()
 ```
 
-Both `some` and `none` are instances of the same type. However they are created with different constructors and you can extract these constructors in pattern matching:
+Now `some` and `none` are created using different constructors but they are still of the same type, e.g. the following code:
 
 ```swift
-match some {
-    Some(x) => "We have an \(x)!",
-    None() => "We've got nothing."
+some.GetType() == none.GetType()
+```
+
+would evaluate to `true`. The internal structure however is different and the name of constructor used to create the instance. By they way you can obtain a name of constructor as a string using a built-in [`constructorName`](Standard-functions#constructorName) function:
+
+```swift
+print(constructorName(some)) //Prints "Some"
+print(constructorName(non)) //Prints "None"
+```
+
+If it is difficult to get your head over a type with multiple constructors you can compare them to *enumerations* - a feature shared by many programming languages such as C#. For example, the `Maybe` type above can be presented in C# like so:
+
+```csharp
+enum Maybe
+{
+    None,
+    Some
+}
+
+let some = Maybe.Some;
+```
+
+It works however it is not possible to attach additional values to enumeration elements. `Maybe` type is normally used to present the result of an operation - whether an operation yield a meaningful value or not. In C# you would have to construct an additional type or use output parameters; in Dyalect you don't have to.
+
+<a name="extending"></a>
+# Extending types
+
+By default your type only support the most basic set of operations - and their implementation is very simple and generatic. A type supports `ToString`, `Clone`, `GetType` and `Has`. You can read about them in article about [`Object`](Object) mixin. For example, if you invoke `ToString` method you would get a string `"[type:Maybe]"` which might not be extremely useful.
+
+However you can implement any number of operations including built-in operators and methods for your types.
+
+Let's extend `Maybe` type from previous examples. We would need an ability to deconstruct this type (to obtain a value hidden inside `Some` constructor) using pattern matching.
+
+In order to pattern match a type we would need to implement `Length` method and an indexer:
+
+```swift
+type Maybe = Some(x) or None()
+
+func Maybe.Length() {
+    constructorName(this) == "Some" ? 1 : 0
+}
+
+func get Maybe[ix] {
+    ix < this.Length() ? rawget(this, ix) : throw @IndexOutOfRange(ix)
+}
+
+func Maybe.ToString() {
+    this.Length() == 0 ? "Maybe.None()" : "Maybe.Some(" + this[0] + ")"
 }
 ```
 
-Bear in mind that the match above would match all constructors with names `Some` and `None`. If you want to limit those entries to instances of the type `Option` you should prefix them with the name of the type:
+Now we can do the following:
 
 ```swift
-match some {
-    Option.Some(x) => "We have an \(x)!",
-    Option.None() => "We've got nothing."
+let val = Maybe.Some(42)
+
+if val is Maybe.Some(x) { //Pattern matching
+    print(x) //Output 42
 }
+
+print(val) //Outputs "Maybe.Some(42)"
 ```
 
-As I already mentioned both `some` and `none` are instances of the same type:
+Now we have a couple of things to explain here. First [`rawget`]("Standard-functions#rawget) (and [`rawset`](Standard-functions#rawset)) function: it allows to obtain a value from an object directly ignoring any overrides of indexer functions if there any. You can't invoke an indexer inside an implemenetation of this specific indexer - otherwise it would cause a dead loop in your program.
+
+Another feature is `this` variable. It is only available inside instance method and allows you to reference an instance of the type itself.
+
+Ok, everything looks good, but we had to write quite some code for the most basic essential operations. Do we have a way to simplify this task? Yes. This is when [mixins](#Mixins) come to a rescue.
+
+<a name="mixins"></a>
+# Mixins
+
+A mixin is a type (basically it can be any type) that defines a number of operations that can be inherited by your type. You can inherit from mixin in the following manner:
 
 ```swift
-if some is Option && none is Option {
-    print("We've got an Option!")
-}
+type Maybe = Some(x) or None() with Lookup, Show
 ```
 
-<a name="anno"></a>
-# Type annotations and mutable fields
+Of course multiple inheritance is allowed.
 
-You can use [type annotations](Functions#anno) in your constructors in exactly the same manner as in a function parameter list, e.g.:
+Now your type would receive all operators and method defined in these mixins. Dyalect already comes with a number of [built-in mixins](Mixins#std) - a `Lookup` and `Show` are among of them.
+
+`Lookup` defines method `Length` and a getter indexer. `Show` replaces standard and dull implementation of `ToString` with something more appealing.
+
+Now the type definition above is a one-liner that is completely equivalent to your previous code - no need to code anything manually!
+
+Mixins have another useful property - they extend type related information that is associated with your object. For example, the following code prints a buchs of `true`-s:
 
 ```swift
-type Point(Integer x, Integer y)
+let some = Maybe.Some(42)
+print(x is Maybe) //true
+print(x is Lookup) //true
+print(x is Show) //true
 ```
 
-In the code sample above Dyalect compiler would generate run-time appropriate run-time checks. It means that type initialization like so:
+It means that you can use mixins as abstractions over your types.
 
-```swift
-let p = Point(12.2, 10)
-```
-
-would successfully compile but fail during execution. You can think of type annotations as of simplified and concise version of pattern matching.
-
-Type annotations allow you to reference both built-in and custom types, e.g. a declaration like this:
-
-```swift
-type Rectangle(Point x, Point y)
-```
-
-is perfectly valid. If a custom type is defined in another module you can (optionally) prefix it with a module alias to prevent name clashing:
-
-```swift
-import mylib
-type Rectangle(mylib.Point x, mylib.Point y)
-```
-
-As I already mentioned above all fields in autogenerated constructors are read-only by default. You can however override this behavior by explicit modifier like so:
-
-```swift
-type Foo(var x, y) with Collection
-```
-
-Now a field `x` is mutable and allows you to change its value at run-time, and field `y` remains immutable:
-
-```swift
-let f = Foo(12, 24)
-f.x = 120 //Works
-f.y = 240 //Raises an exception
-```
-
-Of course you can mix type annotations and mutability modifier:
-
-```swift
-type Bar(var Integer x, Float y, var tag)
-    with Collection
-```
-
-In this case you won't be able to assign to mutable fields values of a different type than the one specified in constructor:
-
-```swift
-let b = Bar(x: 12, y: 1.34, tag: "additional info")
-b.x = 42 //Works OK
-b.x = "123" //Raises an exception
-```
+You can create your own mixins (as I already mentioned these are just regular types with generic methods). Normally a mixin do not require any constructor at all as long as it would be never directly instantiated.
 
 <a name="inits"></a>
 # Initialization blocks
 
-Sometimes you might need to add some logic to the type constructors - for example to perform validation or data correction. You can do this using _initialization blocks_:
+Sometimes you might need to glue in some initialization logic (or validation for that matter). That is the reason why custom types in Dyalect support initialization blocks:
 
 ```swift
-type Nat(Integer x) {
-    throw @InvalidValue(x) when x < 1
+type Nat(x) { //Natural numbers should be greater than 0
+    throw @InvalidValue(x) when x <= 0
 }
 ```
 
-The code above implements an natural which is created using a single public `Nat` constructor. This constructor accepts an integer. We have also added precondition through initialization block - if a provided integer is 0 or less we raise an appropriate exception.
-
-Initialization blocks also allows you to change the provided value:
+It is also possible to declare variables inside initialization blocks. These variables can be later accessed using a *private name access* syntax:
 
 ```swift
-type Nat(Integer x) {
-    throw @InvalidValue(x) when x == 0
-    x = -x when x < 0
+//No "Lookup" mixin, the internals are hidden
+type Nat(x) {
+    throw @InvalidValue(x) when x <= 0
+    let num = x //This is a private we can access
 }
+
+let n = Nat(12)
+print(n!num) //Outputs 12
 ```
-Now we will only fail in a case of `0`, in other cases we will convert a given integer to a positive number.
 
 Initialization blocks are not treated by the Dyalect compiler as functions - it is an error to use `return` and `yield` statements inside them.
 
@@ -227,168 +213,41 @@ type Number =
     }
 ```
 
-<a name="methods"></a>
-# Extending custom types
-
-You can implement operators, instance and static functions for your types:
+When a type has multiple constructors you can define both common initialization block and individual initialization blocks for each constructor:
 
 ```swift
-type Foo(value) with Lookup
-
-static func Foo.FromInteger(Integer x) {
-    Foo(x)
-}
-
-func Foo.ToInteger() {
-    this.value
-}
-
-func Foo.ToString() {
-    "Foo(" + this.value + ")"
-}
-```
-
-All instance methods has a special `this` variable that is reference to a type itself:
-
-```swift
-type Option = Some(x) or None()
-    with Lookup
-
-func Option.ExtractValue() {
-    if this is Some(x) {
-        x
+type Foobar = {
+        //Common initialization block
     }
-}
-
-print(some.ExtractValue()) //prints: 42
-```
-
-The same approach works for operators:
-
-```swift
-type Point(x, y) with Lookup
-
-func Point + (other) {
-    if other is Point(x, y) {
-        Point(x + this.x, y + this.y)
+    Foo(x) {
+        //Initialization block for Foo
+    } or
+    Bar(x, y) {
+        //Initialization block for Bar
     }
-}
-
-print(Point(1, 2) + Point(3, 4)) //prints: Point(x: 4, y: 6)
 ```
 
+The code inside common initialization block is executed before any individual initialization blocks. Of course you can have only common initialization block or only individual initialization blocks.
 
-Of course, `this` is not available in static methods. This is how a static method can be defined for a type:
+<a name="cast"></a>
+# Type conversions
+
+All custom types automatically support conversions to `Dictionary`, `Tuple` and `Array` using standard `as` operator:
 
 ```swift
-static func Point.Sum(fst, snd) {
-    if fst is Point(x, y) && snd is Point(xx, yy) {
-        return Point(x + xx, y + yy)
-    } else if fst is Point {
-        throw @InvalidType(snd.GetType())
-    } else {
-        throw @InvalidType(fst.GetType())
-    }
-}
-
-//You can invoke a static method directly through a type name:
-Point.Sum(Point(1,2), Point(3,4))
-
-//However, it is an error to call a static method through an instance:
-let p = Point(1, 2)
-p.Sum(Point(1,2), Point(3,4)) //Generates an exception
+let p = Point(10, 12)
+let dict = p as Dictionary //["x": 10, "y": 12]
+let arr = p as Array //[10, 12]
+let xs = p as Tuple //(x: 10, y: 12)
 ```
 
-Also you can add an ability to invoke your types like functions by adding a special `Call` method:
+You can of course add any number of additional type conversions or override on of these:
 
 ```swift
-func Foo.Call(x, y) {
-    Foo(x + y)
-}
+type Int(x) with Lookup
 
-//usage:
-var f = Foo(1)
-f = f(2, 3)
-print(f) //Outputs: "Foo(5)"
+func Int as Integer() => this.x
 ```
-
-
-<a name="encap"></a>
-# Private constructors
-
-Type constructors can be marked as `private` in the following manner:
-
-```swift
-type Foo = Foo() or private Bar()
-```
-
-Here we have a `Foo` type with a public `Foo` constructor and a private `Bar` constructor. A private constructor can only be invoked inside a parent module, however you can pattern match against it in another module as well.
-
-Private constructors can be used to disallow instantiation of a type outside of a module and for encapsulation purposes. For example, you can define a natural number type which can only be created through type conversion:
-
-```swift
-type Nat = private Nat(Integer x) {
-    throw @InvalidValue(x) when x < 1
-}
-
-func Nat as Integer => Nat(this)
-```
-
-You can also hide complex type layout from use by making its actual constructor private and exposing construction functions instead:
-
-Let's create a `Lazy` type which takes a function but executes it only once and caches the result. This type can be used for deferred evaluation:
-
-```swift
-type Lazy = private Lazy(var lambda, var cache)
-```
-
-The type declared above has a private constructor `Lazy` with two mutable fields - `lambda` and `cache`. This constructor can only be call inside parent module.
-
-Let's implement a static function that would be used as a public constructor:
-
-```swift
-func defer(fn) {
-    return Lazy(fn, nil)
-}
-```
-
-This function allows us to create an instance of this type outside of its declaring module.
-
-As we already know instance methods provide `this` constant - a reference to the instance of a type. They also have another special constant - `ini`. This is a reference to a tuple with initial set of data used to instantiate your type. With the help of `ini` you can access initialization data without the need to implement indexing operators:
-
-```swift
-func Lazy.Value() {
-    if ini.lambda {
-        ini.cache = ini.lambda()
-        ini.lambda = nil //We no longer need it
-    }
-    return ini.cache
-}
-```
-
-
-Ok, all is done. This is how we can initialize our newly created type:
-
-```swift
-//You can also fully qualify function name, e.g.: Lazy.Lazy
-let thunk = defer(() => {
-    print("Calculating...")
-    2 + 2
-})
-
-print(thunk.Value())
-print(thunk.Value())
-```
-
-The code above would output:
-
-```
-Calculating...
-4
-4
-```
-
-As you can see the value is calculated only once.
 
 <a name="properties"></a>
 # Properties
