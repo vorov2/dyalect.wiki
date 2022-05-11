@@ -16,6 +16,7 @@ Regular strings in Dy are immutable, `StringBuilder` is an implementation of a m
 * `==` (equals)
 * `!=` (not equals)
 * `!` (not): always returns `false`
+* `[]` (indexer): returns a character at a given index, accepts negative indices; can throw `@InvalidType` and `@IndexOutOfRange` exceptions
 
 <a name="#methods"></a>
 # Methods
@@ -50,6 +51,13 @@ Returns an instance of `TypeInfo` with type information.
 ToString()
 ```
 Returns a constructed string.
+
+<a name="length"></a>
+## Length
+```
+Length()
+```
+Returns length of a constructed string.
 
 <a name="append"></a>
 ## Append
