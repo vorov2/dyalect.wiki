@@ -13,7 +13,7 @@
 
 This type type is pretty similar to `TimeDelta` and share with it a lot of common operators, properties and behaviors, however these types are used for different purposes and shouldn't be confused with each other. `Time` is a time on a clock, it is always positive and used to represent a pretty limited range of values. `TimeDelta` is a time interval or a time difference which can be both positive and negative and is measured in virtually unlimited number of _days_.
 
-`Time` implements standard `Comparable` mixin.
+This type supports the following mixins: [`Order`](Mixins#order).
 
 <a name="formatSpec"></a>
 # Format specifiers

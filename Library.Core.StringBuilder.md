@@ -9,6 +9,8 @@
 
 Regular strings in Dy are immutable, `StringBuilder` is an implementation of a mutable string which can be used for effective string manipulations.
 
+This type supports the following mixins: [`Lookup`](Mixins#lookup).
+
 <a name="operators"></a>
 # Operators
 

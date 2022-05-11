@@ -143,8 +143,8 @@ dy>f.ToString()
 
 This mixin contains an actual implementation of all its members.
 
-<a name="equality"></a>
-## Equality
+<a name="equatable"></a>
+## Equatable
 
 Defines an alternate implementation of equality operators `==` and `!=`:
 

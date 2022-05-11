@@ -8,6 +8,8 @@
 
 `Regex` type enables support for regular expressions. You can use this type to perform search and replace. The implementation is based on the .NET `System.Text.RegularExpression` engine.
 
+This type supports the following mixins: [`Equatable`](Mixins#equatable).
+
 <a name="operators"></a>
 # Operators
 

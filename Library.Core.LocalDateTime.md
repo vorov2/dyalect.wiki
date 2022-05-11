@@ -11,6 +11,8 @@
 
 `LocalDateTime` is a satellite type for [DateTime](Library.Core.DateTime) and is used to store time and data information with a time zone offset.
 
+This type supports the following mixins: [`Order`](Mixins#order).
+
 <a name="formatSpec"></a>
 # Format specifiers
 
