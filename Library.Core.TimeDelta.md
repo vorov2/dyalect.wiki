@@ -11,7 +11,7 @@
 
 `TimeDelta` data type is used to represent time interval in ticks, milliseconds, seconds, minutes, hours or days. It is similar to `TimeSpan` data type from .NET, but it is not built on the top of it and is different in some aspects. For example, `TimeDelta` doesn't accepts negative values as constructor arguments, e.g. negative hours, minutes, etc., however you can negate the whole instance of `TimeDelta`. [Formatting](#formatSpec) to a string is also different.
 
-This type supports the following mixins: [`Order`](Mixins#order).
+This type supports the following mixins: [`Show`](Mixins#show), [`Equatable`](Mixins#equatable), [`Order`](Mixins#order).
 
 <a name="formatSpec"></a>
 # Format specifiers

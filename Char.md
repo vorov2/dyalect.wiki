@@ -44,6 +44,8 @@ Chars support the following standard operators:
 
 Dy allows to compare chars and strings, e.g. `'c' == "c"` is valid and evaluates to `true`. An expression `"cc" > 'c'` is valid as well and also evaluates to `true`.
 
+This type supports the following mixins: [`Order`](Mixins#order), [`Equatable`](Mixins#equatable), [`Show`](Mixins#show).
+
 <a name="methods"></a>
 # Methods
 

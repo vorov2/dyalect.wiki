@@ -185,6 +185,8 @@ match foo {
 <a name="members"></a>
 # Module as a data type
 
+This type supports the following mixins: [`Sequence`](Mixins#sequence), [`Lookup`](Mixins#lookup), [`Container`](Mixins#container), [`Show`](Mixins#show).
+
 <a name="operators"></a>
 ## Operators
 

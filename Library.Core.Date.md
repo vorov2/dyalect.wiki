@@ -11,7 +11,7 @@
 
 `Date` data type is used to represent date information without the time component.
 
-This type supports the following mixins: [`Order`](Mixins#order).
+This type supports the following mixins: [`Show`](Mixins#show), [`Equatable`](Mixins#equatable), [`Order`](Mixins#order).
 
 <a name="formatSpec"></a>
 # Format specifiers

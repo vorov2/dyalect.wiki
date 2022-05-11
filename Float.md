@@ -29,6 +29,8 @@ dy>1
 
 The maximum value is `1,7976931348623157E+308`. The minimum is `-1,7976931348623157E+308`.
 
+This type supports the following mixins: [`Number`](Mixins#number), [`Order`](Mixins#order), [`Equatable`](Mixins#equatable), [`Show`](Mixins#show).
+
 <a name="operators"></a>
 # Operators
 

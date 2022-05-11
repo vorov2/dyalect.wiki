@@ -26,6 +26,8 @@ Also when a function doesn't explicitely return something, it in fact returns `n
 
 The data type for `nil` is called `Nil` (with a capital letter), while the only available value of this type is referenced by a `nil` keyword (with a small letter).
 
+This type supports the following mixins: [`Show`](Mixins#show).
+
 <a name="operators"></a>
 # Operators
 

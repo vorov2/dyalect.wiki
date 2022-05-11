@@ -29,7 +29,7 @@ if safeDiv(12, 0) is (x,) {
 }
 ```
 
-This type supports the following mixins: [`Lookup`](Mixins#lookup).
+This type supports the following mixins: [`Lookup`](Mixins#lookup), [`Show`](Mixins#show).
 
 <a name="operators"></a>
 # Operators

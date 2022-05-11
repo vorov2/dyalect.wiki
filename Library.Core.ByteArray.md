@@ -19,6 +19,8 @@ let x = bar.Read(Integer)
 print(bar.Position) //Outputs: 8 because 8-byte integer was read
 ```
 
+This type supports the following mixins: [`Show`](Mixins#show).
+
 <a name="operators"></a>
 # Operators
 

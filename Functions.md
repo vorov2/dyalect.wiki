@@ -677,6 +677,8 @@ A getter should always have a single `index` argument. Also it is an error to de
 <a name="members"></a>
 # Function as a data type
 
+This type supports the following mixins: [`Functor`](Mixins#functor), [`Equatable`](Mixins#equatable), [`Show`](Mixins#show).
+
 <a name="operators"></a>
 ## Supported operators
 

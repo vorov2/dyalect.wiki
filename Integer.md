@@ -19,6 +19,8 @@ dy>0x20
 
 The maximum value for integer is `9,223,372,036,854,775,807`. The minimum value is `-9,223,372,036,854,775,808`.
 
+This type supports the following mixins: [`Number`](Mixins#number), [`Order`](Mixins#order), [`Equatable`](Mixins#equatable), [`Show`](Mixins#show).
+
 <a name="operators"></a>
 # Operators
 

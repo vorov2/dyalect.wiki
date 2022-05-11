@@ -25,6 +25,8 @@ if x {
 
 The code above would output `"x is true!"`.
 
+This type supports the following mixins: [`Show`](Mixins#show).
+
 <a name="operators"></a>
 # Operators
 

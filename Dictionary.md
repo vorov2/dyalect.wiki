@@ -42,6 +42,8 @@ match map {
 }
 ```
 
+This type supports the following mixins: [`Sequence`](Mixins#sequence), [`Collection`](Mixins#collection), [`Container`](Mixins#container), [`Show`](Mixins#show).
+
 <a name="operators"></a>
 # Operators
 

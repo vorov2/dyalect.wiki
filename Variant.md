@@ -78,6 +78,8 @@ p.x = 120
 p.y = 240
 ```
 
+This type supports the following mixins: [`Collection`](Mixins#collection), [`Show`](Mixins#show), [`Equatable`](Mixins#equatable).
+
 <a name="operators"></a>
 # Operators
 

@@ -54,7 +54,7 @@ let slice4 = xs[-2..] //{'e', 'f'}
 let ys = slice4.ToArray() //evaluated to an array
 ```
 
-Arrays implement a [`Collection` mixin](Mixins#collection) with defines read-only indexer and `Length`.
+This type supports the following mixins: [`Sequence`](Mixins#sequence), [`Collection`](Mixins#collection), [`Container`](Mixins#container), [`Show`](Mixins#show).
 
 <a name="operators"></a>
 # Operators

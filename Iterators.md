@@ -10,6 +10,8 @@
 
 Iterators in Dy (represented by an `Iterator` data type) are used to represent collections or sequential calculations. An interesting property of iterators is that they are executed in a non-strict manner. One can also call it lazy evaluation - an expression in iterator is evaluated only when its value is actually needed.
 
+This type supports the following mixins: [`Lookup`](Mixins#lookup), [`Container`](Mixins#container).
+
 Iterators are created using the following literal form:
 
 ```swift

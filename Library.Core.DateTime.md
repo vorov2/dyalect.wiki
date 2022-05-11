@@ -13,7 +13,7 @@
 
 `DateTime` in Dyalect always stores date and time in UTC format. There is another data type, [LocalDateTime](Library.Core.LocalDateTime), that can be used to store date and time with a specified time zone offset. Therefore all parsing of a `DateTime` to string is always performed with an explicit format specifier, while serialization to string uses by default format `"yyyy-MM-dd HH\\:mm\\:ss.fffffff"`.
 
-This type supports the following mixins: [`Order`](Mixins#order).
+This type supports the following mixins: [`Show`](Mixins#show), [`Equatable`](Mixins#equatable), [`Order`](Mixins#order).
 
 <a name="formatSpec"></a>
 # Format specifiers

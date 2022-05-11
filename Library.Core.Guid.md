@@ -9,7 +9,7 @@
 
 `Guid` data type is a global unique identifier based on .NET implementation `System.Guid`.
 
-This type supports the following mixins: [`Equatable`](Mixins#equatable), [`Order`](Mixins#order).
+This type supports the following mixins: [`Show`](Mixins#show), [`Equatable`](Mixins#equatable), [`Order`](Mixins#order).
 
 <a name="operators"></a>
 # Operators

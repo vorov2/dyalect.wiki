@@ -85,6 +85,8 @@ xs.x = 6 //Works fine
 xs.y = 12 //throws FieldReadOnly
 ```
 
+This type supports the following mixins: [`Sequence`](Mixins#sequence), [`Collection`](Mixins#collection), [`Container`](Mixins#container), [`Show`](Mixins#show), [`Equatable`](Mixins#equatable), [`Order`](Mixins#order).
+
 <a name="operators"></a>
 # Operators
 

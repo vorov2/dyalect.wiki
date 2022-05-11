@@ -31,6 +31,8 @@ let xs = Set(1, 2, 3)
 print( xs.Add(1) ) //Prints: false
 ```
 
+This type supports the following mixins: [`Sequence`](Mixins#sequence), [`Lookup`](Mixins#lookup),  [`Show`](Mixins#show), [`Equatable`](Mixins#equatable).
+
 <a name="operators"></a>
 # Operators
 

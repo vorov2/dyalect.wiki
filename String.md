@@ -54,6 +54,8 @@ let slice3 = xs[..2] //"ab"
 let slice4 = xs[-2..] //"ef"
 ```
 
+This type supports the following mixins: [`Sequence`](Mixins#sequence), [`Lookup`](Mixins#lookup), [`Container`](Mixins#container), [`Show`](Mixins#show), [`Equatable`](Mixins#equatable), [`Order`](Mixins#order).
+
 <a name="interpolation"></a>
 # String interpolation
 
