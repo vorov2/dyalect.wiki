@@ -529,6 +529,12 @@ You can also fully qualify the name of a type (put a name of a module ahead):
 func moduleName.TypeName.SomeAction(someArg) { }
 ```
 
+By default it is possible to overload any instance method of a type. If this is not a desired behavior, you can mark your method as `final` like so:
+
+```swift
+final func String.Reverse() { }
+```
+
 <a name="callable"></a>
 # Callable objects
 
@@ -604,6 +610,13 @@ var y = Foo(2) //The same as above
 ```
 
 This trick works only for static methods and is usually used to implement type constructors (see [Custom types](Custom-types) for more details).
+
+Static methods can be overloaded in the same way as instance methods. If this is not a desired, you can mark your static method as `final` like so:
+
+```swift
+final static func Foo.NonOverloadableMethod() { }
+```
+
 
 <a name="properties"></a>
 # Properties

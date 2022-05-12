@@ -182,3 +182,4 @@ As it was already mentioned Dyalect uses [variants](Variant) to represent except
 |TypeClosed              | 0 or 1
 |ConstructorFailed       | 0 or 3
 |IOFailed                | 0
+|OverloadProhitibted     | 1

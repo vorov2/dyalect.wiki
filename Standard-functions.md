@@ -21,6 +21,7 @@
     * [eval](#eval)
     * [constructorName](#constructorName)
     * [typeName](#typeName)
+    * [mixins](#mixins)
 
 <a name="overview"></a>
 # Overview
@@ -309,3 +310,12 @@ Returns a name of a type as a string. Accepts both an instance of the and it's t
 print << typeName(42) //Outputs: "Integer"
 print << typeName(42.GetType()) //Outputs: "Integer"
 ```
+
+<a name="mixins"></a>
+## mixins
+
+```swift
+mixins(value)
+```
+
+Returns an array with all mixins supported by the given object.

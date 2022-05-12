@@ -149,6 +149,15 @@ Another feature is `this` variable. It is only available inside instance method 
 
 Ok, everything looks good, but we had to write quite some code for the most basic essential operations. Do we have a way to simplify this task? Yes. This is when [mixins](#Mixins) come to a rescue.
 
+>Remember that you can mark your methods with `final` modifier if you don't want to allow overloading of these method. `final` modifier would work for both instance and static methods, as well as for properties and indexers.
+
+```swift
+//Nobody would be able to change implementation of this method
+final func Maybe.ToString() {
+    this.Length() == 0 ? "Maybe.None()" : "Maybe.Some(" + this[0] + ")"
+}
+```
+
 <a name="mixins"></a>
 # Mixins
 
