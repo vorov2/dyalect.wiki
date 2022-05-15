@@ -73,9 +73,9 @@ Returns an instance of `TypeInfo` with type information.
 <a name="toString"></a>
 ## ToString
 ```swift
-ToString()
+ToString(format = nil)
 ```
-Returns a string representation of this instance.
+Returns a string representation of this instance. Accepts an optional format string - all format specifiers are the same as for numeric types in .NET.
 
 <a name="isMultipleOf"></a>
 ## IsMultipleOf
