@@ -60,6 +60,7 @@ Interactive mode supports the following commands:
 |#options           | Prints current Dya settings.
 |#dump              | Dumps globals variables and prints them to console.
 |#eval              | Evaluates a given file in a current interactive session.
+|#il                | Generates IL (intermediate assembly) for all code in the current session.
 
 <a name="multiline"></a>
 ## Multiple line mode
@@ -106,6 +107,7 @@ Command line mode supports the following switches:
 |[default]     | A full path to the .dy file which should be executed, tested or compiled (or to the directory with script files). Several files or directories can be specified.
 |-out          | Specifies an output directory (for a compiled file)
 |-c, -compile  | Compiles all provided files. By default an object file is placed in the same directory as compiled file (with a `.dyo` extension). In order to change an output directory, use `-out` switch.
+|-il           | Compiles all provided files and outputs IL (intermediate assembly). If an output directory (-out switch) is given IL is saved to files, otherwise - printed to standard output.
 |-debug        | Compile in a debug mode.
 |-nopt         | Disable all compiler optimizations.
 |-ignore       | Ignore specific warnings (works for both compiler and linker). You can specify this switch multiple times, e.g.: `-ignore 301` `-ignore 302`.
