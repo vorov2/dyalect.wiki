@@ -403,6 +403,21 @@ Filter(predicate)
 
 Loop over a sequence and return only those elements that match a provided `predicate` condition. An `predicate` lambda has the following signature: `Any => Bool`, it takes a single value and returns a boolean, indicating whether or not this value should be included in a resulting sequence. This function generates a new sequence.
 
+<a name="fold"></a>
+## Fold
+
+```swift
+Fold(seed = nil, accumulator)
+```
+
+Applies an `accumulator` function over a sequence. An optional `seed` value is used as the initial accumulator value. A singature of accumulator function is `(Any, Any) => Any`. The first argument is an accumulated value, the second - an element of a sequence.
+
+This is how you can sum all elements in a sequence:
+
+```swift
+(0..10).Fold(accumulator: (acc, x) => acc + x)
+```
+
 <a name="any"></a>
 ## Any
 
