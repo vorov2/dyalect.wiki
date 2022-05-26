@@ -1,5 +1,7 @@
 * [Overview](#overview)
 * [Functions](#functions)
+    * [toString](#tostring)
+    * [length](#length)
     * [referenceEquals](#referenceEquals)
     * [print](#print)
     * [setOut](#setOut)
@@ -44,6 +46,13 @@ func Integer.ToString() => "Nothing here!"
 print(12.ToString()) //Outputs: "Nothing here!"
 print(toString(12)) //Outputs: "12"
 ```
+
+<a name="length"></a>
+## length
+```swift
+length()
+```
+A generic function that returns a length of a given object if this object is a collection, otherwise returns `nil`.
 
 <a name="referenceEquals"></a>
 ## referenceEquals
