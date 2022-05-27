@@ -339,6 +339,10 @@ let xs = parse("[1, 2, 3, ('c', true, 23.4), nil]")
 xs //xs is an array: [1, 2, 3, ('c', true, 23. 4), nil]
 ```
 
+This function accepts literals for the following types: `Nil`, `Bool`, `Char`, `String` (except of interpolated strings), `Integer`, `Float`, `Tuple`, `Array`, `Dictionary` and `Variant`. If a given string contains a different expression this function raises a `@ParsingFailed` exception.
+
+If you want to *evaluate* a given string than you can use a function [eval](#eval) instead.
+
 <a name="eval"></a>
 ## eval
 
