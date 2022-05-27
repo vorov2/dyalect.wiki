@@ -1,15 +1,15 @@
 * [Overview](#overview)
-* [Functions](#functions)
+* [Standard operations](#operations)
     * [toString](#tostring)
     * [length](#length)
     * [referenceEquals](#referenceEquals)
+    * [rawget](#rawget)
+    * [rawset](#rawset)
+* [Console](#console)
     * [print](#print)
     * [setOut](#setOut)
     * [readLine](#readLine)
-    * [rawget](#rawget)
-    * [rawset](#rawset)
-    * [assert](#assert)
-    * [parse](#parse)
+* [Math](#math)
     * [rnd](#rnd)
     * [round](#round) 
     * [abs](#abs)
@@ -18,20 +18,24 @@
     * [sign](#sign)
     * [sqrt](#sqrt)
     * [pow](#pow)
-    * [current](#current)
-    * [caller](#caller)
-    * [eval](#eval)
+ * [Introspection](#introspection)
     * [constructorName](#constructorName)
     * [typeName](#typeName)
     * [mixins](#mixins)
+    * [current](#current)
+    * [caller](#caller)
+* [Miscellaneous](#misc)
+    * [assert](#assert)
+    * [parse](#parse)
+    * [eval](#eval)
 
 <a name="overview"></a>
 # Overview
 
-All Dyalect standard functions are members of a special built-in `lang` module. `lang` is always implicitly referenced all Dyalect modules, therefore all the functions listed below are directly accessible in global scope. There functions are not keywords through and you can shadown them by local declarations.
+All Dyalect standard functions are members of a special built-in `lang` module. Module `lang` is always implicitly referenced by all Dyalect modules, therefore all the functions listed below are directly accessible in global scope. There functions are not keywords through and you can shadown them by local declarations.
 
-<a name="functions"></a>
-# Functions
+<a name="operations"></a>
+# Standard operations
 
 <a name="toString"></a>
 ## toString
@@ -39,7 +43,7 @@ All Dyalect standard functions are members of a special built-in `lang` module. 
 toString(value)
 ```
 
-Converts a value to a string using a default behavior. This function ignores all possible overrides of `ToString` method:
+A generic function that converts a `value` to a string using a default behavior. This function ignores all possible overrides of `ToString` method:
 
 ```swift
 func Integer.ToString() => "Nothing here!"
@@ -50,9 +54,19 @@ print(toString(12)) //Outputs: "12"
 <a name="length"></a>
 ## length
 ```swift
-length()
+length(value)
 ```
-A generic function that returns a length of a given object if this object is a collection, otherwise returns `nil`.
+A generic function that returns a length of a given object if length for this object can be measured. This function ignores all possible overrides of `Length` method. If a given object doesn't implement `Length` and it's length cannot be measured in a any reasonable way than this function returns `nil`.
+
+All custom types implemented in Dy has a measurable length:
+
+```swift
+type Foo()
+length(Foo()) //Evaluates to 0
+
+type Bar(x)
+length(Bar(42)) //Evaluates to 1
+```
 
 <a name="referenceEquals"></a>
 ## referenceEquals
@@ -67,6 +81,38 @@ let ys = (1,2,3)
 print(xs == ys) //Outputs "true", structural equality
 print(referenceEquals(xs, ys)) //Outputs "false"
 ```
+
+<a name="rawget"></a>
+## rawget
+
+```swift
+rawget(values, index)
+```
+
+Invokes an indexer on a object directly, ignores all overloads. This function supports `values` of type `Tuple` and `Array`:
+
+```swift
+let xs = (1, 2, 3)
+print << rawget(xs, 1) //Outputs: 2
+```
+
+<a name="rawset"></a>
+## rawset
+
+```swift
+rawset(values, index, value)
+```
+
+Invokes a setter on a object directly, ignores all overloads. This function supports `values` of type `Tuple` and `Array`:
+
+```swift
+let xs = (x: 1, var y: 2, z: 3)
+rawset(xs, 1, 22)
+print << rawget(xs, 1) //Outputs: 22
+```
+
+<a name="console"></a>
+# Console
 
 <a name="print"></a>
 ## print
@@ -110,62 +156,8 @@ readLine()
 
 `readLine` function is used to read the input from the user.
 
-<a name="rawget"></a>
-## rawget
-
-```swift
-rawget(values, index)
-```
-
-Invokes an indexer on a object directly, ignores all overloads. This function supports `values` of type `Tuple` and `Array`:
-
-```swift
-let xs = (1, 2, 3)
-print << rawget(xs, 1) //Outputs: 2
-```
-
-<a name="rawset"></a>
-## rawset
-
-```swift
-rawset(values, index, value)
-```
-
-Invokes a setter on a object directly, ignores all overloads. This function supports `values` of type `Tuple` and `Array`:
-
-```swift
-let xs = (x: 1, var y: 2, z: 3)
-rawset(xs, 1, 22)
-print << rawget(xs, 1) //Outputs: 22
-```
-
-<a name="assert"></a>
-## assert
-
-```swift
-assert(expect = true, got)
-```
-
-`assert` function accepts two arguments, compares them and generates an exception if these arguments are not equal. An `expect` parameter is `true` by default, so you can use this function to assert true statements:
-
-```swift
-let xs = [1..10]
-assert(got: xs is Array)
-```
-
-<a name="parse"></a>
-## parse
-
-```swift
-parse(expression)
-```
-
-`parse` function accepts a string with an expression that contains one or more literals and converts them into runtime objects:
-
-```swift
-let xs = parse("[1, 2, 3, ('c', true, 23.4), nil]")
-xs //xs is an array: [1, 2, 3, ('c', true, 23. 4), nil]
-```
+<a name="math"></a>
+# Math
 
 <a name="rnd"></a>
 ## rnd
@@ -242,53 +234,8 @@ pow(x, y)
 ```
 Returns `x` raised to the power of `y`.
 
-<a name="current"></a>
-## current
-
-```swift
-current()
-```
-
-Returns a reference to a current function (if called inside a function) or nil.
-
-<a name="caller"></a>
-## caller
-
-```swift
-caller()
-```
-
-Returns a reference to a caller function if any or `nil`.
-
-```swift
-func foo() {
-    print("\(current().Name) is called by \(caller().Name)")
-}
-
-func bar() {
-    foo()
-}
-
-bar()
-```
-
-The code above outputs a string `"foo is called by bar"`.
-
-<a name="eval"></a>
-## eval
-
-```swift
-eval(source, args)
-```
-
-Evaluates a given expression using a tuple `args` with arguments.
-
-```swift
-let z = eval("x + y", (x: 2, y: 3))
-print(z)
-```
-
-The code above outputs `5`.
+<a name="introspection"></a>
+# Introspection 
 
 <a name="constructorName"></a>
 ## constructorName
@@ -328,3 +275,82 @@ mixins(value)
 ```
 
 Returns an array with all mixins supported by the given object.
+
+<a name="current"></a>
+## current
+
+```swift
+current()
+```
+
+Returns a reference to a current function (if called inside a function) or nil.
+
+<a name="caller"></a>
+## caller
+
+```swift
+caller()
+```
+
+Returns a reference to a caller function if any or `nil`.
+
+```swift
+func foo() {
+    print("\(current().Name) is called by \(caller().Name)")
+}
+
+func bar() {
+    foo()
+}
+
+bar()
+```
+
+The code above outputs a string `"foo is called by bar"`.
+
+<a name="misc"></a>
+# Miscellaneous
+
+<a name="assert"></a>
+## assert
+
+```swift
+assert(expect = true, got)
+```
+
+`assert` function accepts two arguments, compares them and generates an exception if these arguments are not equal. An `expect` parameter is `true` by default, so you can use this function to assert true statements:
+
+```swift
+let xs = [1..10]
+assert(got: xs is Array)
+```
+
+<a name="parse"></a>
+## parse
+
+```swift
+parse(expression)
+```
+
+`parse` function accepts a string with an expression that contains one or more literals and converts them into runtime objects:
+
+```swift
+let xs = parse("[1, 2, 3, ('c', true, 23.4), nil]")
+xs //xs is an array: [1, 2, 3, ('c', true, 23. 4), nil]
+```
+
+<a name="eval"></a>
+## eval
+
+```swift
+eval(source, args)
+```
+
+Evaluates a given expression using a tuple `args` with arguments.
+
+```swift
+let z = eval("x + y", (x: 2, y: 3))
+print(z)
+```
+
+The code above outputs `5`.
