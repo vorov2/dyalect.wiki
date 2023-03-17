@@ -3,6 +3,7 @@
     * [toString](#tostring)
     * [length](#length)
     * [referenceEquals](#referenceEquals)
+    * [clone](#clone)
     * [rawget](#rawget)
     * [rawset](#rawset)
 * [Console](#console)
@@ -84,6 +85,14 @@ print(xs == ys) //Outputs "true", structural equality
 print(referenceEquals(xs, ys)) //Outputs "false"
 ```
 
+<a name="clone"></a>
+## clone
+```swift
+clone(value)
+```
+
+Clones a given object by calling its `Clone` method. This function ignores all overrides of `Clone` method and invokes an original implementation of cloning for an object, which is a memberwise copy for custom types.
+
 <a name="rawget"></a>
 ## rawget
 
@@ -91,7 +100,7 @@ print(referenceEquals(xs, ys)) //Outputs "false"
 rawget(values, index)
 ```
 
-Invokes an indexer on a object directly, ignores all overloads. This function supports `values` of type `Tuple` and `Array`:
+Invokes an indexer on a object directly, ignores all overrides. This function supports `values` of type `Tuple` and `Array`:
 
 ```swift
 let xs = (1, 2, 3)
@@ -105,7 +114,7 @@ print << rawget(xs, 1) //Outputs: 2
 rawset(values, index, value)
 ```
 
-Invokes a setter on a object directly, ignores all overloads. This function supports `values` of type `Tuple` and `Array`:
+Invokes a setter on a object directly, ignores all overrides. This function supports `values` of type `Tuple` and `Array`:
 
 ```swift
 let xs = (x: 1, var y: 2, z: 3)
