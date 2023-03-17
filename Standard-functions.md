@@ -24,6 +24,8 @@
     * [mixins](#mixins)
     * [current](#current)
     * [caller](#caller)
+    * [instanceMember](#instanceMember)
+    * [staticMember](#staticMember)
 * [Miscellaneous](#misc)
     * [assert](#assert)
     * [parse](#parse)
@@ -307,6 +309,41 @@ bar()
 ```
 
 The code above outputs a string `"foo is called by bar"`.
+
+<a name="instanceMember"></a>
+## instanceMember
+
+```swift
+instanceMember(value, name)
+```
+
+Returns a function (identified by `name`) which is attached to an instance, provided as a `value` parameter:
+
+```swift
+let fn = instanceMember(12, "ToString")
+print << fn() //Outputs: "12"
+```
+
+<a name="staticMember"></a>
+## staticMember
+
+```swift
+staticMember(value, name)
+```
+
+Returns a function (identified by `name`) which is attached to a type, provided as a `value` parameter:
+
+```swift
+let fn = staticMember(Integer, "Parse")
+print << fn("12") //Outputs: 12
+```
+
+or
+
+```swift
+let fn = staticMember(12.GetType(), "Parse")
+print << fn("12") //Outputs: 12
+```
 
 <a name="misc"></a>
 # Miscellaneous
