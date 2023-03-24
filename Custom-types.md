@@ -149,7 +149,7 @@ Another feature is `this` variable. It is only available inside instance method 
 
 Ok, everything looks good, but we had to write quite some code for the most basic essential operations. Do we have a way to simplify this task? Yes. This is when [mixins](#Mixins) come to a rescue.
 
->Remember that you can mark your methods with `final` modifier if you don't want to allow overloading of these method. `final` modifier would work for both instance and static methods, as well as for properties and indexers.
+>Remember that you can mark your methods with `final` modifier if you don't want to allow overloading of these methods. `final` modifier would work for both instance and static methods, as well as for properties and indexers.
 
 ```swift
 //Nobody would be able to change implementation of this method
@@ -214,7 +214,7 @@ print(n!num) //Outputs 12
 
 Initialization blocks are not treated by the Dyalect compiler as functions - it is an error to use `return` and `yield` statements inside them.
 
-Of course it is possible to use initialization blocks in more complex types with several constructor - every constructor in a type may have its own initialization block:
+Of course, it is possible to use initialization blocks in more complex types with several constructors - every constructor in a type may have its own initialization block:
 
 ```swift
 type Number =
@@ -254,7 +254,7 @@ let arr = p as Array //[10, 12]
 let xs = p as Tuple //(x: 10, y: 12)
 ```
 
-You can of course add any number of additional type conversions or override on of these:
+You can of course add any number of additional type conversions or override existing conversions:
 
 ```swift
 type Int(x) with Lookup
