@@ -707,7 +707,7 @@ func get Date.Year() => nil
 
 It is useful if you define a function that is meant to be overriden by an implementation type.
 
-Only methods can be declared as abstract functions.
+Only instance methods and properties can be declared as abstract functions.
 
 <a name="members"></a>
 # Function as data type
