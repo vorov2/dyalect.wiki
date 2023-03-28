@@ -16,7 +16,8 @@
 * [Static methods](#static_methods)
 * [Properties](#properties)
 * [Indexers](#indexers)
-* [Function as a data type](#members)
+* [Abstract functions](#abstract)
+* [Function as data type](#members)
     * [Operators](#operators)
     * [Properties](#mproperties)
     * [Methods](#mmethods)
@@ -687,8 +688,29 @@ func set Foo[index, value] {
 
 A getter should always have a single `index` argument. Also it is an error to define getter and setter as static functions.
 
+<a name="abstract"></a>
+# Abstract functions
+
+An abstract function is a function that doesn't define a body, e.g.:
+
+```swift
+type Date
+abstract func get Date.Year()
+```
+
+The example above is equivalent to:
+
+```swift
+type Date
+func get Date.Year() => nil
+```
+
+It is useful if you define a function that is meant to be overriden by an implementation type.
+
+Only methods can be declared as abstract functions.
+
 <a name="members"></a>
-# Function as a data type
+# Function as data type
 
 This type supports the following mixins: [`Functor`](Mixins#functor), [`Equatable`](Mixins#equatable), [`Show`](Mixins#show).
 
