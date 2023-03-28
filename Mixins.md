@@ -11,30 +11,35 @@ Let's take an example:
 ```swift
 type Date
 
-func get Date.Year => ini[0]
-func get Date.Month => ini[1]
-func get Date.Day => ini[2]
+func get Date.Year() => nil
+func get Date.Month() => nil
+func get Date.Day() => nil
 
 func Date.IsLeapYear() => this.Year % 4 == 0
 ```
 
-Here we have a type `Date` without a constructor (which means that you cannot instantiate it). This type defines several properties and a method. It assumes that an actual type would be initialized with three values - a year, a month and a day.
+Here we have a type `Date` without a constructor (which means that you cannot instantiate it). This type defines several properties and a method. It assumes that an actual type would provide an actual implementation for three properties - `Year`, `Month` and `Day`.
 
-By the way you can gain an access to all initialization values using a special `ini` variables. Initialization values are always presented by a tuple (for constructor without argument you will get an empty tuple).
+By the way you can gain an access to all initialization values using a special _private access_ syntax (e.g. `this!privateField`). 
 
 Now we can define another type that uses `Date` as a mixin:
 
 ```swift
 type LocalDate(year, month, day, offset)
-    with Date
-func get LocalDate.Offset => ini.offset
+    with Date 
 
-let date = LocalDate(1984, 3, 12, TimeDelta(hours: 3))
+//Now we override base properties and use private access syntax
+//to access initialization fields
+func get LocalDate.Year() => this!year
+func get LocalDate.Month() => this!month
+func get LocalDate.Day() => this!day
+
+let date = LocalDate(1984, 3, 12, 3)
 print(date.Year) //Outputs: 1984
 print(date.IsLeapYear()) //Outputs: true
 ```
 
-Type `LocalDate` inherits all instance methods, operators and properties from a mixin and you can use them as native members of your type. Now you can also use a mixin in type checks like so:
+Type `LocalDate` inherits all instance methods, operators and properties from a mixin and you can use them as native members of your type (or override them). Now you can also use a mixin in type checks like so:
 
 ```swift
 let date = LocalDate(1984, 3, 12, TimeDelta(hours: 3))
