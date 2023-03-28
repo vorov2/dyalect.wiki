@@ -11,14 +11,14 @@ Let's take an example:
 ```swift
 type Date
 
-func get Date.Year() => nil
-func get Date.Month() => nil
-func get Date.Day() => nil
+abstract func get Date.Year()
+abstract func get Date.Month()
+abstract func get Date.Day()
 
 func Date.IsLeapYear() => this.Year % 4 == 0
 ```
 
-Here we have a type `Date` without a constructor (which means that you cannot instantiate it). This type defines several properties and a method. It assumes that an actual type would provide an actual implementation for three properties - `Year`, `Month` and `Day`.
+Here we have a type `Date` without a constructor (which means that you cannot instantiate it). This type defines several properties and a method. It assumes that an actual type would provide implementations for three properties - `Year`, `Month` and `Day`.
 
 By the way you can gain an access to all initialization values using a special _private access_ syntax (e.g. `this!privateField`). 
 
