@@ -22,7 +22,7 @@ Here we have a type `Date` without a constructor (which means that you cannot in
 
 By the way you can gain an access to all initialization values using a special `ini` variables. Initialization values are always presented by a tuple (for constructor without argument you will get an empty tuple).
 
-Now we can defined another type that uses `Date` as a mixin:
+Now we can define another type that uses `Date` as a mixin:
 
 ```swift
 type LocalDate(year, month, day, offset)
