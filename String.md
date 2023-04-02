@@ -140,7 +140,7 @@ let str =
 print(str) //Outputs: "firstsecondthird"
 ```
 
-Strings can be place on the same line or on multiple lines. Interpolation is also supported when you use this kind of string construction.
+Strings can be placed on the same line or on multiple lines. Interpolation is also supported when you use this kind of string construction.
 
 <a name="operators"></a>
 # Operators
