@@ -698,14 +698,7 @@ type Date
 abstract func get Date.Year()
 ```
 
-The example above is equivalent to:
-
-```swift
-type Date
-func get Date.Year() => nil
-```
-
-It is useful if you define a function that is meant to be overriden by an implementation type.
+It is useful when you want to define a function or property that should to be overriden by an implementation type. If you invoke an abstract member that is not overriden a `NotImplemented` exception would be raised.
 
 Only instance methods and properties can be declared as abstract functions.
 
