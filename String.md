@@ -29,11 +29,10 @@ Strings support the following escape codes:
 * `\uХХХХ` (unicode character with code ХХХХ)
 * `\(...)` (string interpolation)
 
-An empty string (a string of a zero length or a string that includes only white space characters (`'\u0020'`), tabs (`'\t'`), carriage return (`'\r'`) or new lines (`'\n'`)) will be treated in an appropriate context as `false`. All other strings are treated as `true`:
+Strings are always treated as `true` in a boolean context (including empty strings):
 
 ```swift
-"" == false //evaluates to true
-"\t" == false //evaluates to true
+"" == true //evaluates to true
 "Hello" == true //evaluates to true
 ```
 
