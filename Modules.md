@@ -129,7 +129,7 @@ import libs/math.dll/math
 
 In the example above Dy will load a module `math` from a DLL `math.dll` located in a directory `libs`. Remember that a `.dll` part is mandatory!
 
-Dyalect will look for the DLL using exactly the same (lookup algorithm)[#lookup] as for regular modules.
+Dyalect will look for the DLL using exactly the same [lookup algorithm](#lookup) as for regular modules.
 
 If you want to reference a module from a Dyalect standard library you can write an import in the following manner:
 
