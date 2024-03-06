@@ -40,7 +40,7 @@ Dyalect provides a special syntax to simplify `Variant` construction:
 let x = @Foo(42) //or Variant.Foo(42)
 
 match x {
-    //or Variant.Foo(x)
+    //or Variant.Foo(x) => print(x)
     @Foo(x) => print(x) //Outputs: 42
 }
 ```
