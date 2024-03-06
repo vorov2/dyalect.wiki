@@ -31,7 +31,7 @@ You can declare any number of parameters or even go with no parameters at all. A
 type Void()
 ```
 
-A constructor is basically a function with a body that is generated for you by a compiler. Because of that it shares typical function features such as type anotations, named parameters, default parameter values and so on.
+A constructor is basically a function with a body that is generated for you by a compiler. Because of that it shares typical function features such as type annotations, named parameters, default parameter values and so on.
 
 ```swift
 //A variadic constructor with an optional argument
@@ -41,15 +41,15 @@ let p1 = Palette("green", "blue", "red")
 let p2 = Palette("yellow", "purple", "brown", name: "Favorite colors")
 ```
 
-By default all custom types are immutable like tuples. You can change this however by appending a `var` modifier to the name of parameter:
+By default all custom types are immutable like tuples. You can change this by appending a `var` modifier to the name of a parameter:
 
 ```swift
 type Point(var x, var y)
 ```
 
->That is not enough to make your type mutable - you would have to implement indexing operations if you want to access or change values. But we will talk about it later.
+>That is not enough to make your type mutable - you have to implement indexing operations if you want to access or change values. But we will talk about it later.
 
-For now custom type seems pretty similar to a tuple, however it already provides a number of handy advantages - you can use type constraint, set default values and so on. Also the actual type is different and you have full control over the set of operations that your type supports.
+For now, custom type seems pretty similar to a tuple, however it already provides a number of useful advantages - you can use type constraints, set default values and so on. Also, the actual type is different, and you have full control over the set of operations that your type supports.
 
 <a name="constructors"></a>
 # Constructors
@@ -68,9 +68,9 @@ This is how you can define several constructors for a single type:
 type Maybe = Some(x) or None()
 ```
 
-The number of constructors is not limited however you might consider redesigning your type if it appears to have more than a hundered of those.
+The number of constructors is not limited; however you might consider redesigning your type if it appears to have more than a hundred of those.
 
-When a constructor has a different name that its containting type you should prefix it with a type name when creating instances, otherwise runtime environment won't be able to recognize which specific type you want to instantiate:
+When a constructor has a different name than its containing type, you should qualify it with a type name, otherwise runtime environment won't be able to recognize which specific type you want to instantiate:
 
 ```swift
 let some = Maybe.Some(42)
@@ -83,7 +83,7 @@ Now `some` and `none` are created using different constructors but they are stil
 some.GetType() == none.GetType()
 ```
 
-would evaluate to `true`. The internal structure however is different and the name of constructor used to create the instance. By they way you can obtain a name of constructor as a string using a built-in [`constructorName`](Standard-functions#constructorName) function:
+would evaluate to `true`. The internal structure however is different - as well as the name of a constructor that was used to create an instance. By the way you can obtain a name of constructor using a built-in [`constructorName`](Standard-functions#constructorName) function:
 
 ```swift
 print(constructorName(some)) //Prints "Some"
@@ -99,21 +99,31 @@ enum Maybe
     Some
 }
 
-let some = Maybe.Some;
+var some = Maybe.Some;
 ```
 
-It works however it is not possible to attach additional values to enumeration elements. `Maybe` type is normally used to present the result of an operation - whether an operation yield a meaningful value or not. In C# you would have to construct an additional type or use output parameters; in Dyalect you don't have to.
+It works; however it is not possible to attach additional values to enumeration elements. `Maybe` type is normally used to present the result of an operation - whether an operation yield a meaningful value or not. In C# you would have to construct an additional type or use output parameters; in Dyalect you don't have to.
 
 <a name="extending"></a>
 # Extending types
 
-By default your type only support the most basic set of operations - and their implementation is very simple and generatic. A type supports `ToString`, `Clone`, `GetType` and `Has`. You can read about them in article about [`Object`](Object) mixin. For example, if you invoke `ToString` method you would get a string `"[type:Maybe]"` which might not be extremely useful.
+By default, your type only supports the most basic operations - and their implementation is very simple and generic. Those operations are:
 
-However you can implement any number of operations including built-in operators and methods for your types.
+```ToString
+Clone()
+GetType()
+Has(member)
+```
 
-Let's extend `Maybe` type from previous examples. We would need an ability to deconstruct this type (to obtain a value hidden inside `Some` constructor) using pattern matching.
+You can read about them in article about [`Object`](Object).
 
-In order to pattern match a type we would need to implement `Length` method and an indexer:
+Default implementations are not always useful. For example, if you invoke `ToString`, you will get a string `"[type:Maybe]"` which might not be extremely useful.
+
+However, you can implement any number of operations, including built-in operators and methods, for your types.
+
+Let's extend `Maybe` type from previous examples. We would need an ability to deconstruct this type (to obtain a value provided to `Some` constructor) using pattern matching.
+
+In order to pattern match a type, we will need to implement `Length` method and an indexer:
 
 ```swift
 type Maybe = Some(x) or None()
@@ -126,6 +136,7 @@ func get Maybe[ix] {
     ix < this.Length() ? rawget(this, ix) : throw @IndexOutOfRange(ix)
 }
 
+//And a more useful ToString implementation
 func Maybe.ToString() {
     this.Length() == 0 ? "Maybe.None()" : "Maybe.Some(" + this[0] + ")"
 }
@@ -136,14 +147,15 @@ Now we can do the following:
 ```swift
 let val = Maybe.Some(42)
 
-if val is Maybe.Some(x) { //Pattern matching
+//Pattern matching
+if val is Maybe.Some(x) {
     print(x) //Output 42
 }
 
 print(val) //Outputs "Maybe.Some(42)"
 ```
 
-Now we have a couple of things to explain here. First [`rawget`]("Standard-functions#rawget) (and [`rawset`](Standard-functions#rawset)) function: it allows to obtain a value from an object directly ignoring any overrides of indexer functions if there any. You can't invoke an indexer inside an implemenetation of this specific indexer - otherwise it would cause a dead loop in your program.
+Now we have a couple of things to explain here. First [`rawget`]("Standard-functions#rawget) (and [`rawset`](Standard-functions#rawset)) function: it allows to obtain a value from an object directly, ignoring any overrides of indexer functions if there any. You can't invoke an indexer inside an implementation of this specific indexer - otherwise it would cause a dead loop in your program.
 
 Another feature is `this` variable. It is only available inside instance method and allows you to reference an instance of the type itself.
 
