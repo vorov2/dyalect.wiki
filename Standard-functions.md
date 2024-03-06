@@ -326,7 +326,7 @@ The code above outputs a string `"foo is called by bar"`.
 instanceMember(value, name)
 ```
 
-Returns a function (identified by `name`) which is attached to an instance, provided as a `value` parameter:
+Returns a function with a given `name`, associated with a type instance (given as a `value` parameter): 
 
 ```swift
 let fn = instanceMember(12, "ToString")
@@ -340,7 +340,7 @@ print << fn() //Outputs: "12"
 staticMember(value, name)
 ```
 
-Returns a function (identified by `name`) which is attached to a type, provided as a `value` parameter:
+Returns a function with a given `name`, associated with a type (given as a `value` parameter): 
 
 ```swift
 let fn = staticMember(Integer, "Parse")
@@ -364,11 +364,21 @@ print << fn("12") //Outputs: 12
 assert(expect = true, got)
 ```
 
-`assert` function accepts two arguments, compares them and generates an exception if these arguments are not equal. An `expect` parameter is `true` by default, so you can use this function to assert true statements:
+`assert` function accepts two arguments, compares them and generates an exception (`AssertionFailed`) if these arguments are not equal. An `expect` parameter is `true` by default, so you can use this function to assert true statements:
 
 ```swift
 let xs = [1..10]
 assert(got: xs is Array)
+```
+
+You can handle this exception like so:
+
+```swift
+try {
+  assert(got: false)
+} catch {
+  AssertionFailed() => print("Exception caught!")
+}
 ```
 
 <a name="parse"></a>
