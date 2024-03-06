@@ -59,7 +59,7 @@ doSomethingWithDate(date)
 doSomethingWithLocalDate(date)
 ```
 
-Typically you would defined a type without a constructor as mixin, however it is possible to use any type in a such way. However it is important to understand that when your type is beign used as a mixin it would be automatically closed for extensibility and you want be able to add any new members to it. An attempt to do so would raise `@TypeClosed` exception.
+Typically you would defined a type without a constructor as mixin, however it is possible to use any type in a such way. However it is important to understand that when your type is beign used as a mixin it would be automatically closed for extensibility and you won't be able to add any new members to it. An attempt to do so would raise `@TypeClosed` exception.
 
 You can attach any number of mixins to your types:
 
