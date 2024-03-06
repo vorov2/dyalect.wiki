@@ -231,9 +231,9 @@ Dyalect comes with a broad set of built-in data types:
 * [string](String) type for representation of an arbitrary text through a collection of [characters](Char);
 * various collections, including fixed length [tuples](Tuple), dynamic [arrays](Array), [dictionaries](Dictionary) for representing a collection of key and value pairs based on hashing algorithm, [sets](Set) for collections of unique values and [iterators](Iterator) which can be seen as an abstraction for all other collections (including string);
 * [modules](Modules) that can help you to split programs in separate unit and are also first class values;
-* [errors](Error) for representing built-in errors and constructing custom errors;
 * [types](TypeInfo) for representing type information which can be manupulated as a regular value;
-* and, of course, [functions](Functions).
+* and, of course, [functions](Functions)
+and other types.
 
 You can read about all these data types in separate articles. But I will give a short overview of the most basic types here:
 
