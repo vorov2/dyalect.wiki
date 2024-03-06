@@ -5,7 +5,7 @@
 <a name="overview"></a>
 # Overview
 
-Dy has a built-in for generating ranges of values. Ranges in Dy are [iterators](Iterators) and as a result are executed in a non-strict manner. At the very core ranges are close to `IEnumerable<>` in .NET.
+Dy has a built-in support for generating ranges of values. Ranges in Dy are [iterators](Iterators) and as a result are executed in a non-strict manner. At the very core ranges are close to `IEnumerable<>` in .NET.
 
 Typically ranges can be instantiated using a static `Iterator.Range` method:
 
