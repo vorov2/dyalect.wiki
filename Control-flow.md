@@ -209,7 +209,7 @@ func it() {
 }
 
 for x in it() {
-    print(x, terminator = " ")
+    print(x, terminator: " ")
 }
 ```
 The code above would output `"1 2"`.
@@ -234,7 +234,7 @@ for x in [1..10] {
 Last but not least `for` loop supports [pattern matching](Pattern-matching). All patterns are supported, it is also possible to use nested patterns. `for` however behaves other than `match` expression. If match fails, `for` doesn't generate an exception but skips to the next iteration, e.g.:
 ```swift
 for (x, 1) in [(1, 1), (1, 2), (2, 1)] {
-    print(x, terminator = " ")
+    print(x, terminator: " ")
 }
 ```
 The code above would output `"1 2"`.
