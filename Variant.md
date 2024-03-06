@@ -132,7 +132,7 @@ Returns a string representation of this instance.
 Length()
 ```
 
-Returns a number of value in this instance of `Variant`:
+Returns a number of values in this instance of `Variant`:
 
 ```swift
 Foo().Length() //0
