@@ -15,15 +15,15 @@
 <a name="arithmetic_operators"></a>
 # Arithmetic operators
 
-Dy support the following arithmetic operators (operator priority is the same as in C style languages):
+Dy supports the following arithmetic operators (operator priority is the same as in C style languages):
 
 * Add two values `+`
 * Subtract one value from another `-`
 * Divide one value by another `\`
-* Multiply one valye by another `*`
+* Multiply one value by another `*`
 * Calculate a reminder `%`
 
-Additionally Dy support two unary operators:
+Additionally Dy supports two unary operators:
 
 * Unary negation `-` (for primitives `-x` has the same effect as `0 - x`)
 * Unary plus `+` (for primitives it does nothing)
@@ -31,7 +31,7 @@ Additionally Dy support two unary operators:
 <a name="comparison_and_equality"></a>
 # Comparison and equality
 
-Dy support C style comparison and equality operators:
+Dy supports C style comparison and equality operators:
 
 ```swift
 x == y //x equals y
@@ -41,12 +41,13 @@ x <= y //x equals or greater than y
 x > y  //x greater than y
 x >= y //x equals or greater than y
 ```
-Equality operators `==` and `!=` are supported by all Dyalect types, however comparison operators are not. If you try to apply comparison operators to a type that doesn't support it a runtime exception would be generated. Numbers (integers and floats) and strings are the only standard Dyalect types that support comparison operators.
+
+Equality operators `==` and `!=` are supported by all Dyalect types, however, comparison operators are not. If you try to apply comparison operators to a type that doesn't support it, a runtime exception is generated. Numbers (integers and floats), characters, tuples and strings are the only standard Dyalect types that support comparison operators.
 
 <a name="logical"></a>
 # Logical
 
-Dy support an inversion operator `!`, a logical and operator `&&` and a logical or operator `||`. Their behavior is similar to that of C style languages. Logical and/or operators are lazy by their second argument, e.g.:
+Dy support an inversion operator `!`, a logical `and` operator `&&` and a logical `or` operator `||`. Their behavior is similar to that of C style languages. Logical `and`/`or` operators are lazy by their second argument, e.g.:
 
 ```swift
 var x = 12
@@ -55,21 +56,21 @@ if x < 10 || x % 2 == 0 {
 }
 ```
 
-In the code sample above an expression `x % 2 == 0` is not evaluated at all.
+In the code sample above, an expression `x % 2 == 0` is not evaluated at all.
 
-An invesion operator `!` returns `true` if its operand can be converted to `false` and `false` if its operand can be converted to `true`. All Dy types can be converted to booleans and therefore support inversion operator. Zero numbers, empty strings and nils are converted to `false`, everything else - to `true`.
+An inversion operator `!` returns `true`, if its operand can be converted to `false` and returns `false` if its operand can be converted to `true`. All Dy types can be converted to booleans and therefore support inversion operator. Only `nils` (and `false` itself) are converted to `false`, everything else - to `true`.
 
 <a name="assignment"></a>
 # Assignment
 
-An assignment operator `=` takes a value (calculated from the right hand expression) and writes it either to a variable or indexer (on the left hand side of an expression):
+An assignment operator `=` takes a value (calculated from the right-hand expression) and writes it either to a variable or indexer (on the left-hand side of an expression):
 
 ```swift
 x = 2
 xs[index] = 4
 ```
 
-An assignment is not an expression. If it is used in a context where an expression is required a `nil` is fetched as a result of an assigment e.g.:
+An assignment is not an expression. If it is used in a context, where an expression is required, a `nil` is fetched as a result of an assignment e.g.:
 
 ```swift
 func foo(x) {
@@ -117,12 +118,14 @@ let xs = (name: "John", surname: "Doe")
 xs.name //the same as xs["name"]
 ```
 
+Both operators use the same dot (`.`) syntax. If a member name starts with an uppercase character, then a method access operator is used. If a member starts with a lowercase character, a field access operator is invoked.
+
 <a name="apps"></a>
 # Application operators
 
-Dyalect has two function application operators `>>` and `<<` which can be used in addition to regular function calls using parenthesis. 
+Dyalect has two function application operators `>>` and `<<`, which can be used in addition to regular function call syntax. 
 
-The right application operator `>>` assumes that its left operand is an argument and its right operand is a function:
+The right application operator `>>` assumes that its left operand is an argument, and its right operand is a function:
 
 ```swift
 func double(x) => x + x
@@ -133,7 +136,7 @@ print(12 >> double) //Outputs: 24
 print(double(12))
 ```
 
-If a right operand is a function call expression than left operand is added to the argument list as the very first argument:
+If a right operand is a function call expression, then left operand is added to the argument list as the very first argument:
 
 ```swift
 func map(xs, fn) {
@@ -155,7 +158,7 @@ xs >> map(\x + x) >> toArray //Evaluates to [2, 4, 6]
 toArray(map(xs, \x + x))
 ```
 
-The left application operator `<<` assumes that its left operand is a function and its right operand is a functon argument:
+The left application operator `<<` assumes, that its left operand is a function, and its right operand is a function argument:
 
 ```swift
 func double(x) => x + x
@@ -163,7 +166,7 @@ func double(x) => x + x
 print(double << 12) //Outputs: 24
 ```
 
-If a left operand is a function call  than right operand is append to the argument list:
+If a left operand is a function call, then right operand is append to the argument list:
 
 ```swift
 func map(xs, fn) {
@@ -176,7 +179,7 @@ let xs = [1, 2, 3]
 map(xs) << (\x + x)
 ```
 
-Application operators can dramatically decrease (or even nullify) the number of parenthesis. For example, we have a following set of functions:
+Application operators can dramatically decrease (or even nullify) the number of parentheses. For example, we have a following set of functions:
 
 ```swift
 func sum(x, y) => x + y
@@ -191,7 +194,7 @@ We want to invoke them in a row - first subtraction, then addition, then double 
 toString(double(sum(sub(12, 3), 10)))
 ```
 
-The code above doesn't seem very readable. This is how you can rewrite it using right pipe `>>` operator:
+The code above doesn't seem very readable. This is how you can rewrite it, using right pipe `>>` operator:
 
 ```swift
 12 >> sub(3) >> sum(10) >> double >> toString
@@ -203,8 +206,7 @@ And with a left pipe `<<` operator:
 toString << double << sum(10) << sub(12) << 3
 ```
 
-
-Bear in mind that these operators are not only different in associativity, but also in a way how they treat function calls: right pipe `>>` appends its left operand to the head of an argument list and left pipe `<<` - to the tail.
+Bear in mind that these operators are not only different in associativity, but also in a way, how they treat function calls: right pipe `>>` appends its left operand to the head of an argument list and left pipe `<<` - to the tail.
 
 <a name="as"></a>
 # Operator as
@@ -216,7 +218,7 @@ let x = 42
 print(x as String) //Outputs: "42"
 ```
 
-If conversion is not possible an `InvalidCast` exception is raised.
+If conversion is not possible, an `InvalidCast` exception is raised.
 
 Operator `as` provides an extensible type conversion. You can add new type conversions (or override existing):
 
@@ -231,16 +233,18 @@ print(f as Integer) //Outputs: "42"
 
 <a name="nameof"></a>
 # Operator nameof
-`nameof` is a compiler defined function that is executed in compile time and returns a "name" of a given expression. For example, if its argument is a varaible it returns a name of this variable; if it is a member access expession it returns a name of accessed member, etc.
+
+`nameof` is a compiler defined function, that is executed in compile time and returns a "name" of a given expression. For example, if its argument is a variable, it returns a name of this variable; if it is a member access expression it returns a name of accessed member, etc.
 
 ```swift
-nameof(foo)          //returns "foo"
+nameof(foo) //returns "foo"
 nameof(foo.ToString) //returns "toString"
 ```
 
 <a name="in"></a>
 # Operator in
-`in` can be used to check whether a given value is present in a collection. This operator is a syntax sugar for standard `contains` function, e.g. the call:
+
+`in` can be used to check, whether a given value is present in a collection. This operator is a syntax sugar for standard `contains` function, e.g. the call:
 
 ```swift
 2 in [1,2,3]
@@ -252,7 +256,7 @@ is a complete equivalent to:
 [1,2,3].Contains(2)
 ```
 
-This operator supports regular collections such as [arrays](Array) and [tuples](Tuple), [dictionaries](Dictionary), [strings](String) and [sets](Set). For tuples and dictionaries you can use `in` to check if a certain key exists in collection:
+This operator supports regular collections such as [arrays](Array) and [tuples](Tuple), [dictionaries](Dictionary), [strings](String) and [sets](Set). For tuples and dictionaries, you can use `in` to check if a certain key exists in collection:
 
 ```swift
 let dict = Dictionary()
@@ -267,7 +271,7 @@ print("z" in xs) //Prints: false
 <a name="coalesce"></a>
 # Coalesce operator
 
-An operator `??` returns its first operand if it equals `true`. Otherwise a second operand is returned:
+An operator `??` returns its first operand if it equals `true`. Otherwise, a second operand is returned:
 
 ```swift
 let x = nil
