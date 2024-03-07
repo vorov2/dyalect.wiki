@@ -13,26 +13,27 @@
 <a name="basic_principles"></a>
 # Basic principles
 
-Dy has a C style syntax, heavily inspired by such languages as Swift, Go and C#. Semicolons in Dy are optional, however you might need them if you want to place several statements on one line. For example, the following code doesn't need semicolons:
+Dy has a C style syntax, heavily inspired by such languages as Swift, Go and C#. Semicolons in Dy are optional, however, you might need them if you want to place several statements on one line. For example, the following code doesn't need semicolons:
 
 ```swift
 yield 1
 yield 2
 ```
 
-However this one does:
+However, this one does:
 
 ```swift
 yield 1; yield 2
 ```
 
-Like C Dy uses parens for grouping, e.g.:
+Dy uses parentheses for grouping, e.g.:
 
 ```swift
 var x = 12 + 6 / 3 //x equals 14
 var y = (12 + 6) / 3 //x equals 6
 ```
-Dy is not an identation sensitive language (like Python, for example). Instead Dy uses C style curly brackets for blocks of code:
+
+Dy is not an indentation sensitive language (like Python, for example). Instead, Dy uses C style curly brackets for blocks of code:
 
 ```swift
 if x > 0 {
@@ -40,7 +41,7 @@ if x > 0 {
 }
 ```
 
-Actually, all the control structures in Dy *require* curly brackets while parens are completely optional. For example, this C# code is invalid in Dy and won't even compile:
+Actually, all the control structures in Dy *require* curly brackets while parentheses are completely optional. For example, this C# code is invalid in Dy and won't even compile:
 
 ```swift
 if (x > 0)
@@ -64,7 +65,7 @@ while (true)
     doSomething();
 ```
 
-Dy is a freeform language, which means that in most cases it would ignore line breaks as well. Sometimes however it might take them into account. Rules here are very intuitive, simple (and similar to Swift).
+Dy is a freeform language, which means that in most cases it would ignore line breaks as well. Sometimes, however, it might take them into account. Rules are very intuitive, simple (and similar to Swift).
 
 For example, the following code:
 
@@ -103,7 +104,7 @@ Ok, let's move forward.
 <a name="vars"></a>
 # Variables
 
-As you can see from the code above you cand declare a new variable using a `var` keyword like so:
+As you can see from the code above, you can declare a new variable using a `var` keyword like so:
 
 ```swift
 var one = 1
@@ -124,16 +125,16 @@ let one = 1
 let two = 2
 ```
 
-Now if you try to change a value of any of these you will get a compilation error. It makes sense to use `let` in most of the cases when you don't need or plan to change a value of variables. In other words it is a good idea to consider using `let` *by default*.
+Now if you try to change a value of any of these, you will get a compilation error. It makes sense to use `let` in most of the cases when you don't need or plan to change value of variables. In other words, it is a good idea to consider using `let` *by default*.
 
-It is important to remember that unlike many other languages variables in Dyalect (including function and method names) *should always start with a lowercase letter*, e.g. `let foo = 42` is a totally valid code, but `let Foo = 42` wouldn't even compile.
+It is important to remember that unlike many other languages, variables in Dyalect (including function and method names) *should always start with a lowercase letter*, e.g. `let foo = 42` is a totally valid code, but `let Foo = 42` wouldn't even compile.
 
 For a more in-depth discussion of variables you can refer to the [article](Variables) of the same name.
 
 <a name="flow"></a>
 # Control flow
 
-Dyalect doesn't invent a wheel and uses control flow constructs which are pretty similar to other programming languages. The most basic of all is of course a conditional `if`-`else` operator which you have already seen in the code samples above:
+Dyalect doesn't invent a wheel and uses control flow constructs, which are pretty similar to other programming languages. The most basic of all is of course a conditional `if`-`else` operator, which you have already seen in the code samples above:
 
 ```swift
 let x = 2
@@ -157,9 +158,9 @@ while x > 0 {
 }
 ```
 
-A `while true { }` loop would execute forever unless you decide to `break` its execution. `do`-`while` is pretty similar to this one with the only exception that it would execute at least once even if condition inside `while` doesn't evaluate to `true`.
+A `while true { }` loop would execute forever, unless you decide to `break` its execution. `do`-`while` is pretty similar with the only exception, that it would execute at least once, even if condition inside `while` doesn't evaluate to `true`.
 
-`for` can come in handy if you want to iterate through the elements of a collection:
+`for` can come in handy, if you want to iterate through the elements of a collection:
 
 ```swift
 for x in [1,2,3,4,5] {
@@ -167,12 +168,12 @@ for x in [1,2,3,4,5] {
 }
 ```
 
-Of course all these constructs have [much more](Control-flow) capabilities than shown here, but you should get the basic idea.
+Of course, all these constructs have [much more](Control-flow) capabilities, but you should get the basic idea.
 
 <a name="everything_is_an_expression"></a>
 # Everything is an expression
 
-Dy is an expression centric language, which means that almost everything in Dy is an expression. (By the way expression is something that always yields a value).
+Dy is an expression centric language, which means that almost everything in Dy is an expression. (By the way, expression is something that always yields a value).
 
 Consider the following code sample:
 
@@ -185,7 +186,7 @@ if y < 0 {
 }
 ```
 
-This code is correct, however Dy allows you to write it in a different manner:
+This code is correct, however, Dy allows you to write it in a different manner:
 
 ```swift
 let x = 
@@ -196,7 +197,7 @@ let x =
     }
 ```
 
-Actually even the block inside curly brackets can be used as an expression by itself!
+Actually, even the block inside curly brackets can be used as an expression by itself!
 
 ```swift
 let z = {
@@ -235,15 +236,15 @@ Dyalect comes with a broad set of built-in data types:
 * and, of course, [functions](Functions)
 and other types.
 
-You can read about all these data types in separate articles. But I will give a short overview of the most basic types here:
+You can read about all data types in separate articles. But I will give a short overview of the most basic types here.
 
-Nil has a single value of `nil` - use when there is nothing else you can use. All variables are initialized by `nil` if don't explicitly initialize them. All functions return `nil` if they don't explicitly return anything.
+Nil has a single value of `nil` - use when there is nothing else you can use. All variables are initialized with `nil` by default. All functions return `nil` if they don't have any explicit return values.
 
-Boolean has two values - `true` and `false`. All values in Dyalect can be converted to booleans. Everything except `nil` and `false` becomes `true`, but those two are converted to `false`.
+Boolean has two values - `true` and `false`. All values in Dyalect can be converted to booleans. Everything, except `nil` and `false`, becomes `true`.
 
-Strings are written in `"double quotes"` and chars in single quotes like so: `'c'`. String is an immutable sequence of characters. If you sum several chars like so: `'a' + 'b' + 'c'` they would turn into a string. Indexer of a string returns a character: `"string"[0]` returns `'s'`.
+Strings are written in `"double quotes"` and chars - in single quotes like so: `'c'`. String is an immutable sequence of characters. If you sum several chars like so: `'a' + 'b' + 'c'`, they will turn into a string. Indexer of a string returns a character: `"string"[0]` returns `'s'`.
 
-Arrays and tuples are two most commonly used collection types. Arrays are created like so: `[1, 2, 3]` and tuples like so: `(1, 2, 3)`. You can add and remove elements to arrays using `Add`, `Remove` and `Insert` methods. You can't modify tuples in-place - they are of fixed length and immutable by default. Tuples however allows you attach labels to elements and access these elements using labels:
+Arrays and tuples are two most commonly used collection types. Arrays are created like so: `[1, 2, 3]` and tuples - like so: `(1, 2, 3)`. You can add and remove elements to arrays using `Add`, `Remove` and `Insert` methods. You can't modify tuples in-place - they are of fixed length and immutable by default. Tuples however allows you attach labels to elements and access these elements using labels:
 
 ```swift
 let pt = (x: 1, y: 2) //Also a tuple
@@ -251,7 +252,7 @@ print(pt.x) //Prints: 1
 print(pt.y) //Prints: 2
 ```
 
-Iterator is an abstraction that allows you to treat all collections in the same way. All collections can be converted to iterator using a `Iterate` method. In fact `for` cycle does it for your automatically:
+Iterator is an abstraction, that allows you to treat all collections in the same way. All collections can be converted to iterator using a `Iterate` method. In fact, `for` cycle does it for your automatically:
 
 ```swift
 //Iterate array
@@ -261,7 +262,7 @@ for x in [1, 2, 3] { }
 for x in (1, 2, 3) { }
 ```
 
-All types in Dyalect support `GetType` method which obtains type information. Type information if itself a separate type `TypeInfo`. You can reference it directly by a type name or using `GetType` method:
+All types in Dyalect support `GetType` method, which returns type information. Type information is itself an instance of a separate type `TypeInfo`. You can reference it directly by a type name:
 
 ```swift
 42.GetType() == Integer //Evaluates to true
@@ -270,7 +271,7 @@ All types in Dyalect support `GetType` method which obtains type information. Ty
 <a name="functions"></a>
 # Functions
 
-Dy like many other languages supports a concept of *first-class functions*. These are functions that can be treated like regular values. You can store them in variables, pass as arguments to other functions and so on. For example:
+Dy like many other languages supports a concept of *first-class functions*. These are functions, that can be treated like regular values. You can store them in variables, pass as arguments to other functions and so on. For example:
 
 ```swift
 func filter(seq, predicate) {
@@ -321,7 +322,7 @@ hello() //Prints "Hello, Anonymous!"
 
 Default values for function parameters must be of a primitive type (integers, floats, characters, strings or nil). A function can have any number of optional parameters (or none if you don't need that).
 
-Another interesting feature of Dyalect function is *named parameters*. You have probably noticed that all function parameters have distinct and unique names. Why not use them in function call? And Dyalect allows that - as a result you can pass arguments to a function using their names as well as their positions in a parameter list:
+Another interesting feature of Dyalect functions is *named parameters*. You have probably noticed, that all function parameters have distinct and unique names. Why not use them in function calls? And Dyalect allows that - as a result you can pass arguments to a function using their names in a parameter list:
 
 ```swift
 func sum(x, y, z) {
@@ -333,7 +334,7 @@ sum(x: 1, y: 2, z: 3) //All arguments are passed by name
 sum(1, z: 3, y: 2) //Mixed approach
 ```
 
-When you pass arguments by name that can be provided in any order you like, e.g. you can call function `sum(x, y, z)` as `sum(z:, y: x:)`. You can also mix positional and named arguments. However there is one important limitation - positional arguments should always preceed named arguments. In other words, it is error to invoke a function like so:
+When you pass arguments by name, they can be provided in any order you like, e.g. you can call function `sum(x, y, z)` as `sum(z:, y: x:)`. You can also mix positional and named arguments. However, there is one important limitation - positional arguments should always precede named arguments. In other words, it is an error to invoke a function like so:
 
 ```swift
 sum(x: 1, 2, 3)
@@ -344,7 +345,7 @@ Functions have a lot of other cool features, you can read about them in an artic
 <a href="methods"></a>
 # Methods
 
-A _method_ is a function that is a member of some data type. For example, an `Integer` data type has a member function (or a _method_) `IsMultipleOf`:
+A _method_ is a function, that is a member of some data type. For example, an `Integer` data type has a member function (or a _method_) `IsMultipleOf`:
 
 ```swift
 let x = 42
@@ -361,7 +362,7 @@ func Integer.DoubleMe() {
 
 An instance of a type is always accessible inside method through a special `this` variable, as you can see from an example above.
 
-Dyalect also has a notion of _static methods_ - these are methods that can be invoked against a type itself, and not an instance. For example:
+Dyalect also has a notion of _static methods_ - these are methods, that can be invoked against a type itself, and not an instance. For example:
 
 ```swift
 let x = Integer.Parse("2")
@@ -395,13 +396,13 @@ let f = Foo(42)
 print(f.GetValue()) //Prints: 42
 ```
 
-Of course you can create types with multiple constructors like so:
+Of course, you can create types with multiple constructors like so:
 
 ```swift
 type Option = Some(x) or None()
 ```
 
-You can check which constructors was used to create a type through [pattern matching](Pattern-matching) like so:
+You can check, which constructor was used to create a type, through [pattern matching](Pattern-matching) like so:
 
 ```swift
 //You can to specify a name of the type if
@@ -417,7 +418,7 @@ match v {
 <a href="indexers"></a>
 # Indexers and properties
 
-Properties are special functions that are invoked like field references. A single property is a pair of two function - a getter (declared using `get` keyword) and a setter (declared using `set` keyword). You can declare either or both of them:
+Properties are special functions, that are invoked like field references. A single property is a pair of two functions - a getter (declared using `get` keyword) and a setter (declared using `set` keyword). You can declare either one or both of them:
 
 ```swift
 func get Integer.IsEven() {
@@ -455,7 +456,7 @@ print(xs[1]) //Prints second element of an array
 xs[1] = 22 //Change second element of an array
 ```
 
-Indexers can provide read, write and read-write access to elements. Most of Dyalect collections including strings, dictionaries, sets, arrays and tuples provide a support for indexers. However it is also possible to implement indexers by yourself!
+Indexers can provide read, write and read-write access to elements. Most of Dyalect collections, including strings, dictionaries, sets, arrays and tuples provide a support for indexers. However it is also possible to implement indexers by yourself!
 
 ```swift
 type Foo(var x, var y, var z)
@@ -479,7 +480,7 @@ func set Foo[index, value] {
 }
 ```
 
-A keyword `ini` is a special variable similar to `this`, but unlike `this` it returns an initial value that was used to construct an instance of our type - in the example above a tuple with three elements.
+>A keyword `ini` is a special variable similar to `this`, but unlike `this`, it returns an initial value that was used to construct an instance of our type - in the example above a tuple with three elements.
 
 Indexers are special properties which are declared using `get` or `set` keywords. A getter should have a single index argument, and a setter - a pair of index and value arguments. You can declare only a setter, a getter or both. It is possible to declare indexers for built-in and custom types.
 
@@ -504,7 +505,7 @@ import lib/misc/foo
 
 Let's say that currently executing file is located at `/home/code/main.dy`. Now Dyalect will try to load module `foo` from a directory `/home/code/lib/misc`.
 
-You can refer to a loaded module through it's name - modules in Dyalect are first class values, you can pass them to functions and so on, you can also fully qualify functions and types from modules for name disambiguation. It is also possible to give aliases to modules - in such a case you would have to reference an imported module by it's alias:
+You can refer to a loaded module through it's name - modules in Dyalect are first class values, you can pass them to functions and so on, you can also fully qualify functions and types from modules for name disambiguation. It is also possible to give aliases to modules - in such a case, you would have to reference an imported module by it's alias:
 
 ```swift
 import bar = lib/misc/foo
@@ -515,4 +516,4 @@ import bar = lib/misc/foo
 bar.helloWorld()
 ```
 
-As long as modules in Dyalect are first class values you can treat them as tuples - you can pattern match them as tuples or dynamically obtain a module member using indexer syntax: `bar["helloWorld"]()` is equivalent to `bar.helloWorld()` or just to `helloWorld()` (if there are no other conflicting names in scope).
+As long as modules in Dyalect are first class values, you can treat them as tuples - you can pattern match them as tuples or dynamically obtain a module member using indexer syntax: `bar["helloWorld"]()` is equivalent to `bar.helloWorld()` or just to `helloWorld()` (if there are no other conflicting names in scope).
