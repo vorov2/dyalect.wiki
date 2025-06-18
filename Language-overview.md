@@ -448,7 +448,7 @@ xs.FirstElement = 101
 print(xs.FirstElement) //Outputs: 101
 ```
 
-Indexers are a little bit different story. Indexers are normally used by collections to provide an access to their elements based on index or key. Here is an example of an indexer is Dyalect:
+Indexers are a little bit different story. Indexers are normally used by collections to provide an access to their elements based on index or key. Here is an example of an indexer in Dyalect:
 
 ```swift
 let xs = [1, 2, 3] //An array
@@ -456,7 +456,7 @@ print(xs[1]) //Prints second element of an array
 xs[1] = 22 //Change second element of an array
 ```
 
-Indexers can provide read, write and read-write access to elements. Most of Dyalect collections, including strings, dictionaries, sets, arrays and tuples provide a support for indexers. However it is also possible to implement indexers by yourself!
+Indexers can provide read, write and read-write access to elements. Most of Dyalect collections, including strings, dictionaries, sets, arrays and tuples provide a support for indexers. And it is also possible to implement indexers by yourself!
 
 ```swift
 type Foo(var x, var y, var z)
@@ -480,22 +480,22 @@ func set Foo[index, value] {
 }
 ```
 
->A keyword `ini` is a special variable similar to `this`, but unlike `this`, it returns an initial value that was used to construct an instance of our type - in the example above a tuple with three elements.
+>A keyword `ini` is a special variable similar to `this`, but unlike `this`, it returns an initial value that was used to construct an instance of a type - in the example above a tuple with three elements.
 
-Indexers are special properties which are declared using `get` or `set` keywords. A getter should have a single index argument, and a setter - a pair of index and value arguments. You can declare only a setter, a getter or both. It is possible to declare indexers for built-in and custom types.
+Indexers are special properties declared using `get` or `set` keywords. A getter should have a single index argument, and a setter - a pair of index and value arguments. You can declare only a setter, a getter or both. It is possible to declare indexers for built-in and custom types.
 
 <a name="modules"></a>
 # Modules
 
-Every file in Dyalect is a module. A module has several useful properties - it can be used to group related functionality, provides encapsulation and is used by compiler as a translation unit. It means that you can compile modules into object files separately.
+Every file in Dyalect is a module. A module has several useful properties - it can be used to group related functionality, provides encapsulation and is used by Dyalect compiler as a translation unit. It means that you can compile modules into object files one by one, and all external references would be resolved at run-time.
 
-Modules can declare functions, constants and types. In order to import module you should use an `import` directive like so:
+Modules can declare functions, constants and types. In order to import a module, you should use an `import` directive like so:
 
 ```swift
 import foo
 ```
 
-The code above tries to import module `foo.dy` which is either located in the same directory as currently executing file or in shared directories. You can read more about module path resolution in an article about [modules](Modules).
+The code above tries to import module `foo.dy`, which is either located in the same directory as currently executing file or in shared directories. You can read more about module path resolution in an article about [modules](Modules).
 
 It is also possible to specify local path for a module like so:
 
@@ -503,9 +503,9 @@ It is also possible to specify local path for a module like so:
 import lib/misc/foo
 ```
 
-Let's say that currently executing file is located at `/home/code/main.dy`. Now Dyalect will try to load module `foo` from a directory `/home/code/lib/misc`.
+For example: a currently executing file is located at `/home/code/main.dy` and you have specified an import directive above. Now Dyalect will try to load a module `/home/code/lib/misc/foo.dy`.
 
-You can refer to a loaded module through it's name - modules in Dyalect are first class values, you can pass them to functions and so on, you can also fully qualify functions and types from modules for name disambiguation. It is also possible to give aliases to modules - in such a case, you would have to reference an imported module by it's alias:
+You can refer to a loaded module by its name - modules in Dyalect are first class values, you can pass them to functions and utilize like regular variables, you can also fully qualify functions and types from modules for name disambiguation. It is also possible to give aliases to modules - in such a case, you would have to reference an imported module by its alias:
 
 ```swift
 import bar = lib/misc/foo
